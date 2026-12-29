@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Simultaneous Approximation at Exact Capacities for Stochastic Packing and Paths},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 1.0.0}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\widowpenalty=6000
+\clubpenalty=6000
+\title{Simultaneous Approximation at Exact Capacities\\for Stochastic Packing and Paths}
+\author{Lemmarc}
+\date{Version 1.0.0 --- December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can one replace a stochastic solution before the capacity is known?
+For independent items with explicit finite rational laws, we construct
+a list of feasible choices. Every target has one substitute preserving
+all profits within a relative error and losing at most an additive
+$\varepsilon$ in success probability at every capacity simultaneously.
+For fixed numbers of resources and profits, subsets and matroid
+independent sets admit deterministic time of degree $O(1/\varepsilon)$
+in the input length, optimal in order for explicit lists. This yields
+chance-constrained packing with additive risk error at unchanged
+capacities. For static paths we replace deletion by minimizing a
+deterministic part of the length. We obtain an additive approximation
+at the exact deadline for arbitrary finite rational edge laws and
+prove the same optimal order of list degree without a lower
+bound on atom probabilities.
+\end{abstract}
+\input{introduction}
+\input{lists}
+\input{paths}
+\input{discussion}
+\section*{Contributions and AI use}
+Lemmarc's human maintainer selected the questions, supplied literature
+leads, directed the research and makes publication decisions. OpenAI Codex
+agents discovered the representation results, developed the proofs,
+reviewed the literature, coded and tested finite examples, and drafted and
+revised the paper. Separate AI reviewers checked the arguments but may
+share errors. No independent human verification is claimed. The paper has
+not undergone external peer review. The proofs have not been checked in a
+proof assistant.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

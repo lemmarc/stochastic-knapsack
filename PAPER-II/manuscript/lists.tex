@@ -1,0 +1,1113 @@
+\section{Three estimates for discrete laws}\label{s:tools}
+
+We use two ways of grouping outcomes. Ordered bins give a small error at a
+cut even when moving almost every atom. Rare independent draws admit a
+stronger comparison on the entire multiset of their outcomes. We call
+an outcome value a \emph{mark} and use total variation in the convention
+$\sup_A |P(A)-Q(A)|$.
+
+\begin{lemma}[Ordered bins]\label{s:bins}
+On a finite ordered alphabet, a measure of mass $M$ can be partitioned
+into at most $2+2M/a$ consecutive bins of mass at most $a>0$, apart from
+singletons. Moving to upper endpoints costs at most $a$ at any open or
+closed cut.
+\end{lemma}
+\begin{proof}
+Combine ties. Take maximal consecutive bins from the left, isolating
+atoms larger than $a$. Each adjacent pair has mass greater than $a$,
+and only one bin can straddle a cut.
+\end{proof}
+
+\begin{lemma}[Testing a choice]\label{s:filter}
+For fixed $d$ and rational $0<\eta<1$, a given choice has a computable
+lower estimate of $F$ with uniform error at most $\eta$, also for strict
+cuts. Computation takes polynomial bit time in $N$ and $1/\eta$.
+\end{lemma}
+\begin{proof}
+The empty sum is exact. For $n$ summands, convolve successively,
+rounding each coordinate up after each convolution by
+Lemma~\ref{s:bins} on its current marginal with $a=\eta/(dn)$.
+A union bound gives loss at most $\eta/n$ on a joint test. Conditioning
+on the next draw shows that convolution preserves any previous uniform
+error bound. At most $(2+2dn/\eta)^d$ atoms remain after each step.
+Coordinates are sums of input values, possibly from different outcomes
+in different coordinates. A common mass denominator divides the product
+of the input denominators. Thus all computations use polynomially many bits.
+\end{proof}
+
+\begin{lemma}[Rare draws]\label{s:poisson}
+Let independent trials emit at most one mark each, with subprobability
+measures $\nu_i$ of masses $p_i$. The multiset emitted is within
+$\sum_i p_i^2$ in total variation of independent Poisson counts of
+intensities $\nu=\sum_i\nu_i$ at the respective marks. Changing $\nu$
+to $\nu'$ costs at most $\|\nu-\nu'\|_1$ in total variation.
+For scalar marks of either sign, the two Poisson sums also have
+Kolmogorov distance at most
+\[
+  2|\nu(\mathbb R)-\nu'(\mathbb R)|
+   +\sup_x|\nu((-\infty,x])-\nu'((-\infty,x])|.
+\]
+\end{lemma}
+\begin{proof}
+The Bernoulli and Poisson count laws of mean $p_i$ differ in total
+variation by $p_i(1-e^{-p_i})\le p_i^2$, the deficit at one. Supply
+independent marks of the conditional law for positive counts.
+Expanding the multinomial gives independent Poisson counts by mark,
+and intensities add. Couple at each mark by sharing its lesser intensity.
+The expected number of extra marks bounds the probability of any change.
+
+For the scalar bound instead share a total count with the lesser mean
+$\lambda$. A difference of total masses $\Delta$ costs at most $\Delta$
+in extra counts. If $\lambda>0$, the normalized mark laws differ at
+each cut by at most $(\Delta+D)/\lambda$, where $D$ is the displayed
+supremum, by adding and subtracting a term with common denominator.
+Replace one mark at a time conditional on the others. Averaging the
+result over the common count gives $\Delta+D$ more. For $\lambda=0$
+only extra counts occur.
+\end{proof}
+
+\section{When a list must contain the target}\label{s:digits}
+
+We first prove the obstruction in Theorem~\ref{s:lower}. It will also
+give a path construction. The least possible load reveals a choice
+that is too small in the first differing position. An early large
+jump reveals a choice that is too large. Unequal jump probabilities
+balance the losses over the positions.
+
+\begin{proof}[Proof of Theorem~\ref{s:lower}]
+Use $h\ge2$ groups of $b$ labels of unit profit. Set
+\[
+ w_r=(hb+1)^{h-r}\quad(1\le r\le h),\qquad
+ w_{h+1}=0,\qquad C=bw_1+1,\qquad D=hC+1.
+\]
+Label $j\in\{1,\ldots,b\}$ in group $r$ has size
+$C-jw_r+D j w_r I_{r,j}$ where the indicators are independent.
+Write $m=h-r+1$, $Q_m=m+1+\sum_{\ell=1}^m1/\ell$ and take
+$p_r=\Pr(I_{r,j}=1)=1-Q_{m-1}/Q_m$. Both sizes are positive.
+For a target $S$ choosing one $j_r$ per group the probability of no
+jump before group $r$ is $Q_m/Q_h$. Its minimum load
+$a_S=hC-\sum_r j_rw_r$ has mass $1/Q_h$. Moreover
+\[
+ x_r=hC+D(j_rw_r+hbw_{r+1})
+ \quad\text{satisfies}\quad F_S(x_r)=Q_m/Q_h.
+\]
+Indeed, all later digits together contribute at most $hbw_{r+1}<w_r$
+even with $h$ labels in the suffix. An earlier jump would exceed the
+displayed allowance by at least one integer unit before multiplication
+by $D>hC$.
+
+Take $\varepsilon<1/Q_h$. Lower profit alone requires at least $h$
+labels. Compare first with a different $h$-set $T$, at the first group
+$r$ where it differs.
+\begin{itemize}
+\item If it skips $r$ or takes just one smaller index there, its
+minimum exceeds $a_S$ by the suffix bound.
+\item If it takes just one larger index, success at $x_r$ requires
+no jump through $r$. The loss is at least $Q_mp_r/Q_h\ge1/Q_h$.
+\item If it takes two or more there, $m\ge2$. Success at $x_{r+1}$
+requires no jump through $r$. Relative to $S$ the loss is at least
+$Q_mp_r(1-p_r)/Q_h\ge1/Q_h$, since
+\[
+ Q_m p_r(1-p_r)=1+1/m-(1+1/m)^2/Q_m\ge1
+\]
+by $\sum_{\ell=1}^m 1/\ell\ge1+1/m$.
+\end{itemize}
+Every $h$-subset of a larger representative would pass the same tests
+by nonnegativity and would therefore have to equal $S$. This is
+impossible. Thus all $b^h$ targets are necessary. With $h$ as in the
+theorem, $Q_h\le h+2+\ln h<1/\varepsilon$. Letting $b$ grow for
+fixed $\varepsilon$ proves the degree bound since $N=O_h(b\log b)$.
+\end{proof}
+
+For each $S$, require success probabilities equal to its actual ones
+at these $h+1$ rational thresholds. The same proof forces $S$ even if
+the list need only supply an approximate optimizer for every such
+system, with the system disclosed after list construction. Strict
+success works by increasing the thresholds by $1/2$. These tests
+explain the cost of reuse. They do not give a lower bound for an
+algorithm that sees a single system before choosing its output.
+
+\section{Making room at every capacity}\label{s:reduction}
+
+We now construct the list of Theorem~\ref{s:upper}. A \emph{guess}
+means exhaustive enumeration. The analysis follows one arbitrary
+target $S$ through the enumeration. We will need only $O_{d,q}(1/\varepsilon)$
+guesses of input labels or values. All quantities called parameter
+bounds are bounded by computable functions of the fixed dimensions
+and precision, independently of the input length.
+
+\paragraph{Two kinds of slack.}
+Write each coordinate as a clipped part and an excess. On axes with
+substantial clipped load, deleting a few labels by density buys room
+for deviations about the mean. The excesses can have large atoms
+exactly on unknown boundaries. We make room for rounding these by
+a different deletion, justified by resampling near a boundary. The
+first deletion will be executed on a recovered set. The second is
+only used to exhibit a smaller target. Keeping these operations
+separate allows the excess and the clipped part to be dependent.
+
+Let $m=m(d)$ be given by Lemma~\ref{s:shift} below. Choose the largest
+$s=2^{-5r}$ with $r$ a positive integer and
+\[
+ s\le \frac{\varepsilon}{10^{11}(d+1)(q+1)(m+1)}.
+\]
+In particular $s^{-1}=O_{d,q}(\varepsilon^{-1})$. Set
+\[
+ W=4q,\qquad K=\left\lceil
+ 10^4 W^2 \lceil\log_2(4d/s)\rceil/s^2\right\rceil,\qquad M=3dK .
+\]
+We may discard labels with zero profit in all objectives by downward
+closure, since sizes are nonnegative. Include the empty set.
+For each positive objective total guess a power of two $A_\ell$ with
+$A_\ell\le V_\ell(S)<2A_\ell$. Guess zero separately and forbid
+positive contributions to such an objective. For allowed labels put
+$w_i=\sum_\ell v_{i\ell}/A_\ell$ over the positive objectives.
+Their target weight is at most $2q$. Guess all selected labels of weight
+greater than $s$, require these and forbid the other such labels.
+Set these \emph{heavy} labels aside unchanged. The remaining target
+$S_0$ consists of light labels of weights in $(0,s]$.
+
+For each axis choose a scale $a_j\ge0$ and write
+\[
+ X_{ij}=a_j Z_{ij}+Y_{ij},\qquad
+ Z_{ij}=\min(X_{ij}/a_j,1),\qquad Y_{ij}=(X_{ij}-a_j)_+ ,
+ \qquad m_j(A)=\sum_{i\in A}\mathbb E Z_{ij}.
+\]
+At $a_j=0$ set $Z_{ij}=0$. Use this case if
+$\sum_{S_0}\Pr(X_{ij}>0)\le2K$. Otherwise choose a power of two with
+$K\le m_j(S_0)\le2K$. Starting below the smallest positive size,
+double to the first mean at most $2K$. One doubling reduces the
+mean by at most half, and $n$ times the largest size suffices.
+All power guesses here and for profits have polynomial range by binary
+encoding. In either case
+\[
+ \sum_{i\in S_0}\Pr(Y_i\ne0)\le 2dK.
+\]
+The task is now to match the clipped means, the profits and the law of
+the excess sum. We address the last task first.
+
+\subsection{Translation at bounded cost}\label{s:translation}
+
+\begin{lemma}[Translation]\label{s:shift}
+There are computable integers $m,C_d$ depending only on $d$ with the
+following property. For independent nonnegative finite vector draws
+$Y_i$ on $S_0$ and $0<s<1/16$, remove at most $d(m+1)$ labels to
+obtain $R$. There is a vector $u$ of nonnegative coordinate marks or
+zeros such that, for every $x$,
+\begin{equation}\label{s:shiftbound}
+ \Pr(Y(R)\le x-u/2)\ge \Pr(Y(S_0)\le x)-ds.
+\end{equation}
+On each axis $j$, fewer than $\lceil C_d/s\rceil$ retained labels have
+$\Pr(Y_{ij}>u_j)\ge1/(2d)$.
+\end{lemma}
+
+\begin{proof}
+Fix one axis $j$, write $\alpha=1/(2d)$, $\delta=\alpha^3/64$, and
+choose $m\ge d+3$ large enough that
+\[
+ \frac{16}{\delta}(8d)^d 2^{2d+4}(1-\alpha)^m\le1/4.
+\]
+Take $C_d=\lceil 10(m+1)^2+80(16d)^d(d+2)!/\alpha\rceil$.
+Suppose $L=\lceil C_d/s\rceil$ designated labels reach a mark $u>0$
+on this axis with probabilities at least $\alpha$. Other independent
+labels may occur in the sum. We prove a shift of $u/2$ on this axis.
+
+\paragraph{Selecting the deletion.}
+Write $-j$ for the other axes, and average the following subprobability
+distribution functions over the $L$ designated labels:
+\[
+ p_i(z)=\Pr(Y_{ij}<u/2,\ Y_{i,-j}\le z),\qquad
+ p(z)=L^{-1}\sum_i p_i(z)\le 1-\alpha.
+\]
+For $d=1$ the last test is vacuous. At tolerance $0<t\le1$ there are
+at most $(8d/t)^d$ corners bracketing every orthant from both sides
+with error at most $t$ on either side under $p$. Indeed, apply
+Lemma~\ref{s:bins} to each marginal of the average submeasure with
+allowance $t/d$, using the bin endpoints and the empty prefix. The
+split slabs suffice, and the inclusions hold on all individual supports.
+
+There exist $m$ distinct designated labels $B$ satisfying
+\begin{equation}\label{s:product}
+  \prod_{i\in B}p_i(z)\le\delta p(z)^2\quad\text{for all }z.
+\end{equation}
+Sample $m$ indices uniformly with replacement. If $t/2<p(z)\le t$,
+the product at its upper corner has expectation at most
+$\min(1-\alpha,2t)^m$. By Markov's inequality and the union bound over
+$t=2^{-h}$ the probability of any violation is at most
+\[
+ \frac{4}{\delta}(8d)^d\sum_{h\ge0}
+  2^{h(d+2)}\min(1-\alpha,2^{1-h})^m\le1/4.
+\]
+For $h\le2$ bound each summand by $2^{2d+4}(1-\alpha)^m$.
+For $h\ge3$ use $2^{1-h}\le(1-\alpha)2^{2-h}$ and sum a geometric
+tail of ratio at most $1/2$. At $p(z)=0$ the product vanishes.
+The chance of a repeated index is at most $m^2/(2L)<1/4$.
+
+Of the remaining designated labels choose one whose $(1-\alpha/2)$-quantile
+on axis $j$ is largest, denoted by $v$ (use the first value reaching
+this cumulative probability). Then $v\ge u$. Delete this label and $B$,
+with total draw $D$. We have
+$\Pr(D_j\ge v+u/2)\ge\alpha^2/2$, using the chosen label and any one
+member of $B$. Each remaining designated label has probability at least
+$\alpha/2$ in $[u,v]$ on this axis.
+
+\paragraph{Enough possible replacements.}
+Let $I$ index the remaining designated labels. With probability at least
+$1-s$, simultaneously for $p(z)\ge\sqrt{s}$,
+\begin{equation}\label{s:many}
+ H(z)=\sum_{i\in I}\mathrm{1}_{\{u\le Y_{ij}\le v\}}p_i(z)
+       \ge\alpha Lp(z)/16 .
+\end{equation}
+Indeed, for each lower corner $b$ at tolerance $\sqrt{s}/2$ with
+$p(b)\ge\sqrt{s}/2$, the mean $\mu$ of $H(b)$ is at least
+$\alpha(Lp(b)-m-1)/2\ge\alpha Lp(b)/4$. For independent terms in
+$[0,1]$ the probability of falling below half the mean is at most
+$e^{-\mu/10}$ by applying Markov to $e^{-H(b)}$ and using the chord
+bound for $e^{-x}$ on $[0,1]$. The union bound costs at most
+\[
+ (16d/\sqrt{s})^d\exp(-\alpha L\sqrt{s}/80)\le s,
+\]
+by $e^y\ge y^{d+2}/(d+2)!$ for $y\ge0$. The lower corner has
+$p(b)\ge p(z)/2$. This proves \eqref{s:many} even when $z$ is chosen
+after the draws.
+
+\paragraph{Paying for a boundary crossing.}
+Let $A$ be the entire retained sum, $e_j$ the $j$th coordinate vector,
+and put
+\[
+ U=\{A\le x,\ A_j>x_j-u/2\},\qquad
+ V=\{A\le x-e_j u/2,\ A_j>x_j-u/2-v\}.
+\]
+On $U$ the conditional chance, given the retained draws, that $A+D\le x$
+is at most $\delta p(z)^2$ by \eqref{s:product} with
+$z=x_{-j}-A_{-j}$. The contribution from $U$ is therefore at most
+\[
+ 2\delta s+\frac{16\delta}{\alpha L}\mathbb E[\mathrm{1}_U H(z)]
+ \ \le\ 2\delta s+\frac{16\delta}{\alpha}\Pr(V).
+\]
+The first bound charges $\delta s$ each for small $p(z)$ and for failure
+of \eqref{s:many}, using $p(z)^2\le p(z)$ elsewhere. For the second,
+resample label $i$ alone. When its indicator in $H$ is one, a fresh draw
+counted by $p_i(z)$ takes $U$ into $V$. It decreases axis $j$ by strictly
+more than $u/2$ and at most $v$, and removing the old nonnegative vector
+only helps on the other axes. Each resampled sum has the law of $A$,
+so summing costs at most $L\Pr(V)$ before the prefactor.
+On $V$, the deleted draw forces failure with probability at least
+$\alpha^2/2>16\delta/\alpha$. Outside $U$, original fit requires
+$A\le x-e_j u/2$. This proves the shift with loss at most $s$.
+
+Process the axes in order, choosing $u_j$ as the greatest positive mark
+reached with probability at least $\alpha$ by at least $L$ remaining
+labels, or zero if none exists. In the latter case do nothing.
+Apply the shift at each positive choice and compose the inequalities.
+The next larger mark would qualify if $L$ strict tails remained,
+also when $u_j=0$. This proves both assertions.
+\end{proof}
+
+The shift holds separately at each threshold. No event of probability
+$1-s$ on which the deleted load reaches the shift has been assumed.
+The algorithm guesses $u$ and the retained labels with one of the strict
+tails in the lemma. Their identities will be kept exactly. All other
+retained labels have $\Pr(Y_{ij}\le u_j)\ge 1/2$ on every axis.
+
+\section{Rounding a sparse sum with few input values}\label{s:grid}
+
+Even after translation, a naive grid can require too many guesses of
+input values. We use a richer grid generated by a small number of
+\emph{anchors}, which are themselves input marks. The number of anchors
+affects the degree in $N$. The number of grid points per anchor choice
+will affect only the parameter factor. We state the lemma for signed
+marks because subtracting a baseline in a compulsory choice problem
+can produce negative increments.
+
+\begin{lemma}[Sparse rounding]\label{s:round}
+Let $M\ge1$ be an integer, $u\ge0$ rational and $s=2^{-5r}$ for an
+integer $r\ge1$. Let independent signed scalar finite-table variables
+$Y_i$ satisfy $\sum_i\Pr(Y_i\ne0)\le M$.
+There are $O(1/s)$ original marks generating a grid of rational linear
+combinations of these marks and $u$. Use all coefficients with
+numerators of magnitude and positive denominators at most a computable
+$R(M,s)$. The following choices are possible.
+\begin{itemize}
+\item Exempt at most $160r$ labels, leaving them unchanged. For each
+other label choose an offset $a_i$ of zero or one of its support points.
+Round $Y_i-a_i$ up to the least grid point covering it and add $a_i$ back.
+\item Every label with $\Pr(|Y_i|\le u)\ge1/2$ is nonexempt and uses
+offset zero.
+\end{itemize}
+Writing $Y$ and $Y^+$ for the original and rounded sums on the same
+draws, for every real $x$ we have
+\begin{equation}\label{s:cross}
+ \Pr(Y\le x-u/2,\ Y^+>x)\le 10^9 s .
+\end{equation}
+\end{lemma}
+
+For any desired loss $\eta\in(0,1)$ choose the largest allowed
+$s\le\eta/10^9$. This gives $O(1/\eta)$ anchors and
+$O(\log(2/\eta))$ exemptions. Adding grid points can only help.
+The assertion concerns a grid chosen for the target. Other sets will
+use only the direction of the rounding.
+
+The algorithm guesses anchors and exempt identities from the input.
+The coefficient bound is obtained once for the parameters by finite
+sign tests. The subspace and tree used below certify that some guess
+works. The algorithm never has to recover them.
+
+For packing the second clause rules out every exemption and offset on
+the draws to be rounded. For paths there can be many labels without
+a large atom. An additive offset can be optimized locally, whereas
+guessing its identity separately for each such label could destroy
+the degree bound. The proof will control the number of labels that
+cannot be handled even with offsets.
+
+\subsection{Dispersion in a rational vector space}
+
+Let $A_i$ be independent finite draws in a finite-dimensional vector
+space over $\mathbb Q$. For the moment require probability at least
+$1/2$ at zero on every label. Write $\mu$ for the sum of their nonzero
+mark measures, combining ties, and define, with $\beta=2^{-4r}$,
+\[
+ D(\mu)=\min_U\bigl\{\beta\dim U+\mu(U^{\rm c})\bigr\}
+\]
+over rational subspaces. One can take spans of subsets of the marks.
+Linear projection cannot increase $D$, by projecting a minimizing space.
+
+\begin{lemma}\label{s:dispersion}
+For $0\le k\le D(\mu)$ one can flag nonzero draws independently
+across labels so that the flag count $J$ satisfies
+\[
+ \Pr(J\le3)\le8e^{-k/2},\qquad
+ \sup_z\Pr\Big(\sum_i A_i=z,\ J\ge3\Big)\le 12(\beta k)^{3/2}.
+\]
+\end{lemma}
+\begin{proof}
+Maximize the mass of a submeasure $\nu\le\mu$ subject to
+$\nu(U)\le\beta\dim U$ for every subspace. Only finitely many spans
+matter. Tight spaces are closed under sums by modularity of dimension
+and $\nu(U)+\nu(V)\le\nu(U+V)+\nu(U\cap V)$.
+Every unsaturated mark lies in a tight space. Summing these spaces,
+or using the zero space when all marks are saturated, proves that the
+maximum is $D(\mu)$. Scale the optimizer to mass $k$ and flag each occurrence
+at $y$ with probability $\nu(y)/\mu(y)$, independently. Markov's
+inequality for $2^{-J}$ gives the first bound.
+
+The vector $\nu/\beta$ is a convex combination of indicators of linearly
+independent sets of marks. Indeed, for any linear objective ignore
+nonpositive weights and greedily select independent marks in decreasing
+weight order. Every prefix attains its rank, which bounds the mass
+of $\nu/\beta$ on the prefix. Summing with successive weight differences
+proves the assertion by separation.
+
+To bound the second event sum over ordered triples of distinct flagged
+labels. The remaining sum law is bounded as a measure by eight times
+the full law, by realizing zeros on the three omitted labels. Insert
+this common law in every term and allow repeated indices in the resulting
+nonnegative convolution. It suffices to bound the maximum atom of
+$\nu*\nu*\nu$.
+
+For linearly independent sets $P,Q$ let $h(y)$ count pairs in $P\times Q$
+of sum $y$. A nonzero ordered difference within either set occurs at
+most once. Counting collisions gives
+\[
+ \sum_y h(y)^2\le |P||Q|+\min(|P|^2,|Q|^2)\le2|P||Q|.
+\]
+Thus with a third set $T$ the number of triples at a given sum is at
+most $\sqrt{2|P||Q||T|}$ by Cauchy--Schwarz. Average over three independent
+sets sampled from the mixture, each of expected size $k/\beta$, and
+multiply by $\beta^3$. This gives at most $\sqrt{2}(\beta k)^{3/2}$.
+\end{proof}
+
+\paragraph{Two conditional flag counts.}
+For general independent draws $X_i$, let $\lambda$ be the sum of the
+laws of their differences $X_i-X'_i$ with independent copies. Write
+$F=D(\lambda)/4$. Take independent pairs $(P_i,Q_i)$ of copies and
+independent fair switches selecting one member of each pair as $X_i$.
+Conditional on the whole array $P$, the increments $X_i-P_i$ have
+probability at least half at zero. Their aggregate mass outside any
+$U$ is at least $\lambda(U^{\rm c})/4$. Indeed two independent copies
+in $P_i+U$ have difference in $U$, and the fresh copy is selected with
+probability half. Thus Lemma~\ref{s:dispersion} applies conditionally
+with any $k\le F$. Translating by the references $P_i$ gives the
+same bounds for the original sum with the first flag count.
+Conditioning on $Q$ gives a second count on the same experiment,
+with the same bounds.
+
+Either count suffices to bound an atom. We need both when omitting a
+label. In one of the two representations its value is the fresh draw.
+Conditionally on that reference array, the other draws and their flags
+are independent of this label. This matters because the flagging
+probabilities can depend on the whole reference array.
+
+\subsection{Choosing a subspace and offsets}
+
+Initially bound the number of variables by $n_0$ and the alphabet
+size by $B$, both parameters. The difficulty in choosing one coefficient
+bound is that ratios of real input marks can be arbitrarily large.
+We first allow arbitrary rational coefficients and prove the claim
+even in a finite-dimensional totally ordered rational vector space,
+with translation-invariant order preserved by positive scaling.
+This extension will supply the uniform bound.
+
+Quotient by the convex subspace of all elements bounded in absolute
+value by some integer multiple of $u$. Cosets are ordered since they
+are disjoint convex sets. This is the only use of an ordered quotient
+by a subspace. Realize its order by finitely many real coordinates
+compared lexicographically. Indeed, for a nonzero space take the
+largest absolute basis element $v$. Every element is bounded by a
+rational multiple of $v$ in absolute value. The first coordinate of
+$z$ is $\sup\{a\in\mathbb Q:av\le z\}$. Rational brackets of arbitrarily
+small width prove additivity and rational homogeneity, and a nonzero
+coordinate gives the sign. Repeat on the kernel, extending the later
+coordinates linearly to the whole space. Dimension decreases at every
+iteration.
+
+Project onto the first $\ell$ coordinates, called a prefix. For the
+draws on this prefix let $F_\ell$ be the value of $F$ just defined,
+using their differences. These values are nondecreasing from $F_0=0$.
+Before the first $F_\ell\ge L=20r$, group consecutive prefixes into
+bands with constant $k=\lfloor F_\ell\rfloor<L$. In each band process
+only its first and last prefixes. A first prefix adds just one
+coordinate to the previously processed prefix, even if $k$ jumps.
+A last prefix can add many. The first step at the empty prefix is
+vacant. Skip the last step of a band of one prefix.
+
+At each of these processed prefixes take a basis of a minimizing
+subspace in the dispersion formula, using projected differences.
+Lift the basis to full differences of marks and take the span $W$
+of all lifts in the ordered space after quotienting. Write $W_\ell$
+for its projection. At any such prefix in band $k$ the aggregate
+mass of differences outside $W_\ell$ is at most $4(k+1)$, and
+\[
+ \dim W\le 8\sum_{k<L}(k+1)/\beta .
+\]
+We can generate $W$ by guessing the original marks in these differences.
+
+At the last prefix below $L$, take for each label a most probable
+coset of the projected $W$, using the zero coset in case of a tie
+involving it. The sum of probabilities missed is at most $4L$,
+since even the coset of an independent draw has this bound in
+expectation. Exempt the fewer than $8L$ labels missing more than
+half, keeping them in all sums but making no moves on them. For
+each remaining label choose an offset from its selected coset. Use
+zero whenever $\Pr(|Y_i|\le u)\ge1/2$, which guarantees the zero
+coset is a maximizer. Otherwise take a support point.
+
+Henceforth subtract the offsets, using zero on exemptions. The
+difference measures do not change. At every processed prefix $\ell$
+below $L$, each nonexempt label now has probability at least half in
+$W_\ell$. Its probability outside is at most twice the probability
+that its independent difference is outside, by taking the second
+draw inside. Thus the total outside mass of nonexempt draws is
+at most $8(k+1)$.
+
+\subsection{Rounding on the successive prefixes}
+
+An active mark has a rational combination of the anchors already
+chosen, its \emph{lift}, matching the preceding processed prefix.
+Initially use zero. At each step some marks receive a final upper
+assignment and leave the active set. Keep centered quotient zero
+fixed. A guessed centered mark costs at most two original marks
+by including its offset. Set $b_k=s\,2^{\lfloor k/4\rfloor}$.
+
+\paragraph{First prefix $\ell$ of a band.}
+Continue active marks inside $W_\ell$ with lifts matching the new
+prefix. Outside $W_\ell$, continue also the marks in any coset of
+aggregate active mass greater than $b_k$. One representative per
+such coset suffices together with $W$. There are at most $8(k+1)/b_k$.
+
+Finalize the others by increasing the new coordinate strictly, keeping
+the preceding prefix fixed. Use the difference between an active
+mark and its previous lift with nonzero new coordinate, changing
+sign if necessary. This generator costs one further centered mark.
+Add rational multiples to the old lifts. By density of the rationals
+make the total possible increase smaller than the least positive
+gap between original sum values in this coordinate with the same
+preceding prefix. There are finitely many outcomes. If there is no
+gap use any positive bound. If no generator exists, simply continue
+all active marks with their previous lifts.
+
+\paragraph{Last prefix $\ell$ of a band starting at $t<\ell$.}
+Continue active marks in $W_\ell$. We construct an upper map
+$y\mapsto y^+$ on the remaining active marks, allowing continuation
+through $\ell$ of some of them. The essential property is that, at
+every fixed residual $v$, the moved marks $y$ for which
+\begin{equation}\label{s:residual}
+               y-z\le v\le y^+-z
+\end{equation}
+for \emph{some} $z$ whose projection through $\ell$ is one of the
+original centered projections in $W_\ell$ have total mass at most
+$b_k$. The possible projections of $z$ form a finite set. No restriction
+on its subsequent coordinates is needed. We will use $z$ to replace
+an omitted draw.
+
+
+Group the marks by their cosets modulo $W_t$, called fibers. All
+movements preserve the first $t$ coordinates. Thus \eqref{s:residual}
+determines the fiber by the class of $v$ through $t$. For fibers of
+mass at most $b_k$, add to each old lift the largest positive deviation
+of a mark from its lift across all such fibers, or zero if none.
+This costs at most one further centered mark, preserves the first
+$t$ coordinates, and suffices for \eqref{s:residual}.
+
+For a heavier fiber we must ensure that arbitrary insertions from
+$W_\ell$ cannot bring many different moves across the same cut. A
+coordinate $j$ is a \emph{pivot} if some element of $W$ vanishes
+before $j$ and is nonzero at $j$. Split coordinates $t+1,\dots,\ell$
+into stages, one for each pivot and one for each maximal intervening,
+initial or final nonempty block of nonpivots. Form a rooted tree in
+the fiber by refining classes modulo the projected $W$ at the end of
+each stage. Give the children of each node the following order.
+At a pivot use any order. At a nonpivot block, translate the marks by
+elements of $W$ to a common preceding prefix and compare block values
+lexicographically. This orders the children unambiguously. An element
+of $W$ vanishing before this block vanishes throughout it, and changing
+the common prefix translates all values equally.
+
+For example, in two coordinates take $W$ spanned by $(1,2)$.
+After matching the first coordinate the second is ordered by
+$y_2-2y_1$. Inserting any $z=(t,2t)$ in place of the omitted draw
+leaves this quantity unchanged. Protecting two children in this order
+isolates the mass between them even when $t$ depends on the outcome.
+
+Read the leaves in the induced order. Protect a leaf whenever adding
+its mass to the current unprotected run would make the run exceed
+$b_k$, then reset the run to zero. Protect the first and last leaves
+as well. Every unprotected run has mass at most $b_k$ and a fiber
+of mass $w>b_k$ has at most $w/b_k+2\le3w/b_k$ protected leaves.
+Guess a centered representative from each protected leaf. Continue
+its entire class exactly through $\ell$ using this representative
+and $W$.
+
+Every other mark has a first stage where its child contains no protected
+leaf. Call this its departure. Its parent has a protected descendant,
+so a representative plus $W$ matches the preceding coordinates.
+Finalize this mark at departure by one of the following strict increases.
+\begin{itemize}
+\item At a pivot add a rational multiple of a pivot direction in $W$
+to the matching lift to approximate the mark from above in that
+coordinate. Make the increase less than any positive gap between
+the possible pivot coordinates of $y-z$ in \eqref{s:residual},
+over all labels. If there is no gap use any positive bound.
+\item At a nonpivot block with a greater protected child (a child
+containing a protected leaf), take a protected representative of the
+next such child, translated by $W$ to match the preceding coordinates.
+Subtract half the smallest positive block gap of these lifts above
+their corresponding marks over all such departures at this stage.
+Use the full realizing difference as generator, at cost one additional
+centered mark. It vanishes before the block. The assigned block lies
+strictly between the departing child and the next protected one.
+\item If there is no greater protected child in a nonpivot block,
+match instead with the last protected child. Add twice the largest
+positive block gap of a departing mark above such a lift at this stage.
+Again one centered mark suffices.
+\end{itemize}
+The stages depend only on $W$ and the two prefixes. At each nonpivot
+stage take the minimum and maximum gaps above over all relevant
+nodes in \emph{all} heavy fibers together. Each realizing difference
+uses one mark and a lift already in the span of the anchors. Hence
+these operations cost at most two centered marks per block in total.
+
+To verify \eqref{s:residual}, consider the earliest departure of any
+candidate crossing at $v$. Before it, all candidates agree with the
+prefix class of $v$ since $y-z$ agrees there with $v$. At a nonpivot
+departure the class of $v$ lies in the same open gap between protected
+children as the departing mark, allowing also the two outer gaps.
+Indeed, subtracting $z$ does not change the class on this block and
+the move stays strictly in the gap. The same comparison works if the
+class of $v$ is absent from the finite tree. At a pivot departure all
+candidates must have the same actual pivot coordinate of $y-z$ by
+the small-gap choice, hence the same unprotected child. In both
+cases no candidate can depart later, and the candidates belong to
+one run of unprotected leaves. This proves the mass bound.
+
+\paragraph{Stopping and anchor count.}
+At the first prefix reaching $L$, finalize remaining nonzero marks
+with the arbitrarily fine single-coordinate increases described above.
+If no generator exists, use the common maximum deviation rule, now
+preserving the entire stopping prefix. If $L$ is never reached, the
+surviving lifts are exact. The pivot directions are independent by
+their first nonzero coordinates. The intervals between processed
+prefixes are disjoint, so the extra nonpivot generators cost only
+$O(L+\dim W)$ in total. All guesses, including spares for coverage,
+therefore cost
+\[
+ O\left(1+L^2/\beta+\sum_{k<L}(k+1)/b_k\right)=O(1/s).
+\]
+Here $\sum_{k\ge0}(k+1)2^{-\lfloor k/4\rfloor}=52$ and
+$r^2\le 3\cdot2^r$. These bounds are effective, for example
+$10^6/s$ original marks suffice.
+
+\subsection{Counting crossings in reverse order}
+
+Apply the finalized changes from last step to first. When a step is
+applied, all finer changes preserve its prefix, and coarser ones have
+yet to occur. Dispersion can therefore be measured on original prefix
+sums. Fix either an open or a closed cut in the quotient.
+
+At a first prefix, crossing requires one specific original prefix sum.
+The preceding prefix must match the cut, and the possible interval for
+the next coordinate is shorter than the minimum gap. This includes
+ties at either endpoint. At stopping the same statement holds, also
+when the whole prefix is preserved. One conditional flag count with
+$k=L$ bounds the stopping cost by $8e^{-L/2}+12(\beta L)^{3/2}$.
+
+For each ordinary band use the two counts on its first prefix with
+parameter $k$. At either step the contribution when some count is
+at least three is at most $24(\beta k)^{3/2}$, since at the last step
+the first prefix must equal that of the cut. For the event that both
+counts are at most two we charge crossings to individual moved labels.
+
+At the first step use a union bound over the moved labels that occur.
+At the last step independently perform the current moves with probability
+$p$ on each label, keeping the draws and both counts fixed. The decrease
+of fit probability restricted to both counts at most two is the integral
+from zero to one of a sum of single-label crossing probabilities with
+the other labels interpolated. This follows by differentiating the
+finite product law of the move indicators and averaging over the draws
+and flags. It counts the desired coupled event since moves are upward.
+
+In each term select the representation where the moving label is fresh,
+and drop the other count condition. Condition on the entire reference
+array in the selected representation. A fresh moved mark has half
+its original mass, including the probability of the switch. Ignore its
+flag, requiring at most two flags on the remaining labels. Insert an
+independent draw of the omitted label with original projection in
+$W_\ell$ at the current prefix $\ell$. This costs a factor at most
+four, since even the fresh part contributes probability at least $1/4$.
+Use the same interpolation as for the others where applicable. Its
+projection is unchanged because it has been continued at every step
+through this prefix. The full count is at most three.
+\begin{itemize}
+\item At the first step the difference of the required prefix sum and
+the sum with the insertion specifies the original moved mark's coset
+modulo $W_\ell$. The aggregate moved mass in this coset is at most $b_k$.
+\item At the last step, let $T$ be the full interpolated sum with
+the insertion $z$. A crossing requires \eqref{s:residual} at the
+cut minus $T$. Allowing every admissible inserted projection still
+gives aggregate moved mass at most $b_k$.
+\end{itemize}
+More explicitly, fix one reference array $P$ and use only its count
+$J$. Let $m_i(y)$ be the original probability on a moving centered
+mark $y$ at label $i$. Write $C_y(T)$ for the corresponding necessary
+test above, using the full original prefix sum for $T$ in the first
+case. The fresh switch supplies a factor $1/2$. After paying four
+for insertion, drop the restriction on the inserted draw, retaining
+the enlarged test and $J\le3$. The contribution for this representation
+is bounded by
+\[
+  2\,\mathbb E\left[\mathbb{I}_{J\le3}
+  \sum_{i,y}m_i(y)\mathbb{I}_{C_y(T)}\ \middle|\ P\right]
+  \le 2b_k\Pr(J\le3\mid P).
+\]
+Indeed, the full conditional law is common to all summands. Flags on
+the other labels use the same complete reference array throughout.
+Thus, summing the two representations,
+the cost is at most $2\cdot(1/2)\cdot4b_k\cdot8e^{-k/2}$ per step,
+also after integration. The total at each cut is bounded by
+\[
+ 64\sum_{k\ge0} b_ke^{-k/2}+(48L+12)(\beta L)^{3/2}
+ +8e^{-L/2}\ \le\ 10^8s .
+\]
+Indeed $b_ke^{-k/2}\le s e^{-k/4}$ and $r^3\le10\cdot2^r$ for
+positive integers $r$ by successive ratios.
+
+
+Lift assignments back to the original ordered space using the
+same rational combinations. A strict quotient increase suffices.
+For a tie the error lies between integer multiples of $u$. Correct it
+with an integer multiple of $u/(2n_0)$ so the excess lies between zero
+and $u/(2n_0)$, keeping centered zero fixed. When $u=0$ a tie is exact.
+Restore all offsets, which only translate the cuts. If no realized
+quotient increases, the total change is at most $u/2$. Otherwise a
+crossing in \eqref{s:cross} crosses either the closed or the open cut
+at the projection of $x$. Both are needed when an endpoint projects
+exactly to the cut. This gives cost at most $2\cdot10^8s$.
+For a cut outside the span it suffices to lower it to the largest
+original sum plus $u/2$ below or equal to it. If none exists the event
+is empty.
+
+\subsection{A terminating parameter search}
+
+For fixed rational tables on $B$ named marks, try coefficient bounds
+$R=1,2,\ldots$. At each bound test whether every real placement of
+the marks and $u\ge0$ admits a choice of exemptions, offsets, anchors
+and an assignment meeting the last crossing bound. Enforce the clause
+for labels of mass at least half in $[-u,u]$, weak increase and exact
+centered zero. Only cuts at original sums plus $u/2$ need be tested.
+This is finite. Enumerate signs of the rational linear forms comparing
+marks to zero and $\pm u$, centered marks to zero, original sums
+to each other, assignments to marks, and assigned sums
+to these cuts, including the possible offsets. Test each sign pattern
+for feasibility by eliminating variables, pairing every lower bound
+with every upper bound and retaining strictness if either is strict.
+In a feasible cell the exact table probabilities determine whether
+some assignment works for \emph{all} cuts. Taking the least covering
+grid point only improves any such assignment, even for coincident names.
+
+If this search failed, take one counterexample at each successive
+bound. Along a diagonal subsequence the sign of every fixed rational
+linear form in the named variables stabilizes, since there are countably
+many forms and three possible signs. The forms of eventual sign zero
+are a subspace. On the quotient, the eventual signs give a total
+order compatible with rational vector operations, as each particular
+identity or inequality involves only finitely many forms. Apply the
+preceding construction in this finite-dimensional ordered space.
+Its finitely many coefficients have some finite bound. All comparisons
+for this assignment stabilize on the subsequence, contradicting failure
+at large bounds.
+
+For arbitrary tables, floor each nonzero probability to multiples of
+$1/\lceil n_0(B+1)/s\rceil$, putting deficits at zero. This preserves
+every requirement of zero offset and no exemption, and changes the
+product law by at most $s$ in total variation. Search over the resulting
+finite family of tables and take the maximum bound. Keep the names of
+dropped marks. An offset from the new support is either an original
+support point or zero. Include an original
+mark of largest magnitude as a spare anchor and use $R\ge2$, so even
+dropped marks relative to any support offset have coverage. Thus far
+the loss is at most $2\cdot10^8s+s$.
+
+\subsection{Removing the bounds on the number of labels and marks}
+
+Put $\tau=s/(4M)$ and $h=\lceil M/\tau\rceil$. Keep zeros unchanged.
+For the at most $h$ labels of nonzero probability greater than $\tau$,
+bin each label's nonzero marks separately with allowance $s/h$.
+For the others use one partition of their summed nonzero measure with
+allowance $s$. Split the alphabets first at $-u,0,u$, keeping these
+endpoints separate, and round up to bin maxima. This preserves the
+interval condition. By Lemma~\ref{s:bins} the resulting alphabet has
+size at most
+\[
+ B=1+h(16+\lceil 2h/s\rceil)+16+\lceil 2M/s\rceil.
+\]
+The individual roundings cost at most $s$ in crossing probability at
+any fixed cut by conditioning on all other draws. For the common bins,
+interpolate independently as in the last-prefix argument, without flags.
+The fixed zero atom of mass at least $1-\tau$ lets us replace the
+omitted law by twice the full interpolated law. At every residual the
+aggregate crossing mass is at most $s$, so the common cost is at most $2s$.
+
+Keep the individually binned labels. Group the others successively
+until the nonzero mass reaches $\tau$, with a possible final remainder.
+Each group has total mass $t\le2\tau$. Replace it by one draw with
+the aggregate nonzero masses, placing the rest at zero. This leaves
+at most $n_0=2h+2$ labels and preserves the interval condition since
+$1-2\tau\ge1/2$. For the entire multiset of nonzero marks the cost in
+total variation is at most $2\sum t^2\le4\tau M=s$. Indeed both laws
+in each group are compared to the same Poisson counts by
+Lemma~\ref{s:poisson}.
+
+Apply the bounded construction. Groups have zero offsets and no
+exemptions. Given the individual draws, the coupled crossing event
+on the preliminary marks depends only on the multiset from the groups,
+since every such occurrence uses the same least covering grid point.
+Thus it transfers to the ungrouped law with the stated cost.
+A comparison of the two sum distributions alone would not justify
+that step. The anchors and each individual support offset come from
+original marks. Labels requiring zero offsets retain them. Direct
+rounding from the original values with these offsets can only
+decrease the final sum, as can restoring exempt labels exactly.
+Charge preliminary crossings at $x-u/2$ and apply the transferred
+bound otherwise. This costs at most $2\cdot10^8s+5s$ in all, proving
+Lemma~\ref{s:round}.
+
+Only the final grid is used in the algorithm. Include a largest
+ambient mark in absolute value for coverage, then enumerate the
+anchor choices and the bounded-coefficient grid. Neither the
+preliminary bins nor the target ordered space need be found.
+
+\section{Recovering actual choices}\label{s:realization}
+
+We now explain why a huge parameter-dependent grid need not lead to a
+huge degree. Matching a separate integer total of polynomial range at
+each grid point would give precisely that problem. We use exact counts
+only for types whose \emph{total multiplicity} is bounded in terms of
+the parameters.
+
+Give each label $i$ a nonnegative rational feature vector $y_i$ of
+dimension $p\ge1$. Part of this vector may consist of blocks, each
+listing the probabilities of every nonzero atom of a mark on a common
+finite alphabet. Missing mass is at zero. Within each block, draws
+on distinct labels are independent. We compare each block's sum
+separately. Other entries can store means, variances or profits.
+
+\begin{lemma}[Recovery from features]\label{s:types}
+Fix $p$, a rational $B\ge1$ and rational $0<s<1/16$ as parameters.
+For every feasible $S$ with $\|\sum_{i\in S}y_i\|_1\le B$, one member
+of a deterministic list has aggregate features within $2s$ in
+$\ell^1$ and each block's sum law within $4s$ in total variation.
+The list takes a computable parameter factor times polynomial bit
+time of absolute degree in either of these cases.
+\begin{enumerate}
+\item The family consists of independent sets of one matroid, counting
+also calls to its independence oracle.
+\item The family has a balanced description as in
+Lemma~\ref{s:balanced}. In this case the same member can also be
+required to have no larger value of one given additive rational cost.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Forbid elements of norm greater than $B$. Put
+\[
+ \theta=\frac{s^2}{10^4p(B+1)},\qquad h=\lceil B/\theta\rceil .
+\]
+Call an element large if its norm exceeds $\theta$. Classify large
+elements by flooring every entry in units $s/(ph)$. Enumerate the
+count of each type with total at most $h$. These enumerations depend
+in size only on the parameters. For each, ask for feasible choices
+with exactly these counts, covering attainable \emph{small} feature
+sums of norm at most $B$ to $\ell^1$ error at most $s$, with the
+additional cost comparison where applicable. The next two lemmas
+give these procedures.
+
+Matched large elements can be paired within type, with total $\ell^1$
+discrepancy at most $s$. Hence the total feature error is at most
+$2s$. Within each block the variation cost over the pairs is at most
+$s$, as discrepancies at zero are covered by those on nonzero atoms.
+For small elements the nonzero probability is at most $\theta$.
+Lemma~\ref{s:poisson} costs at most $\theta(B+s)\le s$ on each side
+and the aggregate intensity discrepancy at most $s$. Independence
+lets us add the paired cost, proving the $4s$ bound.
+\end{proof}
+
+\begin{lemma}[Balanced products]\label{s:balanced}
+The small-feature procedure above, with the cost comparison, works for
+a binary circuit of depth $D=O(\log^2(2N))$ with singleton or empty
+choices at the leaves. A union takes either child, and a product
+takes both on disjoint ground sets. Include the circuit in $N$.
+\end{lemma}
+\begin{proof}
+With $n\ge1$ ground elements let $t=s/[32p(B+1)]$. Set small
+entries below $t/n$ to zero once, at the leaves. At each gate group
+choices by exact large counts, dropping counts above the prescription,
+and by geometric bins of the actual truncated small totals. Use zero
+separately and ratio $1+t/(D+1)$ starting at $t/n$. At each state
+keep one choice of minimum exact cost. At products form all pairs,
+and at unions pool the two lists before grouping.
+
+At depth $\ell$ from the leaves, any target obeying the count caps
+has a representative of no larger cost and equal counts, with truncated
+totals within factor $(1+t/(D+1))^{\ell+1}$ in either direction.
+Addition preserves the larger factor and a collision costs one factor.
+At the root the factor is at most $e^t\le1+2t$. Restoring the ignored
+entries costs at most $2pt$ in all, hence the error is at most
+$2tB+2pt<s$. Keep only prescribed final counts.
+
+Totals are bounded by $n\theta$. The number of bins per coordinate is
+a parameter factor times a power of $\log(2N)$. Even after taking
+products the powers are absorbed into one additional factor $2N$ by
+$(\ln x)^k\le k!x$ for $x\ge1$. Geometric powers and exact feature
+and cost sums have polynomial bit length up to parameter factors.
+\end{proof}
+
+Balanced products suffice for all subsets, by pairing binary
+take-or-leave choices in a balanced tree. The next argument is needed
+only for the oracle extension.
+
+\begin{lemma}[Matroid recovery]\label{s:matroid}
+The small-feature procedure without the cost comparison works for
+one matroid given by an independence oracle.
+\end{lemma}
+\begin{proof}
+Make a slot for each required large occurrence. Its options are all
+elements of that type. Write $A_J$ for the union of options in a
+subset $J$ of slots and $r$ for matroid rank. A small set $S$ admitting
+an independent completion must satisfy the transversal inequalities
+of Rado~\cite{Rado},
+\begin{equation}\label{s:slots}
+ r(S\cup A_J)\ge |S|+|J|\qquad\text{for all slot subsets }J.
+\end{equation}
+These tests include independence at $J=\emptyset$. They use at most
+$2^h$ ranks, computed by greedy extension. Recall that rank is submodular
+by extending a basis of an intersection first in one set, then to the
+union. Thus closure, meaning the elements whose addition leaves rank
+unchanged, is monotone.
+
+Skip the prescription if even the empty set fails. The eligible small
+sets form a matroid. Heredity follows because one deletion lowers rank
+by at most one. At fixed eligible $S$, tight $J$ are union closed by
+submodularity and $A_{J\cap J'}\subseteq A_J\cap A_{J'}$. If no
+element of a larger eligible $T$ outside $S$ augments $S$, each such
+element belongs to the closure of $S\cup A_J$ for a tight $J$.
+Their union $J_*$ would give $r(T\cup A_{J_*})\le |S|+|J_*|$,
+a contradiction. For completion choose a slot and try each of its
+options in $S$, requiring the right side of \eqref{s:slots} to
+increase by one for every subset of the remaining slots. If all fail,
+a union of tight blockers among the remaining slots puts the entire
+chosen slot in the closure of $S$ and those blockers' options. Adding
+the slot to the blockers contradicts \eqref{s:slots}. Recurse, keeping
+chosen options in $S$. The unit increments prevent reuse.
+
+Write $Y$ for the matrix of small columns and $n$ for their number.
+Enumerate nonnegative grid points $z$ of $\ell^1$ norm at most $B$
+in steps of $s/(16p)$. For each desired independent indicator $I_*$,
+provided its feature norm is at most $B$, one such point satisfies
+$\|YI_*-z\|_2\le a=s/(16\sqrt p)$ by rounding down. Construct a
+mixture of independent indicators. Starting at $r_0=0$, take $I$
+minimizing $\langle r_j,YI\rangle$ and set $r_{j+1}=r_j+YI-z$.
+Greedily insert negative-cost elements in increasing order when
+independent. Every negative prefix then attains its rank, proving
+optimality by summing successive cost differences.
+
+For $D=n\theta+B+1$, comparison to $I_*$ gives
+\[
+ \|r_{j+1}\|_2^2\le\|r_j\|_2^2+2a\|r_j\|_2+D^2,\qquad
+ \|r_j\|_2\le ja+\sqrt j\,D.
+\]
+For the induction, substitute the second bound in the first to get
+at most $((j+1)a+\sqrt j\,D)^2+D^2$.
+After $T=\lceil256pD^2/s^2\rceil$ steps the uniform mixture $x_*$ of
+the chosen indicators satisfies $\|Yx_*-z\|_2\le2a$ on the desired
+branch. Discard mixtures failing this squared rational test. Thus
+$\|Yx_*\|_1\le B+1$.
+
+Use the exchange operation of Chekuri, Vondr\'ak and
+Zenklusen~\cite[Section~IV]{CVZ} with a deterministic potential. Pad
+each independent set to a basis of size $n$ by zero columns from $n$
+dummies, allowing all sets of size at most $n$ with independent real
+part. This is a matroid by augmentation. For two bases $P,Q$ in the
+mixture and $i\in P\setminus Q$, some $j\in Q\setminus P$ exchanges
+both ways. Indeed, in $Q$ the minimal subset spanning $i$ is unique,
+as intersections of spanning subsets still span $i$ by submodularity
+and independence of $Q$. Some element of this subset lies outside
+the closure of $P-i$, since $i$ does. It is an admissible $j$.
+
+Replace $P$ by $P-i+j$ or $Q$ by $Q-j+i$, choosing a move that does
+not increase, at the current mixture $x$,
+\[
+   \|Yx-Yx_*\|_2^2+\sum_i x_i(1-x_i)\|y_i\|_2^2 .
+\]
+The two moves straddle $x$ on the exchange line. Its quadratic
+coefficient is $-2\langle y_i,y_j\rangle\le0$, so such a move exists.
+Continue with this pair until the bases coincide, then merge their
+weights. At most $Tn$ exchanges suffice and all denominators divide $T$
+for mixture weights. At termination the change of feature image in
+$\ell^1$ is at most $\sqrt{p\theta(B+1)}=s/100$ by the initial potential
+and $\|y_i\|_2^2\le\theta\|y_i\|_1$. Together with the grid and mixture
+errors this is below $s$. Remove the dummies and complete the slots.
+The enumeration is parameter bounded, and each greedy pass, exchange
+search and rational comparison uses polynomial work of absolute degree
+up to parameter factors.
+\end{proof}
+
+\section{From the rounded law to the actual load}\label{s:finish}
+
+We give the full enumeration before proving its guarantee. Use the
+normalizations in Section~\ref{s:reduction}. The sums $Y(A)$ below
+are of the excess vectors, and all choices are sets of original labels.
+
+\begin{enumerate}
+\item Include the empty set. Enumerate objective scales, heavy identities
+and clipping scales. Enumerate translation levels $u_j$ among the
+excess marks and zero. Enumerate at most $d\lceil C_d/s\rceil$
+retained light labels with $\Pr(Y_{ij}>u_j)\ge1/(2d)$ on some axis.
+Require these exceptions and forbid all other qualifying labels.
+\item For each axis enumerate the grids of Lemma~\ref{s:round} with
+parameters $M,s$ on the nonexceptional pool. Use hats for excesses
+rounded up coordinatewise on these grids. Keep exceptions exact.
+\item Contract required elements after testing independence and delete
+forbidden ones. Here contraction means allowing an additional set
+precisely when its union with the required set is independent.
+For the free light labels use Lemma~\ref{s:types} with
+$B=2q+4dK+1$. Store normalized profits, all $\mathbb E Z_{ij}$ and
+a single probability block for the nonzero \emph{joint} marks of
+$\widehat Y_i$. Restore required light labels to each result, obtaining
+a light set $U$.
+\item For every $j$ with $a_j>0$, sort $U$ in decreasing order of
+$\mathbb E Z_{ij}/w_i$ and mark a prefix through weight $s$ or
+exhaustion. Remove the union of these prefixes to obtain $U'$.
+Output $U'$ with the required heavy labels restored.
+\end{enumerate}
+Skip inconsistent guesses. Every output is feasible because the last
+operation on a feasible set only deletes labels.
+
+\begin{proof}[Proof of Theorem~\ref{s:upper}]
+Follow the branch for the target $S$ and its light part $S_0$.
+Use the reduced set $R$ from Lemma~\ref{s:shift} for the exception
+guess. On each axis the remaining nonexceptional variables obey the
+hypotheses of Lemma~\ref{s:round}. Condition on the common exact
+exceptional sum. In the actual vector draws a crossing from an orthant
+with thresholds shifted down by $u/2$ to outside the unshifted orthant
+requires a scalar crossing on some axis. A union bound and
+\eqref{s:shiftbound} give
+\[
+ \Pr(\widehat Y(R)\le x)\ge
+ \Pr(Y(S_0)\le x)-d(10^9+1)s .
+\]
+Only the coupling of each draw to its coordinatewise rounding was
+needed. Multiplying marginal probabilities would be unjustified.
+
+The target in the contraction is $R$ minus its exceptions. Its total
+feature norm is at most $2q+4dK$, since zero stays fixed, and it is
+independent with the required labels. The grid sizes and hence the
+feature dimension are parameter bounded. For the matching $U$ given
+by Lemma~\ref{s:types}, adding back exact exceptions preserves the
+errors. We have
+\begin{align}
+ m_j(U)&\le m_j(S_0)+2s,\qquad \sum_{i\in U} w_i\le 2q+2qs\le W,
+ \label{s:mean}\\
+ \Pr(Y(U)\le x)&\ge \Pr(Y(S_0)\le x)-[d(10^9+1)+4]s,
+ \label{s:excess}
+\end{align}
+because unrounded excesses are no larger than rounded ones.
+
+Each prefix in step 4 costs at most $2s$ in weight. At a positive
+scale its mean per unit weight is at least the overall average. By
+\eqref{s:mean}, $m_j(S_0)\ge K$ and $K\ge4W$, this gives
+\[
+ m_j(U')\le (1-s/W)m_j(U)
+ \le m_j(S_0)-sK/(2W).
+\]
+For a sum of independent $[0,1]$ variables with mean $m\le3K$, either
+one-sided deviation of $b=sK/(5W)$ has probability at most $s$.
+Indeed the centered exponential moment at $|v|\le1$ is at most
+$\exp(mv^2)$ by the chord bound and $e^v\le1+v+v^2$.
+Use $v=\pm s/(30W)$ for the bound
+$\exp(-s^2K/(300W^2))\le s$.
+
+Put $z_j=a_j(m_j(S_0)-b)$. Outside probability $ds$, fit of $S_0$
+at $x$ implies $Y(S_0)\le x-z$. On the recovered set,
+$Y(U)\le x-z$ implies fit of $U'$ at $x$ outside probability $ds$,
+since $Y(U')\le Y(U)$ on the same draws and the mean gap exceeds
+$2b$. Zero scales are exact. Apply \eqref{s:excess} at $x-z$ and
+condition on the common independent heavy sum. The total probability
+shortfall is at most $[d(10^9+3)+4]s\le\varepsilon$.
+
+In each positive objective's units the reduction to $R$ costs at most
+$d(m+1)s$, recovery changes the total by at most $2s$, and the final
+deletion costs at most $2ds$. These suffice for the relative bounds
+since the original total in these units is at least one. Zero targets
+are enforced by exclusion.
+
+Only $O(q/s)$ heavy identities, $O_d(1/s)$ exceptions and anchors,
+and $O(d+q)$ scales and translation levels are guessed from polynomial
+ranges. The search for the coefficient bound depends solely on the
+parameters. Combinations of boundedly many input rationals, grid
+comparisons, summations of table masses and feature construction take
+a parameter factor times polynomial bit work of absolute degree, by
+using products of denominators. Lemma~\ref{s:types} has the same
+cost after fixing the guesses. This proves the asserted degree,
+including writing the output and counting independence calls.
+\end{proof}
+
+\begin{proof}[Proof of the chance guarantee in Theorem~\ref{s:chance}]
+Build the list with accuracy $\varepsilon/2$ and test each choice
+by Lemma~\ref{s:filter} with $\eta=\varepsilon/2$. Keep a choice if
+every estimated success probability reaches $1-\alpha_j-\varepsilon$
+for the corresponding allowed risk $\alpha_j$. Every feasible target's
+representative passes, using left limits for strict cuts. Every passer
+meets the relaxed bounds since the estimates are lower bounds. Return
+a passer maximizing actual nominal profit for a scalar objective, or
+keep all passers for multiple objectives. Any subsequently specified
+nonnegative linear combination inherits the profit comparison. The
+finite list of tests contributes only polynomial filtering cost.
+\end{proof}
+
+The two physical deletions are the only uses of downward closure in the
+probabilistic argument. Removing the first would leave no translation
+for rounding. Removing the second would leave no room for fluctuations
+of the clipped load. For a route, either deletion might disconnect the
+endpoints. We next replace both sources of slack by an exact comparison
+of one additive cost and a different treatment of dispersion.
+

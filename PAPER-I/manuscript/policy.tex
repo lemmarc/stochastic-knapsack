@@ -1,0 +1,292 @@
+\section{Optimizing a fixed inspection budget}\label{pol:sec}
+
+An inspection reveals a residual capacity at which the next block must
+work. Even a small error in that residual can turn a certain payment
+into a certain loss. We therefore approximate the distribution function
+of each block at \emph{every} residual, keeping the capacity exact.
+
+\begin{theorem}[Policy approximation]\label{pol:ptas}
+For every fixed integer $k\ge0$ and rational $0<\varepsilon<1$, there
+is a deterministic polynomial-time algorithm on explicit binary-encoded rational
+input that returns a policy $\pi$ using at most $k$ inspections and a
+rational $L$ with
+\[
+ (1-\varepsilon)R_k\le L\le\mathbb E[\text{payment of }\pi]\le R_k .
+\]
+The bound includes execution in the bit model.
+\end{theorem}
+
+Block policies go back to Bhalgat, Goel and Khanna
+\cite[Lemmas~4.1 and 4.4]{bgk2011}. We use the idea of assigning
+additive distributional summaries to all nodes at once, as in Li and
+Yuan \cite[full version, Sections~2 and 4.2]{li2013}. For blackjack
+knapsack, Fu, Li and Xu \cite[full version, Theorem~1.7 and
+Section~8]{fu2018} approximate the full optimum with extra capacity.
+Our benchmark fixes the information budget. Its approximation requires
+special care even for a single block, since an additive probability error
+may be multiplied by an arbitrarily large nominal reward.
+
+\subsection{From inspection histories to trees}
+
+Let $m=k+1$. A rooted tree of depth at most $m$, counting the root,
+offers a block of labels at each node. One may stop instead. If the
+block fits, one may stop or use the observed load to choose any child.
+A leaf requires no inspection. Empty blocks have known load zero and
+can be skipped. No label may occur twice along a path. Equivalently,
+the nodes carrying any one label form an antichain in the ancestor
+order. Thus labels can be reused on different branches, and the load
+law at a reached node is fresh.
+
+Write $v(S)=\sum_{i\in S}v_i$, $X(S)=\sum_{i\in S}X_i$ and
+$F_S(x)=\Pr(X(S)\le x)$. At residual $r$ and bank $a$, the value of
+a node with block $S$ and child values $U_j$ is
+\begin{equation}\label{pol:bell}
+ U(r,a)=\max\left\{a,\,
+ \mathbb E\left[\mathrm{1}_{X(S)\le r}
+ M(r-X(S),a+v(S))\right]\right\},
+\end{equation}
+where $M$ is the maximum of stopping and the $U_j$, evaluated only
+on survival. These values are nondecreasing in both arguments and
+$1$-Lipschitz in the bank by induction. With $h$ blocks left the value
+is between $a$ and $a+hB$, since $v(S)F_S(r)\le B$ for $0\le r\le1$.
+All these facts hold also when optimizing the blocks on the remaining
+stock. If $B=0$, detectable by the singleton tests, stop immediately.
+
+For $B>0$, take an optimal policy. At each node the bank after a fit
+is fixed. Group the finitely many successful residuals by optimal
+continuation gain above that bank in intervals of width
+$\varepsilon B/(4m)$, using the integer part of gain divided by width.
+For each occupied interval retain a continuation for its smallest
+residual. Recursively prune these continuations. At a larger residual
+in the same interval, the value on that pruned subtree can only increase,
+while the optimal value grows by at most one interval width. Thus
+pruning costs at most one width per level by induction. We obtain
+a tree worth at least $R_k-\varepsilon B/4$ with branching
+at most $1+\lfloor4m^2/\varepsilon\rfloor$. Stop is always available.
+We need only enumerate the resulting bounded tree shapes. Neither
+$B$ nor the intervals enter the algorithm.
+
+\subsection{Finding blocks simultaneously}
+
+\begin{lemma}\label{pol:blocks}
+Fix a tree with a constant number of nodes and a rational
+$0<\gamma<1$. In deterministic polynomial bit time one can list
+feasible assignments of blocks to its nodes with the following property.
+For each feasible target assignment a \emph{single} listed assignment
+satisfies, at every node with target $S$ and listed block $T$,
+\begin{equation}\label{pol:block}
+ v(T)\ge(1-\gamma)v(S),\qquad
+ F_T(x)\ge F_S(x)-\gamma F_H(x)\quad(x\in\mathbb R),
+\end{equation}
+where $H\subseteq S\cap T$ contains every label in $S$ of positive
+reward at least $v(S)/3$.
+\end{lemma}
+
+\begin{proof}
+We first describe the guesses and comparisons for one node. Remove
+zero rewards, which can only improve fit, and allow an empty block
+for a target of total reward zero. Otherwise guess a power of two $V$
+with $V\le v(S)<2V$. There are polynomially many possible exponents
+between the scales of the least positive reward and the sum of all
+rewards. Put
+\[
+ d=\gamma/16,\qquad C=\lceil 8/d^3\rceil,\qquad
+ \eta=d/(16C^2),\qquad \omega_i=v_i/V.
+\]
+Guess the exact set $H$ of target labels with $\omega_i>\eta$.
+There are fewer than $2/\eta$ of them, and their laws stay unchanged.
+The other eligible labels, those with $0<\omega_i\le\eta$, are light.
+
+\paragraph{Making positive draws rare.}
+If $\Pr(X_i>0)>C\omega_i$, choose $a_i>0$ with
+$\mathbb E\min(X_i,a_i)=C\omega_i a_i$. The ratio of the left side
+to $a_i$ decreases continuously from $\Pr(X_i>0)$ to zero. Scan the
+linear pieces of the equation between successive atoms, including
+the last unbounded piece. Put $Y_i=\min(X_i,a_i)$ and conditionally
+draw $Z_i\in\{0,a_i\}$ of mean $Y_i$. Use
+$X'_i=X_i-Y_i+Z_i$, independently across labels. For the other
+labels put $X'_i=X_i$. In either case $\Pr(X'_i>0)\le C\omega_i$.
+Only the search uses these laws.
+
+For a light set $A$ of total weight at most three, delete changed
+labels in decreasing order of $a_i$ through weight $d$ or exhaustion,
+breaking ties by index. The remainder $A^-$ loses at most $d+\eta$
+in weight. Denoting transformed distribution functions by primes,
+we claim that at every cut
+\begin{equation}\label{pol:delete}
+ F'_{A^-}\ge F_A-d,\qquad F_{A^-}\ge F'_A-d .
+\end{equation}
+Let $E$ and $P$ be the deleted and retained changed labels. If $P$
+is empty, nonnegativity suffices. Otherwise $a=\max_{i\in P}a_i$
+is at most each deleted scale. Hence
+\[
+ \frac{X'(A^-)-X(A)}{a}
+ \le \sum_{i\in P}\frac{Z_i-Y_i}{a}
+     -\sum_{i\in E}\frac{Y_i}{a_i}.
+\]
+The right side has mean at most $-Cd$ and variance at most $6C$.
+Indeed $\mathbb E(Y_i^2+Z_i^2)\le2C\omega_i a_i^2$ and the labels
+are independent. Chebyshev's inequality bounds the probability of
+a positive difference by $6/(Cd^2)\le d$. Interchanging $Y_i$ and
+$Z_i$ gives the other direction.
+
+\paragraph{Matching summed tails.}
+For a light set $A$, define $z_i=\Pr(X'_i>0)$ and
+$J_A(y)=\sum_{i\in A}\Pr(X'_i>y)$ for $y\ge0$. Two light sets satisfy
+\begin{equation}\label{pol:thin}
+ \sup_x|F'_A(x)-F'_D(x)|
+ \le\sup_{y\ge0}|J_A(y)-J_D(y)|
+    +\sum_{i\in A}z_i^2+\sum_{i\in D}z_i^2 .
+\end{equation}
+To see this, use independent copies for the two sets. Keep each
+summand of $A$ with probability $1-t$ and each of $D$ with probability
+$t$, independently, replacing omitted terms by zero. Denote the sum
+by $Y$ and the sum excluding a particular copy by $Y_{-i}$.
+Differentiate the finite product giving $\Pr(Y\le x)$ in $t$.
+A copy in $A$ contributes
+$\mathbb E[g_i(x-Y_{-i})]$, where $g_i(y)=\Pr(X'_i>y)$ for $y\ge0$
+and zero otherwise. A copy in $D$ contributes the negative of this
+expression. Replacing $Y_{-i}$ by $Y$ costs at most $z_i^2$, since
+the argument changes with probability at most $z_i$ and
+$0\le g_i\le z_i$. Now all terms see the same residual.
+Integrating from zero to one proves \eqref{pol:thin}.
+
+For the reduced target $A=(S\setminus H)^-$, partition the sorted
+union of all candidate positive transformed atoms into consecutive
+bins. Give each bin mass at most $d$ under the sum of the transformed
+light laws of $A$, isolating any larger atom in its own bin. Greedy
+maximal bins suffice. Adjacent bins have combined mass greater than
+$d$ and total mass is at most $2C$, so enumerate partitions into
+at most $2+\lceil4C/d\rceil$ bins. An empty alphabet needs none.
+Use as coordinates the total light weight and the tails $J$ at zero
+and at the last atom of each bin. Round each label's contributions
+down in units $d/n$ before adding.
+
+If a set $D$ matches the target's integer totals, its weight and
+recorded tails differ by at most $d$ from the target's. Between
+recorded cuts monotonicity bounds the discrepancy by $2d$, since
+the target changes by at most $d$ in an ordinary bin and there is
+no intermediate change in a singleton bin. Both sets weigh less than
+three. The squared terms of \eqref{pol:thin} total at most
+$6C^2\eta\le d$ by $z_i\le C\eta$. Thus $F'_D\ge F'_A-3d$.
+
+\paragraph{Realizing the assignments.}
+For each combination of guesses at all nodes, process labels in order.
+For each label branch over all antichains consistent with the guesses, forcing
+its prescribed heavy occurrences and excluding it wherever ineligible.
+Add its integer contributions at its light occurrences. At each stage
+retain one predecessor per tuple of totals, since future choices depend
+only on the unprocessed labels and the guesses. Each coordinate sums
+at most $n$ terms bounded by $n/d$ in integer units. There are constantly
+many coordinates and polynomially many guesses. All operations on the
+explicit rational data, including the linear equations for the $a_i$,
+use polynomial bit lengths. For every final tuple recover its blocks
+and at each node output $T=H\cup D^-$, applying the deletion rule to
+its light part $D$. Deletions preserve the antichain condition.
+
+For the true guesses the reduced targets are jointly feasible. In their
+matched tuple \eqref{pol:delete} on the target and then on the recovered
+set gives $F_{D^-}\ge F_{S\setminus H}-5d$. Conditioning on the
+common independent heavy sum costs at most $5d F_H(x)$ at cut $x$.
+The two deletions and weight matching lose at most
+$(3d+2\eta)V\le\gamma v(S)$. This proves \eqref{pol:block}.
+\end{proof}
+
+\subsection{Controlling the lost payment and executing the policy}
+
+\begin{proof}[Proof of Theorem~\ref{pol:ptas}]
+The algorithm consists of three steps.
+\begin{enumerate}
+\item Enumerate tree shapes of depth at most $m$ and branching at
+most $1+\lfloor4m^2/\varepsilon\rfloor$.
+\item At each shape list the assignments of Lemma~\ref{pol:blocks}
+with $\gamma=(\varepsilon/(40m^2))^2$.
+\item Evaluate each assignment by \eqref{pol:bell} with the rounded
+block laws specified below. Return a maximizing tree, its decision
+rule and its computed root value $L$.
+\end{enumerate}
+
+\paragraph{Comparing the trees.}
+Work in units $B=1$ for the analysis. Take the pruned tree and its
+listed representative. At a node of the former write $W=v(S)$.
+In \eqref{pol:bell} use the \emph{new} child values on both sides
+and temporarily retain the old bank $a+W$ after the block. As a
+function of load the continuation is nonnegative and nonincreasing
+when extended by zero beyond $r$, and bounded by $a+W+m$.
+All its positive superlevel sets are initial intervals ending at or
+before $r$. Integrating their probabilities and using \eqref{pol:block}
+(with left limits for open cuts), the expected loss from changing
+the load law is at most
+\[
+ (a+W+m)\min\{F_S(r),\gamma F_H(r)\}.
+\]
+The part from $a+m$ costs at most $\gamma(a+m)$. Suppose $W>0$.
+If $S$ contains a label worth at least $W/3$, then $H$ contains it
+too, so $WF_H(r)\le3$ by its singleton test. Otherwise, accumulate labels
+through reward $W/3$. Both the accumulated part and its complement
+are worth at least $W/3$. They must both fit, so independence and
+the two fixed-set tests give $F_S(r)\le9/W^2$. Thus the part from
+$W$ always costs at most $3\sqrt{\gamma}$, since
+$\min(9/W,\gamma W)\le3\sqrt{\gamma}$ and $W=0$ costs nothing.
+Restoring the new bank costs at most $\gamma W F_T(r)\le
+\gamma/(1-\gamma)$ by the bank Lipschitz bound and $v(T)F_T(r)\le1$.
+
+Now follow the old optimal routing. At each reached state compare the
+new node value at the old bank and residual with the expectation of
+the new value at the next old state, using zero at bust and the bank
+at stop. The latter exceeds the former by at most the local error
+just proved, because maximizing over new children covers the child
+chosen by the old rule. This compares numerical functions only.
+Physically joining an old prefix to a new suffix could repeat a label.
+At each depth the expected incoming bank times the indicator of
+reaching that depth is at most $m$, by summing the expected gains
+on fitting blocks, each at most one. Telescoping gives total loss
+at most
+\[
+ m\bigl(2m\gamma+3\sqrt{\gamma}+\gamma/(1-\gamma)\bigr)
+ \le\varepsilon/4 .
+\]
+
+\paragraph{Lower estimates.}
+For each block use Lemma~\ref{gu:cdf} with
+$\eta=\varepsilon/(4mn)$, assigning any missing mass to size two.
+Keep empty blocks exact. On $[0,1]$ the resulting distribution
+function lies between $(1+\eta)^{-n}$ times the true one and the
+true one. Integrating over the same initial intervals as above and
+inducting on depth shows that the computed value lies between
+$(1+\eta)^{-nm}\ge1-\varepsilon/4$ times the true optimum on this
+tree and that optimum. To implement the rule, recompute the maximizing
+rounded choice at each \emph{actual} observed residual. By conditional
+induction the expected payment covers the computed value, since
+the true block law gives at least the rounded expectation against
+the monotone rounded continuation value. The maximizing choice itself
+need have no monotonicity.
+
+All rounded laws have polynomial support and bit length. Expanding
+the recursion to constant depth takes polynomially many rational
+operations on numbers of polynomial bit length, also from an observed
+residual, which is a difference of input sums. Returning to original
+units, pruning and replacement together cost at most $\varepsilon B/2$.
+Since $R_k\ge B$, the final multiplicative loss leaves the claimed
+guarantee.
+\end{proof}
+
+\begin{corollary}\label{pol:construct}
+For each fixed rational $0<\varepsilon\le1$, a deterministic
+polynomial-time policy on explicit rational inputs earns at least
+$R/(3+\varepsilon)$ in expectation using at most
+$\lceil12\cdot10^{12}/\varepsilon\rceil$ inspections.
+\end{corollary}
+\begin{proof}
+Use this budget with $\delta=\varepsilon/12$ in
+Theorem~\ref{fb:upper}, so $R\le(3+\varepsilon/2)R_k$.
+Apply Theorem~\ref{pol:ptas} at tolerance $\varepsilon/8$ and use
+$(3+\varepsilon)(1-\varepsilon/8)\ge3+\varepsilon/2$.
+\end{proof}
+
+The degree of the polynomial can be very large and depends on the
+inspection budget and the accuracy. At $k=0$, taking
+$\varepsilon=10^{-4}$ also recovers the fixed-set guarantee $5R/18$
+from Theorem~\ref{gu:ceiling} at the cost of a much larger search.
+Indeed, $e>\sum_{j=0}^8 1/j!=109601/40320$ gives
+$(1-10^{-4})511e/5000>5/18$.

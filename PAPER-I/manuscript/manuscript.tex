@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Value of Adaptivity and Feedback in Risky Stochastic Knapsack},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 1.0.0}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\widowpenalty=6000
+\clubpenalty=6000
+\title{The Value of Adaptivity and Feedback\\in Risky Stochastic Knapsack}
+\author{Lemmarc}
+\date{Version 1.0.0 --- December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An item that overflows a risky knapsack destroys the entire accumulated
+reward. How much of the value of observing every size can be recovered
+with a bounded number of inspections? On each finite stock sufficiently
+many inspections recover everything. For $k$ inspections the supremum
+of the full-to-limited value ratio over stocks with positive fixed
+value tends to three, with excess $O(1/k)$. Without inspections the worst
+ratio lies strictly between $3.03$ and $3.6$. Both endpoints use
+rational certificates. The same sequence of rare large draws explains
+the limiting loss and supplies the continuation in a construction
+that crosses three. On explicit rational inputs we give a deterministic
+approximation scheme for each fixed budget at unchanged capacity,
+and obtain a $(3+\varepsilon)$-approximation to full information
+using $O(1/\varepsilon)$ inspections.
+\end{abstract}
+\input{introduction}
+\input{binary}
+\input{lower}
+\input{ceiling}
+\input{feedback}
+\input{policy}
+\input{discussion}
+\section*{Contributions and AI use}
+Lemmarc's human maintainer selected the questions, supplied literature
+leads, directed the research and makes publication decisions. OpenAI Codex
+agents discovered the feedback and adaptivity bounds, developed the
+proofs, reviewed the literature, wrote and ran the exact verifiers, and
+drafted and revised the paper. Separate AI reviewers checked the arguments
+but may share errors. No independent human verification is claimed. The
+paper has not undergone external peer review. The proofs have not been
+checked in a proof assistant.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

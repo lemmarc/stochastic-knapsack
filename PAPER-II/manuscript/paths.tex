@@ -1,0 +1,446 @@
+\section{Keeping compulsory choices}\label{p:scalar}
+
+A path with a missing edge may have no feasible completion. We therefore
+need a substitute for the slack gained by deletion. With one random
+resource there is an exact operation available. Once a few statistics
+of the fluctuations have been fixed, minimize a deterministic part of
+the load. This leaves room for every threshold at once. The deterministic
+part must be chosen with care. Subtracting the full mean of a variable
+with a rare, very large value may move almost all its mass far from zero.
+
+Assume that a family $\mathcal F$ of subsets of $n$ labels admits the
+following deterministic polynomial-time algorithm. Given nonnegative
+rational costs and any fixed number of nonnegative integer attributes
+per label, each of polynomially bounded magnitude, find a minimum-cost
+member attaining prescribed exact attribute totals, or report
+infeasibility. The time bound is in bits, so the cost itself may be
+exponentially large. A family choosing exactly one label per group is
+an example, by dynamic programming over groups and totals.
+
+\begin{theorem}[Scalar selection]\label{p:family}
+Under this minimum-cost assumption, with $d=1$, a deterministic
+polynomial-time algorithm at each fixed $\varepsilon$ lists members
+of $\mathcal F$ so that every $S\in\mathcal F$ has one listed $T$ with
+\[
+             F_T(x)\ge F_S(x)-\varepsilon/2
+                 \qquad(x\in\mathbb R).
+\]
+A fixed number of additional polynomially bounded nonnegative integer
+totals can be kept exact and a fixed number of nonnegative rational
+profit totals can be preserved within factors $1\pm\varepsilon$.
+\end{theorem}
+
+Two resource coordinates already preclude such a theorem for general
+families. At stage $j=0,\ldots,m-1$, require a choice between
+deterministic loads $(2^j,0)$ and $(0,2^j)$. The $2^m$ attainable
+vectors $(k,2^m-1-k)$ are pairwise incomparable. At each such threshold
+only its own selection fits, so even a loss just below one requires the
+whole family, with input length $O(m^2)$.
+
+\subsection{Where a sum is dispersed}
+
+For a real random variable $L$ and an independent copy $L'$ put
+\[
+  D(L)=\mathbb E\min\{1,(L-L')^2\},\qquad
+  Q(L)=\sup_x\Pr(x\le L\le x+1).
+\]
+We use the sum of the individual dispersions $D(L_i)$, which is
+unchanged by separate translations of the summands.
+
+\begin{lemma}\label{p:conc}
+For independent $L_i$ with $D=\sum_i D(L_i)>0$,
+\[
+                   Q\Big(\sum_i L_i\Big)\le 32/\sqrt D.
+\]
+\end{lemma}
+\begin{proof}
+Take $D\ge1$, since otherwise the claim is immediate. Draw two copies
+of each variable and choose one by a fair coin, independently.
+Write $u_i$ for the absolute differences. The sum of $\min(1,u_i^2)$
+has variance at most $D$, so it is at least $D/2$ except with
+probability $4/D$ or less. Condition on the pairs.
+
+If $k\ge D/4$ differences strictly exceed one, fix the other coins.
+The choices of larger values giving a sum in a closed unit interval
+form an antichain. A uniformly permuted chain of initial segments
+meets it at most once and hits each specified $j$-set with probability
+$1/\binom{k}{j}$. Thus the antichain has probability at most
+$2^{-k}\binom{k}{\lfloor k/2\rfloor}\le\sqrt{2/k}$. For $k=2r$,
+square the product of $1-1/(2j)$ and use
+$(1-1/(2j))^2\le j/(j+1)$ for $1\le j\le r$. The next odd index
+only decreases the probability bound given by the binomial coefficient.
+
+Otherwise, outside the exceptional event,
+$\sum_{u_i\le1}u_i^2\ge D/4$. Fix the coins with $u_i>1$. For the
+remaining sum $L$ and $|t|\le1$,
+\[
+  |\mathbb E e^{\mathrm i t L}|
+    =\prod_{u_i\le1}|\cos(tu_i/2)|
+    \le e^{-t^2 D/32},
+\]
+by integrating $(\log\cos z)'=-\tan z$ on $[0,1/2]$.
+The integral of $(1-|t|)\cos(ty)$ over $[-1,1]$ equals
+$(\sin(y/2)/(y/2))^2$, with value one at zero. It is nonnegative
+and at least $1/2$ for $|y|\le1/2$. Take $y$ to be $L$ minus the
+interval midpoint and average. Extending the Gaussian integral to
+the line bounds the probability by $2\sqrt{32\pi/D}$. Including
+$4/D$ proves the result.
+\end{proof}
+
+\subsection{A scale and a deterministic cost}
+
+Set $\delta=\varepsilon/64$ and $K=\lceil(4096/\delta)^2\rceil$.
+For scale $a>0$ let $D_i=D(X_i/a)$. At $a=0$ put
+$D_i=\Pr(X_i\ne X_i')$. For a target $S$, write
+$D_S=\sum_{i\in S} D_i$. Use scale zero if $D_S\le K$ there.
+Otherwise some positive dyadic scale gives $K\le D_S\le4K$.
+Indeed, doubling the scale decreases dispersion by at most a factor
+four. Below the least positive within-label gap we have the zero-scale
+value, and above $n$ times the largest mark we have $D_S\le1$.
+Thus enumerating zero and polynomially many dyadic powers suffices,
+by the bit lengths of the given rational marks. Constant inputs need
+only scale zero.
+
+Combine ties and discard null atoms. At positive scale choose a support
+point $c_i$ minimizing
+$\mathbb E\min\{1,(X_i-c_i)^2/a^2\}$, breaking ties consistently.
+The minimum is at most $D_i$ by averaging. A \emph{jump} occurs when
+$|X_i-c_i|>a$. At scale zero choose a mode and call any other outcome
+a jump. In both cases the jump probability $p_i$ is at most $D_i$,
+since at zero the largest mass dominates the sum of squared masses.
+
+For a cutoff $0<\rho\le1/2$ call a label exceptional if $p_i>\rho$.
+There are at most $4K/\rho$ such labels in $S$. Put $h=a$ for positive scale,
+$h=1$ otherwise. An ordinary label has a nonnegative cost $b_i$
+equal to its mean given no jump. Represent its law as
+\begin{equation}\label{p:decompose}
+        X_i=b_i+h\big(Y_i+(1-A_i)Z_i\big).
+\end{equation}
+Here $A_i$ indicates a jump, $Y_i$ is zero off a jump and otherwise
+has the conditional law of $(X_i-b_i)/h$ given a jump. Independently
+of $(A_i,Y_i)$, draw $Z_i$ from the conditional law of $(X_i-b_i)/h$
+given no jump. Use independent experiments across labels. The support
+point $c_i$ has positive mass, and when $p_i=0$ the jump branch is
+unused. The marks $Y_i$ may have either sign. We have
+\[
+ \mathbb E Z_i=0,\quad |Z_i|\le2,\quad
+ w_i=(1-p_i)\mathbb E Z_i^2\le D_i.
+\]
+For the last inequality test $c_i$ in place of the conditional mean
+in the squared deviation. At zero scale $Z_i=0$. On an exceptional
+label choose a nonnegative deterministic offset $b_i$ and keep the
+entire $Y_i=(X_i-b_i)/h$, taking $A_i=1$, $Z_i=w_i=0$.
+
+For any selection $R$, use subscripts $R$ for sums of costs,
+dispersions and weights, and put
+\[
+  H_R=\sum_{i\in R}Y_i,\qquad
+  W_R=\frac{\sum_{i\in R} X_i-b_R}{h}
+     =H_R+\sum_{i\in R}(1-A_i)Z_i.
+\]
+Our task has become matching $H_R$ in just one direction. The
+dependence between the jumps and the missing small draws in
+\eqref{p:decompose} is the main obstacle.
+
+\subsection{Conditional standard deviations}
+
+The next estimate uses two groups. The randomness in either group
+smooths the test applied to the other. This permits a normal comparison
+in absolute units, even when the conditional variance is small.
+
+\begin{lemma}\label{p:normal}
+Suppose $a>0$ and $D_R\ge K/2$. Let $U$ be uniform on $[0,1]$ and
+$G$ standard normal, independent of each other and of all labels.
+The Kolmogorov distance between $W_R$ and
+\[
+                 H_R+U+\sqrt{1+w_R}\,G
+\]
+is at most $4096/\sqrt K$.
+\end{lemma}
+\begin{proof}
+First add $U+G$ to $W_R$. An interval of length $u$ has probability
+at most $(1+u)Q(W_R)$ by covering it by unit intervals. Conditioning
+on the perturbation and using Lemma~\ref{p:conc}, the change at any
+cut costs at most $3Q(W_R)\le 96\sqrt{2/K}$.
+
+Partition $R$ into two blocks each with dispersion at least $K/8$,
+by stopping the first block as soon as this level is reached.
+Each increment is at most one. For a block $J$ replace $W_J$ by
+$H_J+\sqrt{w_J}\,G_J$, with fresh independent standard normals.
+We claim that the other block $B$, in either its original or its
+replaced form $L$, satisfies $Q(L)\le 192/\sqrt K$. Before replacement
+this follows from Lemma~\ref{p:conc}. After replacement use
+\begin{equation}\label{p:dineq}
+          D_B\le 2\sum_{i\in B}D(Y_i)+4w_B .
+\end{equation}
+Indeed, apply the truncated square to differences of two copies in
+\eqref{p:decompose}, using
+$\min(1,(x+y)^2)\le2\min(1,x^2)+2y^2$ and the second moment
+$2w_i$ of the difference of masked draws. If $w_B\ge K/64$ use
+the normal density bound $8/\sqrt K$. Otherwise
+$\sum_{i\in B}D(Y_i)\ge K/32$ and apply Lemma~\ref{p:conc} to $H_B$.
+Independent convolution never increases $Q$.
+
+For a fixed cut $x$, the function
+\[
+                 f(y)=\Pr(L+U+G\le x-y)
+\]
+is Lipschitz with constant $\lambda=192/\sqrt K$. Indeed the
+density of $L+U$ is bounded by $Q(L)$. Condition on all $(A_i,Y_i)$
+of $J$. The remaining independent centered draws have total variance
+$T=\sum_{i\in J}(1-A_i)\mathbb E Z_i^2$. Replacing them by
+$\sqrt T\,G_J$ in the test $f(H_J+\cdot)$ costs at most $6\lambda$.
+For $T>0$, the Lipschitz normal approximation
+\cite[Theorem~3.1]{CGS} applied after division by $\sqrt T$ gives
+\[
+       3\lambda \sqrt T
+        \sum_{i\in J}\frac{(1-A_i)\mathbb E|Z_i|^3}{T^{3/2}}
+        \le 6\lambda .
+\]
+For $T=0$ the replacement is exact.
+
+Crucially, $\mathbb E T=w_J$ and $\operatorname{Var}T\le4w_J$,
+since the independent terms are in $[0,4]$. Thus for $w_J>0$
+\[
+     \mathbb E|\sqrt T-\sqrt{w_J}|
+       \le \frac{\mathbb E|T-w_J|}{\sqrt{w_J}}\le2.
+\]
+The zero case is immediate. With the same $G_J$ this costs at most
+$2\lambda$ more on average, regardless of dependence between $H_J$
+and $T$. The resulting normal is independent of the jumps. Replacing
+both blocks and combining the three normals now costs at most
+$16\lambda+96\sqrt{2/K}\le4096/\sqrt K$, including the initial
+perturbation.
+\end{proof}
+
+\begin{corollary}\label{p:transfer}
+It suffices for the CDF guarantee of Theorem~\ref{p:family} to find
+a feasible $T$ at the target scale with $b_T\le b_S$,
+$|D_T-D_S|,|w_T-w_S|\le\delta$, and
+\[
+                \Pr(H_T\le x)\ge\Pr(H_S\le x)-6\delta
+                \qquad (x\in\mathbb R).
+\]
+\end{corollary}
+\begin{proof}
+At zero scale $W_R=H_R$. Otherwise both dispersions are at least $K/2$.
+For $u\ge1$ the CDF of $\sqrt u\,G$ has derivative in $u$ bounded
+in absolute value by one, by differentiating $\Phi(x/\sqrt u)$
+with $\Phi$ the standard normal CDF. Convolution with a common law
+preserves one-sided CDF error by conditioning. Thus Lemma~\ref{p:normal}
+costs at most $\delta$ on each side, and changing variance costs
+another $\delta$. This gives $\Pr(W_T\le x)\ge\Pr(W_S\le x)-9\delta$.
+Since $(x-b_T)/h\ge(x-b_S)/h$, the conclusion follows with
+$9\delta<\varepsilon/2$ for the original loads.
+\end{proof}
+
+\subsection{Construction by ordered bins}
+
+\begin{proof}[Proof of Theorem~\ref{p:family}]
+For this construction take $\rho=\delta/(16K)$ and zero exceptional
+offsets. The case $n=0$ is immediate. For each scale, enumerate the
+selected exceptional set $E$ of cardinality at most $4K/\rho$. Enforce
+the guess by two integer attributes, counting labels in $E$ and
+exceptional labels outside $E$, with required totals $|E|$ and zero.
+
+Consider the signed marks of all ordinary labels and the measure
+\[
+   \nu_R=\sum_{i\in R\setminus E}\Pr(A_i=1,\ Y_i\in\cdot)
+\]
+for sets obeying the guess. This positive measure has mass at most
+$D_R$. Enumerate partitions of the ordered alphabet of possible jump
+marks into at most $2+8K/\delta$ consecutive bins. One such guess
+satisfies Lemma~\ref{s:bins} for $\nu_S$ with allowance $\delta$.
+For each bin endpoint $z$ (its largest mark), take as an additive
+attribute the contribution to $\nu_R((-\infty,z])$. Include also
+$D_i$ and $w_i$ as attributes. Round each contribution down in units
+$\delta/n$.
+
+Enumerate all integer totals, keeping a minimum-cost realization for
+each attainable vector with costs $b_i$. In the iteration corresponding
+to $S$, this gives $b_T\le b_S$. Equal rounded totals imply errors
+of at most $\delta$ in each attribute. In particular $D_T\le5K$.
+The mass discrepancy is at most $\delta$ and the cumulative discrepancy
+at most $2\delta$ everywhere. Indeed between endpoints the target
+mass is at most $\delta$ unless the bin is a singleton, which no cut
+splits. An empty alphabet gives zero measures.
+
+On either side $\sum_{i\in R\setminus E}p_i^2\le5K\rho<\delta$.
+Lemma~\ref{s:poisson} therefore bounds the Kolmogorov distance of the
+ordinary jump sums by $2\delta+2\delta+2\delta$. Convolving with the
+common independent exceptional sum proves the hypothesis of
+Corollary~\ref{p:transfer}.
+
+Preserve extra bounded integer attributes directly. For each positive
+target profit total $v$, guess a power of two $a_0\le v<2a_0$,
+forbid individual profits above $2a_0$ and round the rest down in
+units $\varepsilon a_0/n$ as a further attribute. The error is at
+most $\varepsilon v$. A separate zero case forbids all positive
+contributors. Forbidding any such labels needs just a zero count.
+
+The scales and profit powers have polynomial ranges of exponents.
+The costs and attributes use rational arithmetic of polynomial bit
+length, by summing over table entries or pairs of entries and clearing
+denominators by products. There are $N^{O(K^2/\delta)}$ choices of
+$E$ and $N^{O(K/\delta)}$ partitions up to parameter factors. Each
+ordinary rounded attribute total has range $O(n^2/\delta)$, and their
+number is $O(K/\delta)$ for fixed profit dimension. This proves
+polynomial bit time by the minimum-cost assumption. The normal and
+Poisson variables are used only in the analysis.
+\end{proof}
+
+\section{Static routes at exact deadlines}\label{p:routes}
+
+We now prove Theorem~\ref{p:main}. First, ordered bins alone suffice
+for a polynomial-time algorithm. We then use the sparse rounding lemma
+to reduce the degree. The distinction concerns how much information
+the algorithm has to retain about a jump, with exactly the same
+probabilistic comparison in both algorithms.
+
+\subsection{Walks and their physical paths}
+
+Use the empty path for equal terminals and report infeasibility if
+the destination is unreachable. In the remaining case discard isolated
+nonterminals and form a layered graph with
+$|V|-1$ steps, orienting undirected edges both ways and allowing
+zero waits at the destination. Use fresh independent copies of the
+edge laws for successive traversals, as in Parmentier and
+Meunier~\cite[Section~5.2]{ParmentierMeunier}.
+Each simple path pads to such a walk with its true
+length distribution.
+
+The layered walks meet the hypothesis of Theorem~\ref{p:family}.
+For each layer, vertex and vector of integer totals, store the least
+exact cost and an attaining predecessor. Start with the source and
+zero totals. For each outgoing edge add its cost and attributes, and
+minimize at the new state. Induction on the layer proves optimality.
+Keeping all possible totals in the construction by ordered bins takes
+time $f_0(\varepsilon)N^{O(\varepsilon^{-5})}$, since
+$K^2/\delta=O(\varepsilon^{-5})$ and expansion into layers increases
+input size at most polynomially.
+
+A listed walk can traverse a physical edge more than once. Remove
+waits and erase cycles deterministically from the walk, without
+looking at the draws. The surviving copies have distinct physical
+edges, so their joint law is exactly the original product law on the
+simple path. In this coupling their sum is no larger than the walk
+length, since all removed lengths are nonnegative. Thus its CDF only
+improves, at every deadline. We make no claim about preserving other
+attributes after erasure.
+
+For a specified deadline, evaluate each resulting path by
+Lemma~\ref{s:filter} with $\eta=\varepsilon/2$ and return one with
+largest lower estimate. The representative of an optimal static path
+loses at most $\varepsilon/2$ in the list, then at most
+$\varepsilon/2$ in evaluation. This includes equality at the deadline.
+All choices precede the realization of any edge length.
+
+\subsection{A local choice of offset}
+
+The main obstacle to a smaller degree is the number of exceptional
+copies. Even taking $\rho=1/2$ leaves as many as $8K$ of them,
+which would give degree $O(\varepsilon^{-2})$ if we had to guess
+their identities. We use this cutoff but keep very few copies exact.
+The others can choose an offset at the same time as the algorithm
+chooses the edge.
+
+For ordinary labels use \eqref{p:decompose} as before. For exceptional
+labels start with cost zero. The increments before choosing offsets are
+\[
+    \widetilde Y_i=
+     \begin{cases}
+        Y_i & \text{for ordinary labels},\\
+        X_i/h & \text{for exceptional labels}.
+     \end{cases}
+\]
+On the target walk the sum of their nonzero probabilities is at most
+$12K$, since ordinary labels contribute at most $4K$ and there are
+at most $8K$ exceptions. Apply Lemma~\ref{s:round} with $u=0$,
+$M=12K$ and desired loss $\delta$. Its offset is zero on ordinary
+labels, which have mass at least $1/2$ at zero.
+
+For each scale perform the following search.
+\begin{enumerate}
+\item Enumerate the $O(1/\delta)$ anchors from the signed increment
+tables and the $O(\log(2/\delta))$ copies kept exact by the lemma.
+These copies belong to the exceptional class. Prescribe each at its
+position, rejecting inconsistent guesses. Give it cost zero and keep
+its increment unchanged.
+\item At every other exceptional copy allow parallel choices
+$b_i\in\{0\}\cup\operatorname{supp}X_i$. For such a choice take the
+cost to be $b_i$ and the new increment to be
+$Y_i=\widetilde Y_i-b_i/h$. These choices realize all allowed offsets,
+since $h$ times any support point of $\widetilde Y_i$ is a support
+point of $X_i$. Increasing the number of leaf options this way costs
+only a polynomial factor.
+\item Round each $Y_i$ outside the exact copies upward on the common
+grid, leaving zero unchanged. Include the difference of the ambient
+maximum and minimum, allowing zero in the alphabet, to ensure coverage.
+Use $D_i,w_i$ and the masses at all nonzero rounded marks as features,
+with the mass entries zero on the exact copies. The target total norm
+is at most $20K$. Indeed, $w_i\le D_i$, ordinary zero marks stay
+zero, and each exceptional copy contributes at most one unit of
+probability even after the offset change.
+\item Use Lemmas~\ref{s:types} and~\ref{s:balanced} with $s=\delta/4$,
+minimizing the additive cost exactly in each cell. Split the steps
+in half. For fixed endpoints take the union over middle vertices
+of the products of the two half-walk families. A single step offers
+the available copies and their offset choices. Products use disjoint
+positions. Balancing the unions and sharing subproblems by interval
+and endpoints gives polynomial size and depth $O(\log^2(2N))$.
+\end{enumerate}
+The offsets are local computational choices. Each walk uses at most
+one option at each position and its physical length law is unchanged,
+since the deterministic cost exactly restores the shift in its
+increment. We may use independent copies across all options.
+
+For each walk with chosen offsets write $H_R^+$ for $H_R$ after the
+indicated rounding. On the target branch there is a walk $T$ with
+$b_T\le b_S$, dispersion and weight errors at most $2s$, and rounded
+sum error at most $4s$ in total variation. The exact copies contribute
+a common independent sum. Subtracting the chosen deterministic offsets
+from both sums in the target rounding inequality merely translates
+the cut. Thus
+\[
+ \Pr(H_T\le x)\ge\Pr(H_T^+\le x)
+ \ge\Pr(H_S^+\le x)-4s
+ \ge\Pr(H_S\le x)-4s-\delta.
+\]
+Only the target needs an accurate rounding. A single upper grid
+therefore suffices despite the signed increments.
+Corollary~\ref{p:transfer} applies with the new costs because
+Lemma~\ref{p:normal} allows arbitrary exceptional offsets.
+Erase cycles and evaluate as above. Apart from a computable parameter
+factor and an absolute polynomial, there are $N^{O(1/\varepsilon)}$
+grid guesses and $N^{O(\log(2/\varepsilon))}$ choices for the copies
+kept exact. This proves the upper bound.
+
+\subsection{When one path must serve every deadline}
+
+Use the construction of Section~\ref{s:digits} as a layered directed
+graph, one choice per group. Give each option its own intermediate
+vertex and a second edge of length zero to avoid parallel edges.
+Change the jump probabilities to
+\[
+      p_r=\frac{1}{h-r+2}.
+\]
+The all-inactive event and each possible position of the first jump
+have equal probability $1/(h+1)$ by telescoping. At the first
+differing digit a smaller choice loses this much at the target
+minimum, and a larger choice loses at least this much at the
+target cut $x_r$. The case of taking two options in one group cannot
+occur. Thus for small $\varepsilon$ and
+$h=\lfloor1/\varepsilon\rfloor-2$, all $b^h$ paths are necessary
+even with allowed loss $\varepsilon$. The input has $O_h(b\log b)$
+bits as $b$ grows. This proves the explicit-list lower bound.
+
+The quantifiers matter here. A menu approximating only the best
+probability at each deadline can be much smaller. For each positive
+multiple of $\varepsilon$ up to one, take a path reaching that level
+at the earliest possible deadline. The minimum exists by finiteness
+of the path set and of the supports.
+Rounding the optimal probability down shows that these paths suffice,
+adding an arbitrary path if necessary. In contrast, a substitute for
+a particular route remains valid under every common independent
+continuation, by conditioning on its length. The best path at a
+single deadline need not provide this guarantee.

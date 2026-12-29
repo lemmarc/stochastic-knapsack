@@ -1,0 +1,627 @@
+\section{How many inspections suffice?}\label{fb:section}
+
+\begin{theorem}\label{fb:upper}
+Let $M=10^{12}$. On every stock, for every $0<\delta\le1$ and integer
+$k$ with $k\delta\ge M$,
+\[
+ R\le 3R_k+6\delta B.
+\]
+Consequently $3\le B_k\le3+6M/k$ for $k\ge M$ and
+$\lim_{k\to\infty}B_k=3$.
+\end{theorem}
+
+The policy used for comparison can inspect every large reward it
+attempts and finish with one fixed set. The main difficulty is that
+full information allows arbitrary interleaving. After a sequence of
+small rewards, the actual player may have accumulated a substantial
+bank and learned how much space remains. We give the comparison policy
+the whole original supply of small rewards as long as it has yet to
+choose its fixed set. This produces a family of lower bounds on its
+value, indexed by the bank and the space used by large rewards alone.
+A concave function of that value will pay for all the interleaving.
+
+The last inspection presents another problem. On reaching it, the bank
+is large but valuable opportunities may remain. Simply stopping there
+can lose more than the permitted error. We first quantify what a fixed
+set can recover with extra space, even when individual rewards have no
+uniform upper bound.
+
+\subsection{Replaying a continuation}\label{fb:replaysec}
+
+Normalize $B=1$ throughout the proof. If $B=0$, singleton tests give
+$R=0$. We use the bounds of Lemma~\ref{mdl:attempt} also in fresh
+continuations, keeping the normalization of the original stock.
+
+\begin{lemma}\label{fb:replay}
+On the same unused stock with bank $b\ge0$, compare full observation
+at remaining capacity $u$ with the best fixed set at capacity $r$,
+where $0\le u\le r\le1$. For $r>0$ the excess of the first expected
+payment over the second is at most
+\[
+ \min\{12,\ 42(b+12)(u/r)^2\}.
+\]
+For $r=0$ there is no excess.
+\end{lemma}
+\begin{proof}
+Stopping preserves $b$. Let $Y$ be the sum of new rewards banked
+before any forfeiture, so $\mathbb E Y\le12$.
+When $u=0$ every surviving draw is zero, so each tape
+specifies a single list along the surviving history. Assume $u>0$.
+
+Call a draw eligible if $X_i\le u$, using this original $u$ throughout.
+Write $p_i$ for its probability, $m_i$ for the conditional mean of
+$X_i/u$ given eligibility (zero if $p_i=0$), and $z_i=p_i m_i$.
+Generate a virtual run on independent eligible draws, assigning zero
+payment on an impossible eligibility or overflow. Conditional on these
+draws and the policy tape, a successful virtual set $S$ contributes
+\[
+ \left(b+\sum_{i\in S}v_i\right)\prod_{i\in S}p_i
+\]
+to actual expected payment. Indeed the first failed independent
+eligibility flag would end the real run immediately. Replay $S$ as
+a fixed choice on fresh draws at $r$. Conditional on all its eligibility flags passing,
+the sum in units of $u$ has mean $T=\sum_{i\in S}m_i$ and variance
+at most $T$, by independence and boundedness. Its failure probability
+is at most $(u/r)^2(T+T^2)$ by the second moment bound. The best fixed
+value dominates the average of these replays. Thus it suffices to
+bound $\mathbb E[W(T+T^2)]$ for the actual terminal payment $W$,
+with $T$ summed over actual attempts.
+
+Write $b_i$ for the bank before attempt $i$ and sum only over attempts.
+Realized eligible loads in units of $u$ total at most two, including
+the last attempt. Predictability, $b_i\le b+Y$ and
+$z_iv_i\le\min\{1,v_i\}$ by the singleton test give
+\[
+ \mathbb E\sum z_i\le2,\qquad
+ \mathbb E\sum z_i b_i\le2(b+12),\qquad
+ \mathbb E\sum z_i v_i\le12 .
+\]
+Given the history before $i$, the expected $m_i W$ is at most
+$z_i(b_i+v_i+12)$ since payment requires eligibility. Hence
+$\mathbb E[WT]\le2b+60$. Apply this same estimate after each successful
+$i$ with bank $b_i+v_i$ to obtain, in attempt order,
+\[
+ \mathbb E\Big[W\sum_{i\prec j}m_i m_j\Big]
+ \le \mathbb E\sum_i z_i[2(b_i+v_i)+60]\le4b+192.
+\]
+The diagonal squares sum to at most $T$. Together these estimates give
+$12b+504\le42(b+12)$ as required.
+\end{proof}
+
+In particular, put $u=r-s$ and suppose $b\ge M$. The geometric mean
+of the two bounds gives an excess at most
+\begin{equation}\label{fb:small}
+ \sqrt{1008 b}\,(1-s)\le \tfrac12\,10^{-4} b(1-s),
+\end{equation}
+since $u/r\le1-s$ for $r>0$. The factor $1-s$ will allow a comparison
+even when almost all the space has been used by small rewards.
+
+\subsection{Projecting onto large rewards}
+
+Call rewards at most $\delta$ small and the rest large. Along a live
+fully observed history write $b$ for the bank from large rewards and
+$r$ for the space that would remain counting only their sizes. Write
+$s$ for the load from small rewards, so the actual space is
+$\theta=r-s$. Our comparison policy has bank $b$, space $r$, all unused
+large labels and \emph{all} original small labels. It may attempt and
+inspect one large label at a time, or end with a fixed subset of any
+available labels, possibly empty. Write $D$ for its optimal expected
+payment. We use two versions, one unrestricted in inspections, the other
+limited to $k$ in total with the number already used given by the
+number of large attempts.
+
+At any allowed large attempt, conditional on the real history, the
+expected successor $D$ counted only on real survival is at most the
+current $D$. The chosen action is available in the comparison problem
+and real survival requires a draw at most $r-s\le r$. This is a pointwise
+Bellman inequality. The comparison policy never receives the real
+history. On a small attempt $D$ stays unchanged on survival.
+
+At the root the limited value is at most $R_k$. The unlimited value
+$D_\infty$ satisfies
+\begin{equation}\label{fb:loose}
+ D_\infty\le R_k+144/M.
+\end{equation}
+Indeed, on reaching $k$ live inspections the new bank exceeds
+$k\delta\ge M$, an event of probability at most $12/M$. Stopping
+there loses conditional expected gain at most 12.
+We will use \eqref{fb:loose} only when there is slack in the factor three.
+
+Let $\Phi(x)$ here denote the maximum fractional nominal reward from the small
+labels at budget $x$ in costs $\mu_i=\mathbb E\min(X_i,1)$, with each
+fraction between zero and one. Choose $t\in[0,1]$ maximizing
+$e^{-t}\Phi(t)$ and put $\lambda=\Phi(t)$, $P=1-t$. Scaling a solution
+at budget one by half and rounding down a fractional vertex loses at
+most one reward unit after scaling. The resulting set fits with
+probability at least $1/2$ by Markov's inequality on clipped sizes,
+so $\lambda\le6$. By concavity and the one-sided optimality conditions,
+$\lambda$ is a supporting slope of $\Phi$ at $t$. At $t=1$ the left
+derivative is at least $\lambda$ by optimality and at most $\lambda$
+by concavity and $\Phi(0)\ge0$. Hence
+\begin{equation}\label{fb:premium}
+ \sum_{\text{small }i}(v_i-\lambda\mu_i)_+=\lambda P .
+\end{equation}
+Indeed maximizing reward less $\lambda$ times cost over the box has
+value $\Phi(t)-\lambda t$, attained by any optimizer at $t$.
+
+If $\lambda\le1/4$, the expected paid share from small rewards is at
+most $\lambda(P+2)\le3/4$ by \eqref{fb:premium} and the attempt cost
+bound. The large share is at most $D_\infty$ by privately simulating
+all small attempts and stopping on virtual failure. Now
+\eqref{fb:loose} and $R_k\ge1$ suffice. Otherwise accumulate a credit
+$c$, initially zero, adding $\min\{v_i/\lambda,\mu_i\}$ on each
+successful small attempt. The live bank is at most
+$b+\lambda(P+c)$. A small attempt with fit probability $p>0$ and
+conditional fitting mean $z$ adds at most
+\begin{equation}\label{fb:credit}
+ \mu_i\le pz+1-p\le z-\log p .
+\end{equation}
+If $t=0$, all cost-free small labels together pay $\lambda$ surely,
+so $D\ge b+\lambda$. The potential $D+\lambda(c+\theta)$ dominates
+the bank and has nonincreasing conditional expectation, with zero on
+failure. For large attempts use the comparison above and decreasing
+space. For small ones use \eqref{fb:credit} and
+$-p\log p\le1-p$, with zero contribution when $p=0$. Starting with
+the unlimited version gives $R\le2D_\infty\le3R_k$.
+
+Suppose henceforth $t>0$ and $\lambda>1/4$. Set $h=e^{-t}$ and
+\[
+ a=b/\lambda,\qquad d=(D+2\delta)/\lambda,\qquad
+ d_r(a)=\max_{0\le q\le t}(a+rq/t)e^{-q}.
+\]
+We claim that in either version, including at the last inspection,
+\begin{equation}\label{fb:constraint}
+ d\ge d_r(a)\ge rh.
+\end{equation}
+For each $q$, scale a fractional optimizer at $t$ by $rq/t$.
+This gives reward $\lambda rq/t$ at cost at most $rq$. If
+$r\lambda\le\delta$, stopping suffices. Otherwise in residual units
+the clipped costs $\mathbb E\min(X_i/r,1)$ are at most $\mu_i/r$,
+hence at most $\gamma=\delta/(r\lambda)<1$ on this support, since
+\eqref{fb:premium} forces $\lambda\mu_i\le v_i$ there. Scale by
+$1-\gamma$ and round down a fractional optimum on that support at
+residual budget $(1-\gamma)q$. The total reward loss is at most
+$\gamma\lambda rq/t+\delta\le2\delta$.
+
+The rounded set fits strictly with probability at least $e^{-q}$.
+Indeed apply Lemma~\ref{gu:cap} to the residual clipped variables.
+For total mean $A\le(1-\gamma)q$ and conditional strict-fit mean $E$,
+its charges sum to $A-E$ and each is at most $\gamma$.
+The negative logarithm of the product bound is at most
+$(A-E)/(1-E-\gamma)\le A/(1-\gamma)\le q$, using
+$-\log(1-x)\le x/(1-x)$. If $1-E-\gamma=0$ all charges vanish.
+Adding the bank and allowing the rounding loss proves
+\eqref{fb:constraint}. In particular the loss is additive even for
+an arbitrarily large incoming bank.
+
+\subsection{The comparison principle}
+
+For a small attempt we need to exchange credit for space and survival.
+For a large attempt we need a linear upper bound in the successor
+value, valid simultaneously at all smaller projected capacities. The
+next lemma combines these requirements.
+
+For example, if a small reward uses a quarter of the capacity and
+a large one then uses half, the player has a quarter left but the
+comparison policy has half left. Only the large reward enters $b$.
+On this transition the projected lower bound $r'h$ for $d'$ falls
+from $h$ to $h/2$. A tangent valid only for $d'\ge h$ would leave
+part of the required domain uncovered. At the last inspection there
+is a second problem. The comparison policy must commit to a set while
+the informed player can still react to every draw. The replay bound
+uses the extra space of the comparison policy to control
+this advantage. We prove the lemma in Section~\ref{fb:analysis}.
+
+\begin{lemma}\label{fb:analytic}
+Fix $0<t\le1$, $h=e^{-t}$ and $P=1-t$. There is a nonnegative
+$W=W(d,r,c,s)$ for $0\le s\le r\le1$, $c\ge0$, $d\ge rh$ with the
+following properties.
+\begin{enumerate}
+\item If $d\ge d_r(a)$ for $a\ge0$, then $W\ge a+P+c$.
+At fixed $d,r$ the function is affine in $\theta=r-s$, locally
+Lipschitz in $c$, with $0\le W_c\le\min(W,W_\theta)$ almost everywhere
+in $c$ on a common set for all $\theta$.
+\item At each state an increasing affine function of $d'$ with
+nonnegative intercept equals $W$ at $d$ and dominates
+$W(d',r',c,s)$ for every $s\le r'\le r$ and $d'\ge r'h$.
+\item At $r=1$, $c=s=0$, we have $W\le3d$. For $t\le0.99$ this
+strengthens to $W\le3d-10^{-5}$.
+\item For $t>0.99$ and $d\ge r/t$,
+\[
+ W\ge P+c+d+10^{-4}(1-s)(d-r/t).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{fb:upper}]
+Use $\lambda W$ on live histories and zero on failure.
+At each allowed large attempt the expected surviving $d'$ is at most
+$d$, since even the reserve $2\delta$ disappears on failure.
+The affine upper bound with nonnegative intercept gives the same
+comparison for $W$. At a small attempt the credit increment is
+constant on survival. By affinity we may average the space loss to
+$z$ conditional on survival. For $p>0$, suppressing fixed arguments,
+\eqref{fb:credit} and Lemma~\ref{gu:trade} give
+\[
+ p W(c+z-\log p,\theta-z)\le W(c,\theta).
+\]
+If $p=0$ the next payment vanishes. Voluntary stopping is covered by
+\eqref{fb:constraint} and the first part of the lemma.
+
+For $t\le0.99$ use unlimited inspections. Iteration to termination gives
+\[
+ R\le 3R_k+6\delta+432/M-\lambda\,10^{-5}\le3R_k+6\delta .
+\]
+For $t>0.99$ use the limited comparator. At its live cutoff $b\ge M$.
+The fixed option in $D$ includes the best replay from the actual unused
+stock with bank $b$ and space $r$. Increasing the bank by the omitted
+small rewards can improve any continuation by at most $\lambda(P+c)$,
+by keeping its decision rule fixed. By \eqref{fb:small} the real
+conditional payment is at most
+\[
+ \lambda(P+c)+D+\tfrac12\,10^{-4} b(1-s)\le\lambda W,
+\]
+since $\lambda(d-r/t)\ge b-7\ge b/2$. Thus we can iterate to this
+cutoff or earlier termination without losing the continuation. The
+initial bound proves the inequality in normalized units. Restore $B$
+and take $\delta=M/k$ for $k\ge M$. Use $R_k\ge B$ and
+Corollary~\ref{fb:lower} for the two sides of the limit.
+\end{proof}
+
+\section{An envelope for interleaving}\label{fb:analysis}
+
+We prove Lemma~\ref{fb:analytic}. First price a bank $a$ at its
+comparison cost $d_r(a)$. Concavifying these alternatives permits
+random changes in the comparison value. Exponential averaging of the
+result will pay for a loss of space. The constant three comes from the
+initial cost of this averaging. The remaining task is to retain enough
+surplus at large banks to use the fixed replay. We do this with a
+small linear return on unused budget and a fixed quadratic correction
+where the average is strictly concave.
+
+\subsection{Construction}
+
+Keep $t,P,h$ fixed and set
+\[
+ (\beta,C)=
+ \begin{cases}
+ (0,hP(1-3t^2/5)-10^{-5})&\text{if }t\le0.99,\\
+ (10^{-4},P/10)&\text{if }t>0.99 .
+ \end{cases}
+ \qquad m=1+\beta(1-r).
+\]
+Write $w=P+c$, $y=(1-w)_+$, $G_0=e^{-y}$ and
+$\kappa=(1+y)G_0$. Define
+\[
+ g(w)=
+ \begin{cases}
+ e^{w-1}&(0\le w\le1),\\
+ w&(w\ge1),
+ \end{cases}
+ \qquad Jf(c)=\int_0^\infty f(c+x)e^{-x}\,dx .
+\]
+This is the same $g$ as in the fixed-set comparison. Among increasing
+locally absolutely continuous majorants of the bank equal to it above
+one and satisfying $g'\le g$, it is the smallest, by integrating the
+logarithmic derivative backwards. Here $J$ denotes an averaging
+operator. Direct integration gives $g'(w)=G_0$ and
+$Jg(w)-g(w)=\kappa$, where $J$ shifts $c$ in $w$.
+
+For $r>0$ the maximizing $q$ in $d_r(a)$ is $1-at/r$ clipped to
+$[0,t]$. In particular
+\begin{equation}\label{fb:dr}
+ d_r(a)=
+ \begin{cases}
+ h(r+a)&0\le a\le rP/t,\\
+ (r/t)e^{at/r-1}&rP/t\le a\le r/t,\\
+ a&a\ge r/t.
+ \end{cases}
+\end{equation}
+Its $a$ and $r$ derivatives are $e^{-q}$ and $e^{-q}q/t$ respectively.
+
+Define $F(d,r,c)$ for $d\ge0$ by taking mixtures of the origin and the
+cost-value pairs $(d_r(a),g(w+a))$, $a\ge0$. Maximize the mean value
+plus $m$ times the unused budget, subject to mean cost at most $d$.
+For $a>r/t$ one may replace $a$ by $r/t$ because $g$ is
+$1$-Lipschitz and $m\ge1$. Thus a compact convex hull suffices.
+In particular $F$ is concave increasing in $d$, and has slope $m$
+beyond $r/t$. Set
+\[
+ \phi(x)=\begin{cases}
+ 0&x\le 1/2,\\
+ 2(x-1/2)^2&1/2\le x\le3/4,\\
+ x-5/8&x\ge3/4,
+ \end{cases}
+ \qquad T=r\phi(d/r),\qquad I=JF .
+\]
+Our candidate on $d\ge rh$ is
+\begin{equation}\label{fb:w}
+ W=(1-\theta)F+\theta(I+\beta T)+Cr,\qquad \theta=r-s .
+\end{equation}
+At $r=0$ take $T=d$ and $F=g(w)+md$, consistent with
+$g(w)+m(d-rh)\le F\le g(w)+md$ on $d\ge rh$. The upper estimate
+uses $d_r(a)\ge a$. All these functions are locally Lipschitz in
+$(r,d,c)$ for $r,d>0$. Indeed $F$ is convex, nondecreasing and
+$1$-Lipschitz in $c$. Its $d$ slopes on compact interior sets are
+bounded by concavity and the upper estimate, with at most linear
+growth in $c$. When $r$ changes, each cost moves by at most
+$|\Delta r|$, so shifting the budget by that much restores feasibility,
+and the change of $m$ costs at most $\beta d|\Delta r|$ on the old
+slack. These bounds justify differentiation almost everywhere and
+integration of the derivatives under $J$ by Fubini and domination.
+
+Put $K=I-F$. Convexity and integration by parts give
+$F_c\le K=I_c$ almost everywhere, and $F_c\le F$ by $g'\le g$
+applied to each fixed mixture. Thus $0\le W_c\le\min(W,W_\theta)$
+on a common set for every $\theta$. Moreover $F\ge g(w+a)\ge w+a$
+at $d\ge d_r(a)$. For $d\ge r/t$, buying $a=r/t$ and using
+$T\ge d-r/t$ gives
+\[
+ W\ge w+d+\beta(1-r+\theta)(d-r/t).
+\]
+This proves the first and last parts of the lemma.
+
+\paragraph{Curvature and the initial cost.}
+Although $\phi$ is convex, $I+\beta T$ is concave in $d$ on
+$d\ge rh$. To see this for $\beta>0$, consider $w\ge1$.
+The ordinary value $w+d_r^{-1}(d)$ there is concave, with tangent
+at $rh$ above the origin since $w\ge r$. Allowing unused budget
+replaces its slope $e^q$ by $\max(e^q,m)$, by maximizing over the
+spent amount. In particular, on $1/2\le d/r\le3/4$ the slope is
+$r/(td)$, by \eqref{fb:dr}. Its derivative is at most $-1/r$.
+The shifts with $w+x\ge1$ in $I$ have weight $G_0\ge1/e$,
+more than sufficient to offset $\beta T_{dd}=4\beta/r$ there.
+All other terms in the average are concave and $\phi'$ is continuous.
+This proves the assertion. The tangent from the right at $rh$ has
+nonnegative intercept for both $F$ and $I+\beta T$, since $F,I$
+are concave already on $d\ge0$ and the correction, when present,
+vanishes near $rh$.
+
+At the root $m=1$. Maximizing the ratio of value to cost gives
+\[
+ \sup_{a\ge0}\frac{g(P+x+a)}{d_1(a)}
+ =
+ \begin{cases}
+ e^{t(P+x)}& x\le t,\\
+ e^t(P+x)&x\ge t .
+ \end{cases}
+\]
+For $x\le t$ the maximum is at $a=1/t-P-x$, in the middle
+piece of \eqref{fb:dr}. The logarithmic derivative of the numerator
+is $1/\max(1,P+x+a)$, at least the cost's logarithmic derivative
+before that point and at most it afterwards. For $x\ge t$ use
+$d_1(a)\ge h(1+a)$, tight at zero. The ratios dominate the unit
+return on unused budget. Integrating shows
+\[
+ I(d,1,0)\le \left(2+\frac{e^{tP}-1}{P}\right)d ,
+\]
+with quotient one at $P=0$. The same holds after adding $\beta T$,
+since the tangent at $h$ has nonnegative intercept and the correction
+vanishes there. The slack from three at $d\ge h$ is at least
+$hP(1-3t^2/5)$ by $e^z-1-z\le3z^2/5$ for $0\le z\le1/4$
+(sum the series from degree two using successive ratios at most
+$1/12$). This pays for $C$ with the asserted margin.
+
+\subsection{The least feasible budget}
+
+We need the value and right slope at $d=rh$. Put
+\[
+ F(rh,r,c)=g(w)+u,\quad z_0=F_d^+(rh,r,c),\quad
+ \ell=P/t,\quad N(y)=\min\{e^y-1,\ell,(1-r)/r\}.
+\]
+Here $r>0$. Write $\alpha=\beta(1-r)\mathrm{1}_{\{c\le\beta(1-r)\}}$.
+We claim
+\begin{equation}\label{fb:anchor}
+ u\ge0,\quad u_r-u/r\ge\max\{u,-u_c/r\},\qquad
+ hz_0\le u/r+G_0(1+N(y))+h\alpha .
+\end{equation}
+
+First observe that $g(w)\ge h\ge mrh$. At $rh$ the best mixture
+therefore has value $rh$ times the largest ratio $g(w+a)/d_r(a)$,
+using the origin to dilute to cost $rh$. When $u=0$, $z_0$ is
+the maximum of $m$ and the supremum of chord slopes from
+$(rh,g(w))$ to points with $a>0$. Indeed the line with this slope
+covers the origin by the ratio test, and mixing gives each chord
+slope locally. The limiting chord slope is $G_0/h=e^{\min(c,t)}$,
+so $m$ adds at most $\alpha$. The chord slopes are at most $1/h$,
+since $g'\le1$ and $\partial_a d_r\ge h$. For $w<1$ they are also
+at most $G_0/(rh)$ by the ratio test. When $r\le t$, the ratio of
+the two derivatives satisfies
+\[
+ \frac{g'(w+a)}{\partial_a d_r(a)}
+ =\frac{G_0}{h}e^{\min(a,y)+q-t}
+ \le \frac{G_0}{h} e^{rP/t}\le\frac{G_0}{ht}.
+\]
+The exponent rises at most to $rP/t$ before the middle interval,
+cannot rise there, and is nonpositive on the last interval. Use
+$t e^P\le1$. These bounds give the slope claim for $u=0$.
+
+When $u>0$, necessarily $r>t$, $w<r$, and a maximizing point is
+$a=r/t-w$. Indeed the logarithmic derivative of the ratio has
+the sign of $r+a-\max(1,w+a)$ on the first interval, of
+$r/t-\max(1,w+a)$ on the second, and is nonpositive thereafter.
+Consequently
+\[
+ H_0:=g(w)+u=rh e^{tw/r},\qquad z_0=H_0/(rh).
+\]
+Here the ray through the maximizing point is attained past $rh$.
+We have $1/r\le1/t$ and $1/r\le e^y$, the latter since the chord
+to this point has slope greater than $G_0/(rh)$ and at most $1/h$.
+This proves the slope claim. Also $(t/r)H_0\le G_0$ by
+$\log t+1-t+w(t/r-1)\le0$. The expression for $H_0$ increases with
+$r$ on this region, so $H_0/G_0\le e^{Py}\le1+y$, using
+$P\le1-y$ and $\log(1+y)\ge y/(1+y)$. Hence
+\[
+ u_r-u/r=\frac{G_0-(t/r)w H_0}{r}
+ \ge \max\{-u_c/r,y G_0/r\}\ge\max\{-u_c/r,u\}.
+\]
+This finishes \eqref{fb:anchor} almost everywhere, since a
+differentiable nonnegative $u$ has zero derivatives at a zero.
+
+\subsection{Paying for a change of capacity}
+
+At fixed $d,c,s$ we will show that $W$ is nondecreasing in $r$ on
+its feasible interval. Introduce
+\[
+ A_1=G_0\big(y-\min\{e^y-1,\ell\}\big),\qquad
+ A_2=-G_0\int_0^y N(v)\,dv .
+\]
+The two quantities are the possible losses in the unaveraged and
+averaged terms of \eqref{fb:w}. Write $D_*=d-rh$ and
+$Q=\min\{(d/r-h/t)_+,1\}$. At almost every interior point
+$0<r<1$, $d>rh$ we have
+\begin{align}
+ F_r+K &\ge A_1-h\alpha-\beta D_*\,\mathrm{1}_{\{F_d=m\}},
+       \label{fb:one}\\
+ I_r+K &\ge A_2-hJ\alpha-\beta D_*+
+             \mathrm{1}_{\{\beta>0\}} Q/3 . \label{fb:two}
+\end{align}
+If $\beta>0$ and $F_d=m$, we also have
+$F_r+K\ge0.3-\beta D_*$.
+
+\paragraph{Proof of the derivative bounds.}
+Use an optimal mixture for $F$. It may be expressed using the
+boundary point $(rh,g(w)+u)$, ordinary points with $a>0$, and
+unused budget. Indeed if the spent amount is below $rh$, the ratio
+test allows its replacement by the boundary point with the remaining
+budget earning $m$. Otherwise combine any origin mass with enough
+positive-cost mass to make a submixture of average cost $rh$.
+Replacing this submixture by the boundary point cannot decrease value.
+
+Put $z=F_d$. At differentiability keep the weights and the unused
+amount fixed as $r$ varies, shifting $d$ by the resulting change in
+mean cost. This gives a lower comparison tight at the point, hence
+equality of derivatives in both directions. The contributions to $F_r$
+are $u_r-zh$ at the boundary, $-ze^{-q}q/t$ at ordinary points,
+and $-\beta$ per unit unused. This last amount is charged on at most
+$D_*$ units and can occur only if $z=m$. Likewise the $c$ derivatives
+are $G_0+u_c$ and $g'(w+a)$. Varying any positive $a$ and shifting
+$d$ with its cost gives $ze^{-q}=g'(w+a)$. These variations use
+the unrestricted definition of the mixture. For $K=JF-F$ we can
+reuse the same weights under $J$, allowing the boundary point to
+be optimized anew.
+
+At an ordinary point put $y_a=(1-w-a)_+$. The contribution to
+$F_r+F_c$ is $e^{-y_a}(1-q/t)\ge0$ and to $F_r+K$ at least
+\[
+ e^{-y_a}(1+y_a-q/t)\ge G_0\max\{0,y-\ell\}.
+\]
+Indeed $1-q/t$ is $a/r-\ell$ clipped to $[0,1]$ and
+$y_a\ge y-a$. At a used boundary point $z\le z_0$ by concavity.
+By \eqref{fb:anchor} its respective contributions are at least
+$-G_0N(y)-h\alpha$ and $G_0(y-N(y))-h\alpha$, the latter using
+$K$'s contribution $\kappa+Ju-u$. The weights sum to one.
+This proves \eqref{fb:one}. Averaging the bound for $F_r+F_c$
+gives \eqref{fb:two} without the $Q$ term, since $JF_c=K$ and
+$J(G_0N(y))=-A_2$.
+
+For $\beta>0$ use again the shifts with $w+x\ge1$. There, before
+charging for unused budget, $F_r+F_c$ equals $1-q/t$ at the spent
+amount. The inverse in \eqref{fb:dr} gives at full budget
+$1-q/t\ge Q$ since the middle expression is $1+\log(td/r)/t$
+with derivative at least one in $d/r$ there. Allowing unused budget
+replaces $q$ by $\max(q,\log m)$, retaining at least $0.99Q$.
+These shifts have weight at least $1/e$, proving \eqref{fb:two}.
+Finally, still assuming $\beta>0$, if $z=m$, then
+$q=y_a+\log m$ on ordinary contacts, so
+$1+y_a-q/t\ge1-\ell-\log(m)/t>0.98$. At the boundary use
+$\kappa+Ju-u+u_r-mh\ge2/e-mh>0.35$ from \eqref{fb:anchor}.
+This gives the additional bound.
+
+\paragraph{A scalar allowance.}
+For $0\le\theta\le r$ and $b_*=\min\{t,-\log t\}$,
+\begin{equation}\label{fb:allow}
+ -(1-\theta)A_1-\theta A_2\le 1-(1+b_*)e^{-b_*}.
+\end{equation}
+Until $y=-\log t$ the left side is bounded by
+$e^{-y}(e^y-1-y)$, increasing in $y$. Beyond this point its
+factor multiplying $e^{-y}$ is
+$(1-\theta)(\ell-y)+\theta\int_0^y N(v)\,dv$, nonincreasing since
+$\theta\le r$. This proves \eqref{fb:allow}.
+
+For $\beta=0$ this cost is at most $C$. In units of $h$, through
+$t=5/8$ it is at most $e^t-1-t<1/4$, whereas
+$P(1-3t^2/5)>0.28$. For $5/8\le t\le0.99$, in units of $hP$
+it is at most
+\[
+ e^t(1-t+t\log t)/P\le e^tP\big(1/2+P/(6t)\big)
+\]
+by expanding the numerator inside the parentheses in powers of $P$
+with coefficients $1/[j(j-1)]$, $j\ge2$. The right side decreases
+and is below $0.43$ through $2/3$ and $0.39$ thereafter, using
+$e^{5/8}<15/8$ and $e^{2/3}<2$ (sum through degree four and bound
+the tail geometrically). The respective allowances before deducting
+$10^{-5}$ are at least $0.73$ and $0.4$ in these units, with
+$hP\ge0.01/e$.
+
+For $\beta>0$ the right side of \eqref{fb:allow} is at most
+$b_*^2/2\le P^2$. Including the extra slope at the boundary gives
+\begin{equation}\label{fb:combined}
+ (1-\theta)(A_1-h\alpha)+\theta(A_2-hJ\alpha)
+ \ge -P^2-4\beta P .
+\end{equation}
+Indeed the additional cost is at most $\beta(1-\theta)$, and
+vanishes unless $c\le\beta(1-r)$. If it occurs and $1-\theta>4P$,
+then $y>0.98$ and the left side before this cost is at least
+$G_0[(1-\theta)y-\ell]>0.2(1-\theta)$. Otherwise it costs at most
+$4\beta P$.
+
+\paragraph{Monotonicity.}
+At fixed $d,c,s$ we have
+\[
+ W_r=C+(1-\theta)(F_r+K)+\theta(I_r+K)
+      +\beta(T+\theta T_r).
+\]
+For $\beta=0$ the preceding bounds suffice. Otherwise
+\[
+ D_*-T\le Q+P,\qquad 0\le -T_r\le6Q.
+\]
+For the first use $rh/t-rh\le P$, and when $Q=1$ use
+$\phi(x)\ge x-5/8$. For the second, $x\phi'(x)-\phi(x)$ is
+between zero and $5/8$, vanishing up to $1/2$, and $h/t<0.38$.
+Put $\omega=\theta+(1-\theta)\mathrm{1}_{\{F_d=m\}}$.
+Then $\omega D_*-T\le\omega(Q+P)$. If $\omega\le2\theta$,
+\eqref{fb:one}, \eqref{fb:two} and \eqref{fb:combined} give
+\[
+ W_r\ge P/10-P^2-5\beta P+\theta Q(1/3-8\beta)\ge0 .
+\]
+Otherwise $\theta<1/2$ and $F_d=m$. Use the additional bound
+$0.3-\beta D_*$ and $A_2\ge-\ell>-0.011$ to obtain
+$W_r\ge0.15-0.011-9\beta>0$. This completes the interior comparison.
+Local Lipschitz continuity permits integration along almost every
+fixed line in $r$ by Fubini. Continuity extends the comparison to
+every feasible line and its endpoints, including zero.
+
+\subsection{Crossing the boundary}
+
+A successor may have $d'<rh$, outside the range for concavity at the
+parent's capacity. To cover this case let $U=(1-\theta)u+\theta Ju$.
+At fixed $s,c$ the quotient $U/r$ is nondecreasing. Indeed
+\eqref{fb:anchor} gives $rJu_r\ge Ju-Ju_c=u$ by integration by parts.
+Consequently
+\[
+ U_r-U/r\ge(1-\theta)u+\theta(u-Ju)/r+Ju-u\ge0 .
+\]
+These inequalities again extend by integration and continuity. Now
+\[
+ W(rh,r,c,s)=g(w)+\theta\kappa+U+Cr,\qquad
+ hW_d^+(rh,r,c,s)\le \kappa+U/r+C.
+\]
+For the slope, apply \eqref{fb:anchor} and its average, using
+$JG_0=\kappa$, $J(G_0N(y))=-A_2$ and the scalar allowances
+\eqref{fb:allow} and \eqref{fb:combined}. The correction $\beta T$
+has zero slope there.
+
+Given $r'\ge s$ and $r'h\le d'<rh$, increase $r'$ to $r_1=d'/h$.
+This can only increase the successor value. Monotonicity of $U/r$
+gives
+\[
+ W(rh,r,c,s)-W(r_1h,r_1,c,s)
+ \ge (r-r_1)(\kappa+U/r+C),
+\]
+also for $r_1=0$ by continuity. The right tangent at $rh$ therefore
+dominates this successor. By concavity, every right tangent farther
+to the right lies above that tangent to the left of $rh$, preserving
+its nonnegative intercept. For $d'\ge rh$ simply increase $r'$ to
+$r$ and use concavity. At $r=0$ the formula is already affine.
+This proves the remaining part of Lemma~\ref{fb:analytic}.

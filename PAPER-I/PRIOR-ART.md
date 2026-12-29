@@ -1,0 +1,7 @@
+# Prior work and attribution
+
+Dean, Goemans and Vondrák distinguish fixed sets and orders in stochastic knapsack. Levin and Vainer study the blackjack loss rule and gaps across variants. Barak and Talgam-Cohen define the inspection model and give the comparisons in Theorems 1, 4 and 8 of their second arXiv version.
+
+Sebastian Senge’s LAIF project establishes the sharp limiting fractional comparison $1+1/e$ and corrects the Bernoulli illustration in Barak and Talgam-Cohen. See [the repository proof](https://github.com/ssenge/LAIF/blob/5d9be9316683abd56380d9b028e2e83292fc63ea/laif/stochastic-knapsack-overflow/PROOF.md), §§1–6 and 9–11.5. Its asymptotic feedback upper bounds include three for vanishing clipped means and four in general. Its physical bounds, pricing, exponential averaging and branching examples are relevant here. The fractional benchmark differs from the best fixed set.
+
+This paper compares with actual sets and proves the unrestricted limiting feedback ratio. The upper comparison in Section 4 uses the conditional probability bound from Han and Nie’s preprint, Theorem 1.2. The direct fixed-set algorithm uses this comparison. The algorithmic discussion credits Bhalgat, Goel and Khanna, Li and Yuan, Fu, Li and Xu, and Li and Shi for block policies, signatures and probability estimation. See [the bibliography](manuscript/references.bib) and Sections 1, 4 and 7 for the precise roles.

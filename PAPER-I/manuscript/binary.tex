@@ -1,0 +1,66 @@
+\section{A common stock for the lower bounds}\label{fb:binary}
+
+Consider a sequence in which a large draw can be detected cheaply if one
+knows where to look. At any one inspection, however, only one position
+in the entire preceding block can produce a large draw on a paying path.
+This separates every fixed inspection budget from full information.
+We will also need the value of the sequence when play starts with a
+partly filled knapsack.
+
+\begin{lemma}\label{fb:pool}
+Let $m\ge1$ and $L\ge2$ be integers. There are $(L+1)m$ labels,
+indexed from one, of reward $1/m$ each. Label $i$ is low with
+probability $q=e^{-1/m}$ and high otherwise, with respective sizes
+$4^{-i}$ and $1-4^{-i}$. Write $\xi=4^{-(L+1)m}/1000$.
+For this stock alone,
+\[
+ eB=e^{1/m},\qquad R_k\le B+k(L+1)/m.
+\]
+Starting instead with bank $u\in[0,1]$ on the $1/m$ grid, previous
+load at most $4\xi$ and the whole stock unused, a fully informed policy
+has final payment $Y$ satisfying, with $h=m(1-u)$,
+\[
+ e^{1-u}\mathbb E Y
+ =h(q^{-1}-1)+1+\frac{1-q^{Lm-h}}{m(1-q)}
+ \ \ge\ 3-u-e^{1-L}.
+\]
+\end{lemma}
+
+\begin{proof}
+If a set containing a high at $i$ fits, every other selected index must exceed $i$ and
+be low. Conversely all larger indices together on lows cost at most
+$4^{-i}/3$, leaving room even for the stated previous load.
+Thus a fixed set of $j>0$ labels from an empty knapsack earns
+$(j/m)q^{j-1}$ in expectation, maximized at $j=m$.
+
+Fix any policy tape and follow its all-low plan. Until the first
+different inspection result all choices agree with this plan. On a
+paying realization that first difference requires a high at the least
+index of the corresponding nonempty block on the plan. The union of
+these events has probability at most $k(1-q)\le k/m$. Outside the
+paying deviations the fixed plan covers the payment, and on a deviation
+at most $L+1$ can be paid. This proves the second bound.
+
+Reserve the $m$ largest indices. Scan the others in decreasing order up
+to the first high or exhaustion. On a first high at trial $j\le h$ take
+$h-j$ reserves and stop. In all other cases stop at the end of the scan.
+Each early position contributes a payment of one with probability
+$q^{h-1}(1-q)$, as all the reserves taken must be low.
+After $h$ lows the bank is one, and the expected number of further
+trials is $(1-q^{Lm-h})/(1-q)$. The formula follows on multiplying
+by $q^{-h}$. Use $q^{-1}-1\ge 1/m$, $1-q\le1/m$ and
+$q^{Lm-h}\le e^{1-L}$ for the bound.
+\end{proof}
+
+\begin{corollary}\label{fb:lower}
+For every fixed $k\ge0$, $B_k\ge3$, even on rational tables.
+\end{corollary}
+\begin{proof}
+Set $u=0$ and first let $m$ tend to infinity at fixed $L$ and $k$.
+The limiting inferior of the ratio is at least $3-e^{1-L}$.
+Now let $L$ grow. For any fixed $m,L$ the same sizes and rewards admit
+arbitrarily close rational probability approximations. The values are
+continuous in these probabilities, being maxima over finitely many
+deterministic plans on the same finite observation tree. The denominator
+stays positive.
+\end{proof}

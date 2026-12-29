@@ -1,0 +1,190 @@
+\section{How an informed player crosses three}\label{gl:sec}
+
+The preceding stock makes it expensive to find a high. It offers little
+scope for choice once a high has been found. We now give the informed
+player a menu that depends on the precise space left by a high. We also
+offer an alternative menu after a low. The difficulty is that a fixed
+player can use both menus, even in combinations that the informed
+player never tries.
+
+\begin{theorem}\label{gl:bound}
+A finite stock with finite supports has $R/B>303/100$.
+\end{theorem}
+
+\subsection{Construction}
+
+Use the ordinary stock of Lemma~\ref{fb:pool} with $m$ divisible by
+$10^6$. For additional labels measure costs in units of $\xi$.
+A high with residual $r$ has actual size $1-\xi r$.
+Call a reward a price. A nonterminal of price $v$ is low with probability
+$e^{-v}$ and otherwise high. A terminal of price $v$ succeeds with
+probability $e^{-v}$ times a specified discount (one by default).
+On failure its actual size is two. All random choices for distinct
+labels are independent.
+
+Two labels $A,X$ have prices $a=.052,x=.36$ and, conditional on a low,
+pass with probabilities $t=.733,p=.57$, respectively. A low that fails
+to pass costs two units. A pass costs zero at $A$ and $h_i$ at $X$.
+Each high on either label, and a pass at $X$, draws a rank $i$ uniformly
+from $1,\ldots,N$, where $N=512$. Put $D=2^{32}-1$, $\Delta=1/D$ and
+\[
+ h_i=\begin{cases}
+ (2^{31}-.4+.01i/N)\Delta & i\le88,\\
+ (D-.5+.01i/N)\Delta & i>88 .
+ \end{cases}
+\]
+For each $i$ offer a label $C_i$ of price $c_i$, with low cost two
+and high residual $h_i$. For a high of rank $i$ on $A$ or $X$ the
+residuals are respectively
+\[
+ r_{Ai}=1+(.05-.01i/N)\Delta,\qquad
+ r_{Xi}=1+(.03-.01i/N)\Delta .
+\]
+Each has a matching terminal of price $y_{Ai}$ or $y_{Xi}$, costing
+exactly the corresponding residual on success.
+
+Finally, 32 terminals share price $z=.0135$ and discount $d=.99815$.
+On success terminal $j$ costs $2^{j-1}\Delta$ with probability
+$\ell=.932$ (short) and $(2^{32}-2^{j-1})\Delta$ otherwise (long).
+The costs coincide at $j=32$. A prefix of short successes followed
+by the next long success costs exactly one unit. Yet a long and
+\emph{any} later success together cost at least $1+\Delta$.
+Thus an adaptive policy can keep buying until the first long.
+Even a fixed set that skips positions must see short successes at
+all but its last selected position to fit beside a high.
+
+\subsection{The fixed player's tests}
+
+Use $S=a+x$, $f(u)=u e^{1-u}$ and $s(u)=e^u-1$.
+In units of $e$ times expected payment, a set of total price $u$
+earns at most $f(u)$ times the product of discounts if only lows
+and terminal successes can fit. In general at most one high fits.
+Each possible high of price $v$ adds a multiplier term $s(v)$ times
+its conditional probability of fitting when all others are low or
+successful. This follows by dividing its probability by the probability
+of the all-low, all-success event, which we count in full.
+If the set includes an ordinary label, no nonordinary high fits beside
+it and only the least ordinary index can be high. Thus this set earns
+at most $e^{1/m}$ in these units.
+
+Write $T(u,w)=f(\min\{1,u\})(1+w)$, nondecreasing in both nonnegative
+arguments. Let $(V,P,Z)$ range over $(0,1,0),(a,t,s(a))$, according
+as $A$ is absent or present. Set $c_* = .367879$. The first four tests,
+for each triple, require values strictly below one:
+\[
+ T(V,Z),\quad T(V+x,Zp+P s(x)),\quad
+ T(V+1-S,Z),\quad T(V+c_*,P s(c_*)).
+\]
+For each rank choose positive prices in millionths up to
+$1-a,1-S,c_*$, respectively, satisfying
+\begin{align*}
+ T(a+y_{Ai},s(a)i/N)&<1,\\
+ T(V+x+y_{Xi},P s(x)i/N)&<1,\\
+ T(V+x+c_i,Pp s(c_i)i/N)&<1
+\end{align*}
+for both triples, with each sequence nonincreasing.
+
+Here is why these tests suffice in the absence of shared terminals.
+A selected $C_i$ must itself be high for any high to fit, because
+its low costs two. Two such labels, two matching terminals, or one
+of each exclude every high. With only $A,X$ available the first two
+tests apply, since any other selected label must pass for a high to
+fit. With a single $C_i$ beyond these two the $C_i$ high requires
+all selected predecessors to pass and, if $X$ is present, its pass rank
+to be at most $i$. Use the fourth test without $X$ and the $c_i$ test
+with it.
+
+A terminal matching $A$ rules out all highs if $X$ is selected,
+since even the cheapest $X$ low costs more than the spread of residuals,
+and its high leaves too little space. Otherwise it admits at most the
+first $i$ ranks of the $A$ high. A terminal matching $X$ in its absence
+is covered by the third test. In its presence only an $X$ high can fit,
+again through rank $i$ and subject to a pass of $A$ if selected.
+These are the two $y$ tests.
+
+A matching terminal together with a shared terminal also excludes all
+highs. For $k=1,\ldots,32$ shared terminals without matching terminals,
+write $u=V+kz$, $J=\ell^{k-1}$, $Q=\ell^k$, $\beta=88/N$ and
+$c'=c_{89}$. Check $d^k T(v,w)<1$ in every row of
+Table~\ref{gl:table} for both triples.
+\begin{table}[htbp]
+\centering
+\caption{Bounds for a fixed choice of shared terminals. Early ranks
+are $1$ through $88$.}\label{gl:table}
+\begin{tabular}{lll}
+\toprule
+Other than $A$ and shared terminals & $v$ & $w$\\
+\midrule
+None & $u$ & $Z$\\
+$X$ & $u+x$ & $P s(x)J+Zp\beta Q$\\
+Early $C_i$ & $u+c_*$ & $P s(c_*)Q$\\
+Late $C_i$ & $u+c'$ & $P s(c')J$\\
+$X$ and late $C_i$ & $u+x+c'$ & $Pp\beta s(c')Q$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Indeed $J$ bounds the chance of all but the last being short.
+An early $C_i$ high leaves less than $2^{31}\Delta$, excluding a
+long or final terminal, hence the factor $Q$. A late $X$ pass plus
+even one shared success costs at least $1+.5\Delta$, excluding
+every high. An early pass plus a long or final success costs at least
+$1+.6\Delta$. Thus when $X$ is low beside a high it must pass early,
+with neither long nor final success. This gives $\beta Q$ in the two
+rows involving $X$. An early $C_i$ high cannot fit even then, since
+$\Delta$ exceeds the entire early spread. These exclusions cover all
+remaining cases and give $eB\le e^{1/m}$.
+
+\subsection{Payment and verification}
+
+Try $A$, then $X$ on a pass, then $C_i$ on a pass of rank $i$ at $X$.
+On a low that fails to pass or any $C_i$ low start ordinary play.
+On a $C_i$ high stop. On a high at $A$ or $X$ buy its matching terminal
+and stop, with one exception. At $X$ ranks above 282 buy shared
+terminals in order through the first long, failure or final purchase.
+The observed increments distinguish all necessary outcomes. The stated
+cost identities ensure fit on all successful branches.
+
+Use bars for rank averages. Put $H_{Ai}=f(a+y_{Ai})$ and
+$H_{Xi}=f(S+y_{Xi})$ through rank 282, using the $A$ formula at
+\emph{all} ranks. For $i>282$ put $\lambda=d e^{-z}$ and
+\[
+ H_{Xi}=e^{1-S}\sum_{j=1}^{32}
+ \lambda^j\ell^{j-1}(S+jz)
+ \begin{cases}1-\ell&j<32,\\1&j=32.\end{cases}
+\]
+These are the conditional terminal payments with the preceding low
+probabilities included at scale $e$, counting the high itself as a low
+before multiplying by its odds. Ordinary entry at bank $u$ uses at most
+$4\xi$, with $u$ on the required grid in $[0,1]$. Along the all-low
+route the low probabilities multiply to $e^{-u}$, cancelling the
+factor $e^u$ in Lemma~\ref{fb:pool}. Averaging the debit $u$ over
+that route charges each price with the probability of all preceding
+passes conditional on lows. Adding the high branches gives
+\begin{align*}
+ eR &\ge 3-e^{1-L}+g,\\
+ g &= s(a)\overline H_A-a+t(s(x)\overline H_X-x)
+      +tp\,\overline{\,s(c_i)f(S+c_i)-c_i\,}.
+\end{align*}
+
+\paragraph{Finite certificate.}
+For $0\le r\le1$ bound $e^r$ between its degree-16 Taylor sum
+at zero and that sum plus $3/17!$, by Taylor's theorem.
+Use the upper bounds in all fixed tests. Generate each price
+by bisection on integer millionths, starting at zero and the indicated
+cap, trying the ceiling midpoint. On success move the lower endpoint
+there, otherwise move the upper one just below it. Stop at equality.
+Retest positivity, ordering and every displayed inequality at the
+returned prices. For $g$ use lower sums throughout except for the
+denominator in $\lambda=d/e^z$, where the upper bound applies.
+The rational check in \texttt{lower.py} gives $c'=.359456$, passes
+all the tests and gives $\lfloor10^{12}g_{\rm low}\rfloor
+=30074455807$ for the computed lower bound, hence $g>.030074$.
+It uses only integer arithmetic
+and rational operations. No assumption about optimal menu prices
+enters. For example, take $L=25$ and $m=10^6$. Then
+$e^{-24}<2^{-24}<10^{-6}$, $B>0$, and
+\[
+ R/B>(3.030074-10^{-6})(1-10^{-6})>303/100 .
+\]
+This proves Theorem~\ref{gl:bound}. \qed

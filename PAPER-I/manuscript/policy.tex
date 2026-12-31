@@ -19,7 +19,7 @@ The bound includes execution in the bit model.
 Block policies go back to Bhalgat, Goel and Khanna
 \cite[Lemmas~4.1 and 4.4]{bgk2011}. We use the idea of assigning
 additive distributional summaries to all nodes at once, as in Li and
-Yuan \cite[full version, Sections~2 and 4.2]{li2013}. For blackjack
+Yuan \cite[full version, Sections~2 and 4.2--4.4]{li2013}. For blackjack
 knapsack, Fu, Li and Xu \cite[full version, Theorem~1.7 and
 Section~8]{fu2018} approximate the full optimum with extra capacity.
 Our benchmark fixes the information budget. Its approximation requires
@@ -33,6 +33,7 @@ offers a block of labels at each node. One may stop instead. If the
 block fits, one may stop or use the observed load to choose any child.
 A leaf requires no inspection. Empty blocks have known load zero and
 can be skipped. No label may occur twice along a path. Equivalently,
+as in the tree assignment of \cite[full version, Section~4.4]{li2013},
 the nodes carrying any one label form an antichain in the ancestor
 order. Thus labels can be reused on different branches, and the load
 law at a reached node is fresh.
@@ -220,7 +221,9 @@ the load law is at most
 \[
  (a+W+m)\min\{F_S(r),\gamma F_H(r)\}.
 \]
-The part from $a+m$ costs at most $\gamma(a+m)$. Suppose $W>0$.
+The part from $a+m$ costs at most $\gamma(a+m)$. We use the one-third split of
+\cite[Section~8.2, Lemma~8.2]{bgk2011} inside a weighted
+comparison over the tree. Suppose $W>0$.
 If $S$ contains a label worth at least $W/3$, then $H$ contains it
 too, so $WF_H(r)\le3$ by its singleton test. Otherwise, accumulate labels
 through reward $W/3$. Both the accumulated part and its complement

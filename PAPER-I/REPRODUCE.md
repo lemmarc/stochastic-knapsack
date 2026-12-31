@@ -2,9 +2,9 @@
 
 ## Prerequisites
 
-For the mathematical checks use Python 3.10 or later with assertions enabled. Only the standard library is needed. The reference run used CPython 3.14.10 on macOS. No random inputs, network calls or external solver are involved.
+For the mathematical checks use Python 3.10 or later with assertions enabled. They use only the standard library and generate all inputs locally. The reference run took about 47 seconds on CPython 3.14.10. Keep `verification/unicode_pdf.py` for the 1.0.0 PDFs only.
 
-For typesetting, use Tectonic 0.17.0 with a complete cached TeX bundle including the article class, geometry, AMS packages, booktabs, hyperref, Latin Modern, Computer Modern, AMSFonts and plain BibTeX. To reproduce the extraction maps also install pypdf 6.21.4 in the Python environment. These tools are independent of the mathematical checks.
+Use Tectonic 0.17.0 with a complete, trusted cache for bundle version 33 (bundle `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c`). Reference builds used CPython 3.12.16 with pypdf 6.21.4, pypdfium2 5.13.0 and Pillow 13.0.0 for PDF processing, and CPython 3.14.10 with fontTools 4.69.1 for font decoding.
 
 ## Integrity
 
@@ -12,37 +12,39 @@ From the component root, run `shasum -a 256 -c SHA256SUMS.txt` before rebuilding
 
 ## Reproduction steps
 
-### Check the numerical bounds
+### Check the mathematics
 
-From this directory run the three scripts. From the collection root enter `PAPER-I` first.
+From this paper’s directory run the following commands. Each must exit successfully.
 
 ```sh
 python3 -ISB verification/lower.py
 python3 -ISB verification/scalar.py
 python3 -ISB verification/verify.py
+python3 -ISB verification/refinement.py
+python3 -ISB verification/crossing.py
+python3 -ISB verification/crossing_rational.py
+python3 -ISB verification/local_checks.py
+python3 -ISB verification/monitoring.py
 ```
 
-Read Sections 2–4 in parallel. Each program must exit successfully with all assertions active. No certificate download is needed. To follow the limiting feedback proof separately, use Lemma 2, Section 2, Lemmas 7 and 9, and Sections 5–6.
+The files `lower.py`, `scalar.py` and `verify.py` are unchanged. Their section references are to version 1.0.0. Read the current lower and upper comparisons in `manuscript/lower.tex` and `manuscript/ceiling.tex`. For the supplementary calculations see the [companion checks](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/REPRODUCE.md).
 
-### Rebuild the manuscript
+### Rebuild the PDFs
 
-Start in the paper directory with no existing `build` directory. Review the sources and use a fresh copy to preserve the distributed PDF.
+Set `ROOT` to the absolute path of the extracted collection, `PDFPY` to the PDF interpreter and `FONTPY` to the fontTools interpreter. Work outside the collection in a fresh directory for each build. Copy the paper's `manuscript` TeX files and bibliography there. For the one-page overview, copy only `summary.tex` and set `stem=summary` instead.
 
-```sh
-mkdir build
-cp manuscript/*.tex manuscript/references.bib build/
-(
-  cd build
-  TZ=UTC SOURCE_DATE_EPOCH=1798502400 tectonic --only-cached --untrusted --keep-logs --keep-intermediates manuscript.tex
-)
-python3 -IB verification/unicode_pdf.py build/manuscript.pdf build/mapped.pdf
-cmp manuscript/manuscript.pdf build/mapped.pdf
-```
-
-Tectonic runs BibTeX and resolves the references. The last two commands reproduce and compare the searchable PDF. The mapping step checks the actual embedded font subsets before adding extraction information. With another bundle or engine, compare the rendered formulas and references independently. A different subset needs its own mapping review. The original LaTeX is the reliable source for copying mathematics, particularly stacked indices, accents and multipart symbols.
+~~~sh
+stem=manuscript
+export TZ=UTC SOURCE_DATE_EPOCH=1798588800
+tectonic --only-cached --untrusted --keep-logs --keep-intermediates "$stem.tex"
+"$PDFPY" -IB "$ROOT/PAPER-I/verification/map_fonts.py" "$FONTPY" "$stem.pdf" mapped.pdf
+shasum -a 256 mapped.pdf
+~~~
 
 ## Expected results and limits
 
-The first late price is `11233/31250`. The lower gain floor in units of $10^{-12}$ is `30074455807`, strictly above `30074000000`. The scalar test reports rows `[8216, 4602, 2683]` and `[30807, 537, 828]` and ends with `PASS`. The box check ends with `PASS 12 classes 4839 leaves 24 max depth`. These values check Sections 3–4 and a scalar estimate in Section 7. The reference PDF has 29 pages.
+The two-gate gain floor is 30074455807 in units of $10^{-12}$. The scalar rows are [8216, 4602, 2683] and [30807, 537, 828]. The zero-inspection cover has 12 classes, 4,839 leaves and depth 24. Local checks give a transfer excess floor of 16338 in the same units and a positive implementation margin. Monitoring checks cover 120 orders and 1,600 reporting patterns. For one inspection expect 936 leaves at depth 30 and 782 at depth 22. For the stronger lower bound expect a ratio floor of 3030627306126 in units of $10^{-12}$.
+
+Compare the hash of `mapped.pdf` with the distributed PDF's entry in the checksums. Where needed, the mapping step adds Unicode extraction information and checks that rendered pages are unchanged at 108 dpi. A different typesetter, font bundle or PDF library can change the bytes.
 
 See [Verification and evidence](VERIFICATION.md) for the scope of these checks.

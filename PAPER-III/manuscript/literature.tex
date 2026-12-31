@@ -1,0 +1,48 @@
+\subsection{Related work and points of comparison}
+
+On-time routing and first-order dominance are well established
+\cite{NieWu}. Murthy and Sarkar~\cite{MurthySarkar} study
+exact algorithms for decreasing deadline utility. The difference between nondominated paths and the
+pointwise probability envelope is illustrated in
+\cite[Proposition~3.2 and Figure~3.1]{NieReport}. Here even a
+single announced average of two tests leads to a time obstruction.
+Lee, Joung and Lee~\cite{LeeJoungLee} give an FPTAS in a normal
+travel-time model. Li and Yuan~\cite[Theorem~1.1 and its threshold
+consequence]{li2013} give a general utility approach allowing
+deadline enlargement in the threshold application. An arbitrarily
+small enlargement can change a discrete test by a large atom.
+
+Li and Liu~\cite[Open Question~3]{LL} ask for additive probability
+accuracy for one path at the original deadline. The simultaneous
+path theorem of
+\cite[Theorem~4]{stochastic-knapsack-component-PAPER-II-1.0.0}
+already gives that approximation on explicit finite rational laws
+in $f(r)N^{O(r)}$ time, without our width or order conditions.
+It prints one list in which every path has a substitute at all
+cuts. We ask when substantially less computation suffices after
+receiving a particular test or law. Our path algorithms and time
+reductions below use no simultaneous representation theorem.
+
+The peeling order is the isolated or dominating insertion order
+of threshold graphs~\cite[Section~1]{GWZ}. Geometric trimming with
+an exact cheapest coordinate appears in multiobjective shortest
+paths~\cite[Lemma~1]{TZ}. Recording components while scanning
+edges is familiar from frontier methods~\cite[Section~2.4]{NKK}.
+We combine these devices with state information for unrevealed
+marks on partially scanned arcs and for tied arrival times. Our
+lower bounds use the classical Clique grid~\cite{Marx}. The order
+of the tests and their realization as independent delays are
+essential to the comparison here.
+
+For stochastic knapsack, De~\cite[Theorems~3--4]{De} treats
+Bernoulli laws and common finite alphabets. De, Khanna and
+White~\cite[Theorems I.2--I.3 and Lemmas VII.5--VII.6]{DKW}
+give distinct guarantees for general and scaled Bernoulli laws,
+including simultaneous tail comparisons for parts of the latter
+construction. Our free-subset comparison fixes fitting width and
+varies the support size per item. Doron-Arad, Kulik and
+Shachnai give representative sets for budgeted matroid selection
+\cite{DKSu} and randomized oracle obstructions with a deterministic
+linear constraint~\cite[Theorems~1.1 and 1.3]{DKSl}. In our oracle
+construction the cost of losing many consistency checks is encoded
+in one scalar probability. The rank formula itself is classical.

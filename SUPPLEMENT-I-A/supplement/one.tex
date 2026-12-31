@@ -1,0 +1,690 @@
+\section{Inspecting one member of a fixed set}\label{o:section}
+
+For a set of large total reward, a low probability of fitting may
+reflect the risk concentrated in a few labels. These are natural
+labels to inspect. Trying one of them first preserves the option of
+keeping its reward even when the rest of the set is unlikely to fit.
+We use this option to bound the sums of the largest conditional means,
+then use those bounds to improve the estimated probability of fitting
+the entire set.
+
+Put $p_i=\Pr(X_i\le1)$ and, for $p_i>0$, set
+\[
+ m_i=\mathbb E[X_i\mid X_i\le1],\qquad
+ u_i=-\log p_i,\qquad c_i=m_i+u_i .
+\]
+Order the labels with $p_i v_i>0$ and $u_i<1$ by decreasing $v_i/c_i$,
+taking the density of a zero-cost label to be infinite and breaking
+ties by index. For each nonempty
+prefix $S$ and each $i\in S$, try $i$ first. On survival inspect its
+size and choose the better of stopping and appending $S\setminus\{i\}$.
+At a draw $z\le1$ the two values are
+\[
+ v_i,\qquad v(S)\Pr\{X(S\setminus\{i\})\le 1-z\}.
+\]
+This Borel choice dominates every randomized choice between the two
+actions, in particular always appending. Let $D$ be the best payment
+in expectation among these tests and \emph{all} singletons.
+
+\begin{theorem}[One inspected member]\label{o:one}
+With $h=.32462$, every finite stock satisfies
+\[
+ R\le \frac{3}{eh}D\le \frac{3}{eh}R_1 .
+\]
+Consequently $3\le B_1\le 3/(eh)<3.4$, also on rational tables.
+\end{theorem}
+
+The lower bound is Corollary~\Main{fb:lower} of the main text. For
+the upper bound, the singleton tests settle $D=0$. Otherwise
+rescale rewards to $D=h$. Discard labels that never fit and omit zero
+rewards, whose draws the full player can simulate privately while
+retaining extra space. Suppose for a contradiction that $R>3/e$.
+In this section write
+\[
+ a=.65,\qquad H=1.10363<3/e .
+\]
+All finite decimals are exact. The comparisons with $e$ below follow
+from $2.7182818<e<2.7182819$, by summing through $1/12!$ and bounding
+the remaining tail by $2/13!$.
+
+\subsection{Two consecutive prefixes at a common price}
+
+\begin{lemma}\label{o:price}
+For $a\le\lambda\le1$,
+\begin{equation}\label{o:premium}
+ R\le \frac{3\lambda}{e}+\tfrac12(h-\lambda/e)_+
+       +\sum_{u_i<1}(v_i-\lambda c_i)_+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Measure rewards in units of $\lambda$. Given the past at an attempt,
+let $r$ be the residual, $s=\Pr(X_i\le r)$ and
+$y=\mathbb E[X_i\mid X_i\le r]$ for $s>0$. A bust has value zero.
+Assume $s>0$. On a fit retain $\min(v_i/\lambda,y-\log s)$ for $u_i<1$, and retain
+$v_i/\lambda$ otherwise. Splitting the individual fitting law at
+$r$ gives $m_i\le(s/p_i)y+1-s/p_i$. Since
+\[
+ m_i-y\le 1-s/p_i\le\log(p_i/s),
+\]
+the retained increment in the first case is at least
+$\min(v_i/\lambda,c_i)$. Each discarded portion on a paying path is
+therefore covered once by the sum in \eqref{o:premium} in original units.
+
+For retained bank $b$ set
+\[
+\begin{aligned}
+ d&=\max(1/e,h/\lambda),&
+ g(b)&=\begin{cases}e^{b-1}& b\le1,\\ b& b>1,\end{cases}\\
+ J(b)&=\max(g(b),d+b/e),&
+ K(b)&=\int_0^\infty e^{-z}J'(b+z)\,dz .
+\end{aligned}
+\]
+The convex $J$ dominates $b$ and equals $b$ for $b\ge1$ since
+$d+1/e<1$. We have $1/e\le J'\le K\le1$, $J'\le J$ and
+$K'=K-J'$ almost everywhere. Thus $W(b,r)=J(b)+rK(b)$ has
+$0\le W_b=(1-r)J'+rK\le\min(W,W_r)$ by checking $r=0,1$.
+For $u_i<1$ its affinity in $r$ bounds the expected next potential
+by $sW(b+y-\log s,r-y)\le W(b,r)$, using the space and survival
+inequality of the main text, Lemma~\Main{gu:trade}. For $u_i\ge1$
+we have $s\le1/e$ and $s v_i\le h$. Enlarge the bank increment to
+$d/s\ge1$. The expected next potential is then at most
+$sb+d+sr\le W(b,r)$. As $W$ also covers stopping, induction gives
+the bound $\lambda W(0,1)$ for the retained payment.
+
+By integration by parts this is $\lambda\int_0^\infty e^{-z}J(z)\,dz$.
+The part from $g$ contributes $3\lambda/e$. The excess before weighting
+is at most $(h-\lambda/e-\lambda z^2/(2e))_+$ by the quadratic lower
+bound on $e^z$ for $0\le z\le1$, and vanishes above one.
+For positive height its width $w=\sqrt{2(he/\lambda-1)}$ is below
+$.85$. Divide the integral of this bound by its height and use
+$e^{-z}\le1-z+z^2/2$ to get at most
+\[
+ \int_0^w (1-z^2/w^2)(1-z+z^2/2)\,dz
+ =2w/3-w^2/4+w^3/15<1/2 ,
+\]
+since the expression increases up to $.85$.
+\end{proof}
+
+At $\lambda=a$ the premiums in \eqref{o:premium} sum to more than
+$h$, since $H(1-a)>h+(h-.3678a)/2$. Their prefix must have nominal
+reward above $a$. Indeed, if its nominal were $x\le a$ and total
+cost $C$, then $x-aC\le x(1-C)\le h$. The last inequality follows
+by Markov's inequality on sizes clipped at one, as
+$\mathbb E\min(X_i,1)=p_i m_i+1-p_i\le c_i$.
+
+Call the first prefix reaching $a$ the \emph{whole} prefix and its
+predecessor the \emph{short} prefix, possibly empty. Take $\lambda$
+equal to the last member's density capped at one, so $\lambda\in[a,1]$.
+For either prefix with nominal $b$ and cost $C$,
+\begin{equation}\label{o:cost}
+ C\le F_\lambda(b):=
+ H+\frac{b-H+\tfrac12(h-.3678\lambda)_+}{\lambda}.
+\end{equation}
+For $\lambda<1$ all positive premiums precede the crossing member, so
+their sum equals $b-\lambda C$ for both prefixes. Use
+\eqref{o:premium}, $R>3/e$, $1/e>.3678$ and $H<3/e$.
+At $\lambda=1$ use $C\le b$. Each included label satisfies
+$v_i\ge\lambda c_i$ and $p_i v_i\le h$, whence
+\begin{equation}\label{o:individual}
+ m_i\le he^{u_i}/\lambda-u_i\le h/\lambda<1/2,\qquad
+ p_i v_i\ge\lambda m_i .
+\end{equation}
+Indeed the convex function of $u_i$ is largest at zero on $[0,1]$
+because $h(e-1)<a$. Then
+$m_i(e^{u_i}-1)\le(e-1)u_i/2\le u_i$ gives the last inequality.
+
+\subsection{How the option to stop constrains the product}
+
+For either prefix $S$ write $b=v(S)$, $M=\sum_{i\in S}m_i$ and
+$T=\sum_{i\in S}u_i$. Put
+\[
+ q=\Pr\{X(S)<1\},\qquad E=\mathbb E[X(S)\mid X(S)<1]\quad(q>0).
+\]
+In particular $q$ includes the cost of individual survival.
+The strict event gives a lower bound on payment even with atoms at
+capacity.
+
+\begin{lemma}\label{o:stop}
+If $q>0$ and $I\subseteq S$ has $j\ge1$ members, then
+\begin{equation}\label{o:stopineq}
+ jh\ge (j-E)bq+\sum_{i\in I}p_i v_i m_i .
+\end{equation}
+If $0<l\le\lambda$, $0\le z\le bq$ and $E\le U<1$, the sum of
+the largest $j$ means, padded by zeros if necessary, is at most
+\begin{equation}\label{o:caps}
+ C_j(z,U,l)=\min\left\{\frac{jh}{l},
+ \sqrt{\frac{j\big(jh-(j-U)z\big)}{l}}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+After inspecting $i$ on a fit, stop with probability $X_i$, otherwise
+append the rest. Stopping contributes $p_i v_i m_i$ and appending
+contributes at least $bq(1-\mathbb E[X_i\mid X(S)<1])$.
+Each experiment pays at most $h$ in expectation. Summing and using
+nonnegativity of the sizes gives \eqref{o:stopineq}. By
+\eqref{o:individual}, $l\sum_{i\in I} m_i^2\le jh-(j-U)z$ and
+$m_i\le h/l$. Apply Cauchy--Schwarz to the largest $j$ means.
+Each zero added for padding is permissible since
+$bq\le h$, also for the empty prefix.
+\end{proof}
+
+Increasing $z$ tightens the square-root bound. The next
+lemma converts that improvement back into a lower bound on $bq$.
+
+\begin{lemma}[Product update]\label{o:update}
+Let $M\le A<1$. Then $q>0$ and $0\le E\le M$. Suppose
+$0\le L\le E\le U\le A$, $0<l\le\lambda$ and $0\le z\le bq$.
+Choose $t\in[(A-L)/(1-L),1]$ and an integer $d\ge1$.
+Take nondecreasing cumulative bounds $t_0=0$, $t_{d+1}=t$ with
+\[
+ t_j\ge\min\{t,C_j(z,U,l)/(1-U)\}\qquad (1\le j\le d).
+\]
+Then for $P=\prod_{j=1}^{d+1}(1-t_j+t_{j-1})$,
+\begin{equation}\label{o:product}
+ q\ge e^{A-M-T}P .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Condition on all individual fits. The laws remain independent with
+total mean $M<1$, so strict success has positive probability and
+conditioning on this lower part of the sum gives $E\le M$.
+The conditional product of Han and Nie~\cite[Theorem~1.2]{HanNie} in Lemma~\Main{gu:cap} of
+the main text gives
+\[
+ q\ge e^{-T}\prod_{i\in S}(1-f_i),\qquad
+ 0\le f_i\le m_i/(1-E),\qquad
+ \sum_{i\in S}f_i=(M-E)/(1-E).
+\]
+For the empty prefix use the empty product. We use only the displayed
+constraints on the subtractions $f_i$. Prescribing each numerator as
+the individual drop in conditional mean can fail. For two independent
+fair draws from $\{0,.51\}$ this would give
+$(115/132)^2>3/4=q$, since each mean drops from $.255$ to $.17$
+and $E=.34$.
+
+Put $\Delta=t-(M-E)/(1-E)\ge A-M$, using $L\le E$ and $A<1$.
+Append $m$ entries $\Delta/m$ to the $f_i$. For $j\le d$ the sum
+of the largest $j$ entries of this enlarged list is at most
+$\min(t,t_j+d/m)$ by Lemma~\ref{o:stop}. Temporarily replace $t_j$
+by these latter bounds for $1\le j\le d$, keeping the two endpoints.
+The successive differences, sorted decreasingly, majorize the
+enlarged list after zero padding. Indeed sorting only increases leading
+sums and both totals are $t$. Concavity of $\log(1-x)$ gives a product
+of complements no larger than $\prod_i(1-f_i)(1-\Delta/m)^m$, with
+a unit difference immediate. Letting $m$ tend to infinity gives
+$P\le e^{-\Delta}\prod_i(1-f_i)$. This proves \eqref{o:product}
+without requiring the rounded cumulative bounds to be concave.
+\end{proof}
+
+For any $0\le b_0\le b e^{A-M-T}$, start at $z=0$ and update
+\[
+ z\ \longleftarrow\ \max\{z,b_0P\}.
+\]
+Each step preserves $z\le bq$. Thus $z>h$ excludes the cell. When
+$A\ge M+T$, each product also bounds $q$ from below, so
+$q\ge z/b_0$ if $b_0>0$.
+
+\subsection{A certificate for the crossing}\label{o:cert}
+
+It remains to exclude boxes for three scalars, independently of the
+number of labels. Write the actual price, short nominal and last
+reward as $\lambda,x',v'$, with enclosures
+\[
+ [l,r]\times[x,X]\times[v,V]\ \subseteq\
+ [a,1]\times[0,a]\times[0,.883].
+\]
+The initial box suffices by $v'\le he^{u_{\rm last}}<he<.883$.
+Set $Y=X+V$, reject $Y<a$, raise $v$ to $\max(v,a-X)$ and put
+$y=\max(a,x+v)$. Then $y\le y':=x'+v'\le Y$.
+Let $u,m$ denote the last hazard and conditional mean. Take a lower
+bound $Q$ on $\log(\max(h,v)/h)$, hence on $u$. Reject $lQ>V$.
+Put
+\[
+\begin{aligned}
+ F(B)&=\max\{F_l(B),F_r(B)\},&
+ A&=F(X),& c&=\min(h/l,V/l-Q),\\
+ Z&=F(Y)-Q,& W&=\min(Z,A+c).
+\end{aligned}
+\]
+The endpoint maximum works by convexity of \eqref{o:cost} in
+$1/\lambda$. Thus $A$ bounds short cost, $c$ bounds $m$, and $W$
+bounds the sum of the whole prefix's means. Reject a negative upper
+bound. We have $A<1$ because $X\le a$ and both affine pieces in
+$1/\lambda$ at $a$ are decreasing with maximum at $\lambda=1$.
+We use a whole-prefix product only for $W<1$.
+
+\paragraph{Testing the crossing member first.}
+On its fit append the short prefix with probability one minus the
+observed size. At residual $s>0$ the conditional failure probability
+of the short prefix is at most $A/s$ by clipped Markov, multiplied
+by append probability $s$. At $s=0$ there is no append. Consequently
+\[
+ h\ge e^{-u}\big[v'+x'(1-m)-y'A\big].
+\]
+Reject if $.36787[v+x(1-c)-YA]>h$, since $e^{-u}\ge1/e$.
+
+\paragraph{Effective rewards.}
+Use enlarged means $A,W$ for the short and whole products,
+respectively, with $b_0$ equal to $n_x,n_y$ in the same order.
+\begin{equation}\label{o:effective}
+ n_x=\min\{X,x(1+X-x)\},\qquad
+ n_y=\min\{Y,y(1+Y-y)\}(1+W-Z)_+\frac{h}{\max(h,v)} .
+\end{equation}
+For the short prefix $A-M-T\ge X-x'\ge0$, because the slope in
+nominal reward of \eqref{o:cost} is at least one. Use $e^s\ge1+s$
+and minimize $x'(1+X-x')$ at the endpoints. For the whole prefix
+$W-M-T\ge Y-y'+W-Z-Q$. Apply the same estimate to $Y-y'$, then
+$e^{W-Z}\ge(1+W-Z)_+$ and $e^{-Q}\ge h/\max(h,v)$.
+
+\paragraph{Passing unused capacity to the whole prefix.}
+First test the whole product over $[0,W]$ when $W<1$.
+For a surviving short cell $E\in[L,U]$ the whole expected positive
+slack satisfies
+\[
+ \mathbb E(1-X(S_{\rm whole}))_+
+ \ge q e^{-u}(1-E-m)_+ \ge q \psi(U),
+\]
+where $q,E$ refer to the short prefix. Here $\psi(U)$ is the positive
+part of the minimum of
+\[
+ 1-U-\frac{\min(h,V)}l,\qquad
+ \frac{h}{V}\big(1-U+\log(V/h)\big)-\frac hl
+ \quad\text{(second term only for $V>h$)} .
+\]
+The first inequality uses independence and Jensen on short strict
+success and last fit. For the second substitute $m\le v'/l-u$.
+The expression $e^{-u}(1-U-v'/l+u)$ increases through $u=v'/l$,
+so use $u=\log(\max(h,v')/h)$ as a lower endpoint. The resulting
+function decreases up to $v'=h$ and thereafter has derivative of
+sign $U-\log(v'/h)$. This proves the endpoint rule.
+
+Use $q\ge\max(1-A,z/n_x)$ by clipped Markov and the short product,
+omitting the quotient when $n_x=0$. Let $s$ be the resulting lower
+slack bound. For the whole prefix let $q'$ be its strict success
+probability and $E'$ the corresponding conditional mean, set to zero
+if $q'=0$. Slack vanishes at equality, so $s\le q'(1-E')$ and
+$yq'\le h$. Hence
+\begin{equation}\label{o:transfer}
+ E'\le1-ys/h
+\end{equation}
+when $q'>0$. A negative right side is impossible even if $q'=0$.
+Otherwise, for $W<1$, retest the whole product with this additional
+upper bound.
+
+\begin{lemma}[Finite cover]\label{o:cover}
+The initial box is covered by boxes excluded by the preceding tests.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+Here are two reproducible subdivisions. They use the same analytic
+inequalities. In both, try the crossing and cost tests, the inspection
+of the last member, the whole product, then the transfer. For a
+product test start with the entire allowed interval for the conditional
+mean, starting at zero and ending at the enlarged mean or the smaller
+upper bound from \eqref{o:transfer}. In each cell restart the updates
+at zero and stop on exclusion, no increase or the iteration limit.
+Bisect surviving cells to the specified depth, retaining both closed
+halves, and stop earlier on reaching the minimum width. A whole
+product test excludes only when every cell is excluded. At outer
+depth $i$ starting at zero use inner depth
+$\min(9,2+\lfloor i/4\rfloor)$, subject to the short-prefix caps below.
+Split any unresolved outer box in both closed halves along the largest
+weighted width, using the original box before tightening. Reaching
+the stated outer depth limit unresolved is a failure.
+
+For a logarithm at argument $v/h>1$ use
+$2\sum_{j=1,3,\ldots,J} \xi^j/j$ with $\xi=(v-h)/(v+h)$, a lower
+bound by the positive series. Use zero at $v\le h$ for the truncated
+logarithm of $\max(h,v)/h$. The same rule applies at $V$.
+In Lemma~\ref{o:update} take the least allowed cumulative bounds
+subject to the indicated upward roundings. Use their actual
+differences, ending with the remainder. Stop once the total has
+been reached.
+
+\paragraph{Integer calculation.}
+Use units $1/N$ with $N=10^8$. Round midpoints down, stop inner splits
+at one unit and take $J=11$. Round $\xi$ down, generate odd powers by
+multiplying by the square of this approximation and rounding down
+at each step, and round each quotient by $j$ down. In \eqref{o:cost}
+round the half correction and then the division by price up at each
+endpoint. Round $h/l,V/l$ up in $c$. Use these same bounds throughout,
+in particular the same $Z$ in $W$ and \eqref{o:effective}. In that
+equation round the quadratic products down and, in $n_y$, multiply
+the minimum by $(1+W-Z)_+$ and divide by $\max(h,v)$ before rounding
+down, then multiply by $h$ and round down again.
+
+Use 20 updates and $d=14$. Round the total $t$ of Lemma~\ref{o:update}
+up. For \eqref{o:caps} multiply the upward rounding of $h/l$ by $j$.
+For the root of a radicand $r_0$ use
+$(1+\lfloor\sqrt{\lfloor N^2r_0\rfloor}\rfloor)/N$.
+Round division by $1-U$ up before capping at the total.
+Start the running product at $b_0$ and round down after every factor.
+For transfer, cap short depth at five. Round $z/n_x$ and the slack
+product down, each subtracted quotient in $\psi(U)$ up, its positive
+quotient down, and $ys/h$ down. Take the minimum slack over the short
+cells, assigning one to excluded cells since slack is at most one.
+Split outer boxes with weights $(1,2,1)$, preferring later coordinates
+on ties, to a limit of 42. This gives 936 leaves at maximum depth 30.
+
+\paragraph{Rational calculation.}
+Use exact rationals including midpoints, $J=13$, 19 updates and
+$d=12$. Use the same root rule with $N=2^{40}$ and round only the
+completed product $P$ down to that grid. Retain the largest such
+product so far, initially zero, and multiply it by $b_0$ exactly to
+obtain $z$. In particular the stored product directly bounds short
+success from below. Stop inner splits early at zero width only.
+Require $W<1$ before the product and transfer steps. Cap short depth
+at six and require a separate whole exclusion for each surviving
+short cell, using its own slack bound. Split with weights $(5,8,5)$,
+preferring earlier coordinates on ties, to a limit of 48. The 782
+leaves at maximum depth 22 consist of 8 without a crossing, 7 excluded
+by cost, 32 by inspection of the last member, 158 by the first whole
+test and 577 by short exclusion or transfer.
+\end{proof}
+
+Every hypothesized crossing lies in the initial box, and all exclusions
+follow from necessary inequalities. This contradicts $R>3/e$ when
+$D=h$. Undoing the scaling proves Theorem~\ref{o:one}.
+
+\subsection{Computing the policy}
+
+\begin{corollary}\label{o:algorithm}
+For explicit finite tables of binary-encoded rational sizes, masses
+and rewards, a deterministic polynomial bit algorithm returns a policy
+using at most one inspection and a certified lower bound of at least
+$R/3.4$ on its expected payment.
+\end{corollary}
+\begin{proof}
+Set $\eta=1/(50000n)$. For $p_i>0$ compute $m_i$ exactly and a
+rational $u'_i\in[u_i,u_i+\eta]$, exact at zero. Write
+$1/p_i=2^j s$ with $1\le s<2$. For both $\log s$ and $\log 2$ use
+the first $J$ terms of the odd series with respective arguments
+$(s-1)/(s+1)$ and $1/3$. Add $2(1/3)^{2J+1}/(1-1/9)$ to each
+truncation, choosing $J$ so that $j+1$ times this tail bound is at
+most $\eta$. Since $j$ is bounded by the input length, this takes
+polynomial bit time.
+
+Filter and order with $u'_i$ by rational comparisons. This is exactly
+the test family for a modified stock in which each draw is independently
+replaced by size two with probability $1-\exp(u_i-u'_i)$, leaving
+its conditional fitting law unchanged. On no replacements the original
+full policy earns its old payment. Hence the modified full optimum
+is at least $e^{-n\eta}R$. Any one of the modified policies can be
+run on the original stock with at least the same expected payment,
+since an encountered replacement kills the bank. Thus the best
+original payment among the computed tests is at least
+$e^{-n\eta}ehR/3$.
+
+Evaluate all singletons exactly. For each of the $O(n^2)$ prefix and
+member pairs use Lemma~\Main{gu:cdf} of the main text on the original
+suffix law to obtain a polynomial size table with
+$(1+\eta)^{-n}F\le\widehat F\le F$ on $[0,1]$, where $F$ is its
+weak distribution function. At fitting atom $z$ of the first member
+$i$, take the larger of $v_i$ and $v(S)\widehat F(1-z)$, stopping
+on ties. Summing these maxima against the original atom probabilities
+gives a certified estimate within a factor $(1+\eta)^n$ of the best
+payment for that pair. Choose the greatest estimate. For $R>0$ it is
+at least
+\[
+ \frac{ehR}{3}e^{-n\eta}(1+\eta)^{-n}
+ \ \ge\ \frac{ehR}{3}(1-1/25000)>R/3.4 .
+\]
+The weak guarantee includes $R=0$.
+\end{proof}
+
+\section{When one inspection strictly improves the worst ratio}
+\label{o:separation}
+
+The preceding upper bound leaves open whether $B_1<G$. We can
+separate the two suprema when either the number of labels is bounded
+or the positive rewards are bounded away from zero on the scale of
+the best fixed payment. These comparisons use a different inspection,
+after a prescribed block which may contain several labels.
+
+For $a>0$ let $\mathcal G(a)$ and $\mathcal B_1(a)$ denote the
+suprema of $R/R_0$ and $R/R_1$ respectively over all finite stocks
+with $R_0>0$ and every positive $v_i$ at least $aR_0$.
+The argument $a$ in this section is independent of the crossing
+threshold of Section~\ref{o:section}.
+
+\begin{theorem}[Strict comparisons]\label{o:strict}
+For every integer $n\ge2$,
+\[
+ B_1(n)<B_0(n).
+\]
+Over all counts,
+\[
+ \mathcal B_1(a)<\mathcal G(a)\quad(0<a<2),\qquad
+ \mathcal B_1(a)=\mathcal G(a)=1\quad(a\ge2).
+\]
+The suprema in these statements are unchanged on restricting to
+explicit rational tables.
+\end{theorem}
+
+\subsection{Normalizations and boundary cases}
+
+Normalize $R_0=1$. We may omit zero rewards. In a virtual play
+simulate their sizes privately, adding the simulated loads to the
+observed totals. A block that becomes empty needs no real inspection.
+On virtual failure stop if still alive. This can only improve payment,
+and every policy on the reduced stock was already available. The same
+argument preserves upper limits on the length of the inspected block.
+
+Here is an approximation observation that also handles exact reward
+floors. For each fixed stock couple the original and approximating
+sizes independently across labels. First cap each size at two and
+round down on a rational mesh tending to zero. For each subset, its
+weak fit indicator converges pointwise to the original one, since all
+fits persist and every strict failure eventually fails. Next approximate
+the resulting finite masses by rational masses with total variation
+error tending to zero for each label. Couple by matching the common
+atom masses. With probability tending to one \emph{all} subset fit
+indicators agree, by finiteness.
+
+To compare policies, give both players the coupled pairs of draws in
+every inspected block. For either objective this information yields
+the same optimum as the physical observation. Indeed the unused
+labels are fresh and the state needed for all subsequent choices is
+determined by the used labels, bank, residual and remaining budget.
+Backward maximization therefore attains the enlarged optimum using
+only the physical totals. In the enlarged experiment one can follow
+the same decisions in both stocks until a disagreement in survival,
+extending arbitrarily if needed. With unchanged rewards the difference
+in expected payment is bounded by the total reward times the probability
+of any fit disagreement. This works also with full observation.
+
+Approximate positive rewards from above by rationals, with additional
+error at most the sum of reward changes. If the new fixed optimum
+$B'$ exceeds one, independently replace each draw by size two with
+probability $1-1/B'$. This is rational, and the expected payment of any nonempty fixed
+test is multiplied by $(1/B')^j\le1/B'$ for a test of $j$ labels. The probability of any
+replacement tends to zero at fixed count. Hence the optima converge
+and the floor relative to the resulting fixed optimum holds exactly.
+This proves the assertion on rational tables without assuming
+attainment of any supremum.
+
+For $a\ge2$ a bank $b\ge a$ is worth keeping. If one further label
+of reward $v\ge a$ is tried and play then stops, the expected payment
+is at most $(b+v)/v\le b$ by the singleton test. Backward induction
+therefore makes stopping optimal after the first fit, giving $R=1$.
+For $0<a<2$ put
+\[
+ m=\max(1,a),\qquad \alpha=(2-m)/4 .
+\]
+Take two labels of reward $m$. The first has sizes zero and one with
+probabilities $1/4$ and $1/m-1/4$. The second has size one with
+probability $1/m$. All remaining mass in each law is at two.
+Each singleton pays one in expectation and the pair pays $1/2$.
+Appending the second only at a zero draw gives $1+\alpha$.
+In particular $1+\alpha\le\mathcal G(a)\le4$, using
+Theorem~\Main{gu:ceiling} of the main text. We will also use
+$B_0(n)\ge3/2$ for $n\ge2$, by a fair zero-or-one draw followed
+only at zero by a sure unit draw, both of reward one, with inert
+padding if necessary.
+
+\subsection{Replacing the bank by a single label}
+
+Use either $H=\mathcal G(a)$ or $H=B_0(n)$. In the latter case
+consider stocks of at most $n$ labels and impose the same reward
+floor on the stocks under study, although the benchmark $B_0(n)$
+allows every reward. Continue to normalize $R_0=1$ and omit zero
+rewards. For a nonempty prescribed prefix with bank $b\ge a$, let
+$D,V$ now denote the optimal fixed and fully observed total payments
+at a surviving residual $r$, including the bank.
+
+\begin{lemma}\label{o:bank}
+At every such state,
+\[
+ b\le D\le b+1,\qquad V\le b+H,\qquad
+ HD-V\ge \min(b,1)\big(D-\max(1,b)\big)_+ .
+\]
+\end{lemma}
+\begin{proof}
+With the bank omitted the remaining stock has fixed value at most
+one, so it still satisfies the relative floor. Rescale space by $r$
+for $r>0$. At $r=0$ replace each positive size by two, preserving
+exactly the zero-size successes. Adding the bank can increase either
+optimum by at most $b$, by simulating the corresponding strategy with
+the bank omitted. This proves the first two estimates.
+
+There is room in the count for one additional label. If $D\le1$,
+give it reward $b$ and size zero. The fixed optimum is $D$, the floor
+holds, and full play can earn $V$ by taking this label first.
+Suppose $D>1$. Give the label reward $b$ and sizes $0,1,2$ with
+respective probabilities
+\[
+ 1/D,\qquad \min(1,1/b)-1/D,\qquad 1-\min(1,1/b).
+\]
+These are nonnegative since $D\ge b$. The middle outcome is to pay
+for the bank alone, making any nonempty addition impossible.
+
+To ensure the latter property even with atoms at zero, let $n_0$
+be the original count and replace each rescaled remaining size $x$
+by $(1-\delta)x+\delta/n_0$ for $0<\delta<1$. All old fits persist,
+all new sizes are positive and strict failures eventually fail as
+$\delta\downarrow0$. Thus the fixed optimum has limit superior at
+most one. Indeed by bounded convergence each of the finitely many
+fixed tests omitting the bank has limit at most one, the bank alone
+pays $\min(b,1)$, and the bank with any nonempty addition requires
+its zero outcome and has limiting payment at most $D/D$.
+As above, if necessary replace each draw, including the bank draw,
+independently by two with probability $1-1/B'$ when the perturbed
+fixed optimum $B'$ exceeds one. This enforces the floor and costs
+a probability tending to zero.
+
+Take the bank first, stop at one and at zero follow the old full
+optimizer, reconstructing the old draws by inverting the perturbation.
+This policy needs no knowledge of replacement events. On the event of
+no replacements all old successes in the zero branch still pay.
+Passing to the limit gives
+\[
+ H\ge V/D+\min(b,1)-b/D .
+\]
+Multiplication by $D$ proves the claim since
+$b=\min(b,1)\max(1,b)$.
+\end{proof}
+
+\subsection{A common next action}
+
+If the one-inspection player gains little and the full player almost
+attains the benchmark, the preceding lemma forces the continuation
+value on surviving histories close to a common level. At that level
+one label works as the next action on almost all of those histories.
+Its choice can be made before any observation.
+
+\begin{proposition}\label{o:gap}
+In either setting of Lemma~\ref{o:bank}, let
+$0<\alpha\le1/2$ satisfy $1+\alpha\le H\le4$. Put
+\[
+ \beta=\min(1,a),\qquad N=\left\lfloor\frac{16}{a\alpha}\right\rfloor+1,
+ \qquad q_N=\min\{\alpha/4,\beta\alpha^2/260\}.
+\]
+For $\ell=N-1,\ldots,1$ define
+\[
+ q_\ell=\min\left\{\frac{q_{\ell+1}}2,\,
+ \frac{\beta}{65}\left(\frac{\alpha q_{\ell+1}}{48}\right)^2\right\},
+ \qquad \gamma=q_1 .
+\]
+Let $C$ be the best expected payment among fixed sets and policies
+inspecting a single prescribed block of at most $N$ labels before
+choosing a fixed continuation. Then $R/C\le H-\gamma$.
+\end{proposition}
+\begin{proof}
+Suppose $R/C\ge H-\gamma$. Since $1\le C$ and $R\le H$,
+we have $C\le H/(H-\gamma)\le1+\gamma$.
+We will prescribe a prefix of each length $\ell$ through $N$ whose
+purchase followed by full play earns at least $H-q_\ell$. An optimal
+opener gives length one.
+
+For a current prefix put $d=q_\ell$ and let $L$ denote survival.
+Extend $D,V$ by zero on failure. One inspection of the sum suffices
+for the optimal fixed continuation, so
+\[
+ \mathbb E V\ge H-d,\qquad \mathbb E D\le C,\qquad
+ 0\le\mathbb E(HD-V)\le d+4\gamma=:s .
+\]
+The nominal $b$ of the prefix is deterministic and $b\le16/\alpha$.
+Indeed otherwise $\Pr(L)\le(1+\gamma)/b$ and
+$\mathbb E V\le(1+\gamma)(1+4/b)<1+3\alpha/4\le H-d$.
+
+Write $M=\max(1,b)$. Lemma~\ref{o:bank} gives
+$\mathbb E(D-M)_+\le s/\beta$. If $b\ge1$ then $D\ge M$ on $L$.
+If $b<1$, use $\mathbb E D\ge1-d/H$ to get
+$\mathbb E(1-D)_+\le s/\beta+d$. Hence
+\[
+ \mathbb E|V-HM\mathrm 1_L|
+ \le s+4(2s/\beta+d)\le 13s/\beta=:\rho .
+\]
+Put $u=\sqrt{\rho}$. As $s\le5q_\ell$ and $q_\ell\le q_N$,
+$u\le\alpha/2$. The surviving histories with $V<HM-u$ have
+unconditional probability at most $u$. On all other surviving
+histories $V\ge HM-u>b$.
+
+Exhaustion is impossible since then $\mathbb E V=\mathbb E D
+\le1+\gamma<H-d$. For each remaining label take the set of residuals
+at which trying it next and optimizing thereafter gives at least
+$HM-u$. These are upper intervals by monotonicity in residual space,
+including the possibility of empty intervals. A finite family of
+upper intervals is nested even with open endpoints, so some label's
+interval contains their union. Prescribe that label next without
+observing the prefix. On the good surviving histories the loss is
+at most $|V-HM|+u$. On the other surviving histories it is at most
+$16/\alpha+4$. The expected loss is therefore at most
+\[
+ \rho+u+(16/\alpha+4)u\le24u/\alpha .
+\]
+For $\ell<N$ the new deficit, including the previous deficit, is at
+most
+\[
+ q_\ell+\frac{24}{\alpha}\sqrt{65q_\ell/\beta}\le q_{\ell+1}.
+\]
+This extends the prefix. At length $N$ we would have
+$b\ge aN>16/\alpha$, a contradiction. Each use of the bound on
+$\mathbb E D$ tests a separate policy with at most one inspection.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{o:strict}]
+For the floor comparison take $H=\mathcal G(a)$ and
+$\alpha=(2-\max(1,a))/4$ when $a<2$. Since $C\le R_1$, the
+positive gap in Proposition~\ref{o:gap} holds uniformly over counts.
+
+For fixed counts, suppose $n\ge2$ is least with $B_1(n)=B_0(n)=H$.
+Then $B_1(n-1)<H$ by minimality and padding, using $B_1(1)=1$.
+Choose stocks with $R_0=1$ and $R/R_1\to H$. Necessarily
+$R\to H$ and $R_1\to1$. The singleton payments $p_i v_i$ are
+uniformly bounded below by some $a>0$ along a tail. Otherwise pass
+to a subsequence and delete one label per stock with $p_i v_i\to0$.
+Simulating its draw privately in the full policy preserves extra
+space and loses at most that singleton payment in expectation.
+The reduced one-inspection optimum cannot increase. The reduced
+stocks thus have positive fixed value eventually and their ratios
+have limit inferior at least $H$, contradicting $B_1(n-1)<H$.
+
+Now all nominal rewards on the tail are at least $a$. Apply
+Proposition~\ref{o:gap} with $H=B_0(n)$ and $\alpha=1/2$ to
+contradict convergence to $H$.
+\end{proof}
+
+The lower reward bound in the last argument depends on the preceding
+count, and the explicit $\gamma$ tends to zero with the floor.
+Taking suprema over those restrictions therefore gives no strict
+separation of the unrestricted constants.

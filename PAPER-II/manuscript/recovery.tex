@@ -1,0 +1,284 @@
+\section{Recovering actual choices}\label{s:realization}
+
+Matching a separate polynomial-range total at each grid point
+could make the degree in $N$ grow with the grid size. Instead we
+prescribe multiplicities for types of large elements, controlling
+their \emph{total multiplicity} in terms of the parameters alone.
+
+Give each label $i$ a nonnegative rational feature vector $y_i$ of
+dimension $p\ge1$. Part of this vector may consist of blocks, each
+listing the probabilities of every nonzero atom of a mark on a common
+finite alphabet. Missing mass is at zero. Within each block, draws
+on distinct labels are independent. We compare each block's sum
+separately. Other entries can store means, variances or profits.
+
+A \emph{disjoint product circuit} is a finite acyclic binary circuit
+for a family of sets. Leaves offer a singleton choice, the empty set
+or no choice. A union takes either child. A product takes one member
+from each child and forms their union. At a product the ground sets
+of the two families (unions of all their members) must be disjoint.
+Take the circuit size into account in $N$.
+
+\begin{lemma}[Recovery from features]\label{s:types}
+Let $B\ge1$ and $0<s<1/16$ be rational. Given one additive rational
+cost, form a list of feasible sets. For each feasible $S$ with
+$\|\sum_{i\in S}y_i\|_1\le B$, some listed $T$ has no higher cost,
+aggregate features within $2s$ in $\ell^1$ and each block's sum law
+within $4s$ in total variation. The following families admit deterministic
+construction in $2^{\mathrm{poly}(p,B,1/s,k)}N^{O(1)}$ bit operations
+and at most as many oracle calls.
+\begin{enumerate}
+\item Bases of one independence-oracle matroid, with prescribed
+counts in a partition into $k$ classes. Without prescriptions take
+$k=1$ and the full rank. Independent sets are allowed by running
+over ranks.
+\item Disjoint product circuits of arbitrary depth, with any fixed
+number of exact nonnegative integer attributes bounded per label
+by $N^c$ for fixed $c$. Take $k=1$. The representative matches
+all attribute totals.
+\end{enumerate}
+The degree can depend on the fixed attribute count and $c$. For
+any family, with attributes as in the circuit case, the same bound
+on list size holds existentially. In all cases labels can be required
+or forbidden as part of the feasibility conditions.
+\end{lemma}
+
+\begin{proof}
+Forbid elements of norm greater than $B$. Put
+\[
+ \theta=\min\left\{\frac{s^2}{10^4p(B+1)},\frac{s}{8(p+k+1)}\right\},
+ \qquad H=\lceil B/\theta\rceil .
+\]
+Call an element large if its norm exceeds $\theta$. Classify large
+elements by flooring every entry in units $s/(pH)$ and recording
+the class, if applicable. Enumerate sequences of at most $H$ type
+names. Prescribe exactly their multiplicities, discarding unlisted
+large types. Each name uses
+$O(\log(2k)+p\log(2+BpH/s))$ bits. This bounds the number of
+prescriptions by the stated parameter factor even when the set of
+possible types is exponentially large.
+
+For each prescription seek feasible choices with these counts,
+covering attainable \emph{small} feature sums of norm at most $B$
+to $\ell^1$ error at most $s$, with no greater cost and all exact
+requirements intact. The next two lemmas supply this step.
+For an arbitrary family simply choose a cheapest feasible member per
+nonempty cell of the small totals in $[0,B]^p$ with side $s/p$
+and per vector of exact totals. There are at most $(2+pB/s)^p$
+cells and polynomially many such vectors by the attribute bounds.
+
+Matched large elements can be paired within type, with total $\ell^1$
+discrepancy at most $s$. Hence the total feature error is at most
+$2s$. Within each block the variation cost over the pairs is at most
+$s$, as discrepancies at zero are covered by those on nonzero atoms.
+For small elements the nonzero probability is at most $\theta$.
+Lemma~\ref{s:poisson} costs at most $\theta(B+s)\le s$ on each side
+and the aggregate intensity discrepancy at most $s$. Independence
+lets us add the paired cost, proving the $4s$ bound.
+\end{proof}
+
+\subsection{Products and physical witnesses}
+
+Minimizing one cost within bins follows the idea of
+\cite[Extend-and-Merge and Lemma~1]{TZ}. The depth dependence of
+multiplicative rounding is familiar from addition trees
+\cite[Theorem~3]{Lampis}. Here each retained state must certify
+a feasible choice, and a polynomial degree per feature would defeat
+the desired bound.
+
+\begin{lemma}[Balanced products]\label{s:balanced}
+The small-feature procedure of Lemma~\ref{s:types} works for
+disjoint product circuits.
+\end{lemma}
+\begin{proof}
+First suppose the depth is $D=O(\log^2(2N))$. Remove forbidden
+choices and track the count of required elements as an additional
+exact attribute with final total equal to their number. Disjointness
+prevents repeats. Keep all exact totals separately in the following
+groupings.
+
+With $n\ge1$ ground elements let $t=s/[32p(B+1)]$. Set small
+entries below $t/n$ to zero once, at the leaves. At each gate group
+choices by exact large counts, dropping counts above the prescription,
+and by geometric bins of the actual truncated small totals. Use zero
+separately and ratio $1+t/(D+1)$ starting at $t/n$. At each state
+keep one choice of minimum exact cost. At products form all pairs,
+and at unions pool the two lists before grouping. Resolve ties in
+input order and retain the child pointers for reconstruction.
+
+At depth $\ell$ from the leaves, any target obeying the count caps
+has a representative of no larger cost and equal counts and exact
+totals, with truncated totals within factor $(1+t/(D+1))^{\ell+1}$
+in either direction. Addition preserves the larger factor and a
+collision costs one factor. At the root the factor is at most
+$e^t\le1+2t$. Restoring the ignored entries costs at most $2pt$
+in all, hence the error is at most $2tB+2pt<s$. Keep only prescribed
+final counts.
+
+Totals are bounded by $n\theta$. Thus there are at most
+$O((D+1)t^{-1}\log(2+n^2/t))$ bins per coordinate and at most $2^H$
+subcount vectors within a prescription. The powers of $\log(2N)$
+from even a pair of tables are absorbed via
+$(\ln x)^a\le a!\,x$ for integer $a\ge1$ and $x\ge1$. The factorial
+with $a=O(p)$ fits the stated parameter factor. Exact geometric powers
+use at most the bin count times the bit length of the ratio, up to
+the starting point and rounding of bit lengths. Feature and cost sums
+have polynomial bit length by clearing denominators. Empty families
+and empty ground sets are immediate.
+
+\paragraph{Balancing.}
+We give the reduction to shallow circuits to check disjointness
+explicitly. It adapts the homogenization and gate pairs of
+\cite[Fact~1 and Theorem~1]{VSBR}. Split each gate by cardinality,
+using all matching size pairs at products and distributing unions.
+Discard empty families. A nonempty size-zero component is
+$\{\emptyset\}$, so suppress products by such components and retain
+a size-zero output separately. Each remaining gate $v$ has one
+positive size $d(v)$, constant along union edges and strictly
+decreasing down product edges. This costs polynomial size.
+
+For each reachable pair $v,u$ in this downward direction, including
+equality, let $C(v,u)$ collect all unions of one choice from each
+off-path product sibling along a path from $v$ to $u$, over all such
+paths. Its members have size $d(v)-d(u)$. Its ground lies inside
+that of $v$ and avoids the entire ground of $u$ by nesting and
+disjointness. At gap zero use $\{\emptyset\}$.
+
+At size $m=d(v)\ge2$, take the union over reachable product gates
+$w$ of size above $m/2$ with both children of size at most $m/2$.
+For each take the product of $C(v,w)$ with both child families.
+Indeed, follow any derivation through its chosen union edges and
+the unique child above half whenever possible. It must stop at such
+a product. Conversely each such combination extends to a derivation.
+At size one pool the reachable singleton leaves.
+
+At gap $g=d(v)-d(u)>0$, consider product edges $w\to z$ on paths
+from $v$ to $u$ satisfying
+\[
+ d(v)-d(w)\le g/2<d(v)-d(z).
+\]
+Each path has exactly one such edge. Form the union of the products
+of $C(v,w)$, the sibling family of $z$ at $w$, and $C(z,u)$.
+Paths concatenate by acyclicity. The upper context avoids the whole
+ground of $w$, and the lower one lies within the ground of $z$,
+so pooling alternative paths introduces no overlap at products.
+
+Both new gaps are at most half and the sibling size is at most $g$.
+For each dyadic range of sizes and gaps, starting at one, compute
+gate families first and contexts second. Share by gate or pair.
+There are polynomially many indices and alternatives. Two binary
+products suffice per term. Balancing the unions costs $O(\log(2N))$
+depth per round for $O(\log(2N))$ rounds, including a final pooling
+of output sizes.
+\end{proof}
+
+\subsection{Keeping an exact cost in a matroid}
+
+Tight rank chains and rounding with few fractional entries have
+precedents in \cite[Section~3]{KLS} and
+\cite[Theorem~3.2]{GRSZ}. Configurations and partition constraints
+also appear in the one-budget scheme of \cite[Section~2 and
+Theorem~12]{DSS}. We need many exact type counts and an error bound
+that remains small as their number grows. The key is to count only
+the fractional \emph{small} entries. Every additional active large
+count consumes at least two fractional large entries.
+
+\begin{lemma}[Matroid recovery]\label{s:matroid}
+The small-feature procedure of Lemma~\ref{s:types} works for one
+matroid, including the cost comparison.
+\end{lemma}
+\begin{proof}
+Take the original rank $r$ by greedy extension before deletions.
+For independent sets enumerate the desired size up to $r$ and
+truncate the matroid to that rank by rejecting larger sets.
+For a given prescription partition the retained elements into
+the specified large types and one small cell per physical class.
+Require the remaining count in each class on its small cell.
+Reject inconsistent counts, including a total different from the
+desired rank. With $\rho$ the rank function after restriction and
+possible truncation, let $P$ consist of
+\[
+ x\ge0,\qquad x(A)\le\rho(A)\quad\text{for every subset }A,
+\]
+together with the exact cell counts and $x_i=1$ for required
+elements. Here $x(A)=\sum_{i\in A}x_i$. Every integral solution
+is a desired basis. In particular, if deletions reduced the rank
+below the required total, $P$ is empty.
+
+Cover $[0,B]^p$ by at most $(2+2pB/s)^p$ closed boxes of side
+$s/(2p)$. In each nonempty intersection of $P$ with the constraints
+putting the small feature sum in the box, minimize cost at a vertex
+$x$. For any target in this box the cost at $x$ is no greater than
+the target cost.
+
+\paragraph{Counting fractional entries.}
+Let $F=\{i:0<x_i<1\}$ with $L$ large and $U$ small entries.
+Tight rank rows restricted to $F$ have rank at most $|F|/2$.
+Indeed, tight sets are closed under union and intersection by
+submodularity of rank, which follows by extending a basis of an
+intersection first to one set and then to the union. The projected
+sets obtained by intersecting with $F$ inherit both closures and
+have integral $x$-sums. Take a maximal chain from $\emptyset$ to
+$F$ (total rank is tight). Each strict step adds at least two
+entries. Every projected tight set is a union of step differences,
+since a partial cut of a step could be inserted by intersecting
+with the upper set and adjoining the lower set. This proves the
+rank estimate.
+
+The disjoint large cells meeting $F$ each contain at least two
+fractional entries by integrality of the counts. Small cells
+contribute at most $k$ rows, boxes at most $p$ independent rows.
+Tight rows must span on $F$, since otherwise a small perturbation
+in both directions is feasible. Thus
+\[
+ L+U\le (L+U)/2+L/2+k+p,\qquad U\le2(k+p).
+\]
+
+\paragraph{Returning to a basis.}
+Without the boxes, $P$ is integral. For completeness, at any vertex
+of $P$ form a bipartite multigraph with a fractional entry as an
+edge between its chain step and its partition cell. Every incident
+node has degree at least two by integral sums. A nonempty graph
+therefore has an even cycle, possibly of length two. Alternating
+signs around it annihilate every tight row by the chain property,
+contradicting extremality.
+
+Drop the box and fix each integral coordinate of $x$ to its value.
+This leaves a face of $P$ containing $x$, since $0\le x_i\le1$.
+Minimize cost again at a vertex. The resulting basis costs no more
+than $x$. Its small sum moves by at most $U\theta\le s/4$ in
+$\ell^1$, on top of at most $s/2$ discrepancy within the box.
+All large counts survive.
+
+\paragraph{Exact oracle implementation.}
+We detail the bit model because the feasible faces may have empty
+interior. We use the equivalence of strong separation and optimization
+for full-dimensional rational polytopes of known vertex height bound
+\cite[Theorems~2.5--2.6]{GLS}. Remove loops, rejecting a required
+loop, and handle empty ground directly. The rank polytope alone
+contains the unit simplex and lies in the unit cube. Optimize linear
+functions greedily by processing positive weights in decreasing
+order, accepting each independent addition. Summation by parts
+against the successive prefix ranks proves optimality over the
+polytope. Thus its vertices are independent-set indicators and
+the cited result gives strong separation.
+
+Write every additional row as $a\cdot x\le b$, splitting equalities.
+Allow slack $Mt$ in every such row for $0\le t\le1$ with
+$M>4(1+\max(\|a\|_1+|b|))$ over the rows, taking an integer just above this bound. At $t=1/2$ all are
+slack throughout the cube. This full-dimensional extension has
+strong separation by the preceding oracle and explicit tests.
+Bounds on vertex numerators and denominators have polynomial bit
+length by clearing denominators row by row and bounding determinants,
+including the integer rank rows. The same theorem thus permits
+exact minimization of $t$, testing feasibility at zero. In the
+feasible case, to minimize $c\cdot x$ there, minimize
+$c\cdot x+(1+2\|c\|_1 Q)t$ on the extension for a vertex denominator
+bound $Q$. Any positive-$t$ vertex has $t\ge1/Q$ and is excluded.
+Break ties by fixing successive coordinate optima after imposing
+the optimal cost. Each new equality value comes from an original
+feasible vertex, so bit bounds do not compound. This gives the
+required vertex in polynomial bit time and polynomially many
+independence calls per box and prescription.
+\end{proof}
+

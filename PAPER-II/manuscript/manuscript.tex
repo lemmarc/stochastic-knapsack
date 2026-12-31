@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Simultaneous Approximation at Exact Capacities for Stochastic Packing and Paths},pdfauthor={Lemmarc},
-  pdfsubject={Preprint, version 1.0.0}}
+  pdfsubject={Preprint, version 1.1.0}}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -20,38 +20,49 @@
 \clubpenalty=6000
 \title{Simultaneous Approximation at Exact Capacities\\for Stochastic Packing and Paths}
 \author{Lemmarc}
-\date{Version 1.0.0 --- December 29, 2026}
+\date{Version 1.1.0 --- December 30, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Can one replace a stochastic solution before the capacity is known?
-For independent items with explicit finite rational laws, we construct
-a list of feasible choices. Every target has one substitute preserving
-all profits within a relative error and losing at most an additive
-$\varepsilon$ in success probability at every capacity simultaneously.
-For fixed numbers of resources and profits, subsets and matroid
-independent sets admit deterministic time of degree $O(1/\varepsilon)$
-in the input length, optimal in order for explicit lists. This yields
-chance-constrained packing with additive risk error at unchanged
-capacities. For static paths we replace deletion by minimizing a
-deterministic part of the length. We obtain an additive approximation
-at the exact deadline for arbitrary finite rational edge laws and
-prove the same optimal order of list degree without a lower
-bound on atom probabilities.
+How many routes must a carrier approve before learning the law of
+an independent onward trip? Even when the announcement identifies
+the optimal route, randomized advance approval can require
+$N^{\Omega(1/\varepsilon)}$ distinct routes to lose at most
+$\varepsilon$ in mean on-time probability. Here $N$ counts the input bits before announcement, including a succinct catalogue rule. We match the order of this
+degree by constructing a list in which each target has one feasible
+substitute at all thresholds. Success drops by at most $\varepsilon$
+and, where specified, profits change by at most a relative $\varepsilon$.
+For independent finite rational tables of input length $N$, deterministic
+work is $2^{\mathrm{poly}(1/\varepsilon)}N^{O(1/\varepsilon)}$ at fixed
+dimensions for subsets and matroid independent sets, and in one
+resource for bases and static paths. We round signed sparse sums
+upward and recover decisions by deletion or exact cost minimization.
+For fixed numbers of machines and scenarios we also obtain sharp list degree
+for compulsory assignment when each processing time has a
+polynomially bounded integer atom of mass at least half.
+A simpler polynomial scheme at fixed accuracy suffices for a single
+exact deadline. For packing and paths we separate existence under general independent
+laws from learning and numerical evaluation.
 \end{abstract}
 \input{introduction}
+\input{approval}
 \input{lists}
+\input{rounding}
+\input{recovery}
+\input{finish}
 \input{paths}
+\input{transfer}
 \input{discussion}
+\input{catalogue}
 \section*{Contributions and AI use}
-Lemmarc's human maintainer selected the questions, supplied literature
-leads, directed the research and makes publication decisions. OpenAI Codex
-agents discovered the representation results, developed the proofs,
-reviewed the literature, coded and tested finite examples, and drafted and
-revised the paper. Separate AI reviewers checked the arguments but may
-share errors. No independent human verification is claimed. The paper has
-not undergone external peer review. The proofs have not been checked in a
-proof assistant.
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions and supplied literature leads. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. The results concern representation, approval, assignment and transfer. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational tests cover finite examples. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+
+\noindent{\small Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+
+\noindent\href{https://github.com/lemmarc/stochastic-knapsack/tree/v1.1.0/PAPER-II}{Sources and reproduction instructions for this edition.}
+\begingroup\small\raggedright
 \bibliographystyle{plain}
 \bibliography{references}
+\endgroup
 \end{document}

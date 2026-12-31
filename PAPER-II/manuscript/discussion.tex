@@ -1,12 +1,52 @@
-\section{Limits of the representation}
+\section{What changes with a supplied test?}\label{limits}
 
-Each lower bound concerns explicit output for every target. It gives
-no matching obstruction for one specified risk system or one deadline.
-A natural question is whether either single-query problem admits
-substantially smaller polynomial degree. A second is whether the
-finite search for a grid can be replaced by constructive coefficient
-bounds of moderate size. Even an optimal order of degree in $N$
-can hide a prohibitive dependence on accuracy. Finally, the path
-construction minimizes just one deterministic offset. The incomparable
-vectors of Section~\ref{p:scalar} show why extending this step to
-several resources requires additional structure.
+Neither a printing argument nor a requirement to approve routes
+applies when one choice may be constructed after seeing the query.
+There is a separate obstruction even to a single joint test.
+
+\paragraph{Two resources and an independence oracle.}
+Specialize the equal-sum construction of Doron-Arad, Kulik and
+Shachnai~\cite[Definition~2.1 and Lemma~2.2]{DKS}.
+Fix small $\varepsilon$ and $k=\lceil1/\varepsilon\rceil-1$.
+Some sum $a$ occurs on a family $\mathcal H$ of at least
+$\binom nk/(kn+1)$ distinct $k$-subsets of $[n]$. Allow all smaller
+sets and all $k$-sets except those of sum $a$, with the option of
+restoring one hidden member of $\mathcal H$. Allow no larger sets.
+For augmentation from size $k-1$ to $k$, containment suffices or at
+least two elements are available, at most one completing sum $a$.
+Thus either oracle is a matroid.
+
+Take unit profits, deterministic loads $(i,n+1-i)$ and a single
+zero-risk test at $(a,k(n+1)-a)$. At size $k$ only sum $a$ passes.
+Slack $\varepsilon<1$ cannot excuse a violation. On restoration
+the answer must be the hidden member since $(1-\varepsilon)k>k-1$.
+A deterministic solver on the negative instance must query every
+member of $\mathcal H$, since restoration changes just that answer.
+Even a randomized solver with worst-case call cap $Q$ succeeds
+on a uniform restoration with probability at most
+$(Q+1)/|\mathcal H|$. Fix the tape, follow the negative transcript
+and allow one extra guess at the end. Averaging proves the claim.
+Thus bounded error still costs $\Omega_k(n^{k-1})$ calls on
+$O_k(n\log n)$ explicit bits besides the oracle.
+
+\paragraph{Explicit data.}
+The oracle argument gives no bit-time lower bound for free subsets.
+There the same zero-risk specialization with arbitrary deterministic
+loads includes two-dimensional knapsack. For conditional context see
+Jansen, Land and Land~\cite[Theorem~5.4 and Appendix~E.2]{JLL}
+for the exclusion of $n^{o(1/\eta)}\|I\|^{O(1)}$ time under the
+Exponential Time Hypothesis in their running-time model.
+Use $\varepsilon=\eta/(1+\eta)$ for a $1/(1+\eta)$ profit factor.
+This comparison neither assumes that hypothesis here nor transfers
+a deterministic time exclusion to randomized algorithms.
+
+A narrower question concerns the optimal uniform deterministic bit
+degree with arbitrary computable accuracy factor on explicit rational
+tables. Can one achieve $f(1/\varepsilon)N^{o(1/\varepsilon)}$
+for a single scalar chance constraint on free subsets with one
+profit, or for one static path at one deadline, with the respective
+errors of Theorems~\ref{s:chance} and~\ref{p:main}? In each case
+one physical answer suffices. A different challenge is to reduce
+the accuracy factor for reusable lists while retaining the degree.
+Exact cuts make very small numerical differences significant even
+when the list itself can be described by order information alone.

@@ -64,3 +64,39 @@ continuous in these probabilities, being maxima over finitely many
 deterministic plans on the same finite observation tree. The denominator
 stays positive.
 \end{proof}
+
+\begin{proposition}[A finite inventory]\label{rare}
+For integers $2\le m\le n/2$, put $p=1/m$ and $q=1-p$.
+For every $k\ge0$,
+\[
+ B_k(n)\ge \frac{3-2p-q^{n-2m+1}}{1+kp}
+\]
+even with rational tables. Consequently for $1\le k\le n$,
+$3-B_k(n)\le C(k/n)\log(en/k)$.
+\end{proposition}
+\begin{proof}
+Take $n$ labels of the preceding form with low probability $q$.
+The largest fixed payment is $q^{m-1}$, by the consecutive ratio
+$q(1+1/j)$ for a $j$-set. For the first observed deviation in a
+paying history the high is forced to be at the minimum index
+in that block. All other draws must be low, so the rest of the
+plan is determined too. If it uses $j$ labels in all, this
+contribution is at most $jp^2q^{j-1}\le pB$. There are at most
+$k$ such blocks on the all-low plan. With no deviation the fixed
+plan covers payment even if its last unobserved block contains
+a high. Thus $R_k\le(1+kp)B$.
+
+Reserve the $m$ largest indices and scan the rest as before.
+Completing each of the first $m$ possible high positions to $m$
+attempts contributes $pq^{m-1}$ per position. After $m$ lows we
+have one and obtain an additional $1-q^{n-2m}$ in expectation.
+Dividing by $B$ gives $1+q(2-q^{n-2m})$. The three units in the
+limit come from early completions, the bank on surviving to $m$,
+and the remaining scan.
+
+For $L=\log(n/k)$ large choose $m=\lfloor n/(L+\sqrt L)\rfloor$.
+Then $q^{n-2m+1}\le e^{2-L-\sqrt L}$ and $p\sim L/n$.
+This gives an upper bound $(3k+2+o(k))L/n$ on the deficit along
+every sequence with $k=o(n)$, $k\ge1$. For bounded $L$ enlarge
+$C$ using $B_k(n)\ge1$.
+\end{proof}

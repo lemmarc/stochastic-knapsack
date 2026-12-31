@@ -1,0 +1,278 @@
+\section{The stock and the settlement rule}\label{sec:model}
+
+There are $n\ge1$ distinct labels. Each can be attempted once
+and has deterministic nonnegative reward. Their sum is positive.
+Its size is low or high, independently across labels, with common
+high probability $p\in(0,1)$ and $q=1-p$. Sizes are nonnegative
+and the two outcomes are distinct. A cumulative load of one still
+fits. Initially the load and bank are zero. A fitting attempt adds its
+reward to the bank. The player may finish and take the bank.
+The first overflow ends play immediately, paying a fraction $a\in[0,1]$
+of the bank just before the attempt. The failed attempt earns nothing.
+Write $b=1-a$.
+
+Before obtaining a reading the player commits to an ordered block of
+unused labels. If still live at the end of the block, a reading reveals
+the cumulative load. Voluntary stopping is allowed between blocks.
+A final block can be played without a reading. The budget $k\ge0$ is
+an integer bound on the number of readings on every path. Write
+$D_k$ for the maximum expected payment, $B=D_0$ for the best fixed
+list, and $R=D_{n-1}$ for full feedback. Empty final blocks are allowed.
+Private randomization can be fixed in advance and cannot improve
+these finite maxima.
+
+Until Section~\ref{sec:zero} we assume the following \emph{ordered}
+fit rule. A nonempty set fits exactly on all lows or a single high at
+the smallest numerical index in the set. The player can try the
+labels in any order. For example the low and high sizes
+$4^{-i},1-4^{-i}$ have this property \cite[Lemma~3]{stochastic-knapsack-component-PAPER-I-1.0.0}.
+All later lows together weigh at most $4^{-i}/3$, and even one
+earlier low exceeds $4^{-i}$. A live reading thus detects a high
+if present and identifies its label. We call the stock a unit stock
+when all rewards equal one.
+
+\begin{example}[A mixed contract]
+For each fixed rule the payment is a convex combination of payments
+at $a=0$ and $a=1$. The maximization need not commute with mixing.
+With three unit labels and $p=2/3$, the best list under total forfeiture
+has length one, while at full protection the best length is three,
+both uniquely. No list attains both optima. At any interior $a$ the
+optimum is strictly below the corresponding combination of optima.
+With unequal rewards even the order of a fixed set can matter,
+since only earlier successes enjoy the guaranteed fraction on overflow.
+\end{example}
+
+\section{Exact optimization with unit rewards}\label{sec:finite}
+
+Let
+\[
+ m=1+\left\lfloor\frac{q}{bp}\right\rfloor,\qquad
+ B_j=a\frac{1-q^j}{p}+b j q^{j-1},\qquad
+ T(i,h)=\max_{i\le j\le h} B_j .
+\]
+Use $m=\infty$ when $a=1$. A fixed list of length $j$ earns $B_j$.
+The first $i$ labels fit with probability $q^{i-1}$, each successful
+attempt earns the fraction $a$, and the fraction $b$ is paid only
+if the list finishes. As
+\begin{equation}\label{eq:diff}
+ B_{j+1}-B_j=q^{j-1}(q-bpj),
+\end{equation}
+one may take the maximizer at $m$ clipped to the interval, including
+ties. For $a<1$ write $B_*=B_m$ even if $m>n$.
+
+\begin{theorem}[Record formula]\label{thm:finite}
+For all $n,k,p,a$ in the model with unit rewards,
+\begin{equation}\label{eq:finite}
+ D_k=\max_{1\le r\le\min(n,k+1)}
+ \left\{T(r,n)+\sum_{i=1}^{r-1}
+ \big[pT(i,n-r+i)-a(1-q^i)\big]\right\}.
+\end{equation}
+An optimal rule can use singleton readings in descending label order
+until a high or the end of its probes, then one uninspected block.
+For rational input it can be found in polynomial bit time.
+\end{theorem}
+
+\begin{proof}
+After a fitting first high on attempt $s$, a second high always busts.
+So does any smaller label, even on low. Such a certain failure can be
+replaced by stopping. Otherwise all future successes must be lows.
+The continuation along these lows is fixed, with a planned total
+length $j\ge s$. Let $F_{s,j}$ be its conditional value. Then
+\begin{align}
+ F_{j,j}&=j,\qquad F_{s,j}=qF_{s+1,j}+pas\quad(s<j),\notag\\
+ q^{s-1}(F_{s,j}-as)&=B_j-a(1-q^s)/p .\label{eq:F}
+\end{align}
+For the last identity check $j=s$, then increase $j$ by one.
+The left side increases by $q^{s-1}q^{j-s}(q-bpj)$.
+Thus a horizon $h$ gives the maximum by replacing $B_j$ with $T(s,h)$.
+
+Fix a deterministic rule and follow its all-low path, of length
+$l\ge1$ since an empty rule is dominated. Compare with that entire
+list played without feedback on the same draws. This reference
+includes payments on failures inside a block. A change of actions
+requires a first high in an inspected block that survives to the
+reading. Such a high must be at the smallest index through the end
+of that block. Mark this index if it belongs to the block, in each
+inspected block. Mark also the global minimum of the list if it has
+not already been marked. These $r$ marks decrease in label index
+and the global minimum is the last. Thus $1\le r\le\min(n,k+1)$.
+
+At mark $i$ in time order let $s\ge i$ be its position. A first high
+there leaves at most $n-s-(r-i)$ compatible unused labels, because
+later marks are smaller. Hence even immediate knowledge gives horizon
+$h=n-r+i$. At a nonfinal mark the reference pays at least $as$.
+The expected improvement on the event of that first high is at most
+\[
+ pq^{s-1}\big(\max_{s\le j\le h}F_{s,j}-as\big)
+ =pT(s,h)-a(1-q^s)\le pT(i,h)-a(1-q^i).
+\]
+At the last mark the reference has conditional value $F_{s,l}$,
+since all later labels are compatible on low. The improvement is at
+most $p(T(s,n)-B_l)$ even if the mark goes unobserved. Adding this
+to $B_l$ gives at most $T(r,n)$ since $l\ge s\ge r$. These disjoint
+events account for every possible improvement.
+
+For equality choose $l$ attaining $T(r,n)$. Probe $r,r-1,\ldots,2$
+individually, then take label one followed by $l-r$ arbitrary labels
+above $r$ without inspection. On a first high at probe $i$ the
+reference would bust at the next attempt, paying exactly $ai$.
+Instead complete with labels above $r$ to the maximizing total
+in $[i,n-r+i]$. This attains each bound, with no change at the
+final mark. Only powers up to $n$ are needed to evaluate all
+candidates, so rational arithmetic has polynomial bit cost.
+\end{proof}
+
+\section{Fixed settlement and finite inventory}\label{sec:fixed}
+
+For fixed $0\le a<1$ define
+\begin{equation}\label{eq:constants}
+ t=1/b,\quad z=e^{-t},\quad A=a+bz,\quad
+ P(a)=2+z/A,\quad c_a=1+\frac{(P(a)-t)z}{2A}.
+\end{equation}
+We often abbreviate $P=P(a)$. Write $K=\max\{1,k\}$ and $L=\log(n/K)$,
+using natural logarithms.
+
+\begin{theorem}[Fixed forfeiture, unit rewards]\label{thm:fixed}
+For each fixed $0\le a<1$ and every $k\ge0$ the supremum of $R/D_k$
+over $n,p$ is $P(a)$, strictly unattained. Along any sequence,
+\begin{equation}\label{eq:rare}
+ R/D_k\to P(a)
+ \quad\Longleftrightarrow\quad
+ p\to0,\quad np\to\infty,\quad kp\to0 .
+\end{equation}
+For $n\ge K$ the deficit $P(a)-\sup_p R/D_k$ is uniformly
+of order $(K/n)\log(en/K)$ with constants depending on $a$.
+When $k=o(n)$ it is
+\[
+ (P(a)k+c_a+o(K))L/n .
+\]
+Rational probabilities suffice. At $a=0$ we have
+$P(0)=3$, $c_0=2$.
+\end{theorem}
+
+\begin{proof}
+Relax the inventory to allow scanning safely until the first high,
+then continuing with any number of labels that fit on low. A bust
+at the first high can only improve if replaced by success and stopping,
+and on all lows it is safe to continue the scan. Following a high,
+after $j$ attempts the next marginal gain is $q-bpj$.
+Hence an early high is completed to $m$. At depth $j<m$ the probability
+of a single high is $jpq^{j-1}$. The infinite relaxation therefore has
+value
+\begin{equation}\label{eq:relax}
+ U=1/p+p\sum_{j=1}^{m-1}j q^{j-1}(q-bpj).
+\end{equation}
+Here the first term is the value of stopping at the first high.
+At horizon $n$ replace it by $(1-q^n)/p$ and cut the sum at $j<n$.
+Up to $m$ the horizon bound divided by $B_n$ is nondecreasing.
+Indeed the successive increment ratios at step $j+1$, starting
+at $j=0$, are $q/(q-bpj)+pj$ in increasing order. A final zero
+denominator with positive numerator only raises the ratio.
+Consequently for $n\le m$ we have $R/B\le(U-q^m/p)/B_*$.
+For $n\ge m$ we have $R\le U-q^n/p$, and for $n\ge2m$,
+\begin{equation}\label{eq:sandwich}
+ U-q^{n-m}/p\le R\le U-q^n/p.
+\end{equation}
+For the lower bound reserve the largest $m$ indices and scan the
+rest in descending order until the first high or exhaustion.
+Complete early highs to $m$. Only the residual scan after $n-m$
+lows is lost. For $k<m$ and $n\ge m+k$, \eqref{eq:finite} gives
+\begin{equation}\label{eq:limited}
+ D_k=B_*+\sum_{i=1}^k[pB_*-a(1-q^i)]
+\end{equation}
+since all maxima equal $B_*$ and each summand is nonnegative.
+
+Put $v=mp/q=t+u$, $0<u\le p/q$. Summing the geometric series
+and its first two derivatives in \eqref{eq:relax} gives
+\begin{equation}\label{eq:geometric}
+ \begin{aligned}
+ pB_*&=a+q^m(bv-a),\\
+ pU&=a(1+q)+q^m[qv(bv-a+b)+b-aq].
+ \end{aligned}
+\end{equation}
+For instance the two sums use $q\,d/dq$ and its square applied to
+$(1-q^m)/(1-q)$ with $m$ fixed, followed by division by $q$.
+Since $q^m=z(1+tp/2-u+O_a(p^2))$, the terms in $u$ cancel to
+first order and
+\begin{align}
+ pB_*&=A+zp/2+O_a(p^2),\notag\\
+ pU&=2A+z+p(-A+tz/2)+O_a(p^2),\qquad
+ U/B_*=P-c_a p+O_a(p^2).\label{eq:exp}
+\end{align}
+Here $c_a\ge1/2$ since $tz/A=t/(ae^t+b)\le1$ by $e^t\ge1+t$
+and $at=t-1$.
+
+There is in fact no minimum inspection requirement. Write
+$H(x)=1/(a e^x+b)$, so $P=2+H(t)$. Subtraction in
+\eqref{eq:geometric} gives
+\[
+ pU-(1+q)pB_*=q^m[q(1+u)-bu(p-qu)]\le Y:=q^{m+1}(1+u).
+\]
+Since $pB_*\ge a+bY$, $q(1+u)\le1$ and $m>qt/p$,
+we have $Y\le e^{-qt}$, whence
+\begin{equation}\label{eq:allp}
+ U/B_*\le1+q+H(qt)<P.
+\end{equation}
+Indeed if $t\ge2$, then $a\ge b$ and $H$ is convex on
+$[0,\infty)$, giving $H(qt)\le p+qH(t)$.
+For $t<2$ use $|H'|\le1/(4b)$ to get
+$H(qt)-H(t)\le pt^2/4<p$. Either bound separates the ratio
+uniformly from $P$ at fixed settlement for $p$ bounded below.
+
+For $n\le m$ the horizon estimate subtracts at least
+$q^m/(pB_*)$ from the upper ratio. For $n\ge m$ it subtracts
+at least $q^n/(pB_*)$. In particular bounded $np$ precludes approach.
+Approach to $P$ thus requires $p\to0$, $np\to\infty$. If $kp$
+stays positive along a subsequence, use a smaller budget
+$\lfloor\eta/p\rfloor\le k$ for small fixed $\eta>0$.
+In \eqref{eq:limited} each summand is then at least $pB_*/2$,
+precluding approach. Conversely under the three limits,
+\eqref{eq:limited} gives $D_k/B_*=1+kp+O_a((Kp)^2)$
+by $1-q^i\le ip$. Since $q^{-m}$ stays bounded,
+\eqref{eq:sandwich} and \eqref{eq:exp} give
+\begin{equation}\label{eq:deficit}
+ P-R/D_k=(Pk+c_a)p+O_a((Kp)^2)+\Theta_a(q^n),
+\end{equation}
+with a positive last term. Such sequences exist at each fixed budget.
+
+For $k=o(n)$ take $p=\lceil L\rceil/n$ for the upper bound on the
+deficit. For the reverse bound consider sequences with deficit
+$O_a(KL/n)$. They satisfy the three limits and hence
+$Kp=O_a(KL/n)$ and $q^n=O_a(Le^{-L})$. Taking logarithms forces
+$np\ge(1-o(1))L$, proving the matching lower bound even for
+approximate maximizers. If $k/n$ stays bounded below, the
+characterization precludes vanishing deficit. Since the deficit is
+bounded, this proves the uniform order by subsequences. Continuity
+of the finite maxima in $p$ permits rational approximation.
+\end{proof}
+
+\begin{theorem}[Full protection, unit rewards]\label{thm:end}
+For $a=1$ let $d=\min(k,\lfloor(n-1)/2\rfloor)$. Then
+\[
+ pD_k=1-q^n+q(1-q^d)(1-q^{n-1-d}).
+\]
+For every $k\ge0$ the supremum of $R/D_k$ over $n,p$ equals
+$P(1)=2$ and is unattained, with \eqref{eq:rare} valid at $a=1$.
+For $0\le k=o(n)$ the fixed-$n$ deficit is $(4k+2+o(K))L/n$.
+\end{theorem}
+\begin{proof}
+Substitute $T(i,h)=(1-q^h)/p$ into \eqref{eq:finite}.
+For $d=r-1$ the resulting product is maximized by balancing
+its exponents as closely as allowed, since $q^d+q^{n-1-d}$
+is minimized there. The product without the leading $q$ is at most
+$1-q^n$. Thus $R/D_k\le1+q$. To approach two we need $p\to0$,
+and also $np\to\infty$ since the product divided by $1-q^n$ at the
+balanced split is at most $1-q^{\lfloor(n-1)/2\rfloor}$.
+In this regime the extra term in $pD_k$ vanishes exactly when
+$kp\to0$, giving the equivalence.
+
+Under these limits put $f=\lfloor(n-1)/2\rfloor$. Then
+$pR=1+q-q^{f+1}-q^{n-f}$ and
+$pD_k=1+q(1-q^k)-q^{n-k}$. Since $q^{n-k}=o(q^{n/2})$,
+we have
+\[
+ 2-R/D_k=(2k+1)p+O((Kp)^2)+\Theta(q^{n/2}).
+\]
+Use $p=\lceil2L\rceil/n$ and the preceding logarithmic lower bound,
+now with $np\ge(2-o(1))L$ for near minimizers.
+\end{proof}

@@ -51,7 +51,11 @@ by the next long success costs exactly one unit. Yet a long and
 \emph{any} later success together cost at least $1+\Delta$.
 Thus an adaptive policy can keep buying until the first long.
 Even a fixed set that skips positions must see short successes at
-all but its last selected position to fit beside a high.
+all but its last selected position to fit beside an \emph{exceptional}
+high (one of $A,X,C_i$), since their residuals are below $1+\Delta$.
+An ordinary high can fit beside a long at position one and a short
+at position two. These cost $(2^{32}+1)\Delta$ together, whereas
+even the smallest ordinary high residual is $1000$ in these units.
 
 \subsection{The fixed player's tests}
 
@@ -65,7 +69,9 @@ successful. This follows by dividing its probability by the probability
 of the all-low, all-success event, which we count in full.
 If the set includes an ordinary label, no nonordinary high fits beside
 it and only the least ordinary index can be high. Thus this set earns
-at most $e^{1/m}$ in these units.
+at most $f(u)(1+s(1/m))\le e^{1/m}$ in these units, even
+if every terminal succeeds beside that ordinary high. From now on
+the fixed-set analysis concerns sets without ordinary labels.
 
 Write $T(u,w)=f(\min\{1,u\})(1+w)$, nondecreasing in both nonnegative
 arguments. Let $(V,P,Z)$ range over $(0,1,0),(a,t,s(a))$, according
@@ -187,4 +193,21 @@ $e^{-24}<2^{-24}<10^{-6}$, $B>0$, and
 \[
  R/B>(3.030074-10^{-6})(1-10^{-6})>303/100 .
 \]
-This proves Theorem~\ref{gl:bound}. \qed
+This proves Theorem~\ref{gl:bound}. Moreover, letting $m,L$ grow
+gives $G\ge 3+g>3.030074455807$. The strict last sign follows
+because the exponential terms at positive arguments in the gain
+strictly exceed their lower Taylor approximations.
+\qed
+
+\paragraph{What a single reading changes.}
+On this very stock inspect $X$ first. Stop on a high. On any low take
+$m(1-x)$ ordinary labels, an integer. Their all-low load plus $2\xi$
+fits, so
+\[
+ eR_1\ge 1+ex(1-e^{-x})=1+f(x)s(x)
+ \ge 1+x^2(2-x)>1.21 .
+\]
+Since $eB\le(1-1/m)^{-1}$, this gives $R_1/B>6/5$.
+Theorem~\ref{gu:ceiling} therefore gives $R/R_k<3$ here for every
+positive budget. The example separating full observation from a
+fixed set cannot by itself place the first inspection above three.

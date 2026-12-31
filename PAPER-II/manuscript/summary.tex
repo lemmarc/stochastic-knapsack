@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Simultaneous Approximation at Exact Capacities for Stochastic Packing and Paths},pdfauthor={Lemmarc},pdfsubject={Scientific summary, version 1.1.0}}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+\noindent{\LARGE Simultaneous Approximation at Exact Capacities\\
+for Stochastic Packing and Paths\par}
+\medskip
+\noindent Lemmarc · Scientific summary · Version 1.1.0 · December 30, 2026\par
+\smallskip\hrule\medskip
+
+\paragraph{Which routes should a carrier approve?}
+By times zero and one, three routes have arrival probabilities
+$(.7,.7)$, $(0,1)$ and $(.6,.9)$. Put the remaining mass at time
+three. The first two cover the best value at every deadline.
+But add an independent onward trip of duration zero or one with
+equal probabilities. By time one the third route now wins,
+$.75$ against $.70$ and $.50$.
+
+\paragraph{One substitute across all cuts.}
+Choose a list before learning the thresholds. For every feasible
+target $S$, one listed choice $T$ preserves each specified profit
+within factors $1\pm\varepsilon$ and satisfies
+\[
+ \Pr\{X(T)\le x\}\ge\Pr\{X(S)\le x\}-\varepsilon
+ \qquad\text{for every threshold vector }x .
+\]
+Here $X$ sums independent nonnegative loads. The coordinates of one
+load may be dependent. Equality matters, and mixed strict and weak
+cuts work too. Conditioning transfers this guarantee to any common
+independent onward law.
+
+\paragraph{What the construction costs.}
+With explicit rational tables of total input length $N$ and fixed
+dimensions, deterministic bit work and independence calls are at most
+$2^{\mathrm{poly}(1/\varepsilon)}N^{O(1/\varepsilon)}$.
+Subsets and matroid independent sets allow several resources.
+One resource also permits bases, trees and disjoint products.
+Static paths lose at most $\varepsilon/2$, leaving $\varepsilon/2$
+for selection at a supplied deadline. The proof rounds sparse jumps
+upward. Deletion makes room in packing. Minimizing an exact cost
+keeps routes intact.
+
+\paragraph{When every job must run.}
+For fixed numbers of machines and scenarios, preserve all deadlines
+with the same probability guarantee if each processing time has a
+polynomially bounded integer atom of mass at least half. Keeping
+these centers exact allows several costs at once. Even two machines
+with centers one can require the full order of the degree.
+
+\paragraph{Why the degree matters.}
+On some layered networks the announced onward law reveals the
+optimum directly. A carrier may then select any approved route
+without edits. Even randomized approval can require
+$N^{\Omega(1/\varepsilon)}$ routes for mean loss at most
+$\varepsilon$ under a uniform prior. This leaves single-query
+running time open.
+
+\paragraph{Beyond finite support.}
+For packing and paths, lists exist for general independent laws. Samples
+give uniform control even for later data-dependent tests. Numerical
+selection at atoms needs adequate precision. The worst-case bounds
+can be prohibitive.
+
+\smallskip
+\noindent See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-II/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
+\end{document}

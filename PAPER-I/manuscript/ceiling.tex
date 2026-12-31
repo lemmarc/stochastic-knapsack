@@ -367,6 +367,14 @@ and for $i>n$ by the light bound. With classification ignored take
 $z=0$. Write $F_z$ for the product with capacities $S_i-S_{i-1}$
 for $1\le i\le5$, enough since $5b>1$.
 
+In \eqref{gu:test}, $A$ is an exact sum and $U$ a hazard.
+In the minimization below, $A$ is an outer bound before the excess
+$Dz$ is subtracted, and $U$ ends an interval of conditional means.
+For example, with one heavy label and excess $z$, the first slot
+is $b+z$ and all later slots are $b$. Raising the exact sum to its
+allowed maximum at that same $z$ weakens the product but buys back
+the hazard by \eqref{gu:slope}.
+
 For an enlarged mean bound $A-Dz$, use the following minimum:
 \begin{equation}\label{gu:min}
  \begin{aligned}
@@ -472,7 +480,17 @@ lower limit $\max(0,\log(v_0/h))$ it decreases up to $v_0=h$ and
 thereafter has derivative of sign $d-\log(v_0/h)$. It therefore
 suffices to check the indicated endpoints.
 
-By independence and convexity, the expected positive slack of the
+To see the two events in this transfer, let $S$ denote the actual
+short load and $Y'$ the independent last size. On $S<1$ and
+$Y'\le1$ the two conditional means are $E,m_0$. Jensen's inequality
+therefore gives
+\[
+ \mathbb E(1-S-Y')_+\ge P_0e^{-q}(1-E-m_0)_+ .
+\]
+The left side equals the probability of $S+Y'<1$ times one minus
+the corresponding conditional mean when that probability is positive.
+Any atom at equality contributes zero slack but still receives payment.
+Thus the expected positive slack of the
 whole set is at least $P_0 e^{-q}(1-E-m_0)_+$. The whole payment bound
 limits its strict success probability to $h/y$. Therefore set
 \[

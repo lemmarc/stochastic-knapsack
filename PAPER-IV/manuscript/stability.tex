@@ -1,0 +1,51 @@
+\section{Perturbing the risks and the settlement}\label{sec:stability}
+
+A small relative error in the probabilities can accumulate over a
+long list. The two-high stopping rule prevents this accumulation
+from being proportional to inventory.
+
+\begin{proposition}\label{prop:stability}
+Keep the ordered fit rule and compare with the common-$p$ model
+with linear salvage $ax$. Let the actual independent high
+probabilities satisfy $|p_i/p-1|\le\delta\le1/2$. On overflow allow
+any payment $g(x)\in[0,x]$ on the preceding bank $x$ with
+$|g(x)-ax|\le\eta x+d$, $\eta,d\ge0$.
+For each policy applied to the same observable histories, the
+absolute change in expected payment is at most
+$C(\delta+\eta)B+d$, where $B$ is the reference fixed optimum
+and $C$ is absolute. The bound holds also for the optimal values
+at any common inspection budget.
+\end{proposition}
+\begin{proof}
+Let $h=\min(n,\lfloor1/p\rfloor)$. A fixed list of the highest
+$h$ rewards earns at least $q^{h-1}C_h\ge C_h/e$ by requiring
+all but the smallest index low. Thus every bank at attempt count
+$j$ is at most $C_j\le e(1+2pj)B$, by concavity and either
+$h=n$ or $h\ge1/(2p)$. From any live history the expected number
+of additional attempts under either model is at most $4/p$:
+two more highs force overflow, and each fresh risk is at least
+$p/2$. The nonlinear correction therefore costs at most
+$9e\eta B+d$ in expectation.
+
+For linear settlement couple the policies by common coins and
+uniform flags until the first different outcome. After $j$ attempts
+the probability of still agreeing and attempting another label
+is at most $q^j+jp q^{j-1}$ by the reference flags. At this next
+attempt disagreement has conditional probability at most $\delta p$.
+Conditional on such a first discrepancy, each expected final
+payment is at most $e(1+2p(j+1)+8)B$ by the same future bound.
+The absolute difference of these expectations is at most this
+quantity. Sum over $j\ge0$, using
+$\sum_j p(1+pj)(q^j+jp q^{j-1})\le5$ by geometric summation.
+Maximization preserves the uniform estimate.
+\end{proof}
+
+Since $D_k\ge B$ and $R\le9eB$ by the same estimate, the change
+in $R/D_k$ is $O(\delta+\eta+d/B)$ when this quantity tends to
+zero. In particular, allow all perturbations with
+$\delta+\eta+d/B\le\epsilon_n=o(KL/n)$, $k=o(n)$.
+The supremum in Theorem~\ref{thm:moving} has the same leading
+deficit over this enlarged class, by comparison in one direction
+and inclusion in the other. A capped deduction
+$g(x)=\max(0,ax-d)$ is one example. This argument gives no
+classification for heterogeneous risks with fixed relative spread.

@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Value of Adaptivity and Feedback in Risky Stochastic Knapsack},pdfauthor={Lemmarc},pdfsubject={Scientific summary, version 1.1.0}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\begin{document}
+{\LARGE The Value of Adaptivity and Feedback\\in Risky Stochastic Knapsack\par}
+Lemmarc · Scientific summary · Version 1.1.0 · December 30, 2026\par\smallskip
+
+\hrule
+\medskip
+A single overflow wipes out the entire reward. Each of $n$ items
+has a known reward and an independent random size, both nonnegative.
+An item can be tried only once. Equality fits. The player can stop
+to keep the bank, but must commit to a block before seeing its total
+size. How often must the player inspect the load?
+
+\textbf{A finite budget suffices for one third.}
+Let $R$ be the best expected payment observing every draw,
+$R_k$ the best with at most $k$ readings, and $B_k(n)$ the
+supremum of $R/R_k$ on stocks with positive fixed-set value.
+For some absolute finite $K$, uniformly for $n\ge k\ge K$,
+\[
+ \boxed{\displaystyle 3-B_k(n)=\Theta\!\left(\frac{k}{n}
+             \log\frac{en}{k}\right).}
+\]
+For each such fixed budget, every finite stock with positive
+fixed value does strictly better
+than one third, yet no larger share works for all counts. At
+$k\ge n-1$ full value is recovered. The first sufficient budget is
+unknown.
+
+\textbf{Why inventory matters.}
+In the matching examples a player can respond to the first large
+draw by completing a carefully reserved set. A block can hide that
+draw at many different positions. Conversely, approaching the worst
+ratio forces a supply of increasingly small rewards. Following a
+long history of low draws reveals many possible interruptions.
+An inspection can save the bank when a large draw still fits.
+
+\textbf{Which items can be watched?}
+Allow one freely placed aggregate reading and singleton reads
+from any feasible set. Suppose feasibility is downward closed
+and includes every set of at most $K$ labels. Let $p$ be the
+largest minimum inclusion probability over lotteries on feasible
+sets. The worst ratio falls short of three by order $p\log(e/p)$.
+Random outages can change this law.
+
+\textbf{What can be implemented.}
+For explicit rational tables, the following deterministic guarantees
+use the original capacity. Polynomial time counts bit operations
+with the budget and accuracy fixed, with $\varepsilon>0$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Readings & Guaranteed payment & Method\\
+\midrule
+None & $5R/18$ & Fixed prefixes and small sets\\
+At most one & $R/3.4$ & Inspect one item, stop or append\\
+Fixed $k\ge K$ & $R/(3+\varepsilon)$ & Approximate the block policy\\
+\bottomrule
+\end{tabular}
+\end{center}
+Without inspections the worst ratio lies between $3.03$ and $3.6$.
+One reading strictly improves the worst ratio at each fixed count
+$n\ge2$. Whether it does so across all counts remains open.
+
+\smallskip
+\noindent See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-I/manuscript/manuscript.pdf}{full manuscript} and its scientific supplements for proofs, references and Contributions and AI use.
+\end{document}

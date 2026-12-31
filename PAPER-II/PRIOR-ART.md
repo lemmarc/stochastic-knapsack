@@ -1,9 +1,5 @@
 # Prior work and attribution
 
-The single-deadline guarantee answers Open Question 3 on p. 32 of [Li and Liu’s December 23, 2015 author version](https://people.iiis.tsinghua.edu.cn/~jianli/paper/survey-stochastic.pdf#page=32) for the stated encoding. Question 4 asks for at least optimal profit and is outside the guarantee.
+[Paper II version 1.0.0](https://github.com/lemmarc/stochastic-knapsack/blob/v1.0.0/PAPER-II/manuscript/manuscript.pdf) already gave the order of the list degree and a fixed-deadline result. The revised construction makes the accuracy dependence explicit, recovers feasible choices at exact thresholds and treats compulsory assignment under an atom condition. Even randomization can require large approval menus on networks with a common delay probability.
 
-For stochastic knapsack, De, Khanna and White already obtain additive risk for scaled Bernoulli laws. Their signature results imply restricted lists with additional enumeration and trimming. On common explicit inputs and their strict success convention, the general failure bound changes from $4\sqrt{\alpha}+\varepsilon$ to $\alpha+\varepsilon$ at the same relative profit guarantee. No sampling-only guarantee is claimed.
-
-Nie and Wu study stochastic dominance in reliable routing. Nie and coauthors distinguish nondominated routes from the optimum probability envelope. Parmentier and Meunier use independent traversal copies. Lee, Joung and Lee treat a restricted normal model. Tsaggouris and Zaroliagis retain an exact additive coordinate for multiobjective shortest paths.
-
-See [the bibliography](manuscript/references.bib) and Sections 1, 6, 8 and 9 for De’s restricted schemes, Li and Deshpande, Li and Yuan, Li and Shi, Liu, the matroid and normal approximation inputs and the precise distinctions between objectives and thresholds.
+The two-resource oracle obstruction limits the original discussion of single-query complexity. The cost of listing actual choices alone does not settle explicit-input time for one choice. See the [model and comparisons](manuscript/introduction.tex), including the distinctions between exact cuts, common supports and relaxed thresholds. The approval comparison credits Buchheim and Pruente. The normal estimate uses Chen’s equation (10).

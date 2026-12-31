@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Feedback and Partial Forfeiture in Binary Stochastic Knapsack},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 1.0.0}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\widowpenalty=6000
+\clubpenalty=6000
+\title{Feedback and Partial Forfeiture\\in Binary Stochastic Knapsack}
+\author{Lemmarc}
+\date{Version 1.0.0 --- December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An overflow ends play and preserves a fraction $a$ of the reward
+earned before the failed attempt. We study the value of observing
+every draw instead of inspecting the load at most $k$ times.
+In an ordered binary knapsack with common high probability, the
+worst ratio for each fixed budget decreases from three to two
+as protection increases. Its finite inventory correction changes
+scale near full protection. For $n$ labels, $k=o(n)$ and $a\to1$,
+write $L=\log(n/\max\{1,k\})$. The deficit from the limiting ratio
+at the current settlement is asymptotic to
+$(2k+1)(L+\min\{(1-a)^{-1},L\})/n$,
+including full protection. This holds after optimization over
+arbitrary nonnegative rewards. We characterize the reward profiles
+that approach the worst ratio. Under complete forfeiture we also
+treat stocks where many different high draws can survive to the
+same inspection. A compatibility test describes extremal unit stocks,
+and a weighted score gives another proof of fixed-budget
+approximability for arbitrary rewards.
+\end{abstract}
+
+\section{Introduction}
+Imagine that each successful job earns a guaranteed payment and a
+bonus. The bonus is conditional on finishing without exceeding a
+shared capacity. A job that causes overflow earns nothing and
+cancels all outstanding bonuses. How much is it worth to see the
+capacity consumed after every job? How does the answer change when
+the guaranteed share increases?
+
+We examine these questions on a binary model that separates two
+effects of the first large draw. It may make some labels impossible
+to attempt safely, and it may make the current bank too valuable
+to risk. In the ordered case a large draw fits only at the smallest
+index tried so far, and any later label of smaller index causes
+overflow. Each inspection of a committed block thus has only one
+position where a large draw might survive and change the plan.
+A fully informed player can scan in decreasing order and reserve
+larger indices to use after a large draw. What determines the right
+size of this reserve?
+
+\paragraph{The main law.}
+Write $R$ for the fully observed optimum, $D_k$ for the optimum with
+$k$ inspections, and $G_{n,k}(a)$ for the supremum of $R/D_k$ on
+ordered stocks of size $n$, allowing arbitrary nonnegative rewards
+of positive sum and a common high probability in $(0,1)$.
+For each fixed $k\ge0$ the supremum over $n$ is unattained and equals
+\[
+ P(a)=2+\frac{1}{a e^{1/(1-a)}+1-a}\quad(0\le a<1),
+ \qquad P(1)=2.
+\]
+For example $P(1/2)=2+2/(1+e^2)$. Even though each policy's
+payment depends linearly on the guaranteed and contingent shares,
+the optimal policy changes with the contract.
+
+For $k=o(n)$ write $L=\log(n/\max\{1,k\})$, $t=1/(1-a)$
+with $t=\infty$ at full protection. Our sharp inventory laws are
+\begin{equation}\label{eq:intro}
+ P(a)-G_{n,k}(a)\sim
+ \begin{cases}
+ (P(a)k+c_a)L/n,&0\le a<1\ \text{fixed},\\
+ (2k+1)(L+\min\{t,L\})/n,&a\to1,
+ \end{cases}
+\end{equation}
+where $c_a$ is given in \eqref{eq:constants}.
+Since $c_a\to1$, the coefficient obtained by first fixing the
+contract and then passing to full protection is only half the
+endpoint coefficient. The second line identifies the entire transition.
+The scan requires roughly $L$ expected waiting times for a high.
+A reserve larger than $t$ such waiting times becomes unnecessary
+because of the risk to the bank. Even without this bound the reserve
+need only match the scan at leading order.
+
+\paragraph{Why arbitrary rewards matter.}
+An adversary might try to make probes expensive by placing high
+rewards on incompatible labels. The exact formula in
+Theorem~\ref{thm:finite} addresses only unit rewards. Its fixed and
+moving consequences are Theorems~\ref{thm:fixed}, \ref{thm:end}
+and \ref{thm:window}. To pass to arbitrary rewards we show that
+approaching $P(a)$ forces the top ranks to supply nearly equal
+rewards on every fixed multiple of the mean waiting time.
+This permits a rearrangement whose loss is negligible even on the
+scale of a single probe. For moving settlement we also control ranks
+at distances growing with $L$, so that a short reserve cannot be
+hidden in the tail. See Theorems~\ref{thm:weighted}, \ref{thm:moving}
+and \ref{thm:peel}.
+
+\paragraph{When an inspection covers several positions.}
+Under complete forfeiture we allow several possible large draws
+to survive to one inspection, while still excluding two large
+draws on a paying path. In the peelable class of
+Section~\ref{sec:zero} the same worst inventory cost holds.
+For a particular stock even an almost optimal fixed list can give
+little indication of what one more reading buys. Theorem~\ref{thm:batch}
+counts the positions that can benefit from inspection. With general
+rewards their inclusion can be costly. Theorems~\ref{thm:score} and
+\ref{thm:ptas} give a deterministic optimization criterion and a
+structural proof of a known approximation guarantee.
+
+\paragraph{Relation to earlier work.}
+Dean, Goemans and Vondr\'ak \cite{DGV} studied adaptive versus fixed
+sequences with rewards retained on overflow. Levin and Vainer
+\cite{LV} studied the blackjack version with complete forfeiture.
+Their Proposition~17 treats binary sizes zero and one, where
+each single high fits with all lows.
+Barak and Talgam-Cohen \cite{BT} developed comparisons at limited
+numbers of adaptive queries. Their Section~7 and Proposition~5
+state an upper bound of two for the protected noisy Bernoulli variant.
+For items with at most one possible size at or below half capacity,
+Argmina~\cite[Theorem~2]{Argmina} proves this bound and explains a
+difficulty in the proof of Proposition~5. We do not claim the protected factor alone
+as a contribution. At full protection,
+Argmina~\cite[Lemma~1, Theorem~1 and Proposition~1]{Argmina}
+uses the same fit rule with reversed indices, reserves items and
+bounds the contribution of exceptional readings to obtain the
+factor-two lower bound for every fixed reading budget. Fu, Li and Xu \cite[Theorem~7]{fu2018} give a
+bicriteria approximation for adaptive blackjack knapsack with
+capacity augmentation. Our scheme at complete forfeiture compares
+to the optimum under the same fixed inspection budget and capacity
+in a restricted binary class.
+
+The geometric binary example, the descending scan and the idea of
+counting first deviations come from
+\cite[Lemma~3 and Corollary~4]{stochastic-knapsack-component-PAPER-I-1.0.0}.
+Its Theorem~16 already gives a fixed-budget approximation scheme
+for general rational stocks at complete forfeiture. Our contribution
+here is a direct construction from the weighted score.
+Here we optimize over the ordered class itself, derive both sides of
+\eqref{eq:intro}, and study how the number of compatible positions
+affects the comparison. All proofs for this model appear below.
+
+\input{finite}
+\input{window}
+\input{weighted}
+\input{moving}
+\input{stability}
+\input{zero}
+\input{compatibility}
+
+\section{Limits of the results}
+A second fitting high changes both the continuation rule and the
+count of paying paths. Unequal risks break the link between rank
+and survival. Beyond Proposition~\ref{prop:stability}, sharp laws
+for these cases remain open. For peelable stocks with growing
+inspection budgets, computing $W$ still leaves open a polynomial-time
+approximation scheme for arbitrary rewards.
+
+\section*{Contributions and AI use}
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. This work also included the model, counterexamples and algorithms. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational comparisons cover finite stocks. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+
+\noindent{\small Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+
+\noindent\href{https://github.com/lemmarc/stochastic-knapsack/tree/v1.1.0/PAPER-IV}{Sources and reproduction instructions for this edition.}
+\begingroup\small\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

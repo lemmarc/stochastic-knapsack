@@ -78,7 +78,10 @@ $z_iv_i\le\min\{1,v_i\}$ by the singleton test give
 \]
 Given the history before $i$, the expected $m_i W$ is at most
 $z_i(b_i+v_i+12)$ since payment requires eligibility. Hence
-$\mathbb E[WT]\le2b+60$. Apply this same estimate after each successful
+$\mathbb E[WT]\le2b+60$. Keep $m_j$ defined at the original threshold $u$, even when
+the new space is smaller. Future success still requires eligibility
+and normalized eligible load through failure remains at most two.
+Thus condition on the actual draw and apply this same estimate after each successful
 $i$ with bank $b_i+v_i$ to obtain, in attempt order,
 \[
  \mathbb E\Big[W\sum_{i\prec j}m_i m_j\Big]
@@ -300,7 +303,8 @@ $\kappa=(1+y)G_0$. Define
  \end{cases}
  \qquad Jf(c)=\int_0^\infty f(c+x)e^{-x}\,dx .
 \]
-This is the same $g$ as in the fixed-set comparison. Among increasing
+The two pieces already appear in
+\cite[Section~9.1]{LAIF}. This is the same $g$ as in the fixed-set comparison. Among increasing
 locally absolutely continuous majorants of the bank equal to it above
 one and satisfying $g'\le g$, it is the smallest, by integrating the
 logarithmic derivative backwards. Here $J$ denotes an averaging
@@ -496,7 +500,10 @@ are $u_r-zh$ at the boundary, $-ze^{-q}q/t$ at ordinary points,
 and $-\beta$ per unit unused. This last amount is charged on at most
 $D_*$ units and can occur only if $z=m$. Likewise the $c$ derivatives
 are $G_0+u_c$ and $g'(w+a)$. Varying any positive $a$ and shifting
-$d$ with its cost gives $ze^{-q}=g'(w+a)$. These variations use
+$d$ with its cost gives $ze^{-q}=g'(w+a)$. For weight $\omega>0$, perturb the bank by $\eta$
+and add $\omega(d_r(a+\eta)-d_r(a))$ to the budget.
+The gain is at least $\omega(g(w+a+\eta)-g(w+a))$. Taking both
+signs cancels the weight without differentiating it. These variations use
 the unrestricted definition of the mixture. For $K=JF-F$ we can
 reuse the same weights under $J$, allowing the boundary point to
 be optimized anew.
@@ -591,6 +598,13 @@ $W_r\ge0.15-0.011-9\beta>0$. This completes the interior comparison.
 Local Lipschitz continuity permits integration along almost every
 fixed line in $r$ by Fubini. Continuity extends the comparison to
 every feasible line and its endpoints, including zero.
+For radii strictly between $s$ and $\min(1,d/h)$ approximate
+by good slices on which the whole segment is interior. Integrate
+there first and take limits. Approach endpoints from within.
+At zero, $a\le r/t$ bounds ordinary values by $g(w)+r/t$, while
+the boundary contact plus slack gives $g(w)+m(d-rh)$. These
+squeeze $F$ to $g(w)+(1+\beta)d$. Linear domination permits
+passing the limit through $J$.
 
 \subsection{Crossing the boundary}
 

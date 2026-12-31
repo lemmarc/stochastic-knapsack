@@ -1,0 +1,129 @@
+\section{From the rounded law to the actual load}\label{s:finish}
+
+We give the full enumeration before proving its guarantee. Use the
+normalizations in Section~\ref{s:reduction}. The sums $Y(A)$ below
+are of the excess vectors, and all choices are sets of original labels.
+
+\begin{enumerate}
+\item Include the empty set. Enumerate objective scales, heavy identities
+and clipping scales. Enumerate translation levels $u_j$ among the
+excess marks and zero. Enumerate at most $d\lceil C_d/s\rceil$
+retained light labels with $\Pr(Y_{ij}>u_j)\ge1/(2d)$ on some axis.
+Require these exceptions and forbid all other qualifying light labels.
+\item For each axis enumerate the active grids of Corollary~\ref{s:active} with
+parameters $M,s$ on the nonexceptional pool. Use hats for excesses
+rounded up coordinatewise on these grids. Use zero offsets and no exemptions here. Keep exceptions exact.
+\item Contract required elements after testing independence and delete
+forbidden ones. Here contraction means allowing an additional set
+precisely when its union with the required set is independent.
+For the free light labels use Lemma~\ref{s:types} with zero cost and
+$B=2q+4dK+1$. Store normalized profits, all $\mathbb E Z_{ij}$ and
+a single probability block for the nonzero \emph{joint} marks of
+$\widehat Y_i$. Restore required light labels to each result, obtaining
+a light set $U$.
+\item For every $j$ with $a_j>0$, sort $U$ in decreasing order of
+$\mathbb E Z_{ij}/w_i$ and mark a prefix through weight $s$ or
+exhaustion. Remove the union of these prefixes to obtain $U'$.
+Output $U'$ with the required heavy labels restored.
+\end{enumerate}
+Skip inconsistent guesses. Every output is feasible because the last
+operation on a feasible set only deletes labels.
+
+\begin{proof}[Proof of Theorem~\ref{s:upper}]
+Follow the branch for the target $S$ and its light part $S_0$.
+Use the reduced set $R$ from Lemma~\ref{s:shift} for the exception
+guess. On each axis the remaining nonexceptional variables obey the
+hypotheses of Lemma~\ref{s:round}. Condition on the common exact
+exceptional sum. In the actual vector draws a crossing from an orthant
+with thresholds shifted down by $u/2$ to outside the unshifted orthant
+requires a scalar crossing on some axis. A union bound and
+\eqref{s:shiftbound} give
+\[
+ \Pr(\widehat Y(R)\le x)\ge
+ \Pr(Y(S_0)\le x)-d(10^9+1)s .
+\]
+Only the coupling of each draw to its coordinatewise rounding was
+needed. Multiplying marginal probabilities would be unjustified.
+
+The target in the contraction is $R$ minus its exceptions. Its total
+feature norm is at most $2q+4dK$, since zero stays fixed, and it is
+independent with the required labels. The grid sizes and hence the
+feature dimension are parameter bounded. For the matching $U$ given
+by Lemma~\ref{s:types}, adding back exact exceptions preserves the
+errors. We have
+\begin{align}
+ m_j(U)&\le m_j(S_0)+2s,\qquad \sum_{i\in U} w_i\le 2q+2qs\le W,
+ \label{s:mean}\\
+ \Pr(Y(U)\le x)&\ge \Pr(Y(S_0)\le x)-[d(10^9+1)+4]s,
+ \label{s:excess}
+\end{align}
+because unrounded excesses are no larger than rounded ones.
+
+Dropping low-profit items to free an additive statistic also
+appears in \cite[Lemma~VI.22 and Algorithm~2, lines~33--36]{DKW}.
+Each prefix in step 4 costs at most $2s$ in weight. At a positive
+scale its mean per unit weight is at least the overall average. Exhaustion leaves zero mean and satisfies the final bound directly. Otherwise by
+\eqref{s:mean}, $m_j(S_0)\ge K$ and $K\ge4W$, this gives
+\[
+ m_j(U')\le (1-s/W)m_j(U)
+ \le m_j(S_0)-sK/(2W).
+\]
+For a sum of independent $[0,1]$ variables with mean $m\le3K$, either
+one-sided deviation of $b=sK/(5W)$ has probability at most $s$.
+Indeed the centered exponential moment at $|v|\le1$ is at most
+$\exp(mv^2)$ by the chord bound and $e^v\le1+v+v^2$.
+Use $v=\pm s/(30W)$ for the bound
+$\exp(-s^2K/(300W^2))\le s$.
+
+Put $z_j=a_j(m_j(S_0)-b)$. Outside probability $ds$, fit of $S_0$
+at $x$ implies $Y(S_0)\le x-z$. On the recovered set,
+$Y(U)\le x-z$ implies fit of $U'$ at $x$ outside probability $ds$,
+since $Y(U')\le Y(U)$ on the same draws and the mean gap exceeds
+$2b$. Zero scales are exact. Apply \eqref{s:excess} at $x-z$ and
+condition on the common independent heavy sum. The total probability
+shortfall is at most $[d(10^9+3)+4]s\le\varepsilon$.
+
+In each positive objective's units the reduction to $R$ costs at most
+$d(m+1)s$, recovery changes the total by at most $2s$, and the final
+deletion costs at most $2ds$. These suffice for the relative bounds
+since the original total in these units is at least one. Zero targets
+are enforced by exclusion.
+
+Only $O(q/s)$ heavy identities, $O_d(1/s)$ exceptions and anchors,
+and $O(d+q)$ scales and translation levels are guessed from polynomial
+ranges. By Corollary~\ref{s:active} the grids and, for fixed $d$, their
+joint alphabet have size polynomial in $1/\varepsilon$ per guess.
+Thus $p,B,1/s$ in Lemma~\ref{s:types} are polynomial in
+$1/\varepsilon$. Each grid tuple costs polynomially many bits
+in $1/\varepsilon$ beyond the anchor identities. Products of input
+denominators suffice for exact mass sums and rational comparisons.
+This gives the asserted bit bound including output and oracle calls.
+\end{proof}
+
+The same construction works on a downward closed disjoint product
+circuit. Detect an empty family first. Use the required and forbidden
+identities directly in Lemma~\ref{s:types}, setting the required
+features to zero and counting their contributions separately.
+Set aside the required heavy labels before the prefix step, restoring
+them afterwards. Both deletions preserve feasibility.
+
+\begin{proof}[Proof of the chance guarantee in Theorem~\ref{s:chance}]
+Build the list with accuracy $\varepsilon/2$ and test each choice
+by Lemma~\ref{s:filter} with $\eta=\varepsilon/2$. Keep a choice if
+every estimated success probability reaches $1-\alpha_j-\varepsilon$
+for the corresponding allowed risk $\alpha_j$. Every feasible target's
+representative passes, using left limits for strict cuts. Every passer
+meets the relaxed bounds since the estimates are lower bounds. Return
+a passer maximizing actual nominal profit for a scalar objective, or
+keep all passers for multiple objectives. Any subsequently specified
+nonnegative linear combination inherits the profit comparison. The
+finite list of tests contributes only polynomial filtering cost.
+\end{proof}
+
+The two physical deletions are the only uses of downward closure in the
+probabilistic argument. Removing the first would leave no translation
+for rounding. Removing the second would leave no room for fluctuations
+of the clipped load. For a route, either deletion might disconnect the
+endpoints. We next replace both sources of slack by an exact comparison
+of one additive cost and a different treatment of dispersion.
+

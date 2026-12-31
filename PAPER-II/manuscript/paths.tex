@@ -30,6 +30,38 @@ totals can be kept exact and a fixed number of nonnegative rational
 profit totals can be preserved within factors $1\pm\varepsilon$.
 \end{theorem}
 
+This fixed-accuracy guarantee is useful when only an exact
+deterministic subroutine is available. Its premise gives no uniform
+degree as the number of attributes grows. For the following families
+we can instead apply Lemma~\ref{s:types} directly.
+
+\begin{theorem}[Quantitative scalar selection]\label{p:quant}
+For $d=1$ the same simultaneous CDF and profit guarantees as in
+Theorem~\ref{p:family} hold with an explicit list constructed in
+\[
+            2^{\mathrm{poly}(1/\varepsilon)}N^{O(1/\varepsilon)}
+\]
+bit operations and at most as many independence calls for either
+of the following families.
+\begin{enumerate}
+\item Disjoint product circuits, retaining the exact attributes
+of Theorem~\ref{p:family}.
+\item Bases or independent sets of one matroid, retaining exact
+counts in a fixed number of classes of a partition. One may restrict
+the count vectors by an explicit list. For bases with one prescribed
+vector in $k$ input classes the prefactor becomes
+$2^{\mathrm{poly}(k,1/\varepsilon)}$ with no change to the degree.
+Covering all vectors for variable $k$ allows an additional factor
+$(n+1)^k$.
+\end{enumerate}
+For arbitrary families the circuit conclusion on list size alone
+holds without any computational hypothesis. In each constructive
+case one can maximize success to additive $\varepsilon$ at a supplied
+rational threshold over a nonempty family in the same bound.
+\end{theorem}
+
+The obstruction with two exact coordinates in approximate Pareto
+sets~\cite[Remark~1 and Definition~4]{Herzel} occurs here too.
 Two resource coordinates already preclude such a theorem for general
 families. At stage $j=0,\ldots,m-1$, require a choice between
 deterministic loads $(2^j,0)$ and $(0,2^j)$. The $2^m$ attainable
@@ -37,7 +69,7 @@ vectors $(k,2^m-1-k)$ are pairwise incomparable. At each such threshold
 only its own selection fits, so even a loss just below one requires the
 whole family, with input length $O(m^2)$.
 
-\subsection{Where a sum is dispersed}
+\subsection{Where a sum is dispersed}\label{p:scale}
 
 For a real random variable $L$ and an independent copy $L'$ put
 \[
@@ -46,6 +78,11 @@ For a real random variable $L$ and an independent copy $L'$ put
 \]
 We use the sum of the individual dispersions $D(L_i)$, which is
 unchanged by separate translations of the summands.
+
+The following concentration bound up to an absolute constant
+is classical. See Ess\'een~\cite[Theorem~3.1, (3.2)]{Esseen}
+and \cite[Proposition~2, (8)]{EZ} with all interval lengths
+one. We give the constant used here.
 
 \begin{lemma}\label{p:conc}
 For independent $L_i$ with $D=\sum_i D(L_i)>0$,
@@ -148,6 +185,13 @@ The next estimate uses two groups. The randomness in either group
 smooths the test applied to the other. This permits a normal comparison
 in absolute units, even when the conditional variance is small.
 
+For related separations of small and exceptional components see
+G\"otze and Zaitsev~\cite[(1)--(3), Lemmas~2--5]{GZ}.
+A spatial allowance can miss an atom and an error term proportional
+to the largest jump probability need not be small here. We retain
+the actual jump sum and average a conditional standard deviation
+error under a large aggregate dispersion hypothesis.
+
 \begin{lemma}\label{p:normal}
 Suppose $a>0$ and $D_R\ge K/2$. Let $U$ be uniform on $[0,1]$ and
 $G$ standard normal, independent of each other and of all labels.
@@ -191,7 +235,7 @@ of $J$. The remaining independent centered draws have total variance
 $T=\sum_{i\in J}(1-A_i)\mathbb E Z_i^2$. Replacing them by
 $\sqrt T\,G_J$ in the test $f(H_J+\cdot)$ costs at most $6\lambda$.
 For $T>0$, the Lipschitz normal approximation
-\cite[Theorem~3.1]{CGS} applied after division by $\sqrt T$ gives
+\cite[Eq.~(10)]{Chen} applied after division by $\sqrt T$ gives
 \[
        3\lambda \sqrt T
         \sum_{i\in J}\frac{(1-A_i)\mathbb E|Z_i|^3}{T^{3/2}}
@@ -214,7 +258,7 @@ perturbation.
 \end{proof}
 
 \begin{corollary}\label{p:transfer}
-It suffices for the CDF guarantee of Theorem~\ref{p:family} to find
+It suffices for the CDF guarantee of Theorems~\ref{p:family} and~\ref{p:quant} to find
 a feasible $T$ at the target scale with $b_T\le b_S$,
 $|D_T-D_S|,|w_T-w_S|\le\delta$, and
 \[
@@ -234,7 +278,7 @@ Since $(x-b_T)/h\ge(x-b_S)/h$, the conclusion follows with
 $9\delta<\varepsilon/2$ for the original loads.
 \end{proof}
 
-\subsection{Construction by ordered bins}
+\subsection{Construction by ordered bins}\label{p:bins}
 
 \begin{proof}[Proof of Theorem~\ref{p:family}]
 For this construction take $\rho=\delta/(16K)$ and zero exceptional
@@ -289,15 +333,191 @@ polynomial bit time by the minimum-cost assumption. The normal and
 Poisson variables are used only in the analysis.
 \end{proof}
 
+\subsection{A local choice of offset}
+
+\begin{proof}[Proof of Theorem~\ref{p:quant}]
+
+The main obstacle to a smaller degree is the number of exceptional
+labels. Even taking $\rho=1/2$ leaves as many as $8K$ of them,
+which would give degree $O(\varepsilon^{-2})$ if we had to guess
+their identities. We use this cutoff but keep very few labels exact.
+The others can choose an offset at the same time as the algorithm
+chooses the label.
+
+For ordinary labels use \eqref{p:decompose} as before. For exceptional
+labels start with cost zero. The increments before choosing offsets are
+\[
+    \widetilde Y_i=
+     \begin{cases}
+        Y_i & \text{for ordinary labels},\\
+        X_i/h & \text{for exceptional labels}.
+     \end{cases}
+\]
+On the target selection the sum of their nonzero probabilities is at most
+$12K$, since ordinary labels contribute at most $4K$ and there are
+at most $8K$ exceptions. Apply Lemma~\ref{s:round} with $u=0$,
+$M=12K$ and desired loss $\delta$. Its offset is zero on ordinary
+labels, which have mass at least $1/2$ at zero.
+
+For each scale perform the following search. If $n=0$ the answer is
+immediate. Use the profit powers and exclusions of the ordered-bin
+proof, now storing each positive-scale profit divided by its guessed
+power as a feature. For a target-zero coordinate enforce zero exactly
+and omit that feature. Skip inconsistent guesses.
+\begin{enumerate}
+\item Enumerate the $O(1/\delta)$ anchors from the signed increment
+tables, the grids of Corollary~\ref{s:active} and all sets of at most
+$160r$ exceptional labels to keep exact, where $r$ is the grid
+index for the largest $2^{-5r}\le\delta/10^9$. Require the guessed
+exact labels. Give them cost zero and keep their increments unchanged.
+Other exceptional labels remain available.
+\item At every other exceptional label allow parallel choices
+$b_i\in\{0\}\cup\operatorname{supp}X_i$. For such a choice take the
+cost to be $b_i$ and the new increment to be
+$Y_i=\widetilde Y_i-b_i/h$. These choices realize all allowed offsets,
+since $h$ times any support point of $\widetilde Y_i$ is a support
+point of $X_i$. Use a union of variants at each circuit leaf. For matroids
+take parallel elements, independent precisely for distinct labels
+with independent projection. This gives a matroid by augmentation
+on the projections. Keep the required rank from before exclusions,
+and reject branches with inadequate rank. For independent sets first
+truncate at the desired size. For an arbitrary family
+allow every choice of one variant per selected label. All variants
+inherit their label's class or attributes and profit.
+\item Round each $Y_i$ outside the exact labels upward on the common
+grid, leaving zero unchanged. Include the difference of the ambient
+maximum and minimum, allowing zero in the alphabet, to ensure coverage.
+Use $D_i,w_i$ and the masses at all nonzero rounded marks as features,
+with the mass entries zero on the exact labels. The target total norm
+is at most $20K+2q$ including profits.
+Indeed, each normalized profit total is below two, $w_i\le D_i$, ordinary zero marks stay
+zero, and each exceptional label contributes at most one unit of
+probability even after the offset change.
+\item Use Lemma~\ref{s:types} with $s=\delta/4$, $B=20K+2q$
+and the indicated exact additive cost, preserving the required exact
+totals. For all class vectors run over the possible counts, with at
+most $(n+1)^k$ vectors. The existential case uses finite minimization
+within the same cells.
+\end{enumerate}
+The offsets are local computational choices. Only one variant per
+selected label is used, so projection restores feasibility. The
+physical length law is unchanged, since the deterministic cost
+restores the shift. For the analysis one may use independent draws
+on all variants, since each selection uses distinct labels.
+
+For each selection $R$ with chosen offsets write $H_R^+$ for $H_R$ after the
+indicated rounding. On the branch for $S$ we obtain a representative $T$ with
+$b_T\le b_S$, dispersion and weight errors at most $2s$, and rounded
+sum error at most $4s$ in total variation. The exact labels contribute
+a common independent sum. Subtracting the sum of $b_i/h$ over the exceptional labels in $S$
+from both sums in the target rounding inequality merely translates
+the cut. Thus
+\[
+ \Pr(H_T\le x)\ge\Pr(H_T^+\le x)
+ \ge\Pr(H_S^+\le x)-4s
+ \ge\Pr(H_S\le x)-4s-\delta.
+\]
+Only the target needs an accurate rounding. A single upper grid
+therefore suffices despite the signed increments.
+Corollary~\ref{p:transfer} applies with the new costs because
+Lemma~\ref{p:normal} allows arbitrary exceptional offsets.
+The profit errors are at most $2s$ per normalized coordinate and
+the normalized positive targets are at least one. Strict thresholds
+follow by left limits with the same $T$. Maximizing the lower
+estimates from Lemma~\ref{s:filter} at accuracy $\varepsilon/2$
+gives the single-threshold conclusion.
+
+There are polynomially many scale guesses for fixed profit dimension.
+The anchor and exact-label identities cost
+$N^{O(1/\varepsilon)}$ and $N^{O(\log(2/\varepsilon))}$ respectively.
+The sparse parameter $2^{-5r}$ has reciprocal $O(1/\varepsilon)$.
+Hence the grid enumeration beyond identities costs
+$2^{\mathrm{poly}(1/\varepsilon)}$ and each individual grid has
+polynomial size in $1/\varepsilon$. This last bound keeps the
+dimension in Lemma~\ref{s:types} polynomial in $1/\varepsilon$.
+Rational offsets, features and grid comparisons have polynomial
+bit lengths in $N$ and $1/\varepsilon$ by products of denominators.
+The variant expansion costs a fixed polynomial. Combining these
+bounds gives the claims, including explicit witnesses.
+\end{proof}
+
+\subsection{A route recovered from three tables}\label{p:trace}
+
+A first leg uses either $A$ or $B$, then every route uses $C$.
+Take independent lengths and $\varepsilon=1/4$. Follow one enumerated
+branch of Theorem~\ref{p:quant} for the product of these choices,
+with no profits. The table gives the two possible lengths and the
+resulting scale-zero decomposition.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+ & Mass $3/4$ & Mass $1/4$ & Cost $b_i$ & Jump & Rounded jump\\
+\midrule
+$A$ & 2 & $1/2$ & 2 & $-3/2$ & $-1$\\
+$B$ & 3 & 2 & 3 & $-1$ & $-1$\\
+$C$ & 1 & 4 & 1 & 3 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every label has $D_i=3/8$, jump probability $1/4$ and $w_i=0$.
+Hence scale zero suffices and all three are ordinary at cutoff $1/2$.
+Choose the anchors $-1,3$ and the grid $-1,0,3$ augmented by
+$\pm 9/2$ for ambient coverage. The target $BC$ rounds exactly.
+
+All three labels are large in Lemma~\ref{s:types}. At the union,
+$A$ and $B$ have identical features, including mass $1/4$ at $-1$.
+Keep $A$ at cost two. At the product append $C$, restoring the
+prescribed type counts for $BC$ at cost three instead of four.
+The rounded jump sums agree in law. Returning to the real jump on
+$A$ can only decrease the length. Thus $AC$ serves $BC$ everywhere,
+even though rounding $A$ itself could badly distort a deadline test.
+
+At deadline three evaluate the original lengths. With $\eta=1/8$
+in Lemma~\ref{s:filter}, singleton bins suffice since all resulting
+atoms weigh at least $1/16$. Route $AC$ succeeds with probability
+$3/4$ against $3/16$ for $BC$. With strict fit these become $3/16$
+and zero. The scan therefore dispatches $AC$.
+
+\input{assignment}
+
+\subsection{Limits of exact side conditions}
+
+Exact class counts have a special role. One arbitrary polynomial-range
+integer total already obstructs deterministic polynomial independence
+queries for bases. The same holds for a binary class count on common
+bases with a second partition matroid. See
+\cite[Theorem~1.3]{DKS} and \cite[Theorem~1.2]{DKS2} for
+randomized oracle hardness. The elementary examples below describe
+the specific feasibility obstruction even when all loads vanish.
+
+On $2r$ elements, $r\ge2$, forbid a collection of $r$-sets meeting
+pairwise in at most $r-2$ elements. Take all smaller sets and all
+remaining $r$-sets as independent. Augmenting an $(r-1)$-set toward
+an allowed $r$-set works because among two possible extensions at
+most one is forbidden, and a sole candidate gives the allowed set.
+Smaller sizes are immediate. Freeing one forbidden set changes
+only its own answer. A deterministic test distinguishing the
+unmodified oracle from every such modification must query each
+forbidden set on its unmodified run.
+
+With weights $1,\ldots,2r$ forbid a largest equal-sum class of
+$r$-sets, of size at least $\binom{2r}{r}/(2r^2+1)$. One exchange
+always changes the sum. Alternatively, partition into pairs and
+forbid the transversals taking exactly $\lfloor r/2\rfloor$ second
+elements. Two such words differ in at least two positions. Enforce
+transversality by the second matroid. There are then
+$\binom{r}{\lfloor r/2\rfloor}$ forbidden sets. In either case inspecting a
+list preserving the exact total would decide whether such a basis
+exists. These arguments concern oracle access.
+
 \section{Static routes at exact deadlines}\label{p:routes}
 
 We now prove Theorem~\ref{p:main}. First, ordered bins alone suffice
-for a polynomial-time algorithm. We then use the sparse rounding lemma
-to reduce the degree. The distinction concerns how much information
-the algorithm has to retain about a jump, with exactly the same
-probabilistic comparison in both algorithms.
+for a polynomial-time algorithm. Then Theorem~\ref{p:quant}
+reduces the degree. The two algorithms keep different summaries of the
+jumps and use the same normal comparison.
 
-\subsection{Walks and their physical paths}
+\subsection{Walks and their physical paths}\label{p:walks}
 
 Use the empty path for equal terminals and report infeasibility if
 the destination is unreachable. In the remaining case discard isolated
@@ -319,6 +539,16 @@ time $f_0(\varepsilon)N^{O(\varepsilon^{-5})}$, since
 $K^2/\delta=O(\varepsilon^{-5})$ and expansion into layers increases
 input size at most polynomially.
 
+For the sharper degree give each arc occurrence its own label,
+including the layer and direction. The families of walks to successive
+vertices form a disjoint product circuit. For each incoming arc take
+the family reaching its tail in the preceding layer times the singleton
+arc, then take the union. The initial source offers the empty set.
+Use Theorem~\ref{p:quant} on this polynomial description. The exponent
+remains $O(1/\varepsilon)$. Disjointness matters even for one fair
+bit $X$. The chance that $2X=0$ is $1/2$, whereas two fresh copies
+sum to zero with probability $1/4$.
+
 A listed walk can traverse a physical edge more than once. Remove
 waits and erase cycles deterministically from the walk, without
 looking at the draws. The surviving copies have distinct physical
@@ -335,87 +565,7 @@ loses at most $\varepsilon/2$ in the list, then at most
 $\varepsilon/2$ in evaluation. This includes equality at the deadline.
 All choices precede the realization of any edge length.
 
-\subsection{A local choice of offset}
-
-The main obstacle to a smaller degree is the number of exceptional
-copies. Even taking $\rho=1/2$ leaves as many as $8K$ of them,
-which would give degree $O(\varepsilon^{-2})$ if we had to guess
-their identities. We use this cutoff but keep very few copies exact.
-The others can choose an offset at the same time as the algorithm
-chooses the edge.
-
-For ordinary labels use \eqref{p:decompose} as before. For exceptional
-labels start with cost zero. The increments before choosing offsets are
-\[
-    \widetilde Y_i=
-     \begin{cases}
-        Y_i & \text{for ordinary labels},\\
-        X_i/h & \text{for exceptional labels}.
-     \end{cases}
-\]
-On the target walk the sum of their nonzero probabilities is at most
-$12K$, since ordinary labels contribute at most $4K$ and there are
-at most $8K$ exceptions. Apply Lemma~\ref{s:round} with $u=0$,
-$M=12K$ and desired loss $\delta$. Its offset is zero on ordinary
-labels, which have mass at least $1/2$ at zero.
-
-For each scale perform the following search.
-\begin{enumerate}
-\item Enumerate the $O(1/\delta)$ anchors from the signed increment
-tables and the $O(\log(2/\delta))$ copies kept exact by the lemma.
-These copies belong to the exceptional class. Prescribe each at its
-position, rejecting inconsistent guesses. Give it cost zero and keep
-its increment unchanged.
-\item At every other exceptional copy allow parallel choices
-$b_i\in\{0\}\cup\operatorname{supp}X_i$. For such a choice take the
-cost to be $b_i$ and the new increment to be
-$Y_i=\widetilde Y_i-b_i/h$. These choices realize all allowed offsets,
-since $h$ times any support point of $\widetilde Y_i$ is a support
-point of $X_i$. Increasing the number of leaf options this way costs
-only a polynomial factor.
-\item Round each $Y_i$ outside the exact copies upward on the common
-grid, leaving zero unchanged. Include the difference of the ambient
-maximum and minimum, allowing zero in the alphabet, to ensure coverage.
-Use $D_i,w_i$ and the masses at all nonzero rounded marks as features,
-with the mass entries zero on the exact copies. The target total norm
-is at most $20K$. Indeed, $w_i\le D_i$, ordinary zero marks stay
-zero, and each exceptional copy contributes at most one unit of
-probability even after the offset change.
-\item Use Lemmas~\ref{s:types} and~\ref{s:balanced} with $s=\delta/4$,
-minimizing the additive cost exactly in each cell. Split the steps
-in half. For fixed endpoints take the union over middle vertices
-of the products of the two half-walk families. A single step offers
-the available copies and their offset choices. Products use disjoint
-positions. Balancing the unions and sharing subproblems by interval
-and endpoints gives polynomial size and depth $O(\log^2(2N))$.
-\end{enumerate}
-The offsets are local computational choices. Each walk uses at most
-one option at each position and its physical length law is unchanged,
-since the deterministic cost exactly restores the shift in its
-increment. We may use independent copies across all options.
-
-For each walk with chosen offsets write $H_R^+$ for $H_R$ after the
-indicated rounding. On the target branch there is a walk $T$ with
-$b_T\le b_S$, dispersion and weight errors at most $2s$, and rounded
-sum error at most $4s$ in total variation. The exact copies contribute
-a common independent sum. Subtracting the chosen deterministic offsets
-from both sums in the target rounding inequality merely translates
-the cut. Thus
-\[
- \Pr(H_T\le x)\ge\Pr(H_T^+\le x)
- \ge\Pr(H_S^+\le x)-4s
- \ge\Pr(H_S\le x)-4s-\delta.
-\]
-Only the target needs an accurate rounding. A single upper grid
-therefore suffices despite the signed increments.
-Corollary~\ref{p:transfer} applies with the new costs because
-Lemma~\ref{p:normal} allows arbitrary exceptional offsets.
-Erase cycles and evaluate as above. Apart from a computable parameter
-factor and an absolute polynomial, there are $N^{O(1/\varepsilon)}$
-grid guesses and $N^{O(\log(2/\varepsilon))}$ choices for the copies
-kept exact. This proves the upper bound.
-
-\subsection{When one path must serve every deadline}
+\subsection{When one path must serve every deadline}\label{p:envelope}
 
 Use the construction of Section~\ref{s:digits} as a layered directed
 graph, one choice per group. Give each option its own intermediate
@@ -437,10 +587,39 @@ bits as $b$ grows. This proves the explicit-list lower bound.
 The quantifiers matter here. A menu approximating only the best
 probability at each deadline can be much smaller. For each positive
 multiple of $\varepsilon$ up to one, take a path reaching that level
-at the earliest possible deadline. The minimum exists by finiteness
+at the earliest possible deadline. For each such level the minimum exists by finiteness
 of the path set and of the supports.
 Rounding the optimal probability down shows that these paths suffice,
-adding an arbitrary path if necessary. In contrast, a substitute for
+adding an arbitrary path if necessary. A substitute for
 a particular route remains valid under every common independent
 continuation, by conditioning on its length. The best path at a
 single deadline need not provide this guarantee.
+
+\subsection{A compulsory network design}
+
+\begin{theorem}[Static spanning trees]\label{p:trees}
+For connected undirected graphs with independent nonnegative scalar
+edge tables, static spanning trees admit the matroid guarantees of
+Theorem~\ref{p:quant}, including prescribed edge-class counts.
+The same explicit-list degree lower bound as in Theorem~\ref{p:main}
+holds even on simple graphs without class restrictions.
+\end{theorem}
+\begin{proof}
+Forests are the independent sets of a matroid. An edge of a larger
+forest must join distinct components of a smaller one, by counting
+edges within components. On a connected graph the bases are spanning
+trees, with independence testable by cycle detection.
+
+The preceding path words already give the lower bound for partition
+bases, hence also for product circuits and arbitrary families. For trees join $h$ copies of $K_{2,b}$ in series, using the
+side of size two as the terminals of each block. Give one edge of
+each two-edge branch its digit law above and the other length zero.
+Each tree contains exactly one full branch in each block, by connectivity
+through successive articulation vertices and acyclicity. For every
+word there is a canonical tree taking those full branches and the
+zero edge of every other branch. Its law is the word's law.
+Any other tree with that word has additional nonnegative lengths and
+hence no larger CDF. If it served two distinct canonical targets,
+the corresponding canonical tree would do so too, contradicting
+the digit bound. Encoding still takes $O_h(b\log b)$ bits.
+\end{proof}

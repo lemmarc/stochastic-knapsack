@@ -1,0 +1,189 @@
+\section{A single order for two comparisons}\label{s:grid}
+
+\subsection{Exact optimization at one deadline}
+
+First suppose all arcs are stochastic as in
+Theorem~\ref{th:timing}. Write $R$ for the common number of arcs and
+$p$ for their activation probability. The contribution from zero or
+one activation is fixed. Maximizing the number of fitting unordered
+pairs suffices because each contributes $p^2(1-p)^{R-2}$ when $R\ge2$.
+
+To compare pairs, partition possible baselines into cells by all
+values $x-d-e$ for marks $d,e$ in the input. Use singleton endpoints
+and open intervals, including exterior intervals. Choose a rational
+representative $B_*$ in each by midpoints or unit offsets and put
+$y=x-B_*$. Pair comparisons at $y$ are exact for every baseline in
+the cell.
+
+Sort all marks in increasing order. Remove the least mark if the two
+extremes sum to at most $y$, and the greatest otherwise. Repeat to
+exhaustion, taking a final singleton unconditionally. Read in reverse
+removal order. A prefix is an interval in the sorted order. Each
+arrival is either compatible with every preceding mark or with none,
+by the very comparison that removed it. These statements include ties.
+
+For each cell scan this order, selecting or skipping each arc. Keep
+a contiguous segment of a path, initially empty. At selection start
+the segment or prepend or append an arc with matching endpoints.
+The selected arcs of any target path in a scan prefix form just such
+a segment, by monotonicity. Store its first and last arc, the number
+of selected arcs and the number of compatible pairs. A compatible
+arrival adds the previous number of selected arcs to the pair count,
+an incompatible one adds zero. At each state retain a segment of
+least baseline, together with a witness. Future extensions inspect
+only its endpoints and counts. Layers rule out collisions with the
+interior. An induction therefore preserves a segment for the target
+with the same counts and no greater baseline. For a complete path
+tracked in its true cell, every counted pair on the resulting path
+fits at the actual deadline. A cheaper segment may have left the
+cell, which only helps this comparison with the target.
+
+All counts are polynomially bounded, and all rational sums have
+polynomial bit length. Evaluate complete paths from all cells at
+their own baselines and return a best one. This proves part 1 of
+Theorem~\ref{th:timing}. Section~\ref{s:algorithm} includes
+deterministic bridges, different rates and larger supports.
+
+\subsection{Checking agreement with two opposite orders}\label{s:links}
+
+We describe a construction used twice. There are left and right
+groups, each with a finite set of local choices. A link joins a left
+group to a right group. Each choice at either end reports a symbol
+in a common alphabet for that link. We seek one choice per group with
+all reports in agreement. Every group has positive degree. Give each
+group a positive integer row number. On each link the right row minus
+the left row is an allowed offset, either 0 or 1.
+
+Order the links. Within the block of a link of alphabet size $b$,
+reserve two consecutive disjoint intervals of $b$ integers each.
+Use consecutive blocks starting at 1. Both endpoints of this link
+report a symbol $z\in\{1,\ldots,b\}$ by two tags, at position $z$ in
+the first interval and position $b+1-z$ in the second. At equal
+symbols both comparisons of left tag $\le$ right tag succeed. At
+unequal symbols exactly one succeeds. The separation of the intervals
+makes all comparisons between different intervals independent of the
+choices. In particular one can keep the two opposite orders adjacent
+in the route.
+
+Let $T$ be the largest tag, $K$ the largest row number,
+$D=4T$, $A=100D(K+1)$. Each tag gives one arc of minimum one with
+the following increment, where $i,j$ are the respective row numbers,
+\[
+             A+Di+t\quad\text{on the left},\qquad
+             A-Dj-u\quad\text{on the right}.
+\]
+Realize a group by a private chain for each local choice between two
+common terminals. The chain uses all tags reported by the choice,
+with length twice the degree of the group. Groups are joined in
+series. Lengths of at least two arcs ensure simplicity without
+additional connectors. With $m$ links each path has $R=4m$ arcs.
+All activations have probability $1/R$. Supply deadline
+\[
+                         x_d=R+2A-Dd
+\]
+for each allowed offset $d$. Increments are within $A/100$ of $A$.
+All singles fit, and all triples fail, throughout the span of the
+deadlines. Two left increments always miss and two right increments
+always fit. A mixed pair passes exactly when
+\begin{equation}\label{eq:link}
+                         D(i-j+d)+t-u\le0.
+\end{equation}
+A nonzero row term determines the answer. With zero row term only
+tags in the same interval can have a choice-dependent outcome. Each
+interval has just one report on each side, and its comparison takes
+place at its own offset.
+
+It follows that for one offset, or for a uniform law on both, the sum
+of all fixed contributions and all potentially successful comparisons
+at their proper offsets gives a common upper bound. A fully agreeing
+choice attains that bound. Every disagreement loses a specified pair
+at one deadline and cannot gain anything in exchange. Its cost in
+the uniform mean is at least
+\[
+             \frac{1}{2R^2}(1-1/R)^{R-2}
+                    \ \ge\ \frac{1}{8R^2}.
+\]
+Here and below $(1-1/R)^R\ge1/4$ for $R\ge2$, by concavity of
+$\log$ on $[1/2,1]$. With $r=16R^2$ an additive algorithm on a
+satisfiable instance must print an agreeing choice.
+
+\subsection{The order of the grid}\label{s:gridproof}
+
+For a simple graph on $n$ vertices with an edge and $3\le k\le n$,
+take a $k$ by $k$ array of cells with a left and a right copy each.
+The domain in a diagonal cell consists of $(v,v)$ for every vertex
+$v$. Off the diagonal use both orientations of every edge. Link
+each cell on the left to its own right copy, reporting the entire
+ordered pair. Link it also to the right copy one column farther in
+the same row, reporting first coordinates, and to the right copy
+one row lower in the same column, reporting second coordinates,
+whenever those cells exist.
+
+Agreement forces a constant first coordinate along each row and a
+constant second coordinate down each column. Diagonal choices
+identify the two sets of constants. Off-diagonal choices force
+distinct adjacent vertices, and conversely a $k$-clique fills the
+grid. This is the usual grid encoding of Clique. The issue is how to
+place all its tests on an ordered path.
+
+Use the cell rows and order link blocks by the following keys, breaking
+ties in any fixed way. Copy and vertical links in column $c$ have key
+$2c$. Horizontal links from column $c$ have key $2c+1$. Thus in column
+$c$ a left cell uses keys $2c,2c+1$ and a right cell uses $2c-1,2c$,
+possibly omitting some keys. On either side tags strictly increase
+between successive cells of a row. Row changes dominate the entire
+tag range. Place left cells in reverse row-major order with tags
+decreasing inside each chain, then right cells in forward row-major
+order with tags increasing inside each chain. The sign change in the
+increments now gives strictly decreasing increments along every path.
+
+Here $m=k^2+2k(k-1)$, $r=16R^2=\Theta(k^4)$, and at most $n^2$
+chains per group are used. All magnitudes and graph sizes are
+polynomial in $k,n$. Decoding checks the local choices for agreement.
+A solver as in part 2 of Theorem~\ref{th:timing} would therefore
+decide Clique in $f'(k)n^{o(k)}$ time, including construction and
+decoding. Cases excluded at the start are immediate. This proves
+the theorem. The same polynomial reduction precludes an FPTAS
+unless $\mathrm{P}=\mathrm{NP}$, and an EPTAS would yield a
+fixed-parameter algorithm for Clique. A positive rational rescaling of
+all times places the two cuts at any prescribed positive rational
+distance with polynomial bit cost, allowing a common rescaled minimum.
+
+\subsection{What if a third activation can fit?}
+
+Adding an independent travel time to simulate random deadlines can
+change the fitting width. The next construction keeps even the
+activation rates equal and makes every pair fit.
+
+\begin{theorem}\label{th:three}
+Under the Clique hypothesis the exclusion in
+Theorem~\ref{th:timing}(2) holds at a single deadline on simple
+layered paths with unit minima, a common activation probability,
+strictly decreasing increments, every pair fitting and no four
+activations fitting.
+\end{theorem}
+\begin{proof}
+Start with the ordered grid above. Call its $R$ increments on a path
+the ordinary increments. Append $R$ compulsory arcs of increment
+$D$ and then $R$ of increment zero, temporarily treating these as
+formal values. Add $C=10A$ to \emph{every} increment, ordinary or
+appended. Use minimum one, probability $1/(3R)$ on every arc and the
+single deadline $3R+3C+2A$.
+
+Every pair fits and no four increments fit. For triples subtract
+$3C$ from the increments' sum. Three ordinary increments always
+miss. With at most one ordinary increment the triple always fits.
+With two ordinary increments the test is exactly the comparison
+at $x_1$ or $x_0$ according to the appended arc. Consequently a
+disagreement loses at least $R$ distinct triples against the common
+upper bound, without any offsetting gain. Their total probability
+is at least
+\[
+             R(3R)^{-3}(1-1/(3R))^{3R-3}\ge 1/(108R^2).
+\]
+Take $r=216R^2$. To obtain strict order, decrease each appended
+increment by its position in the appended chain divided by $10R$.
+Originally every failed triple missed by at least one. The decrease
+on a triple totals less than one, and four activations still miss.
+The count and parameter bounds therefore give the same contradiction.
+\end{proof}

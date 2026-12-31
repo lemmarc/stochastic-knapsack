@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Technical companion to The Value of Adaptivity and Feedback in Risky Stochastic Knapsack},pdfauthor={Lemmarc},
+  pdfsubject={Supplement to The Value of Adaptivity and Feedback in Risky Stochastic Knapsack, version 1.0.0}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\widowpenalty=6000
+\clubpenalty=6000
+\title{Technical companion to\\The Value of Adaptivity and Feedback\\in Risky Stochastic Knapsack}
+\author{Lemmarc}
+\date{Version 1.0.0 --- December 30, 2026}
+\input{paper-numbers}
+\newcommand{\Main}[1]{\csname foreign@#1\endcsname}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thesection}{S\arabic{section}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give the supporting proofs for the inventory and one-inspection
+theorems of the parent paper, version 1.1.0 of December 30, 2026. The first two sections
+establish the uniform supply of efficient items and the path
+estimates needed for the logarithmic bound. Sections S3 and S4
+can be read independently of those estimates. They prove the
+single-inspection comparison and its strict finite variants.
+Section S5 sharpens the lower bound without feedback.
+Section S6 applies the monitoring argument to several budgets.
+The model and preliminary results are those of the parent paper.
+\end{abstract}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\section*{Guide to the proof}
+Sections, equations and results of this companion have an S prefix.
+Unprefixed results refer to the paper. In the first two sections,
+nominal means the sum of rewards before multiplying by any
+success probability. We set the best fixed value equal to one.
+
+\begin{center}
+\begin{tabular}{@{}lp{.73\linewidth}@{}}
+\toprule
+Symbols & Role in the comparison\\
+\midrule
+$\lambda,t$ & Nominal and cost of the fractional optimum at the
+current cutoff. Payments are divided by $\lambda$ after localization.\\
+$a,c$ & Bank on inspected items and credit for other successful draws.\\
+$r,\theta,s$ & Space in the comparison, actual space and their
+difference $s=r-\theta$.\\
+$D,d,X$ & Comparison value, its normalization with a reserve,
+and the surplus $X=d-r e^{-t}$.\\
+$W,V$ & The envelope and its correction for the stopped moment estimate.\\
+$T,H$ in S2 & Preliminary discrepancy and error allowance before
+closing the induction. The latter is written $\mathcal H$ in
+Section~\Main{sec:inventory} of the paper.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Where to return to the paper.}
+Theorem~\ref{i:uniform} proves Theorem~\Main{stock}. For the
+logarithmic improvement take Lemmas~\ref{i:block} and~\ref{i:clip}
+and Corollary~\ref{i:charges} back to Proposition~\Main{loglaw}.
+Lemma~\ref{f:suffix} supplies the continuation score there.
+The restriction to one arbitrary inspection is checked below.
+The one-inspection argument starts again with the original sizes
+$X_i$ and its own normalization. See the reproduction guide for
+the exact checks of the global and one-inspection bounds.
+\clearpage
+\input{foundation}
+\input{induction}
+\input{one}
+\input{refinement}
+\input{costs}
+\section*{Contributions and AI use}
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex constructed the proofs, developed the verification software, performed the computations and drafted and revised the manuscript. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The checks used the verification programs distributed with the parent paper. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This supplement has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+
+\noindent{\small Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+
+\noindent\href{https://github.com/lemmarc/stochastic-knapsack/tree/v1.1.0/SUPPLEMENT-I-A}{Sources and reproduction instructions for this edition.}
+\begingroup\small\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

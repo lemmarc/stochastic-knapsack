@@ -2,9 +2,9 @@
 
 ## Prerequisites
 
-For the mathematical checks use Python 3.10 or later with assertions enabled. Only the standard library is needed. The reference run used CPython 3.14.10 on macOS. No random inputs, network calls or external solver are involved.
+For the mathematical checks use Python 3.10 or later with assertions enabled. They use only the standard library and generate all inputs locally. The reference run took about two seconds on CPython 3.14.10. Keep `verification/unicode_pdf.py` for the 1.0.0 PDFs only.
 
-For typesetting, use Tectonic 0.17.0 with a complete cached TeX bundle including the article class, geometry, AMS packages, booktabs, hyperref, Latin Modern, Computer Modern, AMSFonts and plain BibTeX. To reproduce the extraction maps also install pypdf 6.21.4 in the Python environment. These tools are independent of the mathematical checks.
+Use Tectonic 0.17.0 with a complete, trusted cache for bundle version 33 (bundle `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c`). Reference builds used CPython 3.12.16 with pypdf 6.21.4, pypdfium2 5.13.0 and Pillow 13.0.0 for PDF processing, and CPython 3.14.10 with fontTools 4.69.1 for font decoding.
 
 ## Integrity
 
@@ -12,35 +12,35 @@ From the component root, run `shasum -a 256 -c SHA256SUMS.txt` before rebuilding
 
 ## Reproduction steps
 
-### Check the finite examples
+### Check the mathematics
 
-From this directory run the following command. From the collection root enter `PAPER-II` first.
+From this paper’s directory run the following commands. Each must exit successfully.
 
 ```sh
 python3 -ISB verification/examples.py
+python3 -ISB verification/transfer.py
+python3 -ISB verification/stress.py
+python3 -ISB verification/assignment.py
 ```
 
-The script enumerates all routes in seven small layered graphs, compares ordered pairs at exact cuts, and tests an envelope menu, signed increments, cycle erasure and dispersion. Check the analytical argument separately. Sections 5–6 give the common construction. For the simpler specified-deadline route, read Section 2, Section 8 and the opening of Section 9.
+Compare the restored route tables with the signed trace, then check assignment payments for every subset and request at the two supplied sizes.
 
-### Rebuild the manuscript
+### Rebuild the PDFs
 
-Start in the paper directory with no existing `build` directory. Review the sources and use a fresh copy to preserve the distributed PDF.
+Set `ROOT` to the absolute path of the extracted collection, `PDFPY` to the PDF interpreter and `FONTPY` to the fontTools interpreter. Work outside the collection in a fresh directory for each build. Copy the paper's `manuscript` TeX files and bibliography there. For the one-page overview, copy only `summary.tex` and set `stem=summary` instead.
 
-```sh
-mkdir build
-cp manuscript/*.tex manuscript/references.bib build/
-(
-  cd build
-  TZ=UTC SOURCE_DATE_EPOCH=1798502400 tectonic --only-cached --untrusted --keep-logs --keep-intermediates manuscript.tex
-)
-python3 -IB verification/unicode_pdf.py build/manuscript.pdf build/mapped.pdf
-cmp manuscript/manuscript.pdf build/mapped.pdf
-```
-
-Tectonic runs BibTeX and resolves the references. The last two commands reproduce and compare the searchable PDF. The mapping step checks the actual embedded font subsets before adding extraction information. With another bundle or engine, compare the rendered formulas and references independently. A different subset needs its own mapping review. The original LaTeX is the reliable source for copying mathematics, particularly stacked indices, accents and multipart symbols.
+~~~sh
+stem=manuscript
+export TZ=UTC SOURCE_DATE_EPOCH=1798588800
+tectonic --only-cached --untrusted --keep-logs --keep-intermediates "$stem.tex"
+"$PDFPY" -IB "$ROOT/PAPER-I/verification/map_fonts.py" "$FONTPY" "$stem.pdf" mapped.pdf
+shasum -a 256 mapped.pdf
+~~~
 
 ## Expected results and limits
 
-Expect successful exit with seven graph rows. Together they cover 361 paths and 29,074 ordered pairs. The final graph has 128 paths, minimum worst deficit 1/8, menu size 9 and envelope loss 1/16. The signed example uses 133 pairs and 140 cuts. The final two rows check a repeated edge and dispersion. These finite cases establish no asymptotic bound. The reference PDF has 28 pages.
+Expect seven graphs with 361 paths and 29,074 ordered pairs. Transfer tests cover 1,285 physical comparisons and 256 vector cuts. The stress tests cover 1,382 pairs, seven oracle cases and 24 conditional checks. The assignment script reports 1,376 assignment–request pairs.
+
+Compare the hash of `mapped.pdf` with the distributed PDF's entry in the checksums. Where needed, the mapping step adds Unicode extraction information and checks that rendered pages are unchanged at 108 dpi. A different typesetter, font bundle or PDF library can change the bytes.
 
 See [Verification and evidence](VERIFICATION.md) for the scope of these checks.

@@ -1,0 +1,168 @@
+\section{The exponent for paths in unrestricted order}\label{a:verifier}
+
+\begin{theorem}\label{th:cubic}
+Under the Clique hypothesis no additive single-deadline algorithm
+takes $f(r)N^{o(r^{1/3})}$ time even for simple binary layered paths
+of unit minima, common activation probability, fitting width two
+and every single activation fitting.
+\end{theorem}
+\begin{proof}
+Use the position and edge groups in Theorem~\ref{th:frag}, changing
+only the assignment of tags. Give each position one block of two
+intervals as in Section~\ref{s:links}, shared by all its incidences.
+Every left choice now reports its vertex $k-1$ times in each of the
+two opposite orders. On the right each endpoint still reports once
+in each order, using its position's block. Thus
+$R=4k(k-1)$ is unchanged. Use the single offset zero and row one
+throughout. Repeated increments on different arcs are permitted.
+
+Different intervals still give fixed comparisons. In the same
+interval every right report compares with \emph{all} $k-1$ identical
+left reports. A mismatched endpoint therefore loses $k-1$ distinct
+pairs in one of the two intervals, while agreement passes all such
+tests. The benchmark of all possible passes is attained precisely
+by clique choices. Any other route loses at least $(k-1)/(4R^2)$.
+Taking $r=8R^2/(k-1)=\Theta(k^3)$, an integer, proves the claimed
+exclusion by decoding agreement. The comparison now reuses each
+left report across many right groups. The right chains need not
+form one monotone block, so this argument does not retain the
+fragmentation bound of Theorem~\ref{th:frag}.
+\end{proof}
+
+\begin{theorem}\label{th:sh}
+Assume that for every $\delta>0$ there is no deterministic
+$2^{O(s^{1-\delta})}$ algorithm for 3-SAT with $s$ variables plus
+clauses. For any fixed $a>0$ and $0<\beta<1$ there is no additive
+single-deadline algorithm in
+$2^{O(r^a)}N^{O(r^{1-\beta})}$ time, even on simple binary layered
+paths of width two with unit minima, common rate and every single
+fitting.
+\end{theorem}
+\begin{proof}
+Pad by $s$ satisfiable clauses on disjoint fresh triples so the
+variable count and size are both $\Theta(s)$. Fix rational
+$0<\lambda<\min(1/2,1/(2a))$. For large $s$ choose the largest
+$B=2^{4^j}\le s^\lambda$, $j$ a nonnegative integer, so that
+$B>s^{\lambda/4}$. This choice makes $\log_2 B$ a perfect square.
+
+We use the nonadaptive verifier theorem of Guruswami et al.\
+\cite[Definitions 3.8 and 3.10, Fact 3.11, Theorem 4.2 and Section 4.3]{GLRSW}
+at parameter $B$. It gives perfect completeness, soundness at most
+$1/2$, constant query bound $Q$ (increase to at least two),
+$T=B^{1+o(1)}$ equiprobable strings of random bits, alphabet size
+$\sigma$ with $\log_2\sigma\le(s/B)B^{o(1)}$, and time polynomial
+in $s,\sigma$. Pad randomness if necessary to at least $\log_2 B$
+bits. We only use the constructive verifier result.
+
+Use one left group per queried proof location and one right group per
+random string. Query lists depend on the input and random string
+alone. Identify repeated positions and pad to $Q$ distinct positions
+with private dummies. The left domain is the alphabet. Right choices
+are the accepting local answer tuples, found by enumeration, respecting
+all repetitions. An empty domain proves unsatisfiability. Join each
+position to its test, comparing the claimed symbol. On a yes input
+all links can agree. On a no input the chosen symbols extend to a
+proof rejected by at least $T/2$ tests. Each rejecting test has
+at least one disagreement with its chosen accepting tuple.
+
+Use Section~\ref{s:links} with all rows one, only offset zero and
+$R=4QT$. Each disagreement costs a distinct pair of mass at least
+$1/(4R^2)$. Set $r=16R^2/T$, an integer of order $T$. A route
+within $1/r$ of the upper bound has fewer than $T/2$ disagreements,
+so counting them suffices to decide. Construction and decoding
+are polynomial in $s,T,\sigma$. Hence both $\log_2 N$ and the log
+of the overhead are at most $(s/B)B^{o(1)}$. The alleged time
+would add at most
+\[
+ O(B^{a+o(1)}+sB^{-\beta+o(1)})
+ \le s^{\lambda a+o(1)}+s^{1-\lambda\beta/4+o(1)}
+\]
+to the logarithm, saving a fixed power of $s$ as prohibited.
+\end{proof}
+
+The restriction on the parameter factor is essential to this argument.
+There is no guarantee that $\log f(r)$ for arbitrary $f$ will allow
+the same choice of $B$. The theorem does not exclude logarithmic
+savings in the degree.
+
+\subsection{A complementary algorithm under numerical restrictions}
+
+We record the precise conditional algorithmic comparison. Assume
+deterministic feasibility for $m$ binary constraints on domains of
+size at most $D$ in time
+\[
+                2^{O(m\log(2+D)/\sqrt{\log(2+m)})}
+\]
+times a polynomial in the explicit tables. This is the consequence
+of the recent reported ring bound~\cite[Remark~3 and Corollary~38(a)]{Gaspers}
+obtained by counting modulo a power of two exceeding $D^{2m}$
+after deleting isolated variables. We use this as a separate
+assumption. Recover witnesses by successive variable restrictions.
+
+\begin{proposition}\label{pr:short}
+Under this algorithmic assumption, on layered paths of width two
+with support at most $d$, minima given in a common positive rational
+unit with coefficients at most $N^c$ including deterministic arcs,
+and activation probability at least $\varepsilon$ on every stochastic
+arc, additive optimization at one deadline takes time
+\[
+ f(d,c,r)N^{O_{d,c}(1+r\log\log(4+r)/\sqrt{\log(2+r)})}.
+\]
+\end{proposition}
+\begin{proof}
+For a target let $M$ be the sum of activation probabilities. For any
+integer $L\ge10$, first handle $M\ge L$ without numerical restrictions.
+The probability of at most two hits is at most $\exp(2-M/2)$ by
+Markov's inequality applied to the exponential of minus the count.
+Include an arbitrary path as a fallback, which suffices for a target with
+$M>4\lceil\log_2(8r)\rceil$. Guess $j=\lfloor M\rfloor$ up to this
+bound and the baseline comparison cell as in Theorem~\ref{th:algorithm}.
+
+Give each global increment value its total mass on the target, counting
+all occurrences. Isolate values of mass above
+$\eta=\varepsilon 2^{\lfloor j/2\rfloor}/1000$ and greedily group
+the remaining consecutive values into bins of mass at most $\eta$.
+Successive bins within a run have combined mass above $\eta$, so
+there are at most $5+5(j+1)/\eta=O(1+2^{-j/4}r)$ bins. Enumerate
+all partitions up to this bound. Round marks to bin maxima. At most
+one nonsingleton bin can cause singleton losses. Round a pair one
+mark at a time. For each fixed other mark only one nonsingleton
+bin can cross the cutoff. Summing over distinct arcs and bounding
+the probability of inactivity on the remaining arcs, total loss is
+at most $\eta e^{1-M}+2M\eta e^{2-M}\le\varepsilon/4$.
+
+Read paths forward, tracking at each vertex zero-hit probability,
+one-hit probability per rounded bin and passing two-hit probability.
+Multiply old entries by inactivity on extension and add new hits
+from the previous zero and one entries using the rounded comparisons.
+Trim by the geometric rule of Theorem~\ref{th:algorithm} with ratio
+$1+\varepsilon/(8N)$, minimizing baseline. Positivity bounds
+additional loss by $\varepsilon/4$, since the path length is at most
+$N$. Rounding upward and cheaper baselines make the comparisons
+conservative. The degree including partitions is $O(1+2^{-L/4}r)$.
+
+Otherwise there are $b\le Lr$ stochastic arcs on the target. Guess
+$b$, its exact baseline $B$ in units, and at each stochastic position
+the number of marks and their masses rounded down to multiples of
+$1/\lceil16d(1+\lceil Lr\rceil)r\rceil$. Assign leftover mass to
+inactivity, at total variation cost at most $\varepsilon/16$ by a
+union bound. Use a variable choosing an arc at each position. Include
+variables for deterministic bridges specified by endpoints and exact
+cost, including terminal bridges. Their possibilities and witnesses
+are obtained by reachability with accumulated integer cost through
+$N^{c+1}$ units. Enforce incidence, local rounded data and exact
+baseline by running sums. These bounded arity constraints can be
+converted to binary ones by tuple variables and projections.
+The case $b=0$ uses a shortest deterministic path.
+
+For each formal mark $z$ include $z$ and $x-B-z$ in one guessed
+weak order, together with $x-B$. Verify only adjacent comparisons,
+including equalities, each using at most two arc variables. This
+fixes all singleton and pair tests with only $O(1+db)$ constraints.
+The domains have size $N^{O_c(1)}$. Apart from polynomial choices
+for $B$ all guesses cost a parameter factor. A witness on the correct
+branch has identical rounded success, losing at most $\varepsilon/8$
+on returning to true probabilities. Evaluate all outputs exactly.
+Taking $L=10+\lceil4\log_2\lceil\log_2(4+r)\rceil\rceil$ gives
+the claim, with equivalent integer bit-length bounds sufficient.
+\end{proof}

@@ -1,0 +1,134 @@
+\section{Choosing a schedule or waiting for permission}\label{mon:section}
+
+The test bounds the ratio on \emph{each} stock. To see what a
+fixed technology can guarantee uniformly, distribute the reward
+where the technology can least afford to look.
+
+\subsection{A matching stock for each family}
+
+\begin{lemma}[Unequal binary rewards]\label{mon:binary}
+Give the ordered binary sizes of Lemma~\ref{fb:pool} positive
+rewards $z_i$ with low probabilities $e^{-z_i}$. Put
+$L=\sum_i z_i$, $\eta=\max_i z_i$ and assume $L\ge 2+2\eta$.
+Additional labels of reward and size zero are allowed. For any
+block policy, on its all-low path charge each inspected block
+the reward of its least positive-reward index, or zero if absent.
+If the expected sum of charges is at most $J$, the policy's
+payment in expectation is at most $e^{\eta-1}(1+J)$. Also
+\[
+ R\ge e^{-1-\eta}(3-e^{2+2\eta-L}).
+\]
+\end{lemma}
+\begin{proof}
+Fix private randomness and any independent permissions. A fixed
+choice of nominal $b$ earns at most $b e^{-b+\eta}\le e^{\eta-1}$.
+This covers all payments with no observed deviation from the
+all-low plan, even a high in the unobserved suffix. On a paying
+first deviation only the charged label $i$ can be high. All
+other purchased labels must be low, fixing the entire branch.
+Its contribution, with $b$ now the branch nominal, is at most
+$b e^{-b}(e^{z_i}-1)\le e^{\eta-1}z_i$. Sum and then average.
+
+Reserve the largest indices through nominal one. Scan the rest
+in descending order until the first high. Complete an early high
+with reserves through nominal one. Both the reserve and the scan
+prefix through one have nominal in $[1,1+\eta]$. At any prefix
+index $i$, including the crossing, a first high there and lows
+on the completion yield $b e^{-b}(e^{z_i}-1)\ge e^{-1-\eta}z_i$,
+where $1\le b\le1+\eta$. With probability at least $e^{-1-\eta}$
+the whole prefix is low. Then we keep at least one and earn
+each further $z_i$ whenever the preceding tail was low, including
+the reward on a first high. The conditional expected increment
+dominates $\int_0^{L-2-2\eta}e^{-s}\,ds$ by left sums.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mon:families}]
+Compactness gives an optimal lottery. Proposition~\ref{loglaw}
+applies with $k=K$ and $p=p_*$ since any subset of the chosen
+probes remains feasible. Conversely there are weights $a_i\ge0$
+summing to one with $\sum_{i\in A}a_i\le p$ for all $A\in\mathcal F$.
+Indeed separate the convex hull of the incidence vectors from
+the open orthant with all entries greater than $p$. A separating
+normal toward the orthant is nonnegative by unboundedness above.
+Normalize its sum to one and take the infimum on the orthant.
+
+Every $a_i\le p$ by singleton feasibility. For small $p$ take
+$L=\log(1/p)$ and $z_i=L a_i$ on the positive weights, padding
+the others with zeros. Lemma~\ref{mon:binary} applies with
+$\eta\le pL$, $J\le2pL$, charging the exceptional block at most
+$pL$ and all singleton probes together at most $pL$. Hence
+$3-R/D_{\mathcal F}=O(pL)$ on this stock. For $p$ bounded below
+use $3-R/D_{\mathcal F}\le2$. Here and in the applications,
+approximate the rewards and probabilities by rationals at fixed
+sizes and fixed monitoring rules. The fixed finite tree of
+possible observations has finitely many deterministic plans, with continuous
+values in these parameters. Taking maxima and averaging over
+finitely many permission patterns preserves continuity.
+\end{proof}
+
+\subsection{What if a sensor can fail?}
+
+Fix the stock before revealing which sensors are active.
+The active set is independent of all sizes and revealed before
+play. Label $i$ is active with probability $\rho_i$. A player
+may read an active singleton for free and has $k$ further paid
+readings of arbitrary blocks. Choose the block and any read before
+seeing its outcome. No readings occur inside a block. The final
+unobserved block is free. Write $D_\rho$ for the optimum averaged
+over the given joint law and sizes.
+
+\begin{theorem}[Random availability]\label{mon:sensors}
+For pairwise independent indicators and $k\ge K$, set
+\[
+ p=\max\{q\in[0,1]:\textstyle\sum_i(q-\rho_i)_+\le k\}.
+\]
+Uniformly in $n,k$ and the law, the deficit
+$3-\sup_{I:B(I)>0}R(I)/D_\rho(I)$ is $\Theta(\psi(p))$,
+also on rational stocks.
+\end{theorem}
+\begin{proof}
+Ignore the active set for the short comparison and initial block.
+Thin active labels independently to marginals
+$a_i=\min(\rho_i,p/2)$. Independently request paid probes with
+probabilities $t_i=p/2-a_i$, independently across labels.
+Since $t_i\le (p-\rho_i)_+/2$ and hence $\sum_i t_i\le k/2$, discard all requests if more than
+$k-1$ occur, reserving one reading for the initial block.
+Conditional on any request, the discard probability is at most
+$k/(2(k-1))\le2/3$ by Markov applied to the other requests,
+taking $K\ge4$.
+
+The two sources can overlap. Take their union, using a free
+reading first. Retained requests are independent of sensors, so
+each marginal is at least $a_i+(1-a_i)t_i/3\ge p/6$.
+Before discarding, distinct union indicators are pairwise
+independent with marginals at most $p/2$. Discarding only
+decreases joint probabilities. Apply Proposition~\ref{loglaw}
+with permission parameter $p/6$ and $C=9$.
+
+For small $p$ the defining inequality is tight. Let
+$S=\{i:\rho_i<p\}$, $N=|S|$, so $pN=k+\sum_{i\in S}\rho_i$.
+Take equal rewards $L/N$ on $S$, $L=\log(1/p)$, padding the rest
+with zeros. In each realization at most $k$ paid blocks and
+the active labels in $S$ can incur positive charges, even when
+the policy knows the full set. Thus $J\le pL$ in
+Lemma~\ref{mon:binary}, and $\eta=L/N\le pL$. Finish as for
+Theorem~\ref{mon:families}.
+\end{proof}
+
+For identical marginals $\rho$, this gives $p=\min(1,\rho+k/n)$.
+Now let all sensors share one switch. The denominator is exactly
+$\rho R+(1-\rho)R_k$, so by monotonicity the worst ratio is
+\[
+ \frac{B_k(n)}{1+\rho(B_k(n)-1)} .
+\]
+For $n\ge k\ge K$ its deficit has order $\rho+\psi(k/n)$ by
+Theorem~\ref{sat} (separate $B_k(n)<2$). Fix $k$ and take
+$\rho=n^{-1/2}$. Independent sensors give a deficit of order
+$(\log n)/\sqrt n$, a shared switch only $1/\sqrt n$. A common
+outage removes all free readings on the same histories.
+
+These results change the information available to the player.
+The long history and score still use independent sizes, scalar
+load and total forfeiture. Nor does the proof settle a schedule
+model allowing the exceptional block only at the beginning.
+The short comparison may need its inspection after several probes.

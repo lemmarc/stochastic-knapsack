@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One Deadline or Two? Choosing a Stochastic Path Before the Deadline Is Revealed},pdfauthor={Lemmarc},pdfsubject={Scientific summary, version 1.0.0}}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\noindent{\LARGE One Deadline or Two? Choosing a Stochastic Path\\
+Before the Deadline Is Revealed\par}
+\medskip
+\noindent Lemmarc · Scientific summary · Version 1.0.0 · December 30, 2026\par
+\smallskip\hrule\medskip
+
+\paragraph{The decision.}
+A dispatcher picks one route before observing travel times. Each
+arc takes a fixed positive time plus a possible delay. Delays occur
+independently with a common probability and their sizes decrease
+along every route through a layered network. Throughout a given
+interval every single delay fits, but no three fit. Write $F_P(x)$
+for the probability of arriving by $x$ on route $P$, including ties.
+
+\paragraph{Knowing the deadline changes the computation.}
+For one supplied deadline we maximize $F_P(x)$ exactly in polynomial
+time. Suppose instead that two equally likely deadlines $x_1,x_0$
+are supplied and the dispatcher must commit before learning which
+applies. The objective becomes
+\[
+                   \max_P \tfrac12\big(F_P(x_1)+F_P(x_0)\big).
+\]
+Even with unit travel times before delays, a deterministic algorithm
+within additive $\varepsilon$ in $f(r)N^{o(r^{1/4})}$ time would give
+a deterministic $g(k)n^{o(k)}$ algorithm for $k$-Clique on $n$ vertices.
+Here $N$ counts explicit input bits, $r=1/\varepsilon$, and the
+parameter factors are arbitrary computable functions. This also
+rules out a relative efficient polynomial-time approximation scheme
+under the same hypothesis. Both tasks print one path.
+
+\paragraph{Why two cuts matter.}
+One cut lets us read delays out of route order, each new delay
+compatible with all earlier ones or none. The selected arcs form
+a contiguous segment of the route. At two cuts we can check both
+horizontal and vertical agreement in a grid encoding a clique.
+The same obstruction occurs at a single deadline if three delays
+can fit, even when every pair fits and no four fit.
+
+\paragraph{Where a whole interval becomes tractable.}
+On ordered binary paths with varying rates, suppose each route
+has only a bounded number of distinct possible arrival times in
+$(L,H]$. At fitting width two, in time polynomial in $N,r$ we can
+print a list giving each route one substitute retaining at least
+$1-\varepsilon$ of its success at every cut in $[L,H]$.
+
+\paragraph{Two other costs.}
+Without that bound, printing substitutes can require degree
+$\Omega(r)$ in $N$ even on ordered routes. Separately, with one
+matroid given by an oracle, a single chance constraint can force
+degree $\Omega(r)$ in expected rank queries. Neither result gives
+a linear degree lower bound for computing one path on an explicit graph.
+
+\smallskip
+\noindent See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-III/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
+\end{document}

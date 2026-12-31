@@ -1,13 +1,38 @@
 # Simultaneous Approximation at Exact Capacities for Stochastic Packing and Paths
 
-Lemmarc. *Simultaneous Approximation at Exact Capacities for Stochastic Packing and Paths*, version 1.0.0, December 29, 2026. · Package 1.0.0
+Lemmarc · Version 1.1.0 · December 30, 2026
 
-A route that is never uniquely best at any deadline can become the best choice after an independent onward trip. We ask for a list from which each target can be replaced once, before the threshold is known.
+A decision has to remain useful when the threshold or the law of an independent onward trip is revealed later. One feasible substitute must work at every cut, including ties.
 
-**One substitute per target works at every threshold.** For fixed dimensions and independent nonnegative sizes or lengths given by explicit finite rational tables, the optimal polynomial degree for explicit simultaneous lists in packing and static routing is **Θ(1/ε)**. No lower bound on atom probabilities is needed.
+## Main Results
 
-For subsets and matroid independent sets, a substitute preserves each nonnegative additive profit within relative error ε and loses at most ε in joint fit probability at every capacity vector. At a specified rational deadline, we find a static path within additive ε of the best on-time probability without extending the deadline. This answers Open Question 3 in Li and Liu’s December 23, 2015 author version for this input model.
+With independent loads, one list can approximate every feasible target across all thresholds without enlarging capacity. On some networks even randomized advance approval needs a polynomial degree proportional to inverse error, although the announced optimum is easy to find.
 
-[Preprint](manuscript/manuscript.pdf) · [LaTeX source](manuscript/manuscript.tex) · [References](manuscript/references.bib) · [BibTeX](CITATION.bib) · [Verification](VERIFICATION.md) · [Reproduction](REPRODUCE.md)
+## Manuscript
 
-This preprint has not undergone external human peer review. Public manuscript and sources, with no additional reuse license. [Contributions and AI use](AI-DISCLOSURE.md) · [Prior work](PRIOR-ART.md) · [Licensing](LICENSING.md) · [Checksums](SHA256SUMS.txt)
+[Preprint](manuscript/manuscript.pdf) · [One-page summary](manuscript/summary.pdf) · [LaTeX source](manuscript/manuscript.tex) · [References](manuscript/references.bib) · [BibTeX](CITATION.bib)
+
+## Verification and Reproducibility
+
+[Verification](VERIFICATION.md) · [Reproduction](REPRODUCE.md) · [Checksums](SHA256SUMS.txt) · [Prior work](PRIOR-ART.md)
+
+## Formal Verification
+
+Not formalized.
+
+## Citation
+
+Cite the manuscript as version 1.1.0 using the BibTeX entry above.
+
+## Licensing
+
+No additional reuse license is granted for the manuscript and its editable sources. Applicable research software is licensed under the Apache License 2.0. File-specific terms take precedence for `verification/unicode_pdf.py` (Excluded from project grants). [Full licensing guide](LICENSING.md)
+
+## Contributions and AI Use
+
+[Contributions, review and limitations](AI-DISCLOSURE.md)
+
+## Contact
+
+Research inquiries · [research@lemmarc.org](mailto:research@lemmarc.org)  
+Corrections and attribution · [corrections@lemmarc.org](mailto:corrections@lemmarc.org)

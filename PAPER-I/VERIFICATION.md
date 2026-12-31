@@ -1,17 +1,13 @@
 # Verification and evidence
 
-An inspection reveals cumulative load after a committed block. The player may stop, and a load exactly at capacity still fits. We compare optimal play with and without the ability to inspect after every draw.
+An inspection reveals the cumulative load after a block of attempts. Read the summary for the guarantees by budget and the paper with its [essential proof companion](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf) for the inventory argument.
 
-For $k\ge 10^{12}$ the worst-case ratio is at most $3+6\cdot10^{12}/k$. For zero inspections the certified upper bound is $5000/(511e)$. The exact gap and finite saturation question remain open.
+The finite saturation, inventory and monitoring arguments are analytical. Read the paper together with the [technical companion](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/README.md). Its first two sections supply the induction and path estimates. The numerical work concerns separate comparisons.
 
-For explicit rational inputs, Corollary 12 constructs a fixed set earning at least $5R/18$, where $R$ is the fully adaptive value. For fixed rational $0<\varepsilon\le1$, Corollary 18 constructs a policy earning at least $R/(3+\varepsilon)$ with at most $\lceil12\cdot10^{12}/\varepsilon\rceil$ inspections.
+* Theorem 9 uses the [512-rank example](verification/lower.py). Companion Theorem S27 strengthens the global lower bound to $G>3.030627306126$. Its [three-gate certificate](verification/refinement.py) reconstructs four price lists at 5,000 ranks and checks the finite payment bounds using integer Taylor enclosures and rational arithmetic.
+* Theorem 10 uses [scalar inequalities](verification/scalar.py) and a [closed box cover](verification/verify.py) for the upper bound $5000/(511e)$. Companion Theorem S18 uses a different crossing for one inspection, checked with [integer](verification/crossing.py) and [rational](verification/crossing_rational.py) subdivisions. Both rely on the same written reduction.
+* [Local checks](verification/local_checks.py) test the terminal scope, one transfer and implementation margins. [Monitoring examples](verification/monitoring.py) test a fractional trigger and overlapping reports. These are diagnostics only.
 
-Theorem 1 separates the two limits. Its feedback argument is analytical. For the bounds on $G$, read [the lower construction](manuscript/lower.tex) and [the upper comparison](manuscript/ceiling.tex) alongside the following checks.
+The programs do not prove the physical case splits, the external conditional product bound or the reductions to the tested inequalities. They do not establish sharp constants or implement the general approximation schemes.
 
-* [Lower bound](verification/lower.py) reconstructs the 512 ranks, terminal fits and price tests. The witness uses exponential probabilities. Degree-16 Taylor bounds with a rigorous remainder give rational comparisons. The strict gain and finite-stock error estimate yield $G>303/100$.
-* [Upper bound](verification/verify.py) encloses the constants, evaluates rational product minima and verifies a cover of 12 classes by 4,839 leaves, with maximum depth 24. Every closed box must be excluded by a sufficient test. The script reconstructs the cover without a stored witness.
-* [Scalar checks](verification/scalar.py) test the tangent, pair and triple inequalities and the final fixed-set estimate.
-
-The computations depend on the written reduction from physical stocks, including the conditional inequality of Han and Nie and the vertex argument. They also depend on faithful transcription, Python integers and exact fractions. They do not verify the feedback proof, execute the policy scheme or bound its practical cost.
-
-The proofs have not been checked in a proof assistant. The finite checks depend on the analytical reductions in Sections 3 and 4.
+The proofs have not been formally verified in a proof assistant.

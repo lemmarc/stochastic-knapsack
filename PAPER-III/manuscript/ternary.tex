@@ -1,0 +1,196 @@
+\section{Three outcomes for free subsets}\label{a:ternary}
+
+We prove Theorem~\ref{th:sets}(2) by two reductions from Clique.
+Write $3\le k\le n$ for the requested clique size and graph order,
+$m=\binom k2$. Assume the graph has at least $m$ edges, deciding
+other cases directly. We use positive integer costs, including the
+minimum, and unit profits. Every stochastic item has one or two
+possible increases, equally likely conditional on activation in the
+latter case.
+
+\subsection{Enforcing a baseline comparison}
+
+Seek a set of size $H$ containing $h$ regular items, $a$ auxiliary
+items called anchors and $G$ auxiliary items called gates. Include
+exactly $a$ anchors and $G$ gates in the instance, with
+\[
+             R=h+a,\qquad G=10000(R+1)^3,\qquad H=G+R.
+\]
+Regular items have signed integer codes $c$ with target sum $C$.
+Nongate increases have form $A+Dt$ for nonzero integer tags $t$.
+After specifying the codes and tags choose the least integer
+$D>2h\max|c|+2|C|+2$, and put
+\[
+ B=100(H+D(1+\max|t|)),\quad A=10hB,\quad x=2A+hB+G+a+C.
+\]
+A regular item has minimum $B+c$, an auxiliary minimum one and a
+gate increment $2A$. Then $x<22hB$ and every increase exceeds
+$x/3$. Thus fitting width is at most two for all subsets.
+
+An $H$-set missing $j\ge1$ auxiliaries has $h+j$ regular items.
+With at least $25h$ regular items even the baseline misses. Otherwise
+the excess over $hB+G+a+C$ is at least
+\[
+                  j(B-1)-(h+j)\max|c|-|C|>0 .
+\]
+No gate can then activate successfully. The same holds if all
+auxiliaries are present but the code sum exceeds $C$. In these
+cases either failure is certain or at least $G-25h$ gates remain
+whose singleton events fail. With all auxiliaries and passing
+codes, the baseline displacement relative to $hB+G+a+C$ is in
+$(-D,0]$. All singletons fit, all pairs involving a gate miss and
+a nongate pair fits precisely when the tags sum to at most zero.
+
+\subsection{A common rate}
+
+Use $h=k+m$. For each position $i$ offer a control $(i,v)$ for every
+graph vertex $v$. For every $i<j$ and oriented graph edge $(v,w)$
+offer an edge item $(i,v,j,w)$. Write $T(i,v)=10((n+1)i+v)$.
+Use tag $-T(i,v)$ on the control and the two tags $T(i,v),T(j,w)$
+on the edge item.
+
+For $h$ choices let $u_i$ count controls at $i$ and $y_i$ count edge
+endpoints there with multiplicity. Put
+\[
+\begin{aligned}
+ b&=2h+1,& P_i&=b^{k-i},& Q_i&=b^{k+i-1},\\
+ W&=\sum_i(Q_iu_i+P_iy_i),&
+ W_*&=\sum_i(Q_i+(k-1)P_i),& P_{k+1}&=Q_0=0 .
+\end{aligned}
+\]
+By base-$b$ uniqueness equality requires the intended counts
+$u_i=1,y_i=k-1$. With $L=10(h+1)^2$, $M=10hnk$ use
+\[
+ c(i,v)=MQ_i+(k-1)v,\quad
+ c(i,v,j,w)=M(P_i+P_j)-v-w,\quad C=MW_*.
+\]
+The lower-order terms have total absolute value below $M$. Passing
+codes require $W\le W_*$, and on equality the sum of endpoint
+vertex numbers must be at least $k-1$ times the sum on controls.
+
+Use $2L(P_i-P_{i+1})$ negative anchors with tag $-T(i,n)$ at $i$,
+and $L(Q_i-Q_{i-1})-\mathbf1_{\{i=1\}}2LP_1$ positive anchors
+with tag $T(i,1)$. Counts are nonnegative since $Q_1\ge2P_1$.
+A control at $i$ passes with all $2LP_1$ negative anchors and all
+positive anchors through $i$, giving $LQ_i$ passing pairs. An edge
+endpoint at $i$ passes with negative anchors from $i$ onward,
+contributing $LP_i$ after its fair-coin factor. Thus conditional
+pair successes between regular items and anchors sum to $LW$.
+Anchor pairs contribute a fixed computable sum. If $W<W_*$ the
+loss dominates even the entire $\binom h2$ regular pair count.
+
+With correct counts all control pairs fit, edge pairs miss, and
+an endpoint at $i$ passes with every control farther along and
+with its own control precisely when its number is no greater.
+Hence regular pair success sums to at most
+\[
+              \binom k2+\tfrac12\sum_i(k-1)(k-i+1).
+\]
+Equality and the code comparison force every endpoint number to
+equal the corresponding control number. At most one matching edge
+item exists per pair of positions. Having $m$ such items therefore
+forces a clique. Conversely a clique attains all comparisons. A
+no instance loses at least half a pair on passing codes.
+
+Let $p$ be the common rate, $b_j=p^j(1-p)^{H-j}$. The ideal
+success counts zero, all singletons and the ideal pair contributions
+above. It is realized on a complete graph of order $n$, so its
+failure $F(p)$ is nondecreasing, continuous and $H$-Lipschitz
+by coupling. On missing auxiliaries or excessive codes, if the
+baseline fits there are at most $R+25h$ nongates. For $p\le1/2$
+the singleton loss less any pair gain is at least
+\[
+             (G-25h)b_1-\binom{R+25h}{2}b_2\ge b_1 .
+\]
+Certain failure loses at least $b_1$ as well. Thus the gap on no
+instances is at least $b_2/2$.
+
+For fixed risk choose an even integer $\ell\ge4$ with
+$(1+\ell)2^{-\ell/2}<1-\alpha$, treating bounded $k$ directly so
+$G\ge2\ell$. On $[\alpha/(2H),\ell/G]$ ideal failure starts at
+most $\alpha/2$ by a union bound and ends above $\alpha$, since
+the probability of at most one activated gate there is at most
+$(1+\ell)e^{-\ell/2}$. Throughout, $b_2/2$ is at least
+$d=(\alpha/(2H))^2 2^{-H-1}$. Bisect to width $d/(4H)$,
+taking the lower endpoint so $\alpha-d/4\le F(p)\le\alpha$.
+Use $\varepsilon=d/4$. All auxiliary counts and reciprocal accuracy
+depend only on $k,\alpha$, and the construction takes
+$f(k,\alpha)n^{O(1)}$ time. For input risk one may instead take
+$p=1/2$, $\alpha=F(p)$ and $\varepsilon=2^{-H}/8$.
+
+\subsection{Two rates and polynomial magnitudes}
+
+Set $h=n+m$, $a=0$. For each vertex $i$ offer controls $(i,z)$,
+$z\in\{0,1\}$, with tags $10i+3,-10i-2z$. Each actual edge
+$\{i,j\}$ gives one item with tags $10i+1,10j+1$. Controls at
+distinct indices pass together with conditional probability $1/2$,
+the two at one index with probability $1/4$. Two edges miss.
+Endpoint $i$ contributes $1/4$ against a control at $j$ if $j>i$
+or if $j=i,z=1$, and zero otherwise.
+
+Use $L=n+1$, $M=10Lhn$, $r_{ij}=2n-i-j$, and run one instance
+for each integer $0\le Z\le2m(n-1)$. Use codes $z$ for controls,
+$M+Lr_{ij}$ for edges and $C=mM+LZ+k$. With all gates and a
+passing code there are at most $m$ edges, since $LZ+k<M$. At
+exactly $m$ edges the sum of their $r_{ij}$ is at most $Z$, and
+at equality there are at most $k$ true controls ($z=1$).
+
+Gates and controls have rate $p$, edges rate $q=p/(100h^2)$.
+The ideal $H$-set has one control per vertex and $m$ edges. Count
+all zero and singleton events plus conditional pair totals
+$\binom n2/2$ for controls and $(Z+2m)/4$ for mixed pairs. The
+latter is at most $nm$. Even if this ideal is unattainable it defines
+a monotone experiment by accepting the corresponding fractions of
+each type of pair and rejecting all other outcomes of size at least
+two. Its failure $F_Z(p)$ is $H$-Lipschitz by coupling. A clique
+attains its own ideal by taking its edges, setting just its vertices
+true and using their edge sum for $Z$.
+
+For sets with all gates, passing codes and exactly $m$ edges, put
+$U=(1-p)^{G+n}(1-q)^m$, $s=p/(1-p)$ and $t=q/(1-q)$.
+A duplicated control loses at least $Us^2/4$ in control pairs.
+All mixed successes together give at most $Unmst$, leaving loss
+at least $Us^2/8$ since $t/s\le1/(100h^2)$. With no duplicates
+the mixed total is the sum of edge values $r_{ij}$ plus the number
+of endpoints whose controls are true, all divided by four. Equality
+forces edge sum $Z$ and all $2m$ endpoints among at most $k$ true
+vertices, hence a clique by simplicity. On a no input the gap in
+this case is at least $Ust/4$.
+
+Use the same interval of $p$ as before and put $u=2^{-8\ell}$.
+For $G\ge2\ell$, $(1-p)^H\ge\exp(-2pH)\ge u$ since $H\le2G$.
+For all gates and passing codes with fewer than $m$ edges at least
+one $q$-rate has been replaced by a $p$-rate. This decreases the
+probability of at most one hit by at least $(p-q)Gpu$ per replacement,
+using exactly one other hit among the gates and no others. Passing
+pairs gain at most $h^2p^2$. Require $Gu\ge10h^2$, giving net
+loss at least $p^2$.
+
+With missing gates or excessive codes and a fitting baseline,
+changing rates from the ideal changes the probability of at most
+one activation by at most $(R+25h+m)p$ by coupling. At least
+$G-25h$ gate singletons fail, losing $(G-25h)pu$ or more.
+Passing pairs give at most $(R+25h)^2p^2$. Require
+\[
+              (G-25h)u\ge R+25h+m+(R+25h)^2+2 ,
+\]
+giving loss at least $p$. All imposed size conditions hold for
+large $n$ at fixed risk, so finitely many exceptions can be decided
+directly. Certain failure loses at least the ideal zero-hit mass $u$.
+
+Thus a uniform lower gap is
+$d=u(\alpha/(2H))^2/(1000h^2)$. Bisect for $F_Z$ as before,
+using $\varepsilon=d/4$. Every magnitude, reciprocal accuracy
+and number of calls is polynomial in $n$ at fixed risk. All
+probability comparisons use polynomial bit length.
+
+\paragraph{Decoding both constructions.}
+In each case $\varepsilon H<1$. On a yes instance some call has
+an originally feasible $H$-set, forcing an output of size at least
+$H$. On a no instance every $H$-set fails even the relaxed risk
+in every call. Any larger qualifying set would give an $H$-set by
+deletion since costs are nonnegative. Reading cardinality therefore
+decides Clique. The first construction has a parameter-only
+reciprocal accuracy and the second a polynomial one, proving the two
+implications. The first alone gives no polynomial accuracy bound in
+the graph size.

@@ -1,0 +1,459 @@
+\section{From convergence to a finite plateau}\label{sec:inventory}
+
+The error in Theorem~\ref{fb:upper} pays for rounding a small
+item. Merely calling more items small makes this error worse.
+Calling fewer items small might require more inspections than we
+have. The way out is to ask what the inventory would have to look
+like if \emph{no} comparison with the given budget produced a
+noticeable gain.
+
+\subsection{What near equality forces}
+
+Take $B=1$ and write $Y_i=X_i$ for sizes, reserving $X$ below for
+a surplus. Keep zero rewards in $n$ but ignore them in play by
+private simulation. Put $A_0=2\cdot10^{12}$. For $k$ sufficiently
+large use any of the scales
+\[
+ \tau_0=A_0/k,\qquad
+ \tau\in[\tau_0,\delta_0]\ \cup\ \{2^{-j}\tau_0:j=1,2,\ldots\},
+\]
+where $\delta_0$ is an absolute small constant. For $v_i\le\tau$
+put $\ell_i=-\log(1-\mathbb E\min(Y_i,1))$, taking $+\infty$
+at mean one. Maximize the fractional nominal reward times the
+exponential of minus total cost, at total cost at most one, using costs $\ell_i$ and omitting
+infinite costs. Denote the optimizing nominal and cost by $\lambda,t$,
+write $P=1-t$, $h=e^{-t}$, and put $x_i=v_i/\lambda$ for all
+labels when $\lambda>0$. This is a local normalization.
+
+\begin{theorem}[Supply of efficient items]\label{stock}
+There are absolute $U,K,\delta_0>0$ such that, at every such scale
+for $k\ge K$, if $R\ge3R_k-\tau^2$, then
+\[
+ \lambda\ge1/4,\qquad 0\le P\le U\tau^2,\qquad
+ |R_k/\lambda-h|\le U\tau^2 .
+\]
+Some set of distinct labels has total $x$ at least $1.01$, each
+with $v_i\le U\tau/k$ and $\ell_i\le (1+U\tau^2)x_i$.
+\end{theorem}
+
+The full proof is in companion Theorem~\Supp{i:uniform}. We give
+the logic of the induction here because its order matters. There
+is no policy that pays for an inspection at every scale.
+
+\paragraph{The two accounts.}
+Follow a fully informed optimal history. Some attempts are projected,
+meaning that we compare against the action of inspecting that single
+item in a second Bellman problem. This problem has bank $a$ in
+$\lambda$ units and space $r$, and retains all unprojected labels.
+The actual space is $\theta\le r$. A projection is a legal candidate
+in the Bellman maximum at its current state. We need no rule by which
+a player seeing only that state could infer the full history.
+The final test below is different. It must be executable with
+only paid observations, permitted free readings and private coins.
+At unprojected successes credit a price, usually
+$\min(x_i,\ell_i)$, against the difference in the banks.
+
+The envelope of Section~\ref{fb:analysis} uses a floor
+$d_r(a)$ for the normalized comparison value. Deleting some small
+labels by projection changes the supporting list. Rounding a
+fractional prefix near its stationary value costs only second order,
+and an extra reserve proportional to $\tau(1-r)$ covers deterioration
+as space is used. A further $P$ suffices if small labels can be
+projected. This follows from
+$\sum_{v_i\le\tau}(x_i-\ell_i)_+=P$ and the fact that deleted
+rewards are already in the bank (companion Lemmas~\Supp{f:price}
+and~\Supp{f:floor}). Let $d$ include these reserves and put $X=d-rh$.
+In particular $X\ge ha$.
+
+\paragraph{Why slack is useful.}
+In the near-equality range $t>.99$ the root envelope has loss
+at least $.04P+.8(d-h)$ from $3d$ (companion Lemma~\Supp{f:envelope}).
+At a projected step an affine majorant pays for the expected
+successor. It leaves a gap on success and an intercept on failure.
+The latter still pays a constant times $\theta$ when the remaining
+space is large. The slope at the boundary and the derivative with
+respect to space control different losses. In particular a tangent
+must cover successors whose budget has fallen below the old boundary.
+Companion Proposition~\Supp{f:stability} converts a total error
+allowance $\mathcal H$ into
+\[
+ \mathbb E[\theta\min(X^2,X)\mathrm 1_{\rm live}]=O(\mathcal H),
+ \qquad L=O(\sqrt{\mathcal H}),
+\]
+at arbitrary stops for the first bound and for total expected
+successful projected load $L$ in the second. A small convex
+correction measures excursions from the boundary. In the region
+where its curvature cannot immediately be used, the proof stops
+and restarts the comparison. Dropping $\theta$ in the first bound
+would demand control just where the failure intercept vanishes.
+
+\paragraph{One induction step.}
+The base covers \emph{all} real $\tau\ge\tau_0$ up to $\delta_0$.
+Large items can be projected until their bank alone justifies
+the replay estimate. Separate tests projecting one price band at a
+time control the rounding error by $O(\tau\sqrt{\mathcal H})$.
+In particular, when $\tau>\tau_0$ the tests can still spend order
+$k$ observations, essential for the factor $1/k$ in the stock bound.
+
+At a finer scale, the preceding set of mass $1.01$ remains eligible
+if $k\ge2U$. A fall of the supporting price by more than the previous
+relative error would make all those items strictly profitable and
+force their purchase, contradicting the fall. In the other direction
+the optimized objective can only decrease. Multiplying the resulting
+ratios costs a geometric sum of squared scales, uniformly over depth.
+This gives only
+\[
+ T=\max\{\tau^2,P,|R_k/\lambda-h|\}=O(U\tau^2).
+\]
+Iterating this estimate alone would lose a factor at each step.
+
+Use a fresh comparison at the current cutoff. Reserve half the
+budget, rounded up, for $v_i>\tau_0$. At actual space above half
+inspect a quota of order $k$ of the difficult intermediate items.
+Those with $x_i>M\sqrt T$ pay through a singleton test. When
+$\theta\le1/2\le r$, separate fit tests bound the number of
+dangerous attempts before $\theta\le\varepsilon\sqrt T$, where
+one inspected replay suffices. Below $r=1/2$ use a conditional
+charge. Spare quotas test the supply of items. The total is at
+most $k$ independently of depth (companion Section~\Supp{i:rules}).
+
+At exhaustion of the intermediate quota the stopped moment bounds
+its live probability with $\theta>1/2$ by $O(\mathcal H/(k\tau)^2)$.
+Missing premiums cost $O(UM^2T)$ there, hence only
+$O(U^2M^2/k^2)\mathcal H$ in expectation. The other dangerous term
+is price times load on nearly efficient unprojected successes.
+An inspected block followed by a fixed suffix controls low draws.
+For high draws before a small nominal $a_0$ has accumulated, test
+whether there is still a valuable continuation. If so, the singleton
+test pays. Otherwise full play loses a fixed amount against its
+envelope. Later, an initial block fitting the observed load lets a
+fresh inspection profit from a high draw. Its usable price depends
+on defects already seen, so rare costly histories must enter the
+averaging (companion Sections~\Supp{i:compatible} and~\Supp{i:high}).
+
+In all, writing $\mathcal H$ for the companion's $H$,
+\[
+ \mathcal H\le \tau^2+C\tau\sqrt{\mathcal H}
+       +(C\varepsilon^2+C_M a_0+o(1))\mathcal H .
+\]
+Take $\varepsilon$ small, fix the singleton constant $M$, take $a_0$ small,
+then take $U$ large enough for the recovered bounds and finally
+$K$ large. The last error tends to zero uniformly in depth.
+Thus $\mathcal H=O(\tau^2)$ independently of the inductive $U$.
+To see the price cutoff, project the first quota of small attempts
+above $V\tau/k$. Exhausting it alive with substantial space forces
+$X$ of order at least $V\tau$. The moment bound makes this unlikely
+for large fixed $V$. On surviving histories of sufficient nominal,
+discard inefficient items using their summed defect. The remaining
+mass exceeds one and restarts the argument.
+
+\subsection{A first consequence and the missing logarithm}
+
+Write $w=k/n$ for $K\le k\le n$. At any scale satisfying the
+hypothesis put $H=\tau^2$. Counting the labels in
+Theorem~\ref{stock} immediately gives
+\begin{equation}\label{quad}
+ w\le C\sqrt H.
+\end{equation}
+Thus $R\ge3R_k$ is impossible on a finite stock. More quantitatively,
+for every small $u>0$ we can round $u$ up to an allowed $\tau<2u$,
+using the continuous range when necessary. Taking $u$ a sufficiently
+small constant times $w$ rules out $3R_k-R\le u^2$. This already
+gives a quadratic gap. We now go directly from \eqref{quad} to
+the sharp order.
+
+\subsection{Testing a long history}\label{mon:test}
+
+A player who already has a bank can keep it on a large fitting
+draw. For instance, if the load is zero and the next size is
+either zero or one, a reading at one can save the whole bank
+when blind continuation would surely overflow. We need the same
+effect when a large draw may miss, and small draws erode the
+value of continuing. We first buy a little bank with much less
+load, then test only when a large fitting draw is sufficiently
+likely. Each test earns a gain proportional to its reward.
+
+Use $D$ here for optimal expected payment under the monitoring technology,
+$B\le D\le R$. Require access to every policy with at most $k\ge K$
+inspections, all but at most one of them singletons. The exceptional
+block counts toward $k$ and must be available at any position, since one comparison
+uses a late replay and another uses an initial purchase.
+Write $L_k$ for the optimum under just this restriction.
+The last paragraph of companion Section S2 checks that the
+supply and path estimates hold with $L_k$ in place of $R_k$.
+Thus $R<3L_k$ by counting as in \eqref{quad}, also when $n<k$.
+
+For the longer test, allow one initial inspected block, followed
+by adaptive singleton inspections on unused labels from a set
+$A$, with stopping and a final unobserved block always available.
+No singleton is required. Specify one of two ways to obtain $A$.
+\begin{itemize}
+\item \emph{Choice.} A fixed law on feasible sets covers every label
+with probability at least $p>0$. The player can choose any such
+set after the block and before the first subsequent probe.
+\item \emph{Permission.} A random set independent of sizes is
+available before the first subsequent probe, with individual probabilities
+at least $p>0$ and joint probabilities for distinct pairs at most
+$C p^2$, $C\ge1$. It may include privately sampled permissions.
+The short policies must be available regardless of its realization.
+\end{itemize}
+
+\begin{proposition}[Monitoring test]\label{loglaw}
+Under either rule, for each stock with $B>0$,
+$3-R/D\ge c\psi(p)$, with $c>0$ absolute for choice and depending
+only on $C$ for permission. The value $D$ averages over permissions.
+\end{proposition}
+
+\begin{proof}
+Normalize $B=1$. Suppose $R\ge3D-u^2$ with $u>0$ small.
+Round up as before, $u\le\tau<2u$, $H=\tau^2$. Since
+$L_k\le D\le L_k+u^2/3$, the restricted supply theorem gives
+\[
+ P=O(H),\qquad |L_k/\lambda-1/e|+|D/\lambda-1/e|=O(H),
+ \qquad 1/4\le\lambda\le6 .
+\]
+We work in $\lambda$ units. The player will simulate a long
+history of small draws. Its likelihood cost is exponential in
+nominal. With expected errors of order $H$, we can therefore
+afford a nominal of order $\log(1/H)$.
+
+We specify the exact consequences used from the companion.
+Take the comparison of Corollary~\Supp{i:charges} with only
+mandatory projections at fine scales. At coarse scales activate
+from the start the first $\lfloor k/2\rfloor$ tiny attempts above
+$A_0/k$. Stop on leaving $\theta>.99$, including the crossing,
+or at comparison termination. Also stop on reaching $a\ge .01$.
+Until then each unprojected price satisfies $x_i\le4A_0/k$, as
+exhausting the coarse quota live already forces this bank threshold.
+For $\ell_i$ now defined on all labels put
+\[
+ d_i=(\min(1,\ell_i)-x_i)_+,\qquad
+ e_i=d_i+x_i^2\mathrm1_{\{x_i>C_0\tau\}}
+\]
+with the constant $C_0$ of that corollary. At an attempt let
+$p_i z_i=\mathbb E[Y_i\mathrm1_{\{Y_i\le\theta\}}]$ under its
+original fresh law. The corollary gives the following bounds.
+\begin{itemize}
+\item Expected total attempted unprojected $e_i$ and expected
+successful unprojected nominal on $p_i z_i<x_i/4$ are $O(H)$.
+\item Expected successful projected load is $O(\sqrt H)$.
+Projected bust, reaching the bank threshold live with $\theta>.99$,
+or earlier live termination there have probability $O(H)$ in total.
+\end{itemize}
+
+Use companion Lemma~\Supp{i:block} with a fixed multiple of $H$
+absorbing $P$ and $|L_k/\lambda-h|$. Increasing the threshold in
+its squared charge only helps. For any list of nominal $b\le .01$
+and small $E_0=\sum e_i$, the fresh total $Y$ has conditional mean
+$E=O(\sqrt{H+E_0})$ on $Y<1$. For fixed $\beta\in(0,1]$ and
+$E\le\beta/16$, the individual fresh means restricted to
+$Y_i\le 1-\beta/8$ sum to at most $2E$.
+
+\paragraph{A change of measure.}
+Fix $0<a'<.001$ and then $0<\alpha<(a')^2$ sufficiently small.
+Take $\beta=8\alpha/1000$ and $y=1-\alpha/1000$.
+Stop also on reaching unprojected nominal $Z=.01\log(1/H)$,
+or just before an unprojected attempt that would take cumulative
+$e_i$ above $\sqrt H$. This last event has original probability
+$O(\sqrt H)$ by the bound without this stop. For the virtual history
+condition each unprojected draw on $Y_i\le y$. Leave projections
+unchanged. Each such unprojected draw has
+$x_i\le\max(C_0\tau,H^{1/4})$ and
+$\Pr(Y_i>y)\le(x_i+d_i)/y<1/2$. Here $x_i+d_i<1$ removes the cap
+on $\ell_i$, so $\mu_i=\mathbb E\min(Y_i,1)\le\ell_i\le x_i+d_i$.
+At every stop the
+likelihood relative to the original history law is at most
+\[
+ \exp\Big(3\sum_{\rm unprojected}(x_i+d_i)\Big)
+ \le \exp(3Z+o(1))\le2H^{-.03}.
+\]
+Conditional densities multiply along finitely many fresh kernels.
+The overshoot costs at most one extra price. Through first arrival
+at unprojected nominal $a'$ or any earlier stop the bound is two.
+
+Under this law the budget violation, premature bank or terminal
+events above and projected load at least $.004$ have probability
+$o(1)$. The total attempted unprojected load has mean $o(1)$ too.
+Its conditional means are at most twice the original fresh means
+restricted to low draws. Group the attempted list greedily into
+nominal at most $.01$ per group. There are $O(1+Z)$ groups since
+each price is $o(1)$, each with $E_0\le\sqrt H$. Thus the bound
+on low means sums pathwise to $O((1+Z)H^{1/4})$. This includes
+any bust. Truncation alone would not ensure fit. With probability
+$1-o(1)$ we reach $Z$ with $\theta>.99$, losing at most $.01$
+nominal to $p_i z_i<x_i/4$ by the likelihood bound and Markov's
+inequality.
+
+\paragraph{An initial block at full precision.}
+Require a live arrival at $a'$ with $\theta>.99$ and $\sum e_i\le C_1H$. By the short
+likelihood bound this loses probability below $.05$ for large fixed
+$C_1$. Let $S$ be virtual load on arrival. Seek a block $B'$ of
+nominal in $[\alpha,2\alpha]$ and cost at most $C_1H$ fitting
+within $S$ with fresh probability at least $3/4$. Let $s$ be
+the least load allowing such a block. There is a qualifying list
+at some load by taking an unprojected prefix of any retained arrival,
+whose individual prices are below $\alpha$. There are finitely many
+lists and their distribution functions are right continuous.
+
+For $0\le t'<s$ clip each size to $\min(Y_i/t',1)$, using the
+positive indicator at zero. The sum of fresh clipped means through
+such an arrival exceeds $a'/(16\alpha)$. Otherwise sort just the
+unprojected labels by clipped mean per unit nominal and take a
+prefix through $\alpha$. By averaging it has clipped sum at most
+$2\alpha/(16\alpha)=1/8$ and fits within $t'$ with probability at
+least $7/8$, a contradiction. Under the original law the chance
+of such arrival with $S\le t'$ is thus at most
+$\exp(2-(1-1/e)a'/(16\alpha))$ by companion Lemma~\Supp{i:clip}.
+This holds for adaptive choices since the means are predictable and
+realized clipped load through crossing is at most two. Let
+$t'\uparrow s$ if $s>0$ and multiply by two for the changed law.
+For small enough $\alpha$ the loss is below $.05$.
+
+\paragraph{Offers and physical play.}
+Simulate the virtual prefix privately. If arrival fails, its
+cost exceeds $C_1H$ or no such $B'$ fits at $S$ with the required
+probability, use the short policy worth $L_k$. Otherwise choose
+a qualifying block by fixed tie breaking and inspect it physically.
+If its load exceeds $S$, take the best fixed suffix on survival.
+At load at most $S$, continue the simulation.  Up to this point
+ignore all permissions.
+
+Offer each subsequent unprojected attempt outside $B'$ satisfying
+\[
+ Q_i=\Pr(y<Y_i\le\theta_i)\ge x_i/8,\qquad
+ d_i\le\alpha x_i/100 ,
+\]
+where $\theta_i$ is the virtual pre-attempt space. These are
+predictable tests using fresh original laws. On the long paths
+above the offered nominal is at least $Z-1$. Indeed after excluding
+$p_i z_i<x_i/4$, attempts failing the first test have low mean
+at least $x_i/8$, costing $o(1)$ nominal by grouping. The second
+exclusion costs at most $100\sqrt H/\alpha$. The prefix and $B'$
+cost at most $a'+o(1)+2\alpha$. The same argument leaves at least
+three offered units through first nominal five for small $H$.
+The physical block fits within $S$ with conditional probability
+at least $3/4$ independently of the future virtual samples given
+the prefix. Thus physical starts with at least $Z-1$ virtual
+offers in weight have probability bounded below absolutely.
+
+A schedule can skip or inspect each offer, using the virtual
+past and its own independent tape (including permissions), until
+the first crossing of tested weight $\alpha$ or earlier. Include
+the crossing test. As $x_i=o(1)$ the total is at most $2\alpha$.
+At a test, stop on $Y_i>y$, paying the bank if it fits. Otherwise
+feed the observed size into the virtual history. Use private draws
+on all other virtual attempts, including any already bought in
+$B'$. At the end take the best fixed suffix. Physical load stays
+at most the virtual load until an interruption. At an offer,
+$\theta_i>y$, so all lows fit, even at equality.
+
+Equivalently, for analysis presample the virtual path and tape.
+Independently flag tested positions with their original high
+probabilities, generating a conditional high on a flag. Until then
+the virtual lows give exactly the required physical draws.
+Conditional on path and tape after starting, each simulated
+test is reached with probability at least $1-4\alpha$, since
+$\Pr(Y_i>y)\le 2x_i$. This is a coupling only. Choices need
+no future samples.
+
+\paragraph{A gain on each test.}
+With physical nominal $b$, load $u'$ and $r=1-u'$, use the score
+\[
+ f_b(u')-C_2(H+\tau u'),\qquad
+ f_b(u')=\max_{0\le z\le1}(b+r z)e^{-z}.
+\]
+The best fixed suffix covers this score by companion
+Lemma~\Supp{f:suffix}. Its proof is pointwise in the deleted
+set and state, and unused labels are fresh after adaptive tests.
+At the initial inspection the expected score on strict fit,
+counting zero elsewhere, is at least $1/e-O(H)$ by companion
+Lemma~\Supp{i:block}. Its tangent lies below $f_b$, and enlarging
+$C_2$ costs $O(H)$ since the strict-fit mean is $O(\sqrt H)$.
+Including the short fallback and actual suffix payment on failed
+starts thus gives initial expectation at least $1/e-O(H)$.
+
+At a test $\alpha\le b\le4\alpha$ and $u'<\alpha/1000$.
+Write $x=x_i$, $F=f_{b+x}(u')=r\exp((b+x)/r-1)\le1$.
+On low draws $Y$ convexity in load gives
+\[
+ f_{b+x}(u'+Y)\ge F[1-(r-b-x)Y/r^2]\ge F(1-Y),
+\]
+because $b\ge r(1-r)$. On a high draw $F(1-\min(Y,1))$
+is at most $\alpha/1000$, whereas a high fitting even in virtual
+space pays at least $\alpha$. Thus expected uncorrected score
+or payment is at least
+\[
+ F(1-\mu_i)+\alpha Q_i-(\alpha/1000)\Pr(Y_i>y)
+ \ge f_b(u')-d_i+\alpha x/8-2\alpha x/1000 .
+\]
+Indeed $F(1-\mu_i)=f_b(u')\exp(x/r-\ell_i)$ and
+$\ell_i\le x+d_i$. The correction costs only the increment
+$C_2\tau\mu_i\le2C_2\tau x$ in expectation, since it is dropped
+on termination. For small $H$ the net gain is at least $\alpha x/12$.
+
+Skips leave the score unchanged. Telescoping and comparing
+with $D/\lambda=1/e+O(H)$ bounds expected physical tested
+weight by $O(H)$. By the reach probability the same holds
+for the simulated schedule, continued even after physical exit,
+with zero weight on failed starts. This step works for any
+feasible predictable schedule as above. Horizons are finite,
+scores and payments bounded for each finite stock, and the
+finite choices, fresh kernels and fixed tie rules are measurable.
+
+\paragraph{Choice by a random trigger.}
+Thin the covering law to exact marginals $p$, ignoring unneeded
+permissions. Take an independent uniform point of $[0,Z-1]$.
+Lay out the offers in order by weight up to $Z-1$, shortening
+the last interval as needed. At the offer covering the point,
+sample the thinned law conditional on including this label.
+Test it and subsequent selected offers through the cutoff
+$\alpha$ or the end of these intervals. Always use full weights
+for testing and payment. If no trigger arrives take the best fixed suffix
+without probing. Each possible trigger can use a separate independent
+tape. It is known before testing and no post-block probe has yet been used.
+
+Fix a long virtual path after a successful start. Write $w_i$
+for interval lengths and $W=\sum_{i\in A}w_i$ under the
+unconditioned thinned law. The expected simulated tested weight
+on this path is at least
+\[
+ \frac{\mathbb E_A\sum_{i\in A} w_i
+     \min\{\alpha,\sum_{j\in A,\ j\succeq i}w_j\}}{p(Z-1)}
+ \ \ge\ \frac{\mathbb E_A\int_0^W\min(\alpha,s)\,ds}{p(Z-1)}
+ \ \ge\ \tfrac12\min(\alpha,p(Z-1)).
+\]
+Conditioning costs exactly $1/p$. Reading the selected intervals
+in reverse order gives upper rectangles for the integral.
+The integral is convex in $W$ and $\mathbb EW=p(Z-1)$.
+There is no condition on pairwise coverage.
+
+\paragraph{Permissions from outside.}
+Here one cannot demand coverage of the triggering label.
+Test all available offers up to the same tested cutoff.
+For total offered weight $M$ on a fixed virtual path let $W$
+be its available weight. Independence of the path gives
+$\mathbb EW\ge pM$ and $\mathbb EW^2\le\alpha\mathbb EW+Cp^2M^2$.
+For $M>0$, Cauchy--Schwarz gives
+\[
+ \mathbb E\min(W,\alpha)\ge
+ \frac{(\mathbb EW)^2}{\mathbb EW+\mathbb EW^2/\alpha}
+ \ge \frac{pM}{2+CpM/\alpha}.
+\]
+The left side lower bounds expected simulated tested weight.
+
+In either case $H\ge c'\min(\alpha,p(Z-1))$. Take
+$u^2=3D-R>0$. Unless this is already bounded below, the constant
+branch is excluded, giving $H\ge c''p\log(1/H)$. For small $p$,
+either $u^2\ge\sqrt p$, which suffices, or
+$H<4\sqrt p$ and $\log(1/H)\ge .4\log(1/p)$. For $p$ bounded
+below the inequality forces a constant deficit. Divide by $D\le12$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{sat}]
+With $D=R_k$ choose a uniform $(k-1)$-set, $n\ge k\ge K\ge2$.
+The block and all probes cost at most $k$ inspections,
+and $p=(k-1)/n\ge w/2$. Proposition~\ref{loglaw} gives the
+lower bound on the deficit. Proposition~\ref{rare} gives the
+opposite bound. Larger budgets recover full value, and
+Corollary~\ref{fb:lower} gives the unrestricted supremum.
+\end{proof}

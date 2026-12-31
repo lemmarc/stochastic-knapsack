@@ -1,0 +1,96 @@
+\section{Several monitoring budgets}\label{cost:sec}
+
+An inspection can take different amounts of time on different
+resources. Model parallel readings by charging the longest time
+in each row. Let $(c_{ji})$ be a finite nonnegative matrix with
+one column per label, at least one row and between one and $d$
+positive entries per column. Each row has budget one. Inspecting
+block $S$ costs $\max_{i\in S}c_{ji}$ in row $j$, with all
+budgets enforced on every path. A final unobserved block is free.
+Use the same physical stock and observation rules as in the paper.
+Write $D$ for the optimal payment. The finite Bellman recursion
+can include the remaining budgets, which take finitely many values.
+Put $T=\max_j\sum_i c_{ji}$ and $g(T)=\psi(1/\max(1,T))$,
+where $\psi(p)=p\log(e/p)$.
+
+\begin{theorem}\label{cost:row}
+For maximum entry at most an absolute $c_0>0$, uniformly over
+these matrices, with absolute $c,C>0$,
+\[
+ c\,g(d\max(1,T))\le 3-\sup_{I:B(I)>0}R(I)/D(I)\le C g(T).
+\]
+This holds also for rational stocks at fixed matrix.
+For bounded $d$ the order is $g(T)$ independently of the number
+of rows.
+\end{theorem}
+\begin{proof}
+Take $c_0\le\min(1/K,1/4)$, allowing any $K$ inspections.
+Select each label independently with probability
+$q=1/(8d\max(1,T))$. Delete all selected labels incident
+to any row whose selected sum exceeds $1/2$. Given selection
+of $i$, overload on an incident row requires more than $1/4$
+from other labels and so has probability at most $4qT$.
+The total conditional loss is at most $4dqT\le1/2$.
+The survivors have minimum marginal at least $q/2$ and
+fit after any initial block. Apply the choice rule of
+Proposition~\Main{loglaw}, ignoring already purchased labels.
+
+For large $T$ take a maximizing row with entries $t_i$, and put
+$L=\log T$, $z_i=L t_i/T$ on its positive columns. Pad the others
+with zeros. In Lemma~\Main{mon:binary} of the paper the charge
+on a block is at most $L/T$ times its row cost. Thus both $J$
+and $\eta$ are at most $L/T$, giving the upper bound. The same
+continuity argument applies. For bounded $T$ use the trivial
+upper bound two.
+\end{proof}
+
+If $T\le1$ all singletons can be read. For a contrast take
+$n=N^2$ and one budget. Charging $1/N$ for each label gives
+$T=N$, while charging that much for $N$ labels and $1/N^3$
+elsewhere gives $T<2$. The guaranteed counts of arbitrary
+readings agree but only the former worst ratio tends to three.
+
+Unrestricted incidence defeats a bound based on $T$ alone.
+Fix $m\ge K$ with $1/m\le c_0$. On $n>m$ labels use a row for
+each $(m+1)$-set, charging $1/m$ on its members and zero elsewhere.
+Then $T=1+1/m$. Any $m$ readings fit, but one representative
+from each of $m+1$ observed blocks gives a violated row.
+Thus the worst ratio tends to three as $n$ grows.
+
+\paragraph{A finer price cutoff.}
+The argument also strengthens the supply conclusion \emph{after}
+the induction. Put $c_i=\max_j c_{ji}$. Use $B=1$, $R\ge3D-u^2$
+for small $u>0$ and the normalization of Proposition~\Main{loglaw}
+with $k=K$. Write $x_i=v_i/\lambda$. With absolute constants,
+some distinct labels of total $x$ exceeding $1.01$ satisfy
+\[
+ v_i\le C u^2 c_i,\qquad \ell_i\le(1+C u^2)x_i .
+\]
+Another set at the same $\lambda$ and price cutoff has total
+$x$ at least $c\log(1/u)$ and $\sum_i(\ell_i-x_i)_+\le C u$.
+Neither conclusion requires a bound on $d$.
+
+Indeed, in the simulated schedule of that proof test only
+offers with $x_i>A H c_i$, through the first $AH/2$ of such
+weight including the crossing. Before each probe the previous
+probes have consumed less than $1/2$ per row. The initial block
+and last probe each use at most $1/4$. For fixed $A$ and small
+$H$ the tested weight including overshoot is $o(1)$. The score
+and reach argument bounds expected simulated tested weight by
+$C' H$ independently of $A$. Therefore on successful starts
+the event that the whole virtual path offers at least $AH/2$
+above cutoff has unconditional probability at most $2C'/A$.
+
+Take $A$ large. The long paths with successful starts still
+have positive probability after excluding this event. Also
+require $\sum e_i\le C''H$ through virtual unprojected nominal
+five. The likelihood cost to there is bounded by an absolute
+constant, so Corollary~\ref{i:charges} and Markov make this extra
+loss arbitrarily small for large $C''$. On one remaining path
+the short prefix retains at least two units of offers below or
+at cutoff. Discarding $\ell_i>(1+2C''H)x_i$ costs at most half
+a unit there. The entire retained list has weight at least
+$.01\log(1/H)-2$ and positive defects summing to at most
+$\sqrt H$. Use $H<4u^2$ and $\lambda\le6$. For the ordinary
+budget $c_i=1/k$, this yields $O(u^2/k)$ in place of the
+$O(u/k)$ price used to restart the induction.

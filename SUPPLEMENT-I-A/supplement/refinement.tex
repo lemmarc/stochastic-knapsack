@@ -1,0 +1,244 @@
+\section{A stronger finite example for the fixed-set comparison}
+\label{g:section}
+
+The construction of Section~\Main{gl:sec} of the paper can accommodate
+another decision before the rank-dependent choice at $X$. The two
+earlier labels share an ordered list of terminal costs. Its entire
+spread is smaller than the cost of passing the second label. This
+prevents a fixed set from combining the second pass with a high on
+the first label and any terminal from that list.
+
+\begin{theorem}\label{g:strong}
+There is a single finite stock with finite supports on which
+\[
+ \frac RB>3.030627306126,\qquad \frac{R_1}B>\frac65,\qquad
+ \frac R{R_k}<3\quad(k\ge1).
+\]
+In particular $G>3.030627306126$.
+\end{theorem}
+
+\subsection{Labels and ranks}
+
+Use the ordinary stock of Lemma~\Main{fb:pool} of the paper with
+$m=10^6$ and $L=25$. As in the paper, measure additional costs in
+units of $\xi=4^{-26m}/1000$. A high of residual $u$ has actual
+size $1-\xi u$. A nonterminal of price $v$ is low with probability
+$e^{-v}$ and high otherwise. A terminal of price $v$ succeeds with
+probability $e^{-v}$ times its discount, one by default, and has
+actual size two on failure. All labels are independent.
+
+Use three direct labels in the order $A_1,A_2,X$ with prices $v_j$
+and pass probabilities $p_j$ conditional on a low, given respectively by
+\[
+ (.024823,.032591,.360117),\qquad
+ (.860308,.826590,.596580).
+\]
+Write $x=v_X$, $p=p_X$, $U_j$ for the price through $j$ and $S=U_X$.
+A low that does not pass costs two microscopic units. Passes cost
+zero, $\epsilon=10^{-24}$ and $h_i$, respectively. Each direct high
+and each pass at $X$ draws a uniform rank $i$ from $1$ to $N=5000$.
+Put $D=2^{32}-1$, $\Delta=1/D$, $\beta=804/N$ and
+\[
+ h_i=\begin{cases}
+ (2^{31}-.4+.01i/N)\Delta & i\le804,\\
+ (D-.5+.01i/N)\Delta & i>804,
+ \end{cases}
+ \qquad r_i=1+(.03-.01i/N)\Delta.
+\]
+Ranks through 804 are early. For each $i$ add a nonterminal $C_i$
+of price $c_i$ with low cost two and high residual $\epsilon+h_i$.
+
+Each direct high has its own matching terminal of price $y_{ji}$.
+At $X$ the high has residual $\epsilon+r_i$ and the match costs $r_i$
+on success. Sort the $2N$ matches for $A_1,A_2$ together by decreasing
+price, breaking ties by label then increasing rank. At position $l$
+starting at one, the high residual and matching success cost are both
+\[
+ 1+.05\Delta-\frac{l\epsilon}{4N+2}.
+\]
+The prices specified below are nonincreasing in rank within each label.
+
+Finally take 32 shared terminals. The first 31 have price $z=.013382$
+and discount $d=.998218$. Conditional on success at position $j\le31$,
+the cost is $2^{j-1}\Delta$ with probability $\ell=.933860$ (short)
+and $(2^{32}-2^{j-1})\Delta$ otherwise (long). The final terminal
+has price $w=.012322$, discount one and success cost $2^{31}\Delta$.
+
+\subsection{Prices and all fixed choices}
+
+Set $f(u)=u e^{1-u}$, $s(u)=e^u-1$ and
+$T(u,z')=f(\min(1,u))(1+z')$. For a subset $E$ of direct labels use
+\[
+ V=\sum_{j\in E}v_j,\qquad P=\prod_{j\in E}p_j,\qquad
+ Z=\sum_{j\in E}s(v_j)\prod_{j'\in E\setminus\{j\}}p_{j'}.
+\]
+Require $T(V,Z)<1$ for every $E$. For $E\subseteq\{A_1,A_2\}$
+require also, with $c_*=.367879$,
+\[
+ T(V+1-S,Z)<1,\qquad T(V+c_*,P s(c_*))<1 .
+\]
+Generate positive prices in millionths using the bisection below.
+For each $j,i$ take $y_{ji}\le1-U_j$ satisfying the first test
+below for every subset of predecessors of $j$. For each $i$ take
+$c_i\le c_*$ satisfying the second for every subset of predecessors
+of $X$.
+\[
+ T(V+v_j+y_{ji},P s(v_j)i/N)<1,\qquad
+ T(V+x+c_i,Pp\,s(c_i)i/N)<1.
+\]
+
+To see what these tests cover, scale payments by $e$. For total
+price $u$, count the all-low, all-success event in full, giving
+$f(u)$ times the product of discounts. At most one high can fit.
+Multiply the resulting bound by $1+\sum_j s(v_j)\pi_j$,
+where the sum runs over selected nonterminals and $\pi_j$ is
+the probability of fitting conditional on $j$ high, the others low
+and all terminals successful. With an ordinary label present, only
+the least selected ordinary index can be high. Indeed an ordinary
+size costs at least 1000 microscopic units. Thus the scaled payment
+is at most $f(u)e^{1/m}\le e^{1/m}$, regardless of the terminal costs
+beside the ordinary high.
+
+Henceforth consider sets without ordinaries. A selected $C_i$ must
+itself be high for any high to fit. Two such labels, two matching
+terminals, a matching terminal with a $C_i$, or a matching terminal
+with a shared terminal preclude all highs. Indeed each matching cost
+exceeds one, each $C_i$ residual is below one, each shared cost on
+success is at least $\Delta$ and every high residual here is less
+than $1+.05\Delta$.
+
+First omit shared terminals. The test $T(V,Z)$ covers direct labels
+alone since all other selected directs must pass beside a high.
+With a $C_i$ and no $X$, use the $c_*$ test. With $X$, its pass must
+be through rank $i$ for the $C_i$ high to fit, giving the $c_i$ test.
+Omitting $A_2$ saves at most $\epsilon$, smaller than the minimum
+rank spacing $.01\Delta/N$ in either the $h_i$ or the $r_i$.
+Also every combined-list cost exceeds the largest $X$ residual,
+since $1+.05\Delta-\epsilon/2>1+.03\Delta+\epsilon$.
+
+With a match from the combined list, selecting $X$ precludes every
+high. Its low costs too much and its high leaves too little space.
+Otherwise only the last selected direct $j$ can be high, since an
+$A_2$ low costs more than the spread of the list. Count the ranks
+of $j$ through the selected match's position. If the count is $i>0$,
+at most these $i$ ranks can fit and the chosen price is at most
+$y_{ji}$ by the joint ordering. Apply the first rank test, using
+monotonicity of $T$. With a match for $X$ and $X$ selected, only its
+own high through the specified rank can fit, with every selected
+predecessor passing. With $X$ absent use the $1-S$ test instead.
+
+For a nonempty shared subset let $k$ count selected positions before
+the final one and let $b\in\{0,1\}$ indicate the final position. Put
+\[
+ u=V+kz+bw,\quad J=\ell^{k+b-1},\quad Q=(1-b)\ell^k,\quad c'=c_{805}.
+\]
+For every $E\subseteq\{A_1,A_2\}$ and every such $k,b$ require
+$d^k T(v,t)<1$ in all rows of the following table.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Beyond $E$ and shared terminals & $v$ & $t$\\
+\midrule
+None & $u$ & $Z$\\
+$X$ & $u+x$ & $P s(x)J+Zp\beta Q$\\
+Early $C_i$ & $u+c_*$ & $P s(c_*)Q$\\
+Late $C_i$ & $u+c'$ & $P s(c')J$\\
+$X$ and late $C_i$ & $u+x+c'$ & $Pp\beta s(c')Q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed a long at $j$ and any later success together cost at least
+$(2^{32}+2^{j-1})\Delta>1+.05\Delta$. Thus all but the last
+selected position must be short beside a nonordinary high, giving
+$J$ even if positions are skipped. An early $C_i$ high leaves less
+than $2^{31}\Delta$, so every selected position must be short with
+no final purchase, giving $Q$. A late $X$ pass and any shared success
+cost at least $1+.5\Delta$. An early pass and a long or final success
+cost at least $1+.6\Delta$. This forces the factor $\beta Q$ beside
+a high when $X$ is low. Even an early pass beside an early $C_i$
+high leaves less than $\Delta$, ruling out that remaining case.
+The price caps $c_*,c'$ apply by construction and the nonincreasing
+order of $c_i$, and both $s$ and $T$ are nondecreasing. This proves $0<eB\le e^{1/m}$ once the tests pass.
+
+\subsection{Adaptive payment and certificate}
+
+Try the directs in order while they pass. On an $X$ pass of rank $i$
+try $C_i$ and stop if high. A low that fails to pass or a $C_i$ low
+starts ordinary play. On a direct high take its match and stop,
+except at $X$ ranks above 2760, where the policy buys shared terminals
+in order through the first long, failure or final purchase. Increments
+reveal each required choice. The prior cost at $X$ is $\epsilon$,
+so matches and $C_i$ highs fit exactly on their successful paths.
+The short prefix through $j-1$ followed by a long at $j$, including
+the coincident final cost at 32, costs exactly one, within $r_i$.
+
+Set $H_{ji}=f(U_j+y_{ji})$ for matched paths. At $X$ ranks above
+2760 put $\lambda=d e^{-z}$ and use instead
+\[
+ H_{Xi}=e^{1-S}\left[
+ \sum_{j=1}^{31}\lambda^j\ell^{j-1}(1-\ell)(S+jz)
+ +(\lambda\ell)^{31}e^{-w}(S+31z+w)\right].
+\]
+The terms count the first long success and the final success separately.
+Write $P_{<j}$ for the product of earlier pass probabilities and use
+bars for rank averages. Then
+\begin{align*}
+ eR&>3-1/m+g,\\
+ g&=\sum_j P_{<j}\big[s(v_j)\overline H_j-v_j\big]
+     +P_{<X}p\,\overline{\,s(c_i)f(S+c_i)-c_i\,}.
+\end{align*}
+Indeed ordinary entry at bank $u$ has spent less than $4\xi$, with
+$u\in[0,1]$ on the $1/m$ grid. By Lemma~\Main{fb:pool} of the paper
+its conditional payment times $e^{1-u}$ is at least
+$3-u-e^{-24}>3-u-1/m$. Along each all-low route the probability
+factor $e^{-u}$ cancels the bank scaling. Averaging the debit $u$
+charges each attempted price with the probability of the preceding
+passes given lows. Switching the last low to a high contributes the
+corresponding odds times its scaled payment, giving the positive
+terms of $g$.
+
+The integer calculation in \texttt{refinement.py} uses units
+$1/W=10^{-15}$. To enclose $e^r$ for $0\le r\le1$, sum through
+degree 17 starting with one, multiplying the preceding term by $r/j$
+and rounding down at each degree $j$. The error in each term is
+below two units by induction. The tail is at most $3/18!<1/W$,
+so adding 35 units gives an upper bound. For fixed tests round
+products up, including powers of $\ell,d$ computed as exact rationals
+before rounding. Build $(V,P,Z)$ from $(0,1,0)$ by adjoining each
+selected direct in order, updating $Z$ to $Zp_j+P s(v_j)$ before
+updating $P$. For each price bisect from zero to its stated cap on
+integer millionths, trying the ceiling midpoint. On success raise
+the lower bound to that point, otherwise set the upper bound one
+unit below it. Stop at equality and retest positivity, nonincreasing
+order and all inequalities.
+
+All tests pass, with $c'=.359986$. The maximum upper bounds in the
+five rows, multiplied by $W$, are respectively
+\[
+\begin{gathered}
+ 805536881147881,\quad 999995987046432,\quad 999995404392494,\\
+ 999644253005953,\quad 999962695712913 .
+\end{gathered}
+\]
+For the gain use lower exponentials except in denominators, round
+$f$ down and evaluate the shared sum rationally before rounding the
+whole $H_{Xi}$ down. The earlier gate products through two labels
+are exact on this grid. Use exact rational arithmetic for the remaining
+products, averages and debits. The resulting $g_{\rm low}$ gives
+\[
+ \begin{aligned}
+ \lfloor10^{12}g_{\rm low}\rfloor&=30631336756,\\
+ \left\lfloor10^{12}(3-1/m+g_{\rm low})(1-1/m)\right\rfloor
+ &=3030627306126 .
+ \end{aligned}
+\]
+Since $e^{-1/m}>1-1/m$, this proves the strict lower bound.
+
+Finally inspect $X$ alone, stop on a high and take $m(1-x)$ ordinary
+labels on any low. Their all-low outcome fits and pays one, giving
+\[
+ eR_1\ge1+f(x)s(x)\ge1+.36^2\cdot1.639>1.21 .
+\]
+Thus $R_1/B>6/5$. Theorem~\Main{gu:ceiling} of the paper gives
+$R/R_k\le (R/B)/(R_1/B)<3$ for every $k\ge1$, completing the proof
+of Theorem~\ref{g:strong}.

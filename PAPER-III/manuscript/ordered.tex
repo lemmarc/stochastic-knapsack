@@ -1,0 +1,222 @@
+\section{An ordered exception for independent sets}\label{a:ordered}
+
+A scalar cost law can be specified by $t$ indexed nonnegative
+locations with associated probabilities and leftover probability at
+zero. Locations and probabilities may vary with the item. Suppose
+a partition into $w$ chains is supplied, along each of which every
+indexed location is nondecreasing. In particular one chain suffices
+for arbitrary scaled Bernoulli costs. These need not have positive
+minima.
+
+\begin{theorem}\label{th:ordered}
+With independent costs of this form and nonnegative profits on
+independent sets of one oracle matroid, one can construct in
+$f(w,t,r)N^{O(1)}$ deterministic work and independence calls a
+list giving every independent set $S$ one independent substitute $T$
+with
+\[
+ (1-\varepsilon)V(S)\le V(T)\le(1+\varepsilon)V(S),\qquad
+ F_T(x)\ge F_S(x)-\varepsilon\quad(x\in\mathbb R).
+\]
+There is no fitting width assumption.
+\end{theorem}
+
+\begin{proof}
+The empty set covers zero profit and zero-profit items can be
+discarded. Write $n$ for the item count, assumed positive. Guess
+a power of two $A$ with $V(S)/A\in[1,2)$ and normalize profits
+$v_i$ by dividing by $A$. Remove items of normalized profit at
+least two. Guess the at most five chosen items of normalized profit
+at least $1/3$. Test independence and contract them, deleting all
+other items of that size. The contracted oracle tests a set together
+with the reserved items. Work on the remainder until the final step.
+
+\paragraph{Clipping the loads.}
+Put $s=\varepsilon/[100(t+2)]$, $K=\lceil10000/s^3\rceil$.
+Items of normalized profit above $s$ are heavy, the rest light.
+For a light cost $X_i$ choose a common scale $a$. At positive scale
+write $Z_i=\min(X_i/a,1)$ and $Y_i=(X_i-a)_+$, so
+$X_i=aZ_i+Y_i$. At scale zero use $Z_i=\mathbf1_{\{X_i>0\}}$,
+$Y_i=X_i$. Write $m_i=\mathbb E Z_i$. Use scale zero if the target
+light sum of $m_i$ is at most $2K$. Otherwise double a positive
+scale starting below the least positive location until the target
+sum lies in $[K,2K]$. Doubling at most halves the sum. Enumerating
+these scales takes polynomially many choices by binary input bounds.
+
+Write $e_{ij}$ for the probability at index $j$ if its excess $Y_i$
+is positive there, zero otherwise. Then $\sum_j e_{ij}\le m_i$.
+Use $u_i=1$ on heavy items and $u_i=v_i+m_i$ on light items. On
+the target these weights sum to at most $M=2+2K+2/s$. Remove
+light inventory items with $u_i<s/n$, losing less than $s$ target
+profit and only improving its load. Set
+\[
+ \lambda=s/(20M),\quad B=\lceil20M/s\rceil+10,\quad
+ P=2+B,\quad \tau=s/[100(M+P)].
+\]
+Call light items with $u_i<\tau$ rare. For heavy items write $Y_i=X_i$.
+
+\paragraph{Short independent prefixes.}
+Group by chain, category (heavy, rare or other light) and dyadic
+range $z\le u_i<2z$. Subdivide by flooring the following features
+in units $\lambda z$. Always use profit. For nonrare items use
+all indexed probabilities. For rare items use $m_i$ and the
+$e_{ij}$. The number of classes per range depends only on the
+parameters, since rare features are at most $2z$ and otherwise
+$z\ge\tau/2$. In each class scan the chain greedily taking
+independent items up to $\lceil4M/(\lambda z)\rceil$ or exhaustion.
+The entire retained inventory has weight $O_{w,t,r}(1+\log n)$
+and its nonrare part has parameter-bounded cardinality.
+
+We can match all remaining target items, after deleting further
+light items of total weight at most $s$, to an independent set
+$R$ of retained items no later within their respective classes.
+Process the originals in descending $z$, maintaining an independent
+set with each member associated to its original. Skip deleted
+originals. Keep a retained item as it is. Otherwise remove the
+current item $i$, leaving $J$. If the greedy prefix through $i$
+spans it, some prefix member lies outside the closure of $J$ since
+$i$ did. Use it. Otherwise the prefix reached its cap before $i$.
+There are at most $M/(\lambda z)$ members of $J$ with original
+weight at least $\lambda z$. Take a prefix member outside their
+closure. It is new to $J$ since members of that class have original
+weight at least $z$. Any circuit created by insertion contains a
+member of smaller original weight than $\lambda z$. Remove one
+such member. It is unprocessed and light since previous ranges
+had lower endpoint at least $z$ and $\lambda z<1$. The charges
+sum to at most $\lambda M<s$.
+
+In particular $R$ has weight at most $2M$ and its profit differs
+from the unreserved target by at most $3s$. For nonrare pairs
+couple the indexed draws, including leftover zero, with mismatch
+probability at most $t\lambda z$ by total variation. On agreement
+locations and hence excesses do not increase. The nonrare
+light mean sum increases by at most $ts$, and the nonrare excess
+sum loses at most $ts$ in CDF at every threshold. For rare items
+the mean sum increases by at most $s$. Write $\nu_R$ for the sum
+of positive excess measures of its rare items, and $\nu_S$ similarly.
+For every $x\ge0$,
+\[
+                \nu_R((x,\infty))\le\nu_S((x,\infty))+ts.
+\]
+Indeed every new outside location had an outside original in the
+same index, with probability increased by at most $\lambda z$.
+Deleted items only improve these one-sided comparisons.
+
+\paragraph{Recovering rare items.}
+Enumerate subsets of the retained nonrare items, discard dependent guesses in the current contracted matroid and contract each remaining guess separately. Order distinct
+positive excess locations of the entire retained rare inventory by
+size, weighting them by their total masses in this inventory.
+Isolate locations of weight above $s$ and greedily group the other
+runs into consecutive bins of weight at most $s$. Pairing successive
+bins in each run shows that the count is $O_{w,t,r}(1+\log n)$.
+Enumerate all coarsenings into at most $B$ consecutive bins.
+One coarsening has $\nu_R$-mass at most $s$ in every nonsingleton
+bin. Indeed apply the same grouping to the fine bins weighted by
+$\nu_R$, of total mass at most $2M$. Fine bins of mass above $s$
+are singleton locations. If there are $j$ of these, there are at
+most $4M/s+j+1$ other groups by pairing within runs, within the
+bound since $j\le2M/s$.
+
+For this coarsening give each rare item features consisting of
+profit, $m_i$ and its positive excess mass in each bin, at most
+$P$ numbers of sum at most $2u_i<2\tau$. Enumerate boxes of side
+$s/(2P)$ covering $[0,2M]^P$, padding features with zeros as needed.
+Intersect the independence polytope of the remaining retained rare
+items with each aggregate feature box. On a feasible branch obtain
+a vertex by rational linear programming. For clarity, the polytope
+has nonnegative coordinates and all subset sums bounded by the
+corresponding ranks. This description follows by optimizing any
+linear form greedily, since positive weights decompose into a
+nonnegative combination of nested prefix indicators and the greedy
+set attains all these ranks. Remove loops, treating their coordinates as zero,
+and check a zero-dimensional instance directly. The remaining
+polytope contains the unit simplex. Its vertex heights are bounded,
+so greedy optimization gives strong separation by
+\cite[Theorems~2.5--2.6]{GLS}.
+
+To handle faces of smaller dimension, introduce $0\le z\le1$
+and relax every box row and previously fixed coordinate row
+$a\cdot x\le b$ to $a\cdot x\le b+M'z$, with a common integer
+$M'>2\max(\|a\|_1+|b|)$ of polynomial bit length. Split equalities
+first. The extension is full dimensional since at $z=1/2$ these
+rows are slack on the cube. Separate it using the rank polytope
+and the explicit rows. Vertex denominators have a computable bound
+$Q$ of polynomial bit length by clearing rows and using determinants.
+The same theorems give exact minimization of $z$ to test feasibility
+at zero. If feasible, minimize each coordinate successively by
+minimizing $x_i+(Q+1)z$ on the current extension. Every vertex with
+positive slack has $z\ge1/Q$ and loses. Fix the resulting coordinate
+at zero slack for subsequent steps. These restrictions select faces
+of the initial box intersection, so their values come from original
+vertices and bit bounds do not compound. This returns a vertex.
+
+At most $2P$ coordinates are fractional. Indeed project the tight
+rank sets to the fractional coordinates. Their sums are integers,
+and the family is closed under union and intersection by rank
+submodularity and tightness. Each step of a maximal chain starting
+at the empty set adds at least two coordinates. No tight set can
+split a step, since intersecting with the upper set and uniting
+with the lower would refine the chain. The largest set contains
+all tight sets. Thus tight rank rows have rank at most half the
+fractional count on those columns. Together with at most $P$
+independent box rows they must span all fractional columns at a
+vertex. Delete the fractional entries, preserving independence.
+On the box containing the target features of the rare part of $R$,
+aggregate error in sum of absolute values is at most
+$s/2+4P\tau\le s$.
+
+Call the recovered unreserved set $U$, including its guessed nonrare
+part. The rare intensity $\nu_U$ has mass at most $3M$ and satisfies
+\[
+               \nu_U((x,\infty))\le\nu_R((x,\infty))+2s
+                   \qquad(x\ge0).
+\]
+Sum the bins touching this tail. At most one bin is split by the
+cut and its $\nu_R$-mass is at most $s$.
+
+\paragraph{From intensities to probabilities.}
+Replace each rare positive excess event of probability $p_i$
+by a Poisson count of mean $p_i$, with independent marks drawn from
+the conditional law. The total variation cost per item is
+$p_i(1-e^{-p_i})\le p_i^2$ by comparison of the count masses.
+Since $p_i\le u_i<\tau$, the cost sums to at most $3M\tau\le s$
+on each side. Superpose and pad by zero marks to mean count $3M$.
+Conditional on count the marks are independent with marginal given
+by the padded intensity divided by $3M$, by the multinomial formula.
+A single mark loses at most $(t+2)s/(3M)$ in CDF. Replace marks
+one at a time, conditioning on all the others, and average over
+the count. Including both Poisson errors and the nonrare comparison,
+the full excess sum on $U$ has CDF at least that on the target
+minus $(2t+4)s$.
+
+At positive scale the light mean sum $\mu$ of the target lies in
+$[K,2K]$, and that on $U$ is at most $\mu+(t+2)s$. Delete light
+items on $U$ in decreasing order of $m_i/v_i$ until their normalized
+profit reaches $s$ or all are gone. Cost is at most $2s$. Since
+before deletion total profit is below three, this removes at least
+an $s/3$ fraction of the light mean, leaving at most $\mu-sK/4$.
+Deletion can only improve the excess CDF. On both sides the variance
+of the sum of clipped light terms is at most $3K$ by independence
+and boundedness. A deviation of $sK/10$ has probability at most
+$300/(s^2K)\le s$ by Chebyshev. Thus except for these respective
+tail events, the clipped load on the output is at most
+$a(\mu-sK/8)$ and on the target at least this amount. Translating
+the excess CDF comparisons by that same amount loses at most $2s$
+more, with no need for independence between clipping and excess.
+At scale zero no deletion or translation is needed.
+
+Restore the same reserved items by independent convolution. The
+total CDF loss is at most $(2t+6)s$, and normalized profit error is
+at most $6s$. These suffice since normalized target profit is at
+least one. Keep the outputs of all feasible branches. Dyadic guesses
+use polynomially many choices, and the parameter-dependent power of
+$1+\log n$ from coarsening is at most a parameter factor times $n$.
+All other enumerations have parameter size except guessing up to
+five reserved identities. This proves the time bound.
+\end{proof}
+
+Applying the list at accuracy $\varepsilon/2$ and evaluating by the
+convolution procedure of Section~\ref{s:oracle} gives a chance EPTAS,
+using lower estimates at least $1-\alpha-\varepsilon$ as the filter.
+Both the exchange and final deletion use optional selection, so the
+argument does not extend directly to bases.

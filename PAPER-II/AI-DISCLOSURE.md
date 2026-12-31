@@ -2,14 +2,12 @@
 
 ## Human responsibility
 
-Lemmarc is the research project issuing this preprint. Its human maintainer selected the questions, supplied literature leads, directed the research and review, and makes publication decisions. Mathematical corrections and attribution reports may be sent to [corrections@lemmarc.org](mailto:corrections@lemmarc.org).
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions and supplied literature leads.
 
 ## AI contributions
 
-OpenAI Codex agents discovered the representation bounds, constructed and revised the proofs, compared earlier algorithms and wrote the manuscript. They designed and ran the exact finite examples and prepared the sources, PDF and distribution.
+OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. The results concern representation, approval, assignment and transfer.
 
 ## Review and limitations
 
-Separate AI reviewers reconstructed arguments, examined the bit complexity and tested small instances. Shared models and premises can lead to correlated errors. No independent human proof verification is claimed. The proofs have not been checked in a proof assistant. See [Contributions and AI use](manuscript/manuscript.pdf#page=27).
-
-This preprint has not undergone external human peer review.
+Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational tests cover finite examples. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.

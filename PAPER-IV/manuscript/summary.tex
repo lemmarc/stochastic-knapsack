@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Feedback and Partial Forfeiture in Binary Stochastic Knapsack},pdfauthor={Lemmarc},pdfsubject={Scientific summary, version 1.0.0}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+{\LARGE Feedback and Partial Forfeiture\\in Binary Stochastic Knapsack\par}
+Lemmarc · Scientific summary · Version 1.0.0 · December 30, 2026\par
+\smallskip\hrule\medskip
+
+A successful attempt earns a guaranteed fraction $a$ of its reward
+and a bonus payable if the player finishes without overflow. Overflow
+ends play. The failed attempt earns nothing. How much does it help
+to observe each draw when the alternative allows only $k$ readings
+of the cumulative load, each after a committed block?
+
+\textbf{An exact worst ratio.}
+The $n$ labels have nonnegative rewards of positive sum and independent
+binary sizes with common high probability $p$. A set fits on all lows
+or exactly one high at its smallest index, and otherwise overflows.
+The player chooses the order. Let $G_{n,k}(a)$ be the worst ratio
+of fully observed to limited expected payment, optimizing each policy
+and taking the supremum over $p$ and rewards. For every fixed integer
+$k\ge0$ the supremum over finite inventories is unattained and equals
+\[
+ P(a)=2+\frac{1}{a e^{1/(1-a)}+1-a}\quad(a<1),\qquad P(1)=2 .
+\]
+
+\textbf{A change in the cost of finite inventory.}
+For $k=o(n)$ let $L=\log(n/\max\{1,k\})$, $t=1/(1-a)$,
+taking $t=\infty$ at full protection. Then
+\[
+ P(a)-G_{n,k}(a)\sim
+ \begin{cases}
+ (P(a)k+1+(P(a)-t)(P(a)-2)/2)L/n,& a<1\text{ fixed},\\
+ (2k+1)(L+\min(t,L))/n,& a\to1.
+ \end{cases}
+\]
+A descending scan needs a reserve of larger indices for use after
+a high. With some forfeiture, continuing after a high eventually
+risks too much bank. Full protection removes that cutoff and doubles
+the leading cost relative to the limit of the fixed-contract law.
+
+\textbf{Which instances are extreme?}
+At fixed settlement or as $a\to1$, approach to the worst ratio
+requires and suffices that $p\to0$, $np\to\infty$, $kp\to0$,
+and $C(x/p)/C(1/p)\to x$ for every fixed $x>0$.
+Here $C$ sums the largest rewards with linear interpolation and
+zero padding. The reward order may differ from the physical order.
+
+\textbf{When one report covers many highs.}
+At complete forfeiture, suppose two highs cannot fit and every
+nonempty subset admits at least one single high with all others low.
+For unit rewards and $k\ge1$ the role of $kp$ is taken by $pW$,
+where $W$ counts the most labels in at most $k+1$ disjoint batches
+such that each label's high fits with all other lows through its
+batch. This count is polynomially computable. With arbitrary rewards
+a weighted test gives another proof of the fixed-budget scheme
+(Lemmarc, risky knapsack, version 1.0.0, Theorem 16).
+
+\smallskip
+\noindent See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-IV/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
+\end{document}

@@ -1,0 +1,3 @@
+# Prior work and attribution
+
+See [Paper I version 1.0.0](https://github.com/lemmarc/stochastic-knapsack/blob/v1.0.0/PAPER-I/manuscript/manuscript.pdf), Lemma 3 and Corollary 4 for the original comparison. Its Theorem 16 already implies the fixed-budget approximation guarantee. Argmina’s reserve strategy and protected factor two are antecedents. See the introduction for model restrictions and the comparison with Proposition 5 of the noisy Bernoulli work. The present paper solves the ordered settlement problem and gives weighted and moving-limit results. Only specified conclusions extend to other stocks.

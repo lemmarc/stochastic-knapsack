@@ -7,14 +7,15 @@ overflow may reverse the choice if it puts all the proceeds at risk.
 An inspection can resolve this uncertainty about space. Its value
 depends on how much has already been earned and on which items remain.
 
-A useful extreme is a sequence of very small items, any one of which
-can turn out to occupy almost the entire knapsack. A player who
-observes every size can respond to the first large draw. An inspection
-after a long block may merely confirm a loss. Can a fixed number of
-well-placed inspections, independent of the length of the sequence,
-recover almost all the value of full information? We give a sharp
-negative answer and distinguish it from the cost of committing to
-every choice in advance.
+Consider the two unit rewards of Levin and Vainer~\cite[Example~4]{LV}. One item takes the entire space for
+certain, the other takes either zero or one with equal probability.
+Every fixed set earns at most one in expectation. Inspecting the
+random item first and continuing only at zero earns $3/2$. Now
+replace this one informative draw by a long series of tiny rewards,
+any one of which might fill almost the entire knapsack. An inspection
+after a block may merely confirm a loss. Can a constant number of readings
+retain one third of full value? Can they secure more than that
+uniformly over all inventories?
 
 \subsection{Model and results}
 
@@ -42,43 +43,143 @@ Indeed order cannot save any overflowing set. Private randomization
 gives no advantage, by fixing the random tape. If $B=0$, every
 positive-reward singleton fails almost surely and all values vanish.
 
-\begin{theorem}[Information gap]\label{mdl:main}
-For both finite-support stocks and arbitrary Borel stocks,
+Write $B_k(n)$ for the same supremum restricted to exactly $n$
+labels. Zero-price zero-size padding is harmless. Logarithms are natural.
+
+\begin{theorem}[Finite saturation and inventory]\label{sat}
+There are absolute constants $c,C>0$ and a finite integer $K\ge1$
+such that for every integer $k\ge K$,
 \[
- 1=\sup_{I:B(I)>0}\lim_{k\to\infty}\frac{R(I)}{R_k(I)}
- <\lim_{k\to\infty} B_k=3
- <\frac{303}{100}<G\le\frac{5000}{511e}<\frac{18}{5}.
+ B_k=3,\qquad R(I)<3R_k(I)\quad\text{whenever } B(I)>0 .
 \]
-In fact $B_k\ge3$ for every $k\ge0$, and for $k\ge10^{12}$,
-$B_k\le3+6\cdot10^{12}/k$.
+For all integers $n\ge k\ge K$,
+\[
+ c\,\frac kn\log\frac{en}{k}\le 3-B_k(n)
+ \le C\,\frac kn\log\frac{en}{k}.
+\]
+Both statements hold also for explicit rational tables.
 \end{theorem}
 
-The first equality holds because $R_{n-1}=R$. The next two sections
-establish the lower bounds. Theorems~\ref{gu:ceiling} and~\ref{fb:upper}
-give the upper bounds. Only the bounds on $G$ use computer-assisted
-inequalities. The same exceptional decisions which put a fixed player
-at a disadvantage in Section~\ref{gl:sec} can themselves be inspected
-with a constant budget. The uniform lower bound of three comes from
-a different source, the many positions at which the first large draw
-could occur.
+Why three? In the examples of Section~\ref{fb:binary}, completing
+early large draws, keeping the bank after a long run of lows,
+and earning more on the remaining scan each contribute about
+one best fixed payment.
 
-The rate is one-sided. It leaves open whether $B_k=3$ at a finite
-budget. To read just the limit proof, follow Lemma~\ref{mdl:attempt}
-and Section~\ref{fb:binary}, take Lemmas~\ref{gu:trade}
-and~\ref{gu:cap} from Section~\ref{gu:section}, then read
-Sections~\ref{fb:section} and~\ref{fb:analysis}. The numerical
-certificates in Sections~\ref{gl:sec} and~\ref{gu:section} can be
-checked independently of that argument.
+At $k\ge n-1$ we have $R_k=R$, since the final draw needs no
+subsequent decision. Thus every fixed stock eventually gives ratio
+one. For fixed $k\ge K$, increasing the stock instead brings the
+worst ratio arbitrarily close to three. Even if $k$ grows, the
+worst ratio stays uniformly below three along a sequence with
+$k\ge K$ precisely when $\liminf k/n>0$. An individual stock
+with small deficit $\Delta=3-R/R_k$ in this regime needs at least
+order $k\log(e/\Delta)/\Delta$ labels. Indeed $k/n\le\Delta/c$,
+so the logarithm in the lower bound is at least $\log(ec/\Delta)$.
 
-For algorithms we require all rewards, sizes and masses to be binary-encoded
-rationals with explicit finite tables. Time counts bit operations on
-the full encoding. A fixed set worth at least $5R/18$ can be found in
-polynomial time. For every fixed $k$ there is a deterministic polynomial
-time approximation scheme for $R_k$ at exact capacity. For fixed rational
-$0<\varepsilon<1$ it yields a policy worth at least $R/(3+\varepsilon)$
-using at most $\lceil12\cdot10^{12}/\varepsilon\rceil$ inspections
-(Section~\ref{pol:sec}). The running time depends very strongly on
-the budget. These are existence and polynomial-time guarantees.
+\paragraph{What changed.}
+The earlier version~\cite{stochastic-knapsack-component-PAPER-I-1.0.0}
+proved the following comparison and asked whether the limiting
+value was reached at any finite budget.
+\begin{theorem}[Information gap]\label{mdl:main}
+For both finite-support and arbitrary Borel stocks,
+\[
+ 3\le B_k\quad(k\ge0),\qquad
+ B_k\le3+6\cdot10^{12}/k\quad(k\ge10^{12}),\qquad
+ 3.03<G\le\frac{5000}{511e}<3.6 .
+\]
+\end{theorem}
+The effective estimate still has a use because we do not give
+a numerical $K$. Convergence would permit $B_k=3+1/(k+2)$
+at every large $k$. The new ingredient ruling this out is the
+supply theorem in Section~\ref{sec:inventory}. At each price scale,
+near equality forces more than one normalized unit of reward in
+efficient items small enough to be used at the next scale. A finite
+stock cannot supply them forever. Keeping track of the opportunities
+for stopping along an unusually long history gives the logarithm.
+
+\begin{theorem}[One inspection]\label{one}
+For the same model,
+\[
+ 3\le B_1\le\frac{3}{.32462e}<3.4,\qquad
+ B_1(n)<B_0(n)\quad(n\ge2).
+\]
+If each positive reward is at least $aB$, the corresponding
+suprema over all counts satisfy the same strict comparison for
+$0<a<2$ and both equal one for $a\ge2$.
+\end{theorem}
+
+The numerical intervals for $G$ and $B_1$ overlap. The strict
+finite comparisons need not survive taking suprema over $n$.
+On explicit binary-encoded rational tables one can earn $R/3.4$
+in deterministic polynomial bit time with at most one reading.
+Inspect one member of a candidate set and choose between keeping
+its reward and taking the rest. The ability to salvage this payment
+constrains how much of the risk can lie in a few labels.
+Companion Theorems~\Supp{o:one} and~\Supp{o:strict} and
+Corollary~\Supp{o:algorithm} give the proofs.
+
+\subsection{Which labels can be monitored?}
+
+Suppose the equipment can watch either half of an even stock,
+or any small subset as required below, at the player's choice. Choosing a half by a fair coin
+covers every label with probability $1/2$. The same guarantee
+holds if the equipment can watch any half of the labels. These
+rules offer very different choices. How far can their worst
+ratios be from three?
+
+Fix a downward closed family $\mathcal F$ of subsets of the $n$
+labels. The player may inspect singletons adaptively, provided
+their labels together belong to $\mathcal F$. In addition, once
+at any chosen time the player may inspect one arbitrary block
+(even a singleton), exempt from this constraint. As before there
+is no charge for an unobserved final block. Each inspection is of
+the cumulative load on survival. Write $D_{\mathcal F}$ for the
+optimal expected payment. Put
+\[
+ p_*=\max_{\mu\text{ on }\mathcal F}\ \min_i
+       \Pr_{A\sim\mu}(i\in A),\qquad
+ \psi(p)=p\log(e/p)\quad(0<p\le1).
+\]
+Scaling a distribution by the reciprocal of its minimum
+coverage, when positive, gives a fractional cover.
+Conversely normalize any fractional cover by its total weight.
+Thus $1/p_*$ is the fractional covering number.
+
+\begin{theorem}[Chosen schedules]\label{mon:families}
+If $\mathcal F$ contains all sets of size at most $K$, then
+\[
+ 3-\sup_{I:B(I)>0}R(I)/D_{\mathcal F}(I)=\Theta(\psi(p_*)).
+\]
+Take $K$ from Theorem~\ref{sat}, enlarged if needed.
+The family is fixed in the supremum. The constants are uniform
+in $n$ and the family, also for rational stocks.
+\end{theorem}
+
+For example, allow all small sets as required and all subsets
+of either of two equal halves of size at least $K$. Then $p_*=1/2$
+by averaging cardinalities. Both rules above keep the worst ratio
+a constant distance below three. Across families it approaches
+three exactly when $p_*\to0$. Ordinary $k$-inspection policies
+can also inspect several large blocks. For them the sharp order already follows by allowing at most one
+aggregate at any position and otherwise singleton readings. Section~\ref{mon:section} shows why a random grant of
+permission needs a different analysis. Even identical reporting
+probabilities can give different orders of loss.
+
+\paragraph{Reading the proofs.}
+Section~\ref{fb:binary} gives both lower examples for limited feedback.
+Sections~\ref{gl:sec} and~\ref{gu:section} treat $G$, including
+the construction behind the lower bound. A third initial choice
+sharpens it to $G>3.030627306126$ (companion Theorem~\Supp{g:strong}).
+For the inventory theorem one can pass directly from the examples
+to Sections~\ref{fb:section}--\ref{sec:inventory}, taking
+Lemmas~\ref{gu:trade} and~\ref{gu:cap} along. Continue to Section~\ref{mon:section} for the matching schedule
+construction and the distinction between chosen and available
+readings. Companion Section~\Supp{cost:sec} treats resource costs.
+The numerical covers
+for zero and one inspection play no role there. Section~\ref{pol:sec}
+retains the fixed-budget approximation scheme and gives the new
+constant-budget consequence. Appendix~\ref{positive} treats stocks
+where few positive draws can fit. References prefixed S point to the
+\href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf}{technical companion, version 1.0.0}.
 
 \subsection{Previous bounds and methods}
 
@@ -91,7 +192,13 @@ We use the inspection model of Barak and Talgam-Cohen
 \cite[Definitions~1--7]{BT}. Their Theorems~1, 4 and~8 give an upper
 bound of about $8.47$ without inspections, an asymptotic comparison of
 $2e+1$ with growing inspection budget, and a lower bound of two
-without inspections.
+without inspections. Their Theorem~2 gives $8.26$ for full versus
+one inspection. The reverse end of the hierarchy, one versus zero,
+has a different numerator. The geometric pair and descending scan
+of their Section~7.1, Lemma~10, and the earlier ordered sizes
+in \cite[Theorem~4.4]{Pandora} precede our binary construction.
+The reserve and first-deviation analysis turn this ordering into
+a bound for every fixed budget.
 
 A closer comparison is now available from Sebastian Senge's LAIF
 project~\cite{Senge}. Its knapsack proof~\cite[Sections~1--6, 9--11]{LAIF}
@@ -100,7 +207,9 @@ the Bernoulli illustration in~\cite[Example~1]{BT}, and gives a
 physical example above $2.211$ and an upper bound about $4.207$.
 Here fractional refers to the unit fractional knapsack with costs
 $\mathbb E\min(X_i,1)$ and values $v_i\Pr(X_i\le1)$. That optimum
-can differ from the value of an actual fixed set. Both analyses price survival, cap rewards and
+can differ from the value of an actual fixed set. The same fractional constant appears in
+ProgramComputer~\cite[Theorem~1]{PC}, also preceding the first
+version of this paper. Our analysis and that of \cite{LAIF} price survival, cap rewards and
 integrate a terminal value against an exponential density.
 Small offsets, incompatible large draws and branching also occur
 in Section~11.5 of~\cite{LAIF}.
@@ -115,6 +224,14 @@ valid even when the real residual is much smaller than the one seen
 by this comparison policy. The same trade between bank and residual
 underlies the zero-inspection bound. There we also have to turn a
 fractional ordering into a short collection of competing physical sets.
+
+For constrained stochastic probing, Gupta, Nagarajan and
+Singla~\cite[Theorem~1.1]{GNSprobe} obtain a factor of three
+for monotone nonnegative submodular objectives under prefix-closed constraints.
+Here the monitored player and the fully informed benchmark have
+different observation rights. The reward can fall to zero when
+one more label is added. Our coverage law concerns this asymmetric
+comparison with forfeiture.
 
 Fu, Li and Xu~\cite[full version, Theorems~1.7--1.8]{fu2018}
 give an approximation scheme with extra capacity and a

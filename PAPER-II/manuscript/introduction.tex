@@ -1,43 +1,33 @@
-\section{One substitute for all thresholds}
+\section{One feasible decision for all capacities}
 
-Three routes to a transfer point have arrival probabilities by times
-zero and one of $(.7,.7)$, $(0,1)$ and $(.6,.9)$, respectively.
-Realize these pairs by placing the remaining mass at time three.
-The third route wins at neither deadline. Now add an independent
-onward trip taking zero or one unit of time with equal probabilities.
-At deadline one the third route wins with probability $.75$, against
-$.70$ and $.50$. Even a menu attaining the best probability at each
-individual deadline could have dropped the route we need.
+A job requires one unit of capacity with certainty. Rounding its
+load up by any positive amount changes its chance of fitting at one
+from certainty to zero. Rounding down instead can make an infeasible
+choice look perfect. Even an exact description of the desired law
+leaves a second question. Which items can we actually select to
+realize it?
 
-To substitute one route for another it suffices to compare their
-arrival probabilities at every remaining deadline and condition on
-the length of the independent continuation.
-This is the first-order stochastic dominance comparison familiar
-in reliable routing~\cite{NieWu}. The distinction between nondominated
-routes and the best-probability envelope already appears in
-Nie et al.~\cite[Proposition~3.2 and Figure~3.1]{NieReport}.
+Choose a first leg $A$ or $B$, then take a compulsory leg $C$.
+The usual times in hours are $2,3,1$, respectively. Independently,
+each leg takes its exceptional time with probability $1/4$.
+These times are $1/2,2,4$, respectively. Round the
+exceptional increment on $A$ from $-3/2$ up to $-1$. Now $A$ and
+$B$ have identical increment laws, and $A$ has the shorter usual
+time. For the target $BC$ the rounding is exact. Recover $AC$ and
+restore its true times. At deadline three, counting equality, success
+rises from $3/16$ to $3/4$. Even if rounding $A$ loses a large atom
+at some deadline, undoing that rounding on the \emph{output} can
+only help. Only the \emph{target} needs an accurate upward
+approximation. Section~\ref{p:trace} traces this choice through the
+algorithm.
 
-The same issue occurs when several capacity tests are imposed on a
-selection of items. Different selections may pass different tests.
-We ask for a small list, computed before seeing the tests, from which
-one can substitute a \emph{single feasible choice} for each target.
-This statement concerns the distribution of the sum. Feasibility
-of concatenating decisions must be checked separately.
+\subsection{Model and results}
 
-\paragraph{When must the decision be available?}
-For a supplied deadline we can compute one nearly optimal static path
-by ordered bins (Theorem~\ref{p:family} and Section~\ref{p:walks}).
-If instead we must approve the alternatives first, even an announcement
-that names the optimal branches may arrive too late. In
-Theorem~\ref{a:main} the route may be chosen after the
-announcement but the entire route must already have approval. Even for mean performance under a known prior,
-the required number of routes can grow as
-$N^{\Omega(1/\varepsilon)}$ in the input length $N$. Our upper bound matches the order of the degree under a stronger
-promise, simultaneous substitution. Its cost comes from finding
-enough feasible alternatives whose distributions can stand in for
-one another at every cut.
-
-\subsection{Representation and optimization}
+We choose a feasible set before observing any draws. A physical
+representative consists of original labels judged under their
+original laws. A list may depend on the instance and accuracy.
+The representative may depend on the target. It must be fixed before
+any of the capacity tests are specified.
 
 There are $n$ labels, with independent nonnegative random vectors
 $X_i$ in $d$ dimensions and deterministic nonnegative profit vectors
@@ -47,7 +37,10 @@ query data are rationals given by binary numerators and denominators.
 Let $N\ge2$ be the total bit length including the description of the
 feasible family, counting access to an independence oracle separately.
 Throughout, $d,q$ are fixed positive integers and
-$0<\varepsilon<1$ is a rational whose encoding counts towards $N$. For a choice $S$, write
+$0<\varepsilon<1$ is a rational whose encoding counts towards $N$.
+When only probability matters use one identically zero profit
+coordinate. For hereditary families containing the empty set, that
+set alone then suffices. For a choice $S$, write
 \[
  X(S)=\sum_{i\in S}X_i,\qquad V(S)=\sum_{i\in S}v_i,\qquad
  F_S(x)=\Pr\{X(S)\le x\},
@@ -91,13 +84,19 @@ can return a single choice worth at least $(1-\varepsilon)$ times
 the original optimum. The same time bound holds.
 \end{theorem}
 
-In particular the risk levels may be input data. A list for two
+The risk allowances apply separately. To control the chance of
+failing \emph{any} test, impose a single risk allowance on the
+intersection of the success orthants. This is one mixed test,
+so its allowance increases by at most $\varepsilon$.
+On each axis use the smallest bound, with strictness if any test
+attaining it is strict.
+
+The risk levels may be input data. A list for two
 profit coordinates can be filtered by later capacity tests and then
 optimized for any nonnegative relative weighting. The lower bound
 concerns the cost of having actual choices ready before the tests
 arrive. It does not bound the cost of an implicit representation
-or of optimizing one specified system. Even one joint test has a
-separate two-resource oracle obstruction (Section~\ref{limits}).
+or of optimizing one specified system.
 
 \subsection{What changes when deletion is impossible?}
 
@@ -121,90 +120,132 @@ $\varepsilon$, already for layered directed graphs with at most two
 outcomes per edge.
 \end{theorem}
 
-\paragraph{From a list to an approval policy.}
-Approve the list in Theorem~\ref{p:main}. After learning a finite
-rational onward law, evaluate each approved route with that extra
-independent summand by Lemma~\ref{s:filter}, using lower estimates
-accurate to $\varepsilon/2$. Dispatch a maximizer before observing any
-times. The unrestricted optimum for this law has a substitute losing
-at most $\varepsilon/2$ by conditioning on the onward time. The scan
-costs at most another $\varepsilon/2$ in success and polynomial work
-per entry in the combined bit length and $1/\varepsilon$. Thus the same list serves every such
-announcement, even one never anticipated at construction.
-For a deadline alone the picture changes. There exists a menu of
-$O(1/\varepsilon)$ routes approximating the best probability at
-every deadline (Section~\ref{p:envelope}).
+Here and below, $r=1/\varepsilon$. A degree bound refers to the
+infimum of exponents of $N$ allowing an arbitrary factor depending
+on fixed parameters. Input size for lists excludes future tests.
+Supplied test data count toward the input for filtering or optimization.
+Theorems~\ref{s:upper} and~\ref{p:main} match the order of the
+explicit output degree. Even one supplied test can require degree
+linear in $r$ in matroid queries. Explicit paths have a separate
+conditional time bound (Section~\ref{p:boundary}).
 
-Theorem~\ref{p:quant} gives the same list degree for one resource
-on matroid bases with a fixed number of class counts, including spanning trees, and on
-families built from unions and products on disjoint labels. For
-arbitrary scalar families it gives a size bound alone.
-Theorem~\ref{p:assignment} goes beyond one resource. On a fixed
-number of unrelated machines, assigning every job can require many
-advance choices even when every processing time equals one with
-probability at least half. For polynomially bounded integer atoms of
-that mass we match the degree by preserving several center totals
-exactly. One assignment works across a fixed number of scenarios.
-For packing and paths Theorem~\ref{t:access} removes finite support
-from existence and gives a separate learning guarantee for independent whole-vector draws.
+For the shortest proof of polynomial time at fixed accuracy, use
+the ordered bins in Section~\ref{p:bins} with the estimates of
+Section~\ref{s:tools} and the scalar comparison of
+Section~\ref{p:scalar}. At each vertex of a layered graph keep
+the cheapest walk for each vector of rounded totals. Erase cycles
+before sampling lengths (Section~\ref{p:walks}). This gives degree $O(r^5)$.
+The sharper $O(r)$ uses the signed grid and feasible recovery in
+Sections~\ref{s:grid} and~\ref{s:realization}.
 
-The single-deadline conclusion answers Open Question~3 in the dated author version of Li and
-Liu~\cite[Problem~1.1 and n.~2, Section~8 and p.~32]{LL} for explicitly given finite rational laws.
-The deadline remains fixed, including when an atom lies exactly on it.
-No adaptive routing is used. Their Question~4 counts equality as overflow and asks for at least the
-original optimal profit. The relative profit guarantee above does
-not imply that requirement. Appendix~\ref{a:profit} separates
-polynomially bounded integer profits from arbitrary binary profits.
+A common independent continuation preserves a scalar comparison
+by conditioning on its length. This is useful in reliable routing,
+where first-order dominance and the distinction between nondominated
+routes and the pointwise envelope are familiar
+\cite{NieWu,NieReport}. It does not give a way to extend a partial
+path whose endpoints fail to match. All our algorithms keep
+feasibility information as well as distributional information.
 
-\subsection{The common construction}
+\paragraph{Compulsory decisions.}
+Theorems~\ref{p:family} and~\ref{p:quant} give the scalar result
+behind the path construction. A minimum-cost algorithm with a fixed
+number of prescribed polynomially bounded integer totals suffices for
+polynomial work at each fixed accuracy. For unions and products on
+disjoint labels we give the quantitative degree $O(r)$ directly,
+keeping a fixed number of such totals exactly. For bases or independent
+sets of one matroid we can instead retain partition counts. All these
+scalar statements allow a fixed number of profit objectives. Only the
+size assertion extends to arbitrary scalar families without access
+assumptions. General graph paths require a separate operation to turn
+walks into simple paths. That operation preserves the probability
+comparison but can lose other attributes.
 
-The first edition~\cite[Theorems~1--4]{stochastic-knapsack-component-PAPER-II-1.0.0}
-already gives the degree for explicit lists of subsets, independent
-sets and paths, their output lower bounds and the fixed-deadline
-answer. Here we bound the accuracy dependence by finding a small
-active grid directly, extend physical recovery, and ask when advance
-choices themselves are scarce.
+\subsection{Two ways to realize a distributional approximation}
 
-A tiny shift may cross an atom, and a good distributional approximation
-may have no feasible realization. We separate these obstacles.
-First isolate the jumps that matter. Guessing the identities of all
-large contributors can give a very large polynomial degree. Instead,
-we generate a grid from only $O(1/\varepsilon)$ input values for sparse
-jumps, allowing a local offset and a small number of exceptions. The key estimate controls
-the probability of crossing each cut when rounding upward. The grid
-can depend on the target. We enumerate it without knowing the target
-or the cut.
+Suppose for the moment that an auxiliary load $\widehat X_R$ on
+each feasible choice $R$ is coupled above $X(R)$. Let $\widehat F_R$
+be its distribution function. On a branch tailored to a target $S$,
+suppose recovery gives a feasible $T$ with rounded law close to the
+target's rounded law. Then at every cut
+\[
+ F_T(x)\ \ge\ \widehat F_T(x)\
+       \ge\ \widehat F_S(x)-\eta\
+       \ge\ F_S(x)-\eta-\xi ,
+\]
+where only the last step needs a crossing estimate, of size $\xi$.
+The actual argument also has to handle many small fluctuations.
+The two ways of doing this lead to different feasibility assumptions.
 
-Second, additive statistics allow us to recover actual decisions.
-For packing we can delete low-profit labels twice, once to absorb a
-translation and once to absorb fluctuations. For paths we must keep
-the connections. We minimize an exact deterministic offset instead,
-using the dispersion of the centered sum to control its fluctuations.
-This changes the probability argument but allows the same rounding
-and the same combination of solutions from disjoint sets of positions.
+\begin{itemize}
+\item \emph{Hereditary choices.} Split the load into a bounded part
+and a sparse excess. A deletion from the analytical target buys a
+translation for rounding the excess. Recover the joint excess law
+and the means of the bounded parts. A second deletion, this time
+from the recovered choice, makes the mean savings larger than the
+typical fluctuations. Heavy profit contributors are protected.
+\item \emph{Compulsory choices.} Put the translation into one
+exact additive cost. Compare fluctuations after conditioning on jumps,
+with separate treatment of sums whose randomness is concentrated at
+scale zero. A cheapest feasible realization of the approximate data
+has a favorable translation. Two costs need not have a common minimizer.
+\end{itemize}
 
-\paragraph{Reading the proofs.}
-The price of approval in Section~\ref{a:section} and the list lower
-bounds in Sections~\ref{s:digits} and~\ref{p:envelope} are independent
-of the algorithms. Appendix~\ref{a:overlap} asks when overlap between
-onward laws limits the price. For the constructions follow these routes.
+Two difficulties are shared. The grid must handle atoms of either
+sign at unknown boundaries. Naming one input value per grid point
+would give an excessive degree. To compare crossings caused by
+different labels we reinsert a draw at the omitted label. This gives
+one common sum law but requires a bound allowing a different
+insertion for each mark. Protecting selected leaves of a tree of
+marks gives this bound. The mass charged to those leaves limits
+the number of anchors to $O(r)$. Expanding them with bounded
+rational coefficients costs only a parameter factor. Second, even
+after rounding, the number of distinct probabilities to match can
+far exceed $r$. A polynomial range of totals per probability would
+again lose the degree. We keep exact multiplicities for a bounded
+number of large feature vectors and approximate the small totals
+without paying a power of $N$ per coordinate.
+
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
 \toprule
-Goal & Sections in reading order\\
+Proof goal & Where the argument is used\\
 \midrule
-One deadline, fixed accuracy & \ref{s:tools}, \ref{p:scale}--\ref{p:bins}, \ref{p:walks} (ordered bins)\\
-Sharp list degree, packing & \ref{s:tools}, \ref{s:reduction}--\ref{s:finish} (two deletions)\\
-Sharp list degree, paths & \ref{s:tools}, \ref{s:grid}--\ref{s:realization}, \ref{p:scalar}, \ref{p:walks} (exact cost)\\
-Learning from samples & \ref{t:general} (using the finite algorithms)\\
+Explicit output floors & Sections~\ref{s:digits} and~\ref{p:envelope}\\
+Common probability estimates & Section~\ref{s:tools}\\
+Signed rounding and enumeration & Section~\ref{s:grid}, especially \ref{s:insert} and~\ref{s:switch}\\
+Feasible witnesses & Section~\ref{s:realization}\\
+Hereditary construction & Sections~\ref{s:reduction} and~\ref{s:finish}\\
+Scalar construction & Section~\ref{p:scalar}, then Section~\ref{p:walks}\\
 \bottomrule
 \end{tabular}
 \end{center}
-Section~\ref{p:trace} traces a choice from three input tables to
-a dispatch decision.
 
-\subsection{Comparison with earlier guarantees}
+\subsection{What is inherited and what is compared}
+
+The principal theorems here are those of Paper~II
+\cite[Theorems~1--4, 17--18 and 23]{stochastic-knapsack-component-PAPER-II-1.1.0}.
+The first edition \cite[Theorems~1--4]{stochastic-knapsack-component-PAPER-II-1.0.0}
+already established the order of the list degree for subsets,
+matroid independent sets and paths, the corresponding output
+obstructions and the fixed-deadline guarantee. Version 1.1.0
+gave explicit coefficient bounds, quantitative recovery and the
+scalar extension with prescribed counts. We retain substantial parts
+of the proofs, including the signed grid and recovery lemmas
+\cite[Lemmas~11, 14--16]{stochastic-knapsack-component-PAPER-II-1.1.0}.
+We reorganize the argument around deletion and exact costs, tracing
+the errors through to the resulting sets and routes. For advance
+approval, assignments and access to general laws see the earlier
+account \cite[Theorems~5, 22 and 24]{stochastic-knapsack-component-PAPER-II-1.1.0}.
+Paper~III \cite{stochastic-knapsack-component-PAPER-III-1.0.0}
+studies optimization with a supplied deadline law.
+
+For explicitly given finite rational laws the single-deadline result
+answers Open Question~3 of Li and Liu~\cite[Section~8, p.~32]{LL}.
+Their Question~4 counts equality as failure and asks for at least
+the original optimum profit. Allowing strict tests here resolves the
+tie convention. The relative profit allowance still leaves that
+stronger requirement open in this comparison.
 
 For independent normal lengths, Lee, Joung and Lee~\cite{LeeJoungLee}
 give a fully polynomial scheme for a specified deadline in the regime
@@ -220,9 +261,12 @@ Zaroliagis~\cite[Extend-and-Merge and Lemma~1]{TZ} retain a minimum
 in one coordinate inside approximate cells for the others. Here we
 must first find additive data that control an entire distribution,
 then avoid paying a polynomial degree per coordinate.
-Liu~\cite[Definition~4.6 and Corollaries~4.15--4.16]{TopK} uses
+Liu~\cite[Definition~4.6, Theorem~4.14 and Corollary~4.15]{TopK} uses
 exact sum queries for expected sums of the largest $k$ realizations,
-a different objective from success at a deadline.
+a different objective from success at a deadline. For a single
+item, even the expected maximum cannot distinguish a fair zero-or-two
+load from the constant one. Their probabilities of fitting at one
+differ by one half.
 
 Li and Deshpande~\cite[Corollary~2 and Theorem~11]{LD} and Li and
 Yuan~\cite[Theorems~1.1--1.2]{li2013} use expected utility and
@@ -251,7 +295,8 @@ gives at least its profit and the total variation comparison of count
 laws controls every cut after summing the support values. This is a
 deduction for a fixed common alphabet, whose size enters the degree.
 In particular two outcomes per label need not mean a common
-two-point alphabet. With a fixed common alphabet on a layered graph,
+two-point alphabet. With a fixed common alphabet on a directed layered graph
+whose arcs advance one layer at a time,
 one can also track the rounded moment totals by adding them along
 a route and keeping a path for every attainable state. The same
 count-law comparison then applies to equal totals at fixed path length.
@@ -266,40 +311,20 @@ On common explicit inputs, at profit at least $(1-\varepsilon)$
 times the original optimum, their general bound on failure is
 $4\sqrt{\alpha}+\varepsilon$ with high probability.
 Theorem~\ref{s:chance} gives $\alpha+\varepsilon$, strictly smaller
-after clipping at one when $0<\alpha<1-\varepsilon$. This compares only the common domain. They use efficient
-sampling, sizes in $[0,1]$ on a finite lattice and bounded descriptions
-(Sections~II.A--B). Our deterministic algorithm reads tables.
-The sampling result in Section~\ref{t:general} has its own access costs.
+after clipping at one when $0<\alpha<1-\varepsilon$. Their
+Sections~II.A--B assume polynomial-time sampling and sizes in
+$[0,1]$ on per-item lattices with denominators of bit length
+polynomial in the number of labels. Our deterministic algorithm reads tables.
 
 For scaled Bernoulli sizes their Theorem~I.3 already gives the
-additive risk guarantee. Simultaneity also has precedents in their
-Theorem~VI.24 and Lemmas~VII.5--6. In particular, one can infer
-single-profit lists in the scaled Bernoulli subset case by enumerating
-the nested low-profit pools and combining their threshold guarantees
-with the high-profit choices. Retain their Section~II.B conventions,
-including $p_i\ge\varepsilon/n^2$ with the original $n$. For our deduction discard zero
-profits, rescale positive profits to at least one so that $P\ge1$,
-and include the empty choice for an empty residual or pool.
-Split the residual at profit $\varepsilon^{15}p_i P$
-for activation probability $p_i$ using a dyadic scale $P$ between
-the positive residual target profit and twice that profit. Lemma~VII.5 controls all cuts in the high pool.
-In Lemma~VII.6 and Algorithm~5 the lower cut $\tau$ with overflow
-at most $1-\varepsilon$ selects a nested pool via
-$w_i\le\varepsilon^{10}\tau$. Subsequent mean bins are independent
-of $\tau$. Pool the finitely many outputs. The $5\varepsilon$ tail
-error and profit loss at most $\varepsilon$ times the low profit plus
-$\varepsilon^2P$ combine with the high comparison by independence.
-Indeed for low target sum $Z$ let $z$ be the largest support point
-with $\Pr(Z\ge z)>1-\varepsilon$. Take $\tau$ down to $z$ from
-above. One low choice recurs along a subsequence and works for every
-cut above $z$. At or below $z$ the allowance is trivial. The high
-choice was fixed throughout. Rescale the internal accuracy by a constant. To obtain the upper profit
-bound, guess a dyadic scale $A\le V(S)<2A$, keep the target items
-above $\varepsilon A$ exactly, and exclude all items above this
-cutoff from the residual problem. Attach the exact items to successive
-prefixes of the residual representative up to the first crossing of
-the target profit or exhaustion. All
-prefixes can be listed. Deletion only improves fit and overshoot
-is at most $\varepsilon A$. The advances of interest here are general
-laws, correlated resources within a label, physical feasibility
-and the order of the degree.
+additive risk guarantee deterministically. Their Theorem~VI.24
+handles several supplied tests simultaneously for low-profit items,
+with a different risk bound. On the scaled Bernoulli subproblems
+their Lemma~VII.5 controls all inclusive tails with one high-profit
+selection, and Lemma~VII.6 controls tails at and above a supplied
+threshold for low-profit items under its hypotheses. Their deletion
+in Lemma~VI.22 is an important precedent. The difficulty for the stated list
+theorems is to handle unrestricted explicit tables, several dependent
+resources per label and genuine feasible witnesses at controlled
+input degree. The comparison above concerns the common scalar
+domain only.

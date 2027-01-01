@@ -1,0 +1,313 @@
+\section{Committing to a continuation}\label{sec:intro}
+
+Suppose the first job finishes early. An adaptive scheduler can use the time saved
+to choose a more ambitious second job. A scheduler who posted a list in
+advance faces a different question. How well can the \emph{same} remaining
+list perform across the possible finishing times of the first job?
+
+We study this question for stochastic knapsack with one capacity. A job
+is an item. Its duration is its size, and finishing by the deadline earns
+its price. The first overrun ends play. Earlier payments are permanent.
+Write $C(a)$ for the optimal adaptive expected payment with room $a$,
+$B_\pi(x)$ for the expected payment from executing a fixed order $\pi$
+with room $x$, and $B(x)=\max_\pi B_\pi(x)$. Our result, in units with
+$B(1)\le 1$, is
+\begin{equation}\label{eq:main}
+ \exists\,\pi\quad \forall\,x,a\in[0,1]\qquad
+ B_\pi(x)\ \ge\ C(a)-(4/3)(1-x+a).
+\end{equation}
+The adaptive player can start with a different capacity and choose a
+different policy for each comparison. The order is deterministic. The
+inequalities compare expectations, without any coupling requirement
+on the two players' actual draws.
+
+\subsection{Reading the guarantee}
+
+With $\lambda=4/3$, put $d=\max_{0\le a\le1}(C(a)-\lambda a)$.
+The goal is to put one payment curve on or above the line
+$d-\lambda(1-x)$. The line rises with available room. Its height at
+one is the best adaptive surplus after charging $\lambda$ per unit
+of comparator capacity. Each unit already occupied on the fixed side
+reduces this guarantee by the same price.
+
+In a recursive comparison
+a size $s$ that fits on both sides increases the physical load by $s$
+and decreases the comparator capacity by $s$. These changes cancel in
+the sum $1-x+a$. The difficulty comes when the size fits on only one
+side, or when only the adaptive player can change the continuation.
+
+\begin{example}[Crossing orders]\label{ex:cross}
+Take deterministic pairs (size, price) $i=(1/4,3/4)$ and $j=(7/8,1)$.
+They do not fit together. Table~\ref{tab:cross} compares two possible
+residuals. The first item determines all payment.
+Here $C$ jumps from $0$ to $3/4$ at $1/4$ and to $1$ at $7/8$.
+The surplus is maximized at $a=1/4$, giving $d=5/12$.
+
+\begin{table}[htbp]
+\centering
+\caption{Two possible capacities for a suffix. The last column is the
+common lower line in \eqref{eq:main}.}\label{tab:cross}
+\smallskip
+\begin{tabular}{ccccc}
+\toprule
+$x$ & $B_{ij}(x)$ & $B_{ji}(x)$ & $B(x)=C(x)$ & $d-\lambda(1-x)$\\
+\midrule
+$3/4$ & $3/4$ & $0$ & $3/4$ & $1/12$\\
+$1$   & $3/4$ & $1$ & $1$   & $5/12$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every capacity has an optimal order, yet no order is optimal at both
+displayed capacities. Order $ij$ satisfies the lower line everywhere.
+Below $1/4$ the line is negative, and from $1/4$ on it is at most $5/12$.
+The full-capacity optimizer $ji$ misses it at $3/4$.
+\end{example}
+
+For instance, a preceding item of size zero or $1/4$ with equal
+probabilities could leave these two residuals. Choosing the better suffix after this observation
+would give expected continuation $7/8$. Committing to the better of the
+two lists in advance gives $3/4$. This distinction concerns exact
+optimization. It explains why replacing $B_\pi(x)$ by $B(x)$ throughout
+a proof would leave a logical gap in \eqref{eq:main}.
+
+There is a useful way to read the two quantifiers operationally.
+For any law of residual room $X_0\in[0,1]$ independent of the unused
+sizes, the \emph{same} list earns at least
+$d-\lambda(1-\E X_0)$ in expectation. It need not be told even the
+law of $X_0$. This follows by integration and holds for all such laws,
+including point masses. The guarantee can be vacuous at small $x$.
+In particular, we do not assert a fixed fraction of $C(x)$ for every $x$.
+
+\subsection{Prior comparisons}\label{sec:prior}
+
+Dean, Goemans and Vondr\'ak~\cite[Theorem~6.1]{dgv} give a greedy
+nonadaptive algorithm within a factor of four of the adaptive optimum.
+In the terminology of Barak and Talgam-Cohen~\cite[Tables~1 and~2]{bt},
+we use the Non-Risky rule. Their Risky rule forfeits prior earnings at
+overflow. Neither partial forfeiture nor cancellation is allowed here.
+
+The nearest comparison is Argmina's~\cite[Section~5, Theorems~3
+and~4]{arg}. In our notation let
+\[
+ I=\max_\pi\int_0^1 B_\pi(x)\,dx,\qquad
+ w_{\max}=\max_i v_i\Pr(X_i\le1)
+\]
+for a nonempty unrestricted inventory with prices $v_i$ and sizes $X_i$.
+Argmina bounds $C(a)$ by $I+a(B(1)+w_{\max})$ and, in the proof of
+Theorem~4, by $I+1.69aB(1)$. The latter gives $2.69$ at full capacity.
+A remark reports $2.63$ by a variant outside that version.
+In fact this already gives a simultaneous comparison. Fix an order
+$\pi$ attaining $I$ and put $G=B(1)$. Monotonicity gives
+$I\le xB_\pi(x)+(1-x)G\le B_\pi(x)+(1-x)G$. Thus for every $x,a$
+in the unit interval, including $x=0$,
+\[
+ B_\pi(x)\ge C(a)-(1-x)G-a\min\{G+w_{\max},1.69G\}.
+\]
+For $G\le1$ and $w_{\max}\le G/3$ this implies \eqref{eq:main}
+without computation. The difficulty is to secure the coefficient
+$4/3$ even with large singletons. At $x=a=1$ the displayed
+deduction can charge as much as $1.69$ in place of $4/3$.
+Conversely, integrating our line loses $\lambda/2$ in the intercept
+in normalized units. We do not claim the bound with intercept $I$
+and slope $4B(1)/3$.
+
+Our proof also uses prepending, rescaling and tests at a specified
+quantile, as in Argmina's proof. The side-constraints remark there
+explicitly extends the earlier bounds by deletion. We use that observation
+to carry a different invariant through the induction, namely one
+feasible word meeting \eqref{eq:main} throughout the interval.
+
+The idea of a universal order also arises for knapsacks of unknown
+capacity. Disser, Klimm, Megow and Stiller~\cite[Section~1]{dkms}
+consider known sizes and allow packing to continue after discarding
+an item that does not fit. The stopping rule here makes the first
+such item decisive.
+
+Sampling a virtual path and probing afresh is an established method.
+Gupta, Nagarajan and Singla~\cite[Equation~(3) and Section~3]{gns}
+use it in stochastic probing.
+Bradac, Singla and Zuzic~\cite[Theorem~1.1 and Section~3.1]{bsz}
+give a factor of two under prefix-closed probing constraints with a
+nonnegative monotone submodular objective. Here the attempted set alone
+does not determine reward. With two deterministic unit sizes of unequal
+prices, either order attempts the same two labels at capacity one but
+only the first pays. Their set objective therefore gives no direct
+reduction. A conditioned replay also appears in an earlier comparison
+under forfeiture~\cite[Section~5.1]{risk}. Here we change the fitting
+cutoff at every step and use the drops of a discounted continuation
+value to control an entire payment curve.
+
+\section{Model and results}\label{sec:model}
+
+A finite set of distinct labels has mutually independent sizes $X_i$
+with known Borel probability laws on $[0,\infty)$, almost surely finite.
+We assume no moment bound. A size can vanish or exceed one. Prices $v_i$
+are known finite nonnegative numbers. Measure capacity in units of the
+full knapsack. A live player with residual $r$ may stop or attempt an
+unused permitted label irrevocably, learning its size only on attempt.
+If $X_i\le r$, the player earns $v_i$ permanently and continues at
+$r-X_i$. Equality fits, and even at zero residual a zero size pays.
+Strict overflow ends the process without paying for that label. Play
+also ends on exhaustion. Zero prices are allowed. There is no preview,
+contingent rejection, hindsight selection or second attempt.
+
+\begin{definition}[Feasible attempts]\label{def:words}
+Let $\calF$ be any nonempty family of finite words of distinct labels
+closed under taking subsequences, including the empty word. After
+attempted prefix $p$ set
+\[
+ \calF_p=\{\sigma:p\sigma\in\calF\}.
+\]
+An adaptive policy uses measurable functions of observed history and
+an optional independent random seed. It may next attempt $i$ only if
+$p\,i\in\calF$, including when the attempt will fail. It may branch on
+each observed successful size. A fixed policy specifies a word
+$\pi\in\calF$ before seeing any sizes and executes it in order without
+skipping until overflow or its end.
+\end{definition}
+
+For example, take all subsequences of $ABC$ or $AD$. Both $AC$ and
+$AD$ are allowed, and the next choice after $A$ can depend on its size
+for the adaptive player. After $AB$ even an attempt of $D$ certain to
+overflow is forbidden. The word $AD$ cannot be completed to a
+permutation in this family. In the unrestricted case take all partial
+permutations. Appending all unused labels in any fixed order never
+reduces earlier payments, at any residual. This proves equality of the
+two fixed optima over full and partial permutations, and upgrades any
+unrestricted partial witness to a single full witness.
+
+For a residual family $S$ write $S_i=\{\sigma:i\sigma\in S\}$ for
+an allowed first label $i$. Deletion gives $S_i\subseteq S$ and ensures
+every label occurring in $S$ is an allowed singleton. Conversely any
+word in $S_i$ can be preceded by $i$ in $S$ by definition. The maximum
+length in $S_i$ is strictly smaller. Prefix closure alone would give
+stopping but could lose the inclusion. For example, after $A$ in the
+family of prefixes of $AB$, label $B$ is available even though it is
+unavailable initially.
+
+\subsection{Values and endpoints}
+
+Write $B_{S}(r)$ and $C_S(r)$ for the fixed and adaptive optima.
+For any given word $\pi=(i_1,\ldots,i_m)$ define, for all $R\ge0$,
+\begin{equation}\label{eq:prefix}
+ B_\pi(R)=\sum_{j=1}^m v_{i_j}
+       \Pr\left(\sum_{\ell=1}^j X_{i_\ell}\le R\right).
+\end{equation}
+Nonnegative sizes make this exactly the expected payment. A mixture
+of fixed words averages these values. Only this formula and its averages
+will be needed above capacity one. Set the empty word's value to zero.
+
+Unused sizes retain their product law given a reached history, since
+the decisions so far used only previously attempted sizes and independent
+randomness. This follows inductively by revealing just the selected
+coordinate at each step. Consequently, writing $F_i$ for the distribution
+function of $X_i$, we have
+\begin{equation}\label{eq:bell}
+ C_S(r)=\max\left(\{0\}\cup
+ \left\{\int_{[0,r]}(v_i+C_{S_i}(r-s))\,dF_i(s):i\in S
+ \text{ as a singleton}\right\}\right).
+\end{equation}
+The same integral with a specified suffix value evaluates a word starting
+with $i$. Finite backward induction gives bounded Borel values by
+integration of bounded Borel functions. Fixed tie breaking gives a
+measurable deterministic selector, with stopping at zero value.
+Independent randomization cannot improve a maximum.
+
+Both optima increase weakly with capacity and with enlargement of the
+family. For the adaptive comparison one can simulate a smaller knapsack
+and stop on its would-be overflow, retaining at least the old earnings.
+As $r_n\downarrow r$, the fitting indicators converge including the atom
+at $r$. Induction in \eqref{eq:bell}, bounded convergence on fitting
+draws and the finite maximum give right continuity. The fixed curves
+also have this property by \eqref{eq:prefix}. Monotonicity and right
+continuity give upper semicontinuity. In particular
+\begin{equation}\label{eq:surplus}
+ d_S=\max_{0\le a\le1}\{C_S(a)-\lambda a\},\qquad \lambda=4/3,
+\end{equation}
+is attained and nonnegative.
+
+If $B_S(r)=0$, every allowed singleton has zero expected payment at $r$.
+Any item that pays must have fitted even at the initial capacity, so
+$C_S(r)=0$. Also $C_S(0)=B_S(0)$ regardless of value. Once the seed is
+fixed, only the all-zero history remains live at zero. Its sequence of
+choices gives a legal word with the same payments on every path, including
+the possibility that a positive size ends play. These arguments include the
+family containing only the empty word.
+
+\subsection{The simultaneous theorem}
+
+\begin{theorem}[One order]\label{thm:main}
+For every inventory and family $S$ as in Definition~\ref{def:words}
+with $B_S(1)\le1$, there exists one deterministic $\pi\in S$ satisfying
+\begin{equation}\label{eq:line}
+ B_\pi(1-y)\ge [d_S-\lambda y]_+
+ \qquad (0\le y\le1),
+\end{equation}
+where $[t]_+=\max(t,0)$. Equivalently, \eqref{eq:main} holds with
+$C=C_S$. In the unrestricted case $\pi$ may be taken to be a permutation.
+\end{theorem}
+
+\begin{corollary}[Full capacity]\label{cor:gap}
+For every such family without price normalization,
+$C_S(1)\le (7/3) B_S(1)$. The unrestricted adaptivity gap
+$\Gamma=\sup_{B(1)>0} C(1)/B(1)$ satisfies $2\le\Gamma\le 7/3$.
+\end{corollary}
+\begin{proof}
+For $B_S(1)>0$, divide all prices by $B_S(1)$. This scales both values
+by the same factor. In these units $x=a=1$ in \eqref{eq:main} gives
+$C_S(1)\le B_\pi(1)+4/3\le1+4/3$. Undo the scaling. The singleton
+argument covers zero.
+
+For clarity we recall the lower limit from Argmina~\cite[Theorem~1]{arg},
+whose sizes have an antecedent in a model with opening costs
+\cite[Theorem~4.4]{pandora}. Use $2m$ unit-price items, independently
+small with probability $q\in(0,1)$. Choose small sizes $s_j$ with
+$s_j>\sum_{i<j}s_i$ and $\sum_j s_j<1/2$, for instance
+$s_j=3^{j-2m-1}$. Otherwise item $j$ has size $1-\sum_{i<j}s_i$.
+A nonempty subset fits exactly when all labels except possibly its
+largest index are small. Two large sizes exceed one, and a small label
+above a large one exceeds its remaining allowance. The converse follows
+by summing the smaller indices. Every length-$k$ prefix thus fits with
+probability $q^{k-1}$.
+
+Scan $m+1,\ldots,2m$ until the first large item, inclusive, or the end.
+Then scan $1,\ldots,m$. The first part earns $(1-q^m)/(1-q)$ in
+expectation. The space left covers all the reserved small sizes even
+when a large size occurred. The second part therefore earns at least
+$q(1-q^m)/(1-q)$. Dividing by $(1-q^{2m})/(1-q)$ gives a ratio at
+least $(1+q)/(1+q^m)$. Let $m$ tend to infinity first and then $q$
+to one. This is a supremum bound, with no assertion of attainment.
+\end{proof}
+
+\subsection{Proof route}
+
+Once the first job has been fixed, its own expected payment at
+capacity one plus the expected payment of \emph{any} feasible
+suffix chosen independently of the first draw cannot exceed one.
+The suffix runs only on success, in the room the first job leaves.
+We exploit this ceiling repeatedly. To obtain the witness, recursively
+maximize the adaptive surplus in the child family, stopping at zero.
+This prescription uses adaptive optima and need not be efficient.
+
+Three kinds of fixed decisions enter the proof. Only the first is
+the witness in Theorem~\ref{thm:main}.
+\begin{enumerate}
+\item Choose a comparator capacity maximizing \eqref{eq:surplus}.
+Use its first adaptive label and the one suffix supplied by induction.
+Section~\ref{sec:induction} translates hypothetical failure into a
+required large continuation on sizes that miss the physical cutoff.
+\item Test the unit-capacity ceiling with other suffixes chosen for
+specified ranks of that first size. Section~\ref{sec:rank} uses a
+smaller instance at a rescaled capacity. Each test must be chosen
+before an independent first draw.
+\item Test the same ceiling with a lottery depending on a virtual
+capacity. Section~\ref{sec:lottery} proves the estimates for this
+lottery first. Section~\ref{sec:area} uses their joint force to limit
+how much value can be concentrated on the missed sizes.
+\end{enumerate}
+Section~\ref{sec:exclusion} identifies the sole computational step
+and completes the induction. Appendix~\ref{sec:certificate} gives the
+mathematical specification of the integer verification. Throughout,
+letters (A)--(H) identify groups of inequalities shared with the
+verification programs.

@@ -1,0 +1,163 @@
+\section{What one order can cover}\label{orders}
+
+A prefix fits precisely when all extras are low and each axis
+has at most one mark, at its smallest regular index present.
+Indeed a smaller index would exceed the slack $3^{-i}$ of a mark
+at $i$, even on low. All larger lows together use less than half
+that slack. This also explains what a surviving reading reveals.
+All lows on an axis sum to less than $1/2$. A high is at least
+$2/3$ and its index is then determined by the attempted prefix.
+The controller cannot use this test inside an unread block.
+Thus on survival the marked axes and the attempted prefix
+determine the entire reading, and the reading recovers those axes.
+
+\paragraph{Equivalence of the finite examples.}
+In the numbered example of Argmina~\cite[Section~6]{Argmina},
+match class $j\le d$ to axis $j$ in increasing index order and
+class $d+1$ to the extras. Use the same $n,p$, unit prices and
+independent flags. A marked extra always fails. With extras low,
+the additional loads in coordinate $j$ come from higher classes.
+They are small terms with larger global indices than every label
+of class $j$. Thus even including them, the geometric tail fits
+beside a mark at the least used class index. Two marks in one
+class or a mark at a nonminimum index still force failure.
+All small terms together on any axis sum to less than $1/2$.
+The same prefix test and the same recovery of marks by the
+half-unit threshold therefore hold in both constructions.
+
+Given a surviving prefix, regenerate either cumulative vector
+from the other by summing the corresponding loads for the recovered
+flags. With full feedback use this translation after each success.
+With paid readings use it only at the permitted boundaries.
+Couple the policy coins and relabel the approved permutations.
+Induction on decisions now gives the same actions and reading
+counts, the same first failure if any, and identical payments
+under the same settlement. The agreement includes the failed
+prefix itself and also holds if extras are deleted on both sides.
+It concerns these stocks only.
+
+\paragraph{Uniform bounds on long runs.}
+
+Fix the coins. Place independent Bernoulli flags on successive
+attempts, padding indefinitely after stopping. This has the
+correct law because choosing an unused label is predictable.
+For $M$ attempted marks in $N'$ attempts,
+\[
+ \mathbb E M=p\mathbb E N',\qquad M\le d+1,\qquad
+ \mathbb E(pN')^2\le(d+1)^2+(d+1)q.
+\]
+The last estimate uses the waiting time for mark $d+1$, a sum of
+independent geometric variables. The first identity also applies
+to attempts strictly after a specified mark. Truncate at
+$\lfloor T/p\rfloor$ attempts, shortening the final block if needed.
+The scaled expected loss is $O_d(1/T)$ by the second moment.
+On this horizon probability $o(1)$ costs $o(1)$ in scaled payment.
+We let $p$ vanish before increasing $T$. Scaled payments of fixed
+policies, and hence optima, are Lipschitz in $\alpha$ with constant
+$d+1$. A finite mesh therefore makes the stated value convergences
+uniform in $\alpha$ along each sequence of other parameters.
+For moving retention evaluate the limiting formulas at the current
+retention. This concerns absolute scaled errors.
+
+For a fixed list of length $l$, prefix survival lies between
+$q^j$ and $q^{j-d}$ at position $j$ by the minimum test. Multiplying
+each prefix survival by $\alpha p$ and adding the final bonus
+$bpl$ times complete survival gives
+$\alpha(1-q^l)+bplq^l+O_d(p)$ uniformly over the lists.
+At $pl\to x$ the limit is $\alpha(1-e^{-x})+bx e^{-x}$, with
+derivative $e^{-x}(1-bx)$ and tail limit $\alpha$. All fixed $x$
+are approachable. Consequently
+\[
+ pD_0\longrightarrow L=\alpha+b e^{-x_0}.
+\]
+
+\subsection{Plateaus and the last transition}
+Say the preceding scale is available at level $h$ if $h=1$
+or $Kp^{h-1}\to\infty$. For $1\le h\le d$, an open plateau means
+this condition together with $Kp^h\to0$.
+
+\begin{theorem}\label{terminal}
+On the open plateau at $h$, $pO_K\to h$. At level $d$ with the
+preceding scale available and $Kp^d\to c\in[0,\infty]$,
+\begin{align*}
+ pO_K&\longrightarrow d+I_d(c,b),&
+ I_d(c,b)&=\int_0^\infty e^{-y}\min\{y^d/d!,c\}(1-by)_+\,dy,\\
+ pC&\longrightarrow U_d=d+I_d(\infty,b).
+\end{align*}
+Matching $U_d$ requires and suffices that $c\ge x_0^d/d!$,
+including the infinite threshold at full protection.
+\end{theorem}
+\begin{proof}
+To attempt mark $l+1$ at position $t$, all $l$ previous marks
+must occupy distinct minima of some approved prefix through $t-1$.
+Thus for $1\le l\le d$,
+\begin{equation}\label{count}
+ \Pr(M\ge l+1)\le
+ \sum_{t\ge l+1}p^{l+1}q^{t-1-l}
+ \min\left\{\binom{t-1}{l},K\binom dl\right\}
+ \le K\binom dl p^l .
+\end{equation}
+This union bound needs no independence between orders.
+If $Kp^h\to0$, the scaled payment is at most $\mathbb EM\le h+o(1)$.
+Scan the first $h$ axes successively in descending index order on
+each. Retire an axis at its first mark. Cap each of the first
+$h-1$ lengths by $D=\min(n,\lfloor K^{1/(h-1)}\rfloor)$ if
+$h>1$, settling on premature exhaustion. Append the complete last
+scan. Approve one order per vector of the first $h-1$ lengths,
+at most $K$, completing unused labels arbitrarily. Early stops
+are covered by prefixes. Since $pD\to\infty$ when needed, and
+$np\to\infty$, the scaled value tends to $h$. At $h=1$ one order
+always suffices for this lower bound. Without the preceding-scale
+condition a single order in $d>1$ would contradict the terminal
+claim at $c=0$.
+
+For the last transition charge the bank incrementally, subtracting
+$b$ times its preceding value at failure. Through mark $d$ the
+scaled positive return is at most $d$ in expectation by geometric
+waiting. After $d$ fitted marks every further mark fails. The next
+conditional increment at $t$ is at most $q-bp(t-1)$, since even a
+low might fail. The previous marks are exactly the $d$ minima.
+The remaining scaled gain is bounded by
+\[
+ p\sum_{t>d}[q-bp(t-1)]_+ p^d q^{t-1-d}
+                 \min\left\{\binom{t-1}{d},K\right\}.
+\]
+For $C$ omit the cap. Riemann summation with $y=pt$ gives $I_d$,
+using a polynomial times $e^{-y}$ for the tail.
+
+For $c>0$ cap the first $d-1$ scans instead at
+$\min(n,\lfloor p^{-1-1/(2d)}\rfloor)$. This costs $o(p^{-d})$
+base orders. Add an order appending all extras for each vector
+of $d$ positive scan lengths with sum at most $A/p$, where
+$A^d/d!<c$. There are at most $\binom{\lfloor A/p\rfloor}{d}$
+such additions by counting the cumulative endpoints.
+Continue on those histories while $q-bp(t-1)>0$. On bounded time
+ranges caps eventually do not bind, and at $t$ the number of
+eligible vectors is $\binom{\min(t-1,\lfloor A/p\rfloor)}{d}$.
+Thus the same sum gives $I_d(A^d/d!,b)$. Increase $A$ to its
+boundary or to infinity. The plateau handles $c=0$. Comparison
+of the positive integrands proves the threshold.
+\end{proof}
+
+\begin{corollary}[A fixed menu on predetermined axes]\label{fixed}
+Fix $d$ and a finite integer $K\ge1$ \emph{before} taking the
+supremum over finite independent nonnegative vector stocks with
+deterministic nonnegative rewards and positive fixed value.
+Suppose every label has a predetermined axis outside which it is
+zero almost surely, and $\alpha=1$. Then $\sup C/O_K\ge d+1$.
+In any dimension where the separate all-stock bound
+$C\le(d+1)D_0$ holds in this class, equality follows.
+\end{corollary}
+\begin{proof}
+The family above gives $pC\to d+1$ and $pO_K\to1$ for this
+fixed $K$. Every static list extends to a permutation, so
+$O_K\ge D_0$.
+\end{proof}
+The premise for $d\ge3$ is the fixed-axis part of
+\cite[Theorem~2.6]{stochastic-knapsack-component-PAPER-V-1.0.0},
+proved in its supplement
+\href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/SUPPLEMENT-V-A/supplement/supplement.pdf}{\emph{Rank Bounds and Fixed Orders Under Permanent Payment}},
+version 1.0.0, Theorem~4.1. Only the upper direction of
+Corollary~\ref{fixed} is conditional on that result. No such direction for $d=1,2$ or
+general growing-menu conclusion is inferred. An axis chosen by
+the random draw need not be predetermined.

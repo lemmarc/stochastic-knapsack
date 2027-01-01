@@ -1,0 +1,352 @@
+\section{A predetermined axis for each label}\label{sec:axes}
+
+Suppose there is a map $g$ from the labels to $\{1,\ldots,d\}$ such
+that $X_i$ is almost surely zero outside coordinate $g(i)$. We call
+$g(i)$ the axis of $i$. A label that is zero almost surely can be
+assigned arbitrarily. The partition must be known before any draws.
+A vector with a single positive entry whose location is random need
+not satisfy this hypothesis.
+
+\begin{theorem}\label{thm:axes}
+With full retention and a predetermined axis for each label, the
+supremum of $C/B$ over all finite inventories with $B>0$ is at
+least $d+1$ for every $d\ge1$ and equals $d+1$ for every $d\ge3$.
+\end{theorem}
+
+The axes have independent supplies of items, but the first overflow
+ends play on all of them. A policy can protect the opportunity to
+collect rewards on other axes by leaving an axis immediately after
+a large draw. A list must choose its switching points in advance.
+This difference persists even with unit prices.
+
+\subsection{A family of independent scalar inventories}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:axes}]
+The $d+1$ lower bound for the unrestricted vector problem is due
+to Argmina~\cite[Section~6]{argmina}. We give a realization of
+that finite example on predetermined axes, preserving even its
+feedback. The adaptive scan itself has a Bernoulli-axis precedent
+in \cite[Lemma~2.1]{dgv}.
+
+Fix $0<q<1$ and an integer $k\ge1$. All prices equal one.
+On each axis put $k$ regular labels, indexed locally by $i=1,\ldots,k$,
+with scalar size
+\[
+ \begin{cases}
+  3^{-i} & \text{with probability }q,\\
+  1-3^{-i} & \text{with probability }1-q.
+ \end{cases}
+\]
+Put $k$ extra labels on the first axis, each of size zero with
+probability $q$ and two otherwise. All labels are independent.
+
+Consider a prescribed prefix of length $\ell$. If regular labels
+$i<j$ occur on the same axis, a large draw at $j$ leaves room
+$3^{-j}$, less than even the smaller possible size of $i$.
+Consequently only the smallest index present on each axis could
+have drawn large on a fitting prefix. The other regular labels must
+all have drawn small, and all extras must have drawn zero. These
+conditions suffice too, since the sum of all larger-index lows
+is less than half the slack left by a large draw there.
+
+To compare with the numbered construction of
+\cite[Section~6]{argmina}, match the regular labels in index
+order within each class and class $d+1$ to the extras. Use the
+same independent large-draw indicators. A large extra always
+fails in both models. With all extras small, the original
+construction adds on coordinate $j$ only small terms from higher
+classes to the loads of class $j$.
+Their global indices exceed every index of class $j$, so the
+geometric tail including them fits beside a large class minimum.
+A large nonminimum still precludes fit. Hence every prefix has
+the same success event. In either model on survival, the axes
+with load above $1/2$ are exactly those with a large draw, since
+even all small terms sum to less than $1/2$ per axis. Only the
+minimum used class index there can be large. Given the prefix,
+either reading therefore determines all its draws and the other
+reading. With identical observation and settlement rules, policies
+translate in both directions up to and including the same failing
+attempt. This argument concerns these finite examples only.
+
+At most $d$ prescribed positions can draw large on success.
+The probability of fit is at most $q^{(\ell-d)_+}$. Since
+the price at position $\ell$ is earned precisely on prefix fit,
+\[
+ 1\le B\le\sum_{\ell=1}^\infty q^{(\ell-d)_+}
+       =d+\frac{q}{1-q}.
+\]
+
+An adaptive policy scans the regular labels on each axis in
+decreasing index order, leaving that axis at its first large draw
+or at exhaustion. Upon reaching $i$, preceding draws there have
+total size at most $\sum_{j>i}3^{-j}=3^{-i}/2$, so either outcome
+at $i$ fits. Thus the policy reaches every axis. The $j$th regular
+attempt in each scan earns a unit with probability $q^{j-1}$.
+Finally run through the extras. Zero still fits whatever the
+residual on axis one, whence the $j$th extra earns a unit with
+probability $q^j$. It follows that
+\[
+ C\ge(d+q)\frac{1-q^k}{1-q},\qquad
+ \frac{C}{B}\ge\frac{(d+q)(1-q^k)}{d(1-q)+q}.
+\]
+First take the supremum over finite $k$ for fixed $d,q$, then let
+$q$ increase to one. The extra scan supplies the final unit in the
+limiting ratio. No assertion of finite attainment is needed.
+\end{proof}
+
+\subsection{What local lists can earn while preserving survival}
+
+For the upper bound normalize prices so that the global optimum
+over fixed lists is $B=1$. On axis $g$, call a fixed ordered sublist
+of its labels a local list. Write $F(W)$ for its expected payment
+and $H(W)$ for its overflow probability when run alone from full
+capacity. Use the original global normalization on all axes.
+Let
+\begin{equation}\label{a:surplus}
+ B_g=\max_W F(W),\qquad
+ \Delta_g=\max_{W:\,H(W)<1}\frac{F(W)-H(W)}{1-H(W)},
+ \qquad \Delta=\sum_{g=1}^d\Delta_g .
+\end{equation}
+The maxima exist by finiteness, and the empty list makes them
+nonnegative even on an empty axis. Since each local list is also a
+global list, $F(W)\le1$.
+
+The numerator in \eqref{a:surplus} compares two uses of one unit
+of expected continuation value. If an independent continuation
+worth one is available, prefacing it with $W$ changes expected
+payment by $F(W)-H(W)$. Dividing by the chance of reaching the
+continuation makes these changes comparable across different
+positions in a concatenation.
+
+\begin{lemma}\label{a:concat}
+The local quantities satisfy
+\[
+ \Delta\le1,\qquad B_g\le1-\Delta+\Delta_g,\qquad
+ \sum_{g=1}^d B_g\le d-(d-1)\Delta .
+\]
+\end{lemma}
+
+\begin{proof}
+On each axis choose a maximizing list for $\Delta_g$. Concatenate
+any subset of these lists in any prescribed order. For an included
+axis $j$ write $s_j$ for survival of its own list and $r_j$ for
+survival through that list in the concatenation. The overall
+survival $p$ is the product of the $s_j$, since these lists have
+disjoint axes and independent draws. In particular $r_j\ge p>0$.
+Conditional on reaching $j$, the payment from its list in expectation
+is $1-s_j+s_j\Delta_j$. Thus the expected payment in the concatenation is
+\[
+ 1-p+\sum_{j\ \mathrm{included}} r_j\Delta_j .
+\]
+Indeed, weighting $1-s_j$ by the probability of reaching that list
+counts the first overflow exactly once, and weighting $s_j$ gives
+the inclusive survival $r_j$.
+
+Using all axes gives $1-p+p\Delta\le1$. Next use all axes except $g$
+and append a local list attaining $B_g$. This adds $p B_g$, where $p$
+refers to survival of the preceding lists. Consequently
+\[
+ 1-p+p(\Delta-\Delta_g)+pB_g\le1.
+\]
+Only the preceding lists require positive survival, so this step also
+covers a final list that fails with certainty. Division by $p$ and
+summation over $g$ yield the claimed bounds.
+\end{proof}
+
+For a label $i$ on axis $g$, let $S_i$ denote its scalar size there,
+so $c_i=\E\min(1,S_i)$. Define
+\[
+ t_i=(1+v_i)(1-c_i)-1.
+\]
+This is the price less a charge of $1+v_i$ per unit of clipped load.
+The extra unit accounts for failure. The following test uses an order
+by price within each axis. A different order will compare the amounts
+of capacity used.
+
+\begin{lemma}\label{a:price}
+For every axis $g$,
+\[
+ w_i-(1-P_i)\le P_i\Delta_g \quad (g(i)=g),
+ \qquad
+ \sum_{i:\,g(i)=g}(t_i)_+\le\Delta_g.
+\]
+\end{lemma}
+
+\begin{proof}
+Applying \eqref{a:surplus} to a singleton gives the first bound when
+$P_i>0$, and for $P_i=0$ its left side is $-1$.
+
+Take any local list in nonincreasing order of price and let $A_i$
+be the chance of reaching label $i$ in it. On a realization that
+fails at $j$, the sum of all attempted prices exceeds the payment
+minus the failure indicator by $1+v_j$. The attempted clipped
+sizes sum to at least one and all attempted prices are at least
+$v_j$. Hence the charge
+\[
+ \sum_{i\ \mathrm{attempted}} (1+v_i)\min(1,S_i)
+\]
+covers the excess. On survival the charge is nonnegative. Taking
+expectations using independence of a reached label from its past
+gives
+\[
+ F(W)-H(W)\ \ge\ \sum_{i\in W} A_i t_i.
+\]
+Now take exactly the labels with $t_i>0$ on this axis. If there
+are none, the claim follows. Otherwise the first is reached with
+certainty, so $F(W)-H(W)>0$ and $F(W)\le1$ forces $H(W)<1$.
+Each $A_i\ge1-H(W)$. Dividing the last display by $1-H(W)$
+proves the second inequality.
+\end{proof}
+
+\subsection{One density that works at every residual capacity}
+
+Fractional filling in density order is classical. For a scalar stochastic knapsack comparison using a penalized greedy policy, see Balseiro and Brown \cite[Appendix~B, Proposition~B.2]{bb}. Here the density has to account for the value of surviving on a particular axis while a failure is charged only once across all axes.
+
+A global policy can interleave the axes and can select which label
+to try based on the current residual. To compare it to a single
+local order, we assign each label a nonnegative number per unit of
+capacity filled. The assignment must bound the policy's reward from
+above after subtracting the failure charge and $(t_i)_+$. At the
+same time, it must permit recovery of the weighted fill as a reward
+on the local order, with a controlled loss on overflow. These two
+requirements must hold at possibly different residuals for the
+same label.
+
+Suppress the label index on axis $g$. For $0\le u\le1$ define
+\[
+ p(u)=\Pr(S\le u),\qquad
+ m(u)=\E[S\mathbf{1}_{\{S\le u\}}],\qquad
+ R(u)=\E\min(u,S)=m(u)+u(1-p(u)).
+\]
+The last quantity includes the residual $u$ as a partial fill on
+failure, even though the failed item earns no price.
+
+\begin{lemma}\label{a:density}
+There exists a finite density $\lambda\ge0$ depending only on the
+label law, its price and the chosen normalization, such that for
+every $x\in[0,1]$,
+\begin{equation}\label{a:both}
+ vp(x)-(1-p(x))-t_+
+ \ \le\ \lambda R(x)
+ \ \le\ vp(x)+\Delta_g(1-p(x)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the least nonnegative density that could satisfy the left
+inequality at all residuals with positive expected fill, namely
+\[
+ \lambda=\sup_{\substack{0\le u\le1\\R(u)>0}}
+     \frac{[(1+v)p(u)-1-t_+]_+}{R(u)}
+\]
+with value zero for an empty index set. To see why this is finite,
+put $\mu=m(1)$ and note that $1-c=P-\mu$. The inequalities
+\[
+ \mu-m(u)\le P-p(u),\qquad m(u)\le p(u)R(u)
+\]
+follow by bounding $S$ by one on $u<S\le1$, and by using
+$p(u)R(u)-m(u)=(1-p(u))(u p(u)-m(u))\ge0$, respectively.
+Consequently
+\[
+ (1+v)p(u)-1
+ \ \le\ t+(1+v)m(u)
+ \ \le\ t+(1+v)p(u)R(u).
+\]
+This proves the left side of \eqref{a:both} even at $R(x)=0$.
+Every positive ratio $a$ at $u$ in the supremum satisfies
+\[
+ a\le(1+v)p(u)\le 1+\min(v,\Delta_g).
+\]
+Here we used $p(u)\le P$ and
+$(1+v)P-1\le P\Delta_g\le\Delta_g$ from
+Lemma~\ref{a:price}.
+
+Write $b=\min(v,\Delta_g)$. We check the right side of
+\eqref{a:both} at an arbitrary $x$ for this same ratio $a$.
+If $x\le u$, monotonicity gives
+\[
+ aR(x)\le aR(u)\le(1+v)p(u)-1\le b
+ \le vp(x)+\Delta_g(1-p(x)).
+\]
+If $x>u$, only sizes exceeding $u$ contribute to the increase in
+fill. Hence $R(x)-R(u)\le(x-u)(1-p(u))\le1-p(u)$. It follows that
+\[
+ \begin{aligned}
+ aR(x)&\le (1+v)p(u)-1+(1+b)(1-p(u))\\
+      &=v p(u)+b(1-p(u))\\
+      &\le v p(x)+\Delta_g(1-p(x)).
+ \end{aligned}
+\]
+The last line uses $v\ge b$, $p(x)\ge p(u)$ and $\Delta_g\ge b$.
+The right side is nonnegative, so the bound holds for zero ratios
+as well. Taking the supremum proves the result without assuming
+continuity of the law or attainment at a maximizing residual.
+\end{proof}
+
+\subsection{Comparing the two fills on the same draws}
+
+Why keep a fill for a failed attempt? Consider two deterministic labels on one axis with size-price pairs $(3/5,4/5)$ and $(4/5,1)$, all other axes empty. Here $B=1$ and both positive charges $(t_i)_+$ vanish. In the defining supremum for $\lambda$, only residuals at least the size contribute positively, giving densities $4/3$ and $5/4$, respectively. Taking just the second label gives weighted fill one. The density order takes the first and fails on the second. Counting just its successful fill would give only $4/5$. The remaining $2/5$ charged to the second label raises the weighted fill to $13/10$, even though payment stays $4/5$.
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:axes}]
+Presample all independent scalar sizes, together with any private seed
+of an adaptive policy. On each axis $g$ give every attempted label $i$
+a fill $f_i=\min(x,S_i)$ at its residual $x$, and put $f_i=0$ if it
+is never attempted. This includes a partial fill on the last attempt
+if it fails. On every realization,
+\[
+ 0\le f_i\le S_i,\qquad \sum_{i:\,g(i)=g} f_i\le1 .
+\]
+At a reached attempt the conditional expected fill is $R_i(x)$.
+Apply the left side of \eqref{a:both} to its conditional expected
+payment, then average and sum. At most one failure occurs globally,
+and each $(t_i)_+$ is charged at most once. Thus the policy earns in
+expectation at most
+\begin{equation}\label{a:adaptive}
+ 1+\Delta+\E\sum_i\lambda_i f_i ,
+\end{equation}
+by Lemma~\ref{a:price}.
+
+For each axis separately, execute the fixed local list of all its
+labels in order of nonincreasing $\lambda_i$, with a prescribed
+tie breaking rule, on the same sizes. Write $f_i^*$ for the fills
+of this list, again including a partial fill on failure. Relabel
+the $k$ labels of this axis in that order. For every prefix,
+\[
+ \sum_{i=1}^j f_i^*
+  =\min\left(1,\sum_{i=1}^j S_i\right)
+  \ \ge\ \sum_{i=1}^j f_i .
+\]
+The equality holds because the first overflow fills exactly the
+remaining space for purposes of this comparison. Exact exhaustion
+and subsequent zero sizes also satisfy the formula. Setting
+$\lambda_{k+1}=0$, multiply each prefix inequality by
+$\lambda_j-\lambda_{j+1}\ge0$ and sum. This yields
+$\sum_i\lambda_i f_i\le\sum_i\lambda_i f_i^*$ on this axis for
+each realization, regardless of how the global policy interleaves
+its attempts. Empty axes give zero on both sides.
+
+Now average the fixed local fill. By the right side of
+\eqref{a:both}, applied at the residuals encountered by that
+list, its expected weighted fill is at most $B_g+\Delta_g H_g$,
+where $H_g$ is its probability of overflow. Indeed, the two terms
+on the right of \eqref{a:both} count its conditional expected price
+and $\Delta_g$ times its conditional failure probability. The
+list can fail only once. Combining this with \eqref{a:adaptive} and
+Lemma~\ref{a:concat} gives
+\[
+ \begin{aligned}
+ C &\le 1+\Delta+\sum_{g=1}^d (B_g+\Delta_g H_g)\\
+   &\le 1+\sum_{g=1}^d B_g+2\Delta\\
+   &\le d+1-(d-3)\Delta .
+ \end{aligned}
+\]
+Thus $C\le d+1$ on the normalized scale for $d\ge3$.
+\end{proof}
+
+The threshold three reflects the two uses of the local surpluses.
+One pays for the positive $t_i$ terms and the other for the possible
+failures in the separate density orders. Concatenation recovers
+$(d-1)\Delta$, enough to cover both when $d=3$. The argument leaves
+a possible loss for two axes. It is an existence comparison and
+requires no procedure for computing the densities of arbitrary
+Borel laws.

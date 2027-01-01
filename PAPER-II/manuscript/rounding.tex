@@ -9,7 +9,7 @@ marks because subtracting a baseline in a compulsory choice problem
 can produce negative increments.
 
 \begin{lemma}[Sparse rounding]\label{s:round}
-Let $M,r\ge1$ be integers, $u\ge0$ real and $s=2^{-5r}$.
+Let $M,\kappa\ge1$ be integers, $u\ge0$ real and $s=2^{-5\kappa}$.
 For a finite family of independent finitely supported signed real variables $Y_i$ suppose
 $\sum_i\Pr(Y_i\ne0)\le M$. Put $P_*=(M/s)^{60}$.
 There is a grid of at most $P_*$ points including zero and covering
@@ -18,7 +18,7 @@ Its points are rational linear combinations of at most $10^6/s$
 common original marks and $u$, with absolute numerators and positive
 denominators at most $2^{P_*}$. One can make the following choices.
 \begin{itemize}
-\item Exempt at most $160r$ labels, leaving them unchanged. For each
+\item Exempt at most $160\kappa$ labels, leaving them unchanged. For each
 other label choose an offset $a_i$ of zero or one of its support points.
 Round $Y_i-a_i$ up to the least grid point covering it and add $a_i$ back.
 \item Every label with $\Pr(|Y_i|\le u)\ge1/2$ is nonexempt and uses
@@ -45,7 +45,9 @@ the degree bound. The proof will control the number of labels that
 cannot be handled even with offsets.
 
 \paragraph{Proof strategy.}
-We strengthen the sparse rounding lemma of
+The following proof from
+\cite[Lemma~11]{stochastic-knapsack-component-PAPER-II-1.1.0}
+strengthens the sparse rounding lemma of
 \cite[Lemma~9]{stochastic-knapsack-component-PAPER-II-1.0.0}.
 That proof used compactness to terminate a search for a coefficient
 bound. Here a direct scale separation bounds the coefficients, and
@@ -113,10 +115,19 @@ even when different labels give equal marks.
 
 \subsection{Dispersion in a rational vector space}
 
+Two alternatives guide the construction. Many independent
+directions can make a point unlikely, or a few directions can carry
+nearly all the probability. In the latter case we want to keep those
+directions and count only escapes from their span. The minimum below
+balances the cost of retaining a direction against the mass left out.
+Three flagged occurrences suffice because their convolution yields
+a power $3/2$ of the density parameter. The final sum over scales
+will use that gain.
+
 Let $A_i$ be independent finite draws in a finite-dimensional vector
 space over $\mathbb Q$. For the moment require probability at least
 $1/2$ at zero on every label. Write $\mu$ for the sum of their nonzero
-mark measures, combining ties, and define, with $\beta=2^{-4r}$,
+mark measures, combining ties, and define, with $\beta=2^{-4\kappa}$,
 \[
  D(\mu)=\min_U\bigl\{\beta\dim U+\mu(U^{\rm c})\bigr\}
 \]
@@ -187,7 +198,14 @@ when replacing a label.
 
 \subsection{Separating scales by bounded tests}
 
-For this construction only, write
+An exact linear relation among symbols can be used without error.
+A relation with a tiny numerical evaluation is useful only at the
+right resolution. We sort a finite collection of tests into scales
+so widely separated that solving for translations at one scale cannot
+consume the separation at the preceding one. The large constants
+here provide room for determinants. Only their bit lengths matter.
+
+For the remainder of the grid proof only, $d$ denotes an auxiliary integer independent of the load dimension. Write
 \[
  d=100(n_0+B+10),\qquad A=d^{10d},\qquad C=2^{d^5}.
 \]
@@ -240,7 +258,7 @@ It will never be needed for rounded values.
 At prefix $j$ write $\lambda_j$ for the aggregate law of projected
 independent-copy differences, and set $F_j=D(\lambda_j)/4$ as in the
 conditional flag construction. We have $F_0=0$ and $F_j$ increases
-weakly by projection. Stop at the first prefix with $F_j\ge L=20r$
+weakly by projection. Stop at the first prefix with $F_j\ge L=20\kappa$
 if there is one. Among all processed prefixes before stopping,
 group consecutive indices with the same integer $k=\lfloor F_j\rfloor$
 into a band $[t,\ell]$. Include prefix zero, allowing singleton bands.
@@ -291,6 +309,14 @@ so there are at most $w$ pivots by independence. A nonpivot interval
 thus excludes a whole range of sizes for differences of translations.
 
 \subsection{One movement per occurrence}
+
+The following construction allocates the anchors. A light group may
+cross a residual cut in its entirety. In a heavier group we need
+enough protected locations to prevent a cut from seeing several
+such groups at once. We continue refining protected locations and
+round the intervening ones in gaps. The relevant order must survive
+the reinsertion of a missing draw, which explains the separate rules
+at pivots and between pivots.
 
 Each nonexempt centered occurrence $y$ starts active with a provisional
 value called its lift, initially zero. At entry to a band $[t,\ell]$
@@ -379,6 +405,22 @@ right the first rule leaves clearance at least $a_j/2-b_{j+1}$,
 allowing for child diameter in the unchanged frame. An outer gap
 has only one boundary.
 
+The following bounds use the parent's adjusted coordinates for
+departures and the child's coordinates for continued refinement.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stage $i,\ldots,j$ & Pivot ($i=j$) & Nonpivot run\\
+\midrule
+Parent diameter & $\le A b_i$ & $\le A b_i$\\
+Split & Coset modulo $H_j$ & Adjusted distance $\le b_{j+1}$\\
+Departure & $\Delta_y\le a_j/C^2$ & $\Delta_y\le2A b_i$, clearance $\ge a_j/3$\\
+Child diameter & $\le A b_{j+1}$ after reset & $\le b_{j+1}$ in the same frame\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 If there was no stop, finalize the last survivors by signed ceiling
 from their lifts on mesh $u/(2n_0)$, using the lifts exactly when
 $u=0$. This terminal movement totals at most $u/2$. In bounding
@@ -389,6 +431,21 @@ $A^2 b_{\ell+1}$, by the mesh and diameter bounds and
 $u\le b_{J_*+1}$.
 
 \subsection{A test uniform over possible insertions}\label{s:insert}
+
+\begin{center}
+\begin{minipage}{.91\linewidth}
+\textbf{One experiment for all proposed crossings.}
+Section~\ref{s:switch} selects each draw by a fair switch between
+a reference and a fresh copy. We count crossings at fresh switches
+and double \emph{before} fixing the references. For fixed references
+and observation time, sample one array of replacements with
+independent switches, fresh copies, flag randomness and movement
+times across labels. For a proposed crossing at $i$, the other
+labels supply the partial sum and entry $i$ supplies the insertion.
+The full sum is common to all proposals. The insertion can change
+with each proposal.
+\end{minipage}
+\end{center}
 
 Fix a band $[t,\ell]$. Let $\mathcal B$ index the occurrences
 $(i,y)$ finalized in this band, with original centered masses $m_i(y)$.
@@ -404,8 +461,8 @@ with both $z$ and $\xi$ chosen separately for each occurrence.
 \paragraph{Insertion bound.}
 For every real residual $v$,
 \[
- \boxed{\displaystyle
- \sum_{(i,y)\in\mathcal B}m_i(y)\,{\rm 1}_{E_y(v)}\le m_k.}
+ \displaystyle
+ \sum_{(i,y)\in\mathcal B}m_i(y)\,{\rm 1}_{E_y(v)}\le m_k.
 \]
 The union over allowable insertions is inside each indicator.
 An estimate for each fixed insertion would put the choice outside
@@ -505,18 +562,10 @@ where $T_{-i}$ and $J_{-i}$ are their interpolated sum at $p$ and
 original flag count. In particular, a tie on the left can cross.
 The count restriction is an event under their conditional product law.
 
-\begin{center}
-\fbox{\begin{minipage}{.91\linewidth}
-\textbf{One experiment for all proposed crossings.}
-Keep $P$, all flag rules and the observation time $p$ fixed.
-At every index draw an independent fair switch, fresh copy, flag
-randomness and uniform movement time. In a term omitting $i$, use
-the other indices to test $C_{i,y}$. Use index $i$ as an independent
-replacement, even though the proposal at $i$ had value $y$ and time
-$p$. Its reference stays $P_i$. Its new movement time is free.
-\end{minipage}}
-\end{center}
-
+Use the common experiment of Section~\ref{s:insert} with $P$, the
+flag rules and $p$ fixed. Test $C_{i,y}$ on all indices except $i$.
+At $i$ keep $P_i$ but use an independent replacement with its own
+uniform movement time, free of the proposed value $y$ and time $p$.
 Write $T,J$ for the full sum and count in this experiment.
 Let $G_i$ require a fresh replacement switch and a centered draw
 $z\in H_\ell$. Given $P$ this has probability at least $1/4$,
@@ -553,7 +602,7 @@ bounded by
  32\sum_{k\ge0}m_ke^{-k/2}+(24L+12)(\beta L)^{3/2}
    +8e^{-L/2}\le10^8s ,
 \]
-since $m_ke^{-k/2}\le s e^{-k/4}$ and $r^3\le10\cdot2^r$ by
+since $m_ke^{-k/2}\le s e^{-k/4}$ and $\kappa^3\le10\cdot2^\kappa$ by
 successive ratios.
 
 \subsection{Counting anchors and enumerating active grids}
@@ -570,8 +619,12 @@ Including one coverage anchor gives a total of at most
 \[
  2w+48\cdot52/s+2(L+1)+4(L+w)+1<10^6/s,
 \]
-using $\sum_{k\ge0}(k+1)2^{-\lfloor k/4\rfloor}=52$ and
-$r^2\le3\cdot2^r$.
+using $\kappa^2\le3\cdot2^\kappa$ and grouping four bands at a
+time in the upper bound on protected leaves,
+\[
+ \sum_{k\ge0}(k+1)2^{-\lfloor k/4\rfloor}
+ =\sum_{j\ge0}(16j+10)2^{-j}=52 .
+\]
 
 Each lift uses at most one centered representative and two direct
 solves. The mesh integer is bounded by $C^{3d}+1$ for a maximum
@@ -616,7 +669,7 @@ choice of Lemma~\ref{s:round} for each eligible target subcollection.
 Offsets remain local options on individual labels.
 \end{corollary}
 \begin{proof}
-Guess the at most $10^6/s$ anchor marks and at most $160r$ exempt
+Guess the at most $10^6/s$ anchor marks and at most $160\kappa$ exempt
 identities. For each guess enumerate ordered tuples of up to $P_*$
 coefficient vectors within the stated height bound. A whole tuple
 requires only $\mathrm{poly}(M/s)$ bits beyond the identities. Evaluate

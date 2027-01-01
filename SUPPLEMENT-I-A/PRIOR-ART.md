@@ -1,3 +1,3 @@
 # Prior work and attribution
 
-Use the model and preliminary results of [Paper I](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-I/manuscript/manuscript.pdf), version 1.1.0. The conditional product estimate is due to Han and Nie. The stronger example refines the lower construction in the paper.
+For the older one-reading results S18–26 and the fixed-set witness S27, keep the [earlier supplement](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf), [its own parent](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-I/manuscript/manuscript.pdf) and [its computation guide](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/REPRODUCE.md) together. The archived S28 and following refinement are the source of the present companion. Theorem 1.1 here continues S28, and Proposition 2.1 continues the price refinement.

@@ -1,0 +1,106 @@
+\section{Integrating the cost of a rank}\label{sec:integral}
+
+\begin{theorem}\label{thm:integral}
+With permanent rewards,
+\[
+        \limsup_{d\to\infty}\Gamma_d(1)/d
+              \le \frac{5756017514}{5120000000}<\frac98 .
+\]
+\end{theorem}
+
+At partial retention a carefully chosen finite length can be the best available test. Here the bank cannot be lost, so it is useful to keep adding prefixes. The powers of the same slack rank can then be summed before any averaging. The resulting charge has a baseline of one per coordinate and an extra amount depending on that coordinate's rank. We integrate that extra amount instead of separating good and bad mean ranks.
+
+\subsection{Charging the low prices}
+
+Normalize $B=1$. Fix $0<\eta<1/10$ and put $\lambda=1+3\eta$. Let $H$ be the sum of successful prices in $[\eta,2]$ and $A$ the number of coordinates occupied by peaks of these successes, meaning entries above $1-\eta$. An axis has at most one such peak per history. For every policy $\pi$,
+\begin{equation}\label{eq:red}
+         C_\pi\le3+\lambda(d+1)+\E[H-\lambda(1-\eta)A].
+\end{equation}
+
+Indeed $w_i\le1$, so prices above two have $P_i<1/2$ and cost at most two in expected credit by the failure constraint. For $v_i<\eta$ write $e_i=w_i-\lambda c_i$. List all these low labels with $e_i>0$ in any order. If $a_i$ denotes reach probability in this list and $F$ its failure probability, the list earns at least $\sum_i a_i w_i-\eta F$. Only the failed attempt can have had a singleton credit on its draw without earning its price. Also $\sum_i a_i c_i\ge F$, since a failure forces total attempted clipped load at least one. Thus
+\[
+          1\ge (1-F)\sum_i e_i+(\lambda-\eta)F .
+\]
+Since $\lambda-\eta>1$, the sum of positive excesses is at most one. This bounds the excess of \emph{any} policy on all low labels. Their attempted clipped load is at most $d+1-(1-\eta)A$ pathwise, giving \eqref{eq:red} by freshness.
+
+Let $D=636017514/5120000000$. It suffices for fixed $\eta$ to show
+\begin{equation}\label{eq:goal}
+             \E[H/(1+\eta)-A]\le Dd+o(d).
+\end{equation}
+Indeed $\lambda(1-\eta)\ge1+\eta$, so \eqref{eq:red} would give leading upper bound $\lambda+(1+\eta)D$. We then take $\eta\downarrow0$.
+
+\subsection{The reciprocal bound}
+
+Suppose \eqref{eq:goal} fails along a sequence by a fixed positive multiple of $d$. Partition $[\eta,2]$ into finitely many bins with upper price at most $1+\eta$ times the lower price. Use the selection lemma of the article with $Y=(H/(1+\eta)-A)/d$ and $a=D$. This is legitimate since $Y\le2N/d$ for $N$ middle attempts. There is a cell $\mathcal E$ of probability at least inverse polynomial in $d$ fixing the counts of successes and of peak tickets in every bin, with $N=O(d)$ and $Y>D+e$ on the cell for a fixed $e>0$. As in the article, extract convergent normalized counts, discarding bins with $o(d)$ successes only when summing prices.
+
+In one retained bin write $r=\Omega(d)$ for the number of successes, $m$ for its number of tickets with at least one peak, $p=m/r$, $q=1-p$ and $v$ for the lower price. The survival lemma in Section~5 of \cite{stochastic-knapsack-component-PAPER-V-1.0.0} applies with $\zeta=\eta$, so $p$ stays bounded away from zero. For clarity, the ranks $U_c$ use \emph{all} middle peaks under $\mathcal E$ and have Lebesgue subdistribution on $[0,p_c]$, where $p_c$ is the conditional occupation probability. For a uniform peak ticket in the bin with peak set $J$ use $U_J=(1-\sum_{c\in J}(1-U_c))_+$ and denote its mean operator by $\E_*$. The ticket and its ranks are drawn from the empirical law. Before applying Jensen's inequality to rank powers, the list bound for every fixed $k$ is
+\begin{equation}\label{eq:prefix}
+ 1+o(1)\ \ge\
+      v\sum_{j=1}^k\big(q^j+j p q^{j-1}\E_* U_J^{j-1}\big).
+\end{equation}
+At $j=1$ the summand is $q+p=1$ with zeroth powers taken as one. It is the empirical singleton value in probability units. The fresh comparison incurs the same vanishing replacement and repeat errors as the other terms.
+
+The tails are bounded by $\sum_{j>k}(q^j+j p q^{j-1})$, uniformly vanishing as $k$ increases, since $p$ is bounded below. Given any positive tolerance first fix $k$ to control this tail, then use \eqref{eq:prefix} at that $k$. This gives
+\[
+     1+o(1)\ge v\left(\frac{q}{p}
+                    +p\,\E_*\frac1{(1-qU_J)^2}\right).
+\]
+Put $D_p(t)=1-p+p^2/(1-(1-p)t)^2$. Multiply by $p$ and use $pr=m$. By convexity of the reciprocal,
+\begin{equation}\label{eq:recip}
+       vr\le \frac{m(1+o(1))}{\E_* D_p(U_J)}
+                 \le m(1+o(1))\E_*\frac1{D_p(U_J)} .
+\end{equation}
+This inequality charges all prices in the bin to its $m$ peak tickets. It need not hold ticket by ticket.
+
+For all $t\in[0,1]$, $D_p(t)\ge1-p+p^2\ge3/4$. Thus if $|J|\ge2$, the reciprocal is at most $4/3\le |J|$. For a single peak at $c$ it is at most $1+\phi(U_c)$, where
+\[
+         \phi(t)=\sup_{0<p\le1}\left(\frac1{D_p(t)}-1\right).
+\]
+This is measurable by using rational $p$ and continuity for $p>0$. It is nonnegative by $p=1$. Sum \eqref{eq:recip} over the retained bins. Since $m$ is fixed on the cell, $m\E_*$ sums over the peak tickets in conditional expectation. The baseline charges sum to at most $\E[A\mid\mathcal E]$. The rank measure restricted to single peaks is dominated by the full occupation measure. Therefore
+\begin{align*}
+ \E[H/(1+\eta)\mid\mathcal E]
+ &\le\sum_{\text{retained bins}} vr+o(d)\\
+ &\le \E[A\mid\mathcal E]+\sum_{c=1}^d\int_0^{p_c}\phi(t)\,\dd t+o(d)\\
+ &\le \E[A\mid\mathcal E]+d\int_0^1\phi(t)\,\dd t+o(d).
+\end{align*}
+Showing that the last integral is at most $D$ contradicts the strict excess on $\mathcal E$ and proves \eqref{eq:goal}.
+
+\subsection{An integer enclosure of the entire domain}\label{sec:cert}
+
+Write $N=512$, $P=4096$, $W=10^7$ in this calculation only. For $0\le i<N$ and $0\le j<P$ consider the closed rectangle
+\[
+       i/N\le t\le(i+1)/N,\qquad j/P\le p\le(j+1)/P .
+\]
+The quotient $p/(1-t+pt)$ is nondecreasing in both variables for $p>0$. Its lower left value is well defined even for $j=0$, since $i<N$. The omitted point $(t,p)=(1,0)$ is outside the supremum. Bound $1-p$ at the right endpoint of the $p$ interval and the squared quotient at the lower left. Throughout the rectangle for $p>0$,
+\begin{equation}\label{eq:rect}
+ D_p(t)\ge \frac{P-1-j}{P}
+       +\left(\frac{jN}{(N-i)P+ij}\right)^2
+       =:\frac{a_{ij}}{b_{ij}}>0.
+\end{equation}
+Here $b_{ij}=P((N-i)P+ij)^2$. Strict positivity follows from the first term unless $j=P-1$, when the second term is positive. No value of $\phi$ between grid points is left to interpolation.
+
+For each strip let $a_i/b_i$ be the minimum of one and all its bounds from \eqref{eq:rect}. Put
+\[
+           k_i=\left\lceil W(b_i-a_i)/a_i\right\rceil .
+\]
+Then $\phi(t)\le k_i/W$ throughout the strip. The following pseudocode uses integer arithmetic. The division in the last line of the loop is floor division.
+\begin{quote}
+\begin{tabbing}
+\qquad\=\qquad\=\qquad\=\kill
+$S\gets0$\\
+\textbf{for} $i=0,\ldots,N-1$\\
+\>$(a,b)\gets(1,1)$\\
+\>\textbf{for} $j=0,\ldots,P-1$\\
+\>\>$A\gets(N-i)P+ij$\\
+\>\>$u\gets(P-1-j)A^2+P(jN)^2,\quad v\gets PA^2$\\
+\>\>\textbf{if} $ub<av$ \textbf{then} $(a,b)\gets(u,v)$\\
+\>$S\gets S+\lfloor(W(b-a)+a-1)/a\rfloor$
+\end{tabbing}
+\end{quote}
+The accompanying verifier \texttt{verification/code/enclosure.py} computes all $2{,}097{,}152$ bounds, retaining a minimizing index for each strip. It gives $S=636017514$. Consequently
+\[
+  \int_0^1\phi(t)\,\dd t
+      \le \frac{S}{NW}=\frac{636017514}{5120000000}=D,\qquad
+  \frac98-(1+D)=\frac{1991243}{2560000000}>0 .
+\]
+This finishes Theorem~\ref{thm:integral}. The finite calculation supplies a one-sided certificate. Neither the mesh nor the resulting rational upper bound has an optimality interpretation.

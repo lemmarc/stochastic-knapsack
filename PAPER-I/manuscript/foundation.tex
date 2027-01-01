@@ -1,0 +1,902 @@
+\section{Stability of the comparison with partial observation}\label{f:section}
+
+The interleaving bound pays a rounding loss proportional
+to the largest small reward. To see what happens near equality we
+need two improvements. First we round near a stationary point of
+the payment bound for a fixed set. Besides a quadratic error at
+the root, this leaves a loss proportional to the reward threshold
+times the space used by the comparison policy. Second we bound
+this expected space in terms of the slack in the comparison itself.
+We then show that near equality requires a large supply of small
+rewards on which the comparison nearly breaks even.
+
+Throughout the proof of the inventory bound, take $R_0=1$. Ignore
+zero prices, keeping the original count $n$ for all sampling and
+counting arguments. Indeed we can simulate their draws privately,
+keep virtual accounts of space and failure, and omit the draws from
+actual purchases. An inspected block then reveals enough to recover
+its virtual total on physical survival, even if the block becomes
+empty. This can only improve payment, and the policy ignoring these
+labels was already available. Fix an optimal deterministic fully
+observing policy. A \emph{success} means a draw fitting at the time
+of purchase, including on histories that later fail. By
+Lemma~\ref{mdl:attempt} the expected sum of new
+successful prices is at most 12 at any fresh continuation, and the
+expected sum of clipped means over attempts is at most two. These
+bounds keep the original normalization.
+
+\subsection{Prices and two accounts of space}
+
+We write $Y_i$ for the size of label $i$ (denoted $X_i$ earlier), reserving $X$ for the excess of the comparison budget
+above its lower bound. All logarithms here are natural.
+At threshold $\tau>0$ call labels with $v_i\le\tau$ tiny. Write
+\[
+ \mu_i=\mathbb E\min(Y_i,1),\qquad
+ \ell_i=-\log(1-\mu_i),
+\]
+with $\ell_i=+\infty$ at $\mu_i=1$. Let $\Phi$ be the maximum
+fractional nominal reward of tiny labels at a given budget in
+$\ell_i$, omitting infinite costs. Fractions lie in $[0,1]$.
+Choose $t\in[0,1]$ maximizing $e^{-t}\Phi(t)$ and put
+\[
+ \lambda=\Phi(t),\qquad P=1-t,\qquad h=e^{-t}.
+\]
+When $\lambda>0$, set $x_i=v_i/\lambda$ and
+$d_i=(\min(1,\ell_i)-x_i)_+$. We call $d_i$ the defect of a label.
+
+\begin{lemma}\label{f:price}
+For $\tau\le1$ we have $\lambda\le6$. If $\lambda>0$, every
+optimizer at $t$ spends $t$, every supported label has
+$\ell_i\le x_i$, and
+\[
+ \sum_{v_i\le\tau}(x_i-\ell_i)_+=P.
+\]
+All labels in this sum with strictly positive premium are taken in full.
+\end{lemma}
+
+\begin{proof}
+Scale an optimum at budget one by half, optimize at budget $1/2$
+and round a vertex down. This loses at most one reward unit after
+scaling. The remaining set fits with probability at least $1/2$ by
+Markov's inequality since $\mu_i\le\ell_i$, hence has nominal at
+most two. Thus $\Phi(1)\le6$. The one-sided derivatives of the
+objective give supporting slope $\lambda$ for $\Phi$ at $t$.
+At zero use just the right derivative, and at one the left derivative
+is also at most $\lambda$ by concavity and $\Phi(0)\ge0$.
+The supporting line forces full expenditure when $\lambda>0$.
+Maximizing nominal less $\lambda$ times cost coordinate by coordinate
+now proves the assertions.
+\end{proof}
+
+On the fully observed path select certain attempts predictably for
+\emph{projection}. A projection deletes the label from the comparison
+stock and uses an inspection. On success it adds $x_i$ to a bank $a$
+and subtracts $Y_i$ from a radius $r$, initially one. The actual space
+is $\theta=r-s$, where $s$ is the sum of successful unprojected
+loads. On unprojected successes accumulate credit $c$ by increments
+$u_i\in[0,x_i]$ fixed before the draw. Tiny labels receive
+$\min(x_i,\ell_i)$. Thus the
+actual bank in units of $\lambda$ is at most
+\[
+ a+P+c+o_b,\qquad
+ o_b=\sum_{\substack{\text{unprojected successes}\\v_i>\tau}}(x_i-u_i).
+\]
+In particular $o_b$ need only be counted once in bounding payment.
+
+Let $D$ be the optimal comparison value in original units, with bank
+$\lambda a$, space $r$, remaining inspections and all labels except
+previous projections. It can always take a final fixed set. Its
+initial value is at most $R_k$. We can allow every block action
+within its budget, or restrict actions provided the indicated
+projections and terminal tests remain available. On a projected step
+write
+\begin{equation}\label{f:bellman}
+ \Delta=\frac{D-\mathbb E_{\rm step}[D'\mathrm 1_{\rm success}]}{\lambda}
+ \ge0.
+\end{equation}
+Indeed the prescribed label is available, fresh, and an actual
+success also fits at $r$. This compares values at a given history.
+The policy defining $D$ never has to reconstruct that history.
+On an unprojected success $D$ is unchanged, even if the label may
+later be useful in the comparison. All probabilities and expectations
+along a projection rule concern the original fully observed path.
+
+\subsection{Quantitative properties of the envelope}
+
+We use the function $W$ of Lemma~\ref{fb:analytic} and the
+construction in Section~\ref{fb:analysis}. For clarity,
+its arguments are $(d,r,c,s)$, where $d$ is a budget in units of
+$\lambda$, distinct from the individual defects $d_i$. Recall
+\[
+ d_r(a)=\max_{0\le q\le t}(a+rq/t)e^{-q},\qquad
+ w=P+c,\quad y=(1-w)_+ .
+\]
+Put $G_0=e^{-y}$ and $\kappa=(1+y)G_0$.
+Here $g(w)=e^{w-1}$ below one and $g(w)=w$ above.
+The function $F$ mixes the origin and the points
+$(d_r(a),g(w+a))$, earning $m=1+\beta(1-r)$ per unit of unused
+budget. Write $J$ for averaging over a unit exponential increment
+of $c$, $I=JF$, $K=I-F$. For $t>.99$ use $\beta=10^{-4}$ and put
+\[
+ \begin{split}
+ W&=F+\theta(K+\beta T)+Pr/10,\qquad T=r\phi(d/r),\\
+ V&=W+\beta\theta r\phi(d/r-h/t+1/2),\\
+ X&=d-rh,\qquad Q=\min\{(d/r-h/t)_+,1\}.
+ \end{split}
+\]
+The function $\phi$ is zero through $1/2$, then $2(x-1/2)^2$ up
+to $3/4$, then $x-5/8$. At $r=0$ take $T=d$, $V=W$.
+Expressions involving $Q$ are used only for $r>0$.
+
+\begin{lemma}\label{f:envelope}
+For $t>.99$ on $d\ge rh$, both $W$ and $V$ have right slopes in
+$d$ between one and four. Their right tangents dominate the respective
+values at all smaller feasible radii at fixed $c,s$, and have
+nonnegative intercept. At the root both satisfy
+\begin{equation}\label{f:root}
+ V(d,1,0,0),\ W(d,1,0,0)\le 3d-.04P-.8(d-h).
+\end{equation}
+For $W$ the intercept is at least
+$\theta(e^{-2}-5\beta/8)$. At fixed $d,c,s$ the interior derivative
+obeys
+\begin{equation}\label{f:derivative}
+ W_r\ge .149(1-\theta)y+.14Q-O(P)
+\end{equation}
+almost everywhere, with the integrated bound valid on every feasible
+line. Finally
+\begin{equation}\label{f:edge}
+ W\le g(w)+\theta\kappa+O(P)+4X .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give details of the margins needed in addition to the comparison
+in Section~\ref{fb:analysis}. At $rh$ write $F=g(w)+u_0$ and
+$U=(1-\theta)u_0+\theta Ju_0$. The proof of
+(\ref{fb:anchor}) gives $0\le u_0\le2PG_0$, since on the raised
+part $(g(w)+u_0)/G_0\le e^{Py}$. The right slope of $F$ there
+is at most $1/h$. When $u_0=0$ this follows from the chord slopes
+and $m$, since $g'\le1$ and $\partial_a d_r\ge h$. When $u_0>0$
+the maximizing ray touches at positive bank, where its slope equals
+the ratio of derivatives. All slopes are at least $m$ by the option
+of unused budget.
+
+The extra term in $V$ has zero value and slope at $rh$. Its
+curvature is confined to $h/t\le d/r\le h/t+1/4$. On this strip
+and on the bending interval of $T$, shifts with $w+z\ge1$ in $I$
+have slope $r/(td)$ and slope derivative at most $-1/r$ in the
+interior, by (\ref{fb:dr}). They have mass at least $1/e$, enough
+to pay both curvature terms, together at most $8\beta/r$ before
+multiplication by $\theta$. Thus $V$ is concave in $d$, with
+the asserted slope bounds for both functions. At fixed $d,c,s$
+the extra term has derivative bounded below by $-4\beta\theta Q$,
+by differentiating the perspective of $\phi$. The two cases in the
+monotonicity proof in Section~\ref{fb:analysis} give
+$W_r\ge .09\theta Q$ in either case. The floor value and slope
+are unchanged, so the same crossing argument proves the tangent
+claim for $V$, including the nonnegative intercept. At $r=0$ the
+functions are affine.
+
+At the root (\ref{fb:anchor}) gives
+$hI_d^+(h,1,0)\le(1+2P)J G_0=(1+2P)(1+t)h$.
+The slope is thus below $2.2$. At $d=h$ the initial cost estimate
+saves $P[h(1-3t^2/5)-.1]\ge.04P$ from $3h$.
+This proves (\ref{f:root}). The boundary formula
+\[
+ W(rh,r,c,s)=g(w)+\theta\kappa+U+Pr/10
+\]
+and the slope bound give (\ref{f:edge}).
+
+For the intercept of $W$, consider shifts $z\ge2$ in $I$.
+At an ordinary contact of bank $b$ the value is $w+z+b$.
+The cost times the slope is $r+b$ on the first piece of
+$d_r$, and $r/t$ on the middle piece, where $b\ge rP/t$.
+Thus the intercept is at least $2-r$ in both cases. It is at
+least two on the final linear piece, and continuing a tangent at
+slope $m$ preserves its intercept. All other shifts have nonnegative
+intercept by concavity on $d\ge0$. Since $T-dT_d\ge-5r/8$,
+the stated estimate follows.
+
+For (\ref{f:derivative}) use the optimal mixture decomposition in
+the proof of (\ref{fb:one}) and (\ref{fb:two}). Where $F_d>m$
+there is no unused budget. Each ordinary bank $b\le r/t$ contributes
+at least
+\[
+ e^{-(1-w-b)_+}(1-q/t)\ge (b/r-P/t)/e
+\]
+to $F_r+K$, with $q$ maximizing in $d_r(b)$. Counting the boundary
+point as zero bank, the mean of $b/r$ is at least $X/r\ge Q$
+since $d_r(b)-rh\le b$. The boundary contributes at least
+$G_0(y-N(y))-h\alpha$ in the notation of (\ref{fb:anchor}),
+where $N\le P/t$ and
+$\alpha=\beta(1-r)\mathrm 1_{\{c\le\beta(1-r)\}}$.
+Its negative part is $O(P)$ because $y>.98$ when $\alpha>0$.
+Thus $F_r+K\ge Q/e-O(P)$. Equation (\ref{fb:one}) also
+gives $F_r+K\ge .30y-O(P)$. Average these two estimates. Where
+$F_d=m$ use instead $.3-\beta X\ge .15(y+Q)-\beta X$.
+In (\ref{fb:two}) keep the averaged term, obtaining
+\[
+ I_r+K\ge Q/3-O(P)-hJ\alpha-\beta X .
+\]
+Here $J\alpha\le\beta(1-\theta)$ and it vanishes unless $y>.98$.
+The remaining negative terms in $W_r$ cost at most
+$\beta(7Q+P)$ since $X-T\le Q+P$ and $-T_r\le6Q$.
+Combining with weights $1-\theta,\theta$ proves
+(\ref{f:derivative}). Local Lipschitz continuity, integration on
+almost every line and continuity to the boundary justify the
+integrated version as in Section~\ref{fb:analysis}.
+\end{proof}
+
+\begin{lemma}\label{f:credit}
+On an unprojected attempt let $p=\Pr(Y_i\le\theta)$ and for $p>0$
+let $z=\mathbb E[Y_i\mid Y_i\le\theta]$, $q=z-\log p$.
+With $t>.99$, credit $u$ on success and zero potential on failure,
+the conditional expected decrease of $W$ or $V$ is at least
+\begin{equation}\label{f:exchange}
+ \theta(1-p)/e+c_1p(q-u)_+-p(u-q)_+
+\end{equation}
+for an absolute $c_1>0$. At $p=0$ the entire parent value is lost.
+For tiny prices, $\lambda\ge1/4$ and sufficiently small $\tau$,
+$u=\min(x_i,\ell_i)$ satisfies $(u-q)_+\le2x_i z$.
+\end{lemma}
+
+\begin{proof}
+An optimizing mixture for $F$ can spend at least $rh$. If it spends
+less, replace origin mass by bank zero up to this cost, using
+$g(w)\ge mrh$. Taking all ordinary costs at most $r/t$, their
+total mass is at least $th$. Thus the slope in $c$ is at least
+$th/e$ by keeping that mixture. The same holds after averaging
+and at $r=0$ by the explicit formula. Further,
+$F_c\le F$, $I_c=I-F$ give $W-W_c\ge\theta F\ge\theta/e$,
+and $W_c\le\min(1,W_\theta)$ by the construction.
+Integrate $e^{-v}W(c+v,\theta)$ to $v=-\log p$ with $r,d$
+fixed, then exchange $z$ space for $z$ additional credit as in
+Lemma~\ref{gu:trade}. Affinity in $\theta$ permits conditional
+averaging. Moving the credit from $q$ to $u$ gives
+(\ref{f:exchange}). The extra term in $V$ cannot increase.
+Finally $1-\mu_i\ge p(1-z)$ gives
+$\ell_i\le-\log p-\log(1-z)$. A positive excess requires
+$z<x_i\le4\tau$, so $-\log(1-z)-z\le2x_i z$ suffices.
+\end{proof}
+
+\subsection{Preliminary localization}
+
+At a live cutoff with $\lambda a\ge10^{12}$ the comparison needs
+only the option of taking a fixed subset of the available labels.
+In fact, if $t>.99$, $1/4\le\lambda\le6$ and $d\ge D/\lambda$,
+then $\lambda(d-r/t)\ge\lambda a-7\ge\lambda a/2$. By
+(\ref{fb:small}) and Lemma~\ref{fb:analytic}, the actual conditional
+payment in units of $\lambda$ is at most
+\[
+ P+c+o_b+D/\lambda+\tfrac12\,10^{-4}a(1-s)\le W+o_b .
+\]
+The first three terms pay for the omitted bank by using the same
+decisions with a smaller bank. This is valid even if the comparison
+stock includes labels already used in actual play.
+
+\begin{lemma}\label{f:exclusions}
+For all sufficiently small $\delta>0$ with $k\delta\ge2\cdot10^{12}$,
+if $R\ge3R_k-\delta^2$, the threshold $\tau=\delta$ satisfies
+\[
+ \lambda>1/4,\qquad t>.99,\qquad
+ P+|R_k/\lambda-h|=O(\delta).
+\]
+\end{lemma}
+
+\begin{proof}
+Project only prices above $\delta$. First allow arbitrarily many
+such singleton inspections. The initial comparison value $D_\infty$
+is at most $R_k+144/10^{12}$ by (\ref{fb:loose}), stopping after
+$\lceil k/2\rceil$ such inspections. It bounds the large share of
+actual payment by private simulation of the others. If $\lambda=0$,
+all tiny labels have size at least one almost surely, so their
+paid share is at most $\delta$. If $0<\lambda\le1/4$, the expected
+tiny share is at most
+\[
+ \lambda P+(1/4+O(\delta))\,2\le 3/4+O(\delta).
+\]
+Indeed $\min(v_i,\lambda\ell_i)\le(1/4+O(\delta))\mu_i$ by
+splitting at $\mu_i=4\delta$ and using the logarithmic series below
+that point. Both bounds contradict the hypothesis since $R_k\ge1$.
+
+For the remaining cases use tiny credit $\min(x_i,\ell_i)$.
+Its total expected excess over the exchange allowance on successes
+is $O(\delta)$ by the last estimate of Lemma~\ref{f:credit}
+and the pathwise bound one on total successful load. That estimate
+does not require $t>.99$. At $t=0$ all cost-free tiny labels are still
+available, so $D\ge\lambda(a+1)$. The potential
+$D/\lambda+c+\theta$ covers the bank. It decreases in expectation
+up to this excess by (\ref{f:bellman}) and $-p\log p\le1-p$.
+Thus $R\le2D_\infty+O(\delta)$, again impossible.
+
+For $t>0$ use the preliminary budget $d=(D+2\delta)/\lambda$.
+It satisfies $d\ge d_r(a)$ by the proof of
+(\ref{fb:constraint}). Indeed the supporting fractions still
+obey $\mu_i\le\ell_i\le x_i$ and the whole tiny pool is available.
+The proof of Lemma~\ref{fb:analytic} gives credit Lipschitz
+constant one throughout $0<t\le1$. Hence for $t\le.99$ the
+same comparison gives
+\[
+ R\le3R_k+432/10^{12}-\lambda\,10^{-5}+O(\delta),
+\]
+whose fixed margin suffices. Finally use the limited comparison
+through $\lceil k/2\rceil$ large inspections with the live cutoff
+just proved. From (\ref{f:root}), since the initial $D\le R_k$,
+\[
+ .04P+.8(d-h)+3(R_k-D)/\lambda=O(\delta)
+\]
+at the root, as required.
+\end{proof}
+
+\subsection{Rounding after deletions}
+
+For the rest of this section assume $1/4\le\lambda\le6$, $t>.99$,
+and $\tau,P$ sufficiently small. The expected fresh sum of successful
+$x_i$ is at most 48. All payments in the following estimates are
+in units of $\lambda$. We first allow two types of deletions from
+the original fractional optimizer. Earlier tiny projections have
+total premium at most $\rho$, with $0\le\rho\le P$. A new list may
+delete additional tiny labels with total premium $B'\le P$.
+The bank retains this latter premium in full.
+
+\begin{lemma}\label{f:floor}
+Suppose the bank is $A+B'$ in units of $\lambda$, with $A\ge0$,
+and the deleted optimizer fractions have nominal at most $A+B'$
+in these units. Assume either $r\ge1/4$ or $B'=0$.
+With radius $r$ the best fixed suffix, including
+the incoming bank on success, pays in expectation at least
+\begin{equation}\label{f:deletion}
+ d_r(A)-O\big((\tau+P)^2+\tau(1-r)+\rho\big).
+\end{equation}
+In particular when $P=O(\tau)$ with an absolute constant, take
+$\rho=P$ if tiny projections are allowed and zero otherwise.
+For a sufficiently large absolute $C_1$,
+\begin{equation}\label{f:reserve}
+ d=D/\lambda+C_1[\tau^2+\tau(1-r)+\rho]
+ \ \ge\ d_r(a)\ \ge\ h(r+a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $U'$ for deleted fractional nominal. The deleted cost is
+at least $U'-B'-\rho$ by the premium identity. Scaling the remaining
+fractions gives any nominal $z\le1-U'$ at cost at most $tz+B'+\rho$,
+since $t-U'\le t(1-U')$. Use the cheapest fractional prefix by cost
+per nominal among the remaining supported labels, allowing full boxes.
+Round down its last fraction. The resulting nominal
+$z'\in[z-4\tau,z]$ costs at most $tz'+B'+\rho$ by the monotonicity
+of average cost along prefixes. This also covers zero costs and
+empty prefixes.
+
+Stop if $A\ge r/t$. Otherwise $z_0=\min(r,r/t-A)$ maximizes
+$(A+z)e^{-tz/r}$ on $[0,r]$. For $r\ge1/4$ take
+\[
+ z=\max\{0,\min(z_0,1-U',(r-32\tau-B'-\rho)/t)\}.
+\]
+The loss $z_0-z'$ is $O(\tau+P)$ since $U'\le A+B'$.
+The residual means $m_i=\mathbb E\min(Y_i/r,1)$ on this prefix
+are at most $16\tau$ and sum to $M'\le1-32\tau$.
+
+In this range the strict fit probability is at least
+$\prod_i(1-m_i)$. To see this, use Lemma~\ref{gu:cap} at radius $r$. Move the means linearly down to its charges
+with total decrease $v$ from zero to the conditional mean $E$
+on strict fit in residual units. If $E>0$, write $b_i(v)$ for
+the interpolated coordinates. The derivative of
+$-\sum_i\log(1-b_i(v)/(1-v))$ is at most
+\[
+ -\frac1{1-v}+\frac{M'-v}{(1-v)(1-v-16\tau)}\le0
+\]
+by $b_i'\le0$, $\sum_i b_i'=-1$. At $E=0$ the coordinates are
+unchanged. Also
+\[
+ -\log(1-\mu_i/r)\le\ell_i/r+O((1-r)\mu_i^2)
+\]
+by the logarithmic series, uniformly for $r\ge1/4$.
+Using $m_i\le\mu_i/r$ and $\sum\mu_i^2=O(\tau)$ bounds the
+negative log of strict fit by
+$(tz'+B'+\rho)/r+O(\tau(1-r))$. Retaining the bank absorbs
+the first-order cost of $B'$ because $A+z'\le r/t$ and
+\[
+ (A+B'+z')e^{-B'/r}\ge A+z'-B'(1/t-1)-(B')^2/r .
+\]
+The derivative of $(A+z)e^{-tz/r}$ at $z_0$ vanishes or lies
+between zero and $P$ at the endpoint $r$, and the second derivative
+is bounded. This proves (\ref{f:deletion}) for these radii.
+
+For $r<1/4$ we have $B'=0$ and a loss $O(\tau+\rho)$ suffices.
+If $r\le32\tau+2\rho$,
+stopping loses at most $r$. Otherwise, with $q=tz_0/r$ use
+\[
+ z=\max\{0,\min(z_0,1-U',(rq-8\tau-\rho)/t)\}.
+\]
+The shortage is $O(\tau+\rho)$, since $z_0+A\le r/t$ and
+$U'\le A$. Stop if $z=0$. Otherwise the residual means total
+at most $q-8\tau/r$ and each is at most $4\tau/r$.
+The product estimate in the proof of (\ref{fb:constraint})
+gives strict fit at least $e^{-q}$.
+This proves the claim. Use $A=a$, $B'=0$ for
+(\ref{f:reserve}), then test $q=t$.
+\end{proof}
+
+\begin{lemma}\label{f:suffix}
+Suppose $\tau^2\le H=o(1)$ and $P=O(H)$. After a fixed set of
+normalized nominal $b$ has been inspected at the root with total
+load $u\le1$, the optimal fixed suffix gives conditional expected
+payment, including the bank, at least
+\[
+ f_b(u)-O(H+\tau u),\qquad
+ f_b(u)=\max_{0\le z\le1}(b+(1-u)z)e^{-z}.
+\]
+This test allows arbitrary prices in the inspected set.
+\end{lemma}
+
+\begin{proof}
+In Lemma~\ref{f:floor} take $r=1-u$, $A=b$, $B'=0$ and count all
+deletions against $\rho=P$. Testing $q=tz$ gives
+$d_r(b)\ge f_b(u)$. At $u=1$ stopping suffices. The maximizing
+fixed suffix uses only the aggregate and the known set.
+\end{proof}
+
+\subsection{One inspection at small actual space}
+
+Use (\ref{f:reserve}) with $P=O(\tau)$ throughout the rest of
+the section. We bound the payment still possible when actual space
+is small but the comparison policy has kept much of its capacity.
+
+\begin{lemma}\label{f:replay}
+If $r\ge1/2$ and $D$ permits one inspected block followed by a
+fixed suffix, the actual conditional expected payment in units
+of $\lambda$ is at most
+\begin{equation}\label{f:replaybound}
+ W+o_b+O\big((1+a)\theta^2+\tau^2+\tau(1-r)+\tau\theta\big).
+\end{equation}
+In particular on stopping at $\theta\le\varepsilon\sqrt{T_0}$
+the expected error with the arrival indicator, apart from $o_b$,
+is $O(\varepsilon^2 T_0+\tau^2+\tau L)$, where $L$ is expected
+total successful projected load through comparison termination.
+\end{lemma}
+
+\begin{proof}
+Generate a virtual continuation by conditioning each new draw on
+fitting at the current virtual remaining space. Let $p'$ be the
+product of these conditional fit probabilities along its list $S$.
+Abort at an impossible fit, use weight zero and keep the partial
+list. Put
+\[
+ B'=\sum_{i\in S,\ v_i\le\tau}(x_i-\ell_i)_+,\qquad
+ A=a+\sum_{i\in S}x_i-B'.
+\]
+On a paying path the previous omitted tiny premium and $B'$ together
+are at most $P$. Iterating the conditional kernels shows that actual
+conditional payment is at most
+$o_b+\mathbb E[p'g(w+A)]$. Here $g(w+A)\ge w+A$, and all future
+non-tiny nominal is retained.
+
+For a completed virtual list with positive weight, consider buying it on fresh
+draws. The event of satisfying the same individual thresholds has
+probability $p'$. Conditional on these restrictions the fresh draws
+are independent. Write $Z$ for their sum and $T'$ for the sum of
+their means in units of the original $\theta>0$. On abort the partial list means only the successfully simulated prefix.
+Use its separate restricted laws for the unweighted moments, retaining
+zero weight for the payment. No fresh event of probability zero is
+conditioned upon. Then
+\begin{equation}\label{f:moments}
+ \mathbb E Z\le\theta,\qquad
+ \mathbb E[Z^2\mid\text{virtual history}]
+       \le\theta^2(T'+(T')^2),\qquad
+ \mathbb E[(1+p'A)(T'+(T')^2)]=O(1+a).
+\end{equation}
+Indeed the virtual total is at most $\theta$ and its increments
+have the indicated predictable means. The conditional second moment
+bound follows by independence and boundedness. For the unweighted
+last estimate, after every position the expected sum of subsequent
+normalized means is at most one. Expanding the square and using
+$m^2\le m$ for each mean gives $\mathbb E(T')^2\le3$.
+
+For the weighted estimate convert expectations with weight $p'$
+to actual paying paths. Use full replay bank starting at $a$,
+excluding previous unprojected rewards. At an attempted position let
+$u$ be its fit probability, $m$ its conditional fitting mean in units
+of $\theta$ (zero for impossible fit), $b$ its preceding replay bank,
+and $x$ its price in normalized units. By predictability,
+\[
+ \mathbb E\sum um\le1,\qquad
+ \mathbb E\sum umb\le a+48,\qquad
+ \mathbb E\sum umx\le48 .
+\]
+Replace $um$ in expectation by realized successful load divided by
+$\theta$, then use the pathwise bound one on their sum and the
+fresh reward bound. Conditional on the preceding history, the
+expected final paying bank times $m$ is at most $um(b+x+48)$.
+Summation proves the weighted first moment, uniformly also when
+starting later at a new bank, using the same load unit. For the
+ordered pairs in the square, apply this first moment bound after
+the earlier success. Its contribution with all later positions is
+bounded in conditional expectation by $C um(1+b+x)$, whose sum is
+again $O(1+a)$. Diagonals cost at most the first moment. This proves
+(\ref{f:moments}). At $\theta=0$ successful draws are zero and
+we set both load variables to zero.
+
+For $Z\le r/2$ apply Lemma~\ref{f:floor} at $r-Z\ge1/4$ with bank
+$A+B'$. The inspection reveals only $Z$ in this calculation.
+The policy takes the optimal fixed suffix at each feasible total,
+so we may lower bound its payment using the individual restrictions
+without observing them. The simulated list is chosen independently
+of the fresh draws, and the best comparison dominates the average
+of such choices. On $Z>r/2$ discard all payment. Since
+$d_r(A)\le1+A$ and $\partial_r d_r(A)=qe^{-q}/t\le1/(et)$
+at its maximizing $q$, (\ref{f:moments}) gives
+\[
+ D/\lambda\ge \mathbb E[p'd_r(A)]-\theta/(et)
+ -O\big((1+a)\theta^2+\tau^2+\tau(1-r)+\tau\theta+\rho\big).
+\]
+Choose $C_1$ in (\ref{f:reserve}) large enough also to absorb
+the $\rho$ term here.
+
+The right tangent of $F$ at $d$ has slope $z_0\le4$, covers the
+origin, and majorizes every $(d_r(A),g(w+A))$. Hence
+\[
+ \mathbb E[p'g(w+A)]\le F+\theta z_0/(et)
+       +O\big((1+a)\theta^2+\tau^2+\tau(1-r)+\tau\theta\big).
+\]
+By concavity and (\ref{fb:anchor}),
+$hz_0\le G_0+O(P)+h\alpha$ since $r\ge1/2$.
+Where $\alpha>0$ we have $y>.98$, so $z_0/(et)\le\kappa+O(P)$.
+Conversely $K\ge\kappa-O(P)$. In the optimizing mixture of
+ordinary points, the boundary and unused budget, each ordinary
+point gains at least $\kappa$ under the exponential shift by
+monotonicity of $\kappa$ in $w$. The boundary gains at least
+$\kappa-u_0$. These point weights sum to one as in the proof of
+(\ref{fb:one}). Thus $\theta K$ covers the first-order term
+up to $O(P\theta)$, proving (\ref{f:replaybound}). For the last
+assertion use $\mathbb E[a\mathrm 1_{\rm arrival}]\le48$ and
+$2\tau\theta\le\tau^2+\theta^2$.
+\end{proof}
+
+\subsection{From comparison errors to projected load}
+
+The central difficulty is visible even before the estimates.
+A stopped bound weighted by $\theta$ gives almost no information
+about $X$ near exhaustion. To estimate projected load we instead
+track the decrease in $d=rh+X$. We first charge an exit while
+$\theta$ is large, then price radius directly where the envelope
+has a positive derivative margin. On the remaining strip a small
+change of potential will make terminal surplus itself expensive.
+This last charge must survive failure on an unobserved attempt.
+
+For a projection rule use a finite horizon ending on failure,
+termination, or a live comparison cutoff. For a projected success
+let $\Gamma$ be the parent right tangent of $W$ evaluated at $d'$
+minus $W(d',r',c,s)$, and set it to zero on failure. Write $A_0'$
+for the intercept of that tangent. The following proposition counts
+errors in expectation under the original law. It allows different
+rules to end at different times.
+
+\begin{proposition}\label{f:stability}
+Let $R\ge3R_k-\tau^2$, $\tau^2\le H=o(1)$. Consider a family of
+projection rules including one with $\rho=0$. Suppose for each rule
+the following costs total $O(H)$ with an absolute constant.
+\begin{enumerate}
+\item Sum the expected positive errors on unprojected attempts,
+using (\ref{f:exchange}) or any lower estimate on the conditional
+decrease of $W$ obtained from it. Thus the estimate has the form
+of nonnegative savings minus a nonnegative error.
+\item Include $\tau L$ with $L$ defined in Lemma~\ref{f:replay}.
+\item Bound terminal conditional payment by $W$ plus nonnegative
+errors and include their expectations, in particular the omitted
+bank $o_b$ where needed.
+\end{enumerate}
+Then
+\begin{equation}\label{f:close}
+ P+|R_k/\lambda-h|=O(H),\qquad L=O(\sqrt H).
+\end{equation}
+The expected sum of retained savings, including $\Delta,\Gamma$,
+$A_0'$ on projected failures and any retained terminal savings,
+is $O(H)$. At every stopping time through this horizon,
+\begin{equation}\label{f:moment}
+ \mathbb E\big[\theta\min(X^2/r,X)\mathrm 1_{\rm live,\ r>0}\big]
+ \le C H .
+\end{equation}
+In particular the same holds with $\min(X^2,X)$ at every live stop.
+\end{proposition}
+
+\begin{proof}
+By the tangent comparison the conditional expected decrease at a
+projection is at least
+\[
+ \Delta+\mathbb E_{\rm step}\Gamma+
+ A_0'\Pr_{\rm step}(\text{failure})
+ -4C_1\tau\,\mathbb E_{\rm step}[Y_i\mathrm 1_{\rm success}].
+\]
+Indeed the slope lies between one and four, (\ref{f:bellman})
+pays the Bellman difference and the reserve disappears on failure.
+Sum through the horizon. With $d_0,D_0$ denoting initial values
+and $\mathcal S$ the total expected savings, (\ref{f:root}) gives
+\[
+ \mathcal S+.04P+.8(d_0-h)+3(R_k-D_0)/\lambda
+ \le O(H)+3C_1\rho .
+\]
+All terms on the left are nonnegative. First use $\rho=0$ to bound
+$P$ and $|R_k/\lambda-h|$, then use this estimate for every rule.
+
+This argument also applies with $V$ up to any live stop, switching
+to $W$ there before any terminal comparison. The switch saves
+$V-W$. Since $r\phi(1/2+v/r)$ for $v\ge0$ dominates an absolute
+multiple of $\min(v^2/r,v)$, we get (\ref{f:moment}) first for
+$v=(X-rhP/t)_+$. Use $X\le2v$ or $X\le2rhP/t$ to conclude.
+We will also use the following consequence of summation with $W$.
+If actual conditional payment at a live stop is below $W$ by a
+fixed positive margin on an event known there, that event has
+probability $O(H)$. Indeed on its complement use the remaining
+comparison from that stop and charge all further positive errors
+in expectation. On the event use the margin instead. Previously
+omitted bank or other additive errors of total expectation $O(H)$
+may be charged on either part.
+
+It remains to prove the load bound. Put $\eta=\sqrt H$.
+For radius accounting alone, freeze $d,r$ at their preceding
+values on unprojected failure and set both to zero on projected
+failure. On any stopped interval the expected decrease of $d$
+is at most
+\begin{equation}\label{f:loss}
+ \mathbb E\sum\Delta+O(\tau+P)=O(\eta).
+\end{equation}
+In fact on projected success the reserve can only grow, and on
+failure its loss is at most $C_1(\tau^2+\tau+\rho)$ once.
+This holds also for a random starting event, with its indicator
+inside the expectation. Since $d=rh+X$, it suffices on such an
+interval to bound the expected final $X$ by $O(\eta)$ to bound
+expected successful projected load by $O(\eta)$. Setting $r$ to
+zero on projected failure only overcounts this load.
+
+\paragraph{While actual space is large.}
+Stop at $\theta\le1/2$, $X\ge .05r$ or earlier termination of the
+comparison. At live stops with $\theta\ge1/4$, (\ref{f:moment})
+and Cauchy--Schwarz bound the contribution to expected $X$ by
+$O(\eta)$. For an unprojected jump below $1/4$ or a frozen
+unprojected failure use the preceding $X$. Although its time need
+not be a stopping time, it is bounded by one, and first hits of
+$X\ge x$ at $\theta>1/2$ have probability at most
+$\min(1,CH/x^2)$ for $0<x\le1$. Integration costs $O(\eta)$.
+
+On a projected success from $\theta>1/2$ to $\theta'<1/4$ with
+$X'\ge\eta$, raise $r'$ at fixed $d',s$ by
+$\min(1/8,X'/(2h))$. This is feasible within the parent radius.
+Throughout, $Q$ is at least a constant times $\min(X',1)$, since
+$P=O(\eta^2)$. The parent tangent dominates the raised value.
+Integrating (\ref{f:derivative}) therefore gives
+$\Gamma\ge c_2\min((X')^2,X')$ for $X'\le4$.
+For $X'>4$ use linear growth of the gap beyond $d'=2$.
+The successor slope there is $m'+\beta\theta'=m+\beta\theta$.
+At the parent $d/r<h+.05$, so shifts of mass at least $1/e$
+in $I$ have slope at least two, and all others have slope at
+least $m$. Thus the parent slope exceeds the successor slope by
+at least $.29\theta$. This proves the same bound with a smaller
+constant for unbounded successors. Summed gaps cost $O(H)$ and
+only one such exit occurs. Hence the stopped expected $X$ is
+$O(\eta)$. Apply (\ref{f:loss}). On a live exit by $X\ge .05r$
+all subsequent projected loads together are at most $20X$.
+
+\paragraph{While credit is still low.}
+In the load accounting below take only parents with $r>0$, in
+particular for $U/r$ and the delayed slope comparison. Once $r=0$
+all further successful loads are zero. Play may continue, and a
+transition to $r'=0$ from positive radius is covered by continuity.
+For $\theta\le1/2$ and $y\ge\eta$, (\ref{f:derivative}) gives
+$W_r\ge .05y$ also at smaller feasible radii. At the floor
+(\ref{fb:anchor}) and $JG_0=\kappa$ give
+\[
+ \kappa+U/r+P/10-hW_d^+(rh,r,c,s)
+ \ge (1-\theta)G_0 y-O(P)-h\beta\mathrm 1_{\{c\le\beta\}}
+ \ge .10y .
+\]
+The last indicator requires $y>.98$. For a successful projection
+put $R'=\min(r,d'/h)$. Integrate the derivative from $r'$ to $R'$.
+If $R'<r$, the monotonicity of $U/r$ proved in
+Section~\ref{fb:analysis} gives a further saving at least
+$.10y(r-R')$ by comparison with the tangent at $rh$.
+The tangent at the actual parent budget lies no lower to the left
+of $rh$. Thus $\Gamma\ge .05y(r-r')$. Expected projected load
+in this phase is $O(H/\eta)$.
+
+\paragraph{Curvature when credit is high.}
+Once $\theta\le1/2$ and $y\le\eta$, both persist. The preceding
+argument loses its margin as $y$ tends to zero. We show instead
+that on the strip
+\begin{equation}\label{f:strip}
+ h+10\eta\le d/r\le h+11\eta,\qquad r>0,
+\end{equation}
+the slope of $W$ decreases at rate at least $1/r$.
+For each $F$, including every positive shift of credit, the
+ordinary inverse-cost point there has
+\[
+ b=(r/t)(1+\log(td/r))\ge20r\eta,\qquad
+ z=g'(w+b)r/(td)>2 .
+\]
+Indeed $1+\log(th)=P+\log t=-O(P^2)$ and
+$\log(1+10\eta/h)=(10e+o(1))\eta$. We verify that its tangent
+of slope $z$ covers the origin and all ordinary points. Since
+$z>m$ this proves contact even with unused budget.
+
+If $r\le1/2$, the ordinary graph as a function of cost on the
+middle piece of (\ref{fb:dr}) has slope derivative at most
+\[
+ -(1-r/t)g'(w+b)r/(td^2)
+\]
+almost everywhere, by $g''\le g'$ there. This is at most $-.3/r$
+on the whole middle piece and at most $-1/r$ on the strip for
+small $\eta$. The slope is locally absolutely continuous also
+across the knot of $g$. At the lower join $rh/t$ the tangent
+therefore has margin at least $.15(d-rh/t)^2/r$. On the first
+piece the slope at the join is at least $z$, and the second
+derivative is at most $1/h^2$. Moving left loses at most
+$(rh/t-rh)^2/(2h^2)=O(r^2P^2)$, less than the margin of order
+$r\eta^2$. The tail has slope at most one and the origin is
+covered since $zd=g'(w+b)r/t\le g(w+b)$.
+
+If $r>1/2$ then $b\ge10\eta$ and $g(w+b)=w+b$.
+Convexity of $d_r$ covers all points with bank $b'\ge y$.
+For $b'<y$ the surplus of the tangent over $w+b'$ is
+\[
+ \int_{b'}^b(1-z\,\partial_v d_r(v))\,dv .
+\]
+The integrand is nonnegative throughout. On $[2\eta,4\eta]$
+it equals $1-\exp(-(b-v)t/r)$, giving integral greater than
+$\eta^2$ on that subinterval alone. This covers
+$g(w+b')-(w+b')\le\eta^2/2$. Also $w+b>r/t=zd$, covering the
+origin. Here the slope derivative on the strip is
+$-r/(td^2)\le-1/r$. These contact estimates pass to $W$ by
+averaging, since $T$ vanishes there.
+
+\paragraph{Delaying the change of potential.}
+We have no small moment for $X$ upon entering this phase if
+$\theta$ is very small. Wait until the first live $X\le20\eta$.
+Before then the parent slope is at least $\eta$ below its right
+slope at $rh$, by integrating across (\ref{f:strip}).
+For a successful projection split $r-r'$ into $r-R'$ and
+$l=R'-r'$ as above. On the first interval the gap pays at least
+$h\eta(r-R')$ since the parent tangent lies above the floor
+tangent at $rh$ and gains at least $\eta$ per unit to its left.
+If $l\ge\eta$, integrate (\ref{f:derivative}) on the first half
+of $[r',R']$, where $d'-r''h\ge hl/2$. This pays a constant
+times $l^2$. If $l<\eta$ and $X'>20\eta$, throughout this
+interval $d'-r''h\ge19\eta$ and the same estimate pays a
+constant times $\eta l$. The only remaining interval of length
+less than $\eta$ is on first entry to $X\le20\eta$.
+Thus the expected load while waiting is $O(\eta)$.
+
+\paragraph{After the change.}
+On live entry to $X\le20\eta$ in this phase put
+\[
+ W^+=W+\beta r\psi(d/r-h),\qquad
+ \psi(v)=
+ \begin{cases}
+ 0&v\le10\eta,\\
+ (v-10\eta)^2&10\eta\le v\le11\eta,\\
+ \eta^2+2\eta(v-11\eta)&v\ge11\eta .
+ \end{cases}
+\]
+At $r=0$ the correction is $2\beta\eta d$. Its introduction
+costs at most $2\beta\eta X=O(H)$. Concavity follows from
+(\ref{f:strip}). At fixed $d$ the extra derivative in $r$ has
+magnitude at most $3\beta\eta$ where active, absorbed by
+(\ref{f:derivative}) since $Q\ge9\eta$ there. The floor value
+and slope for $r>0$ are unchanged. This preserves the comparison
+at smaller radii including zero by continuity, with slopes still
+between one and four. The correction is independent of $c,\theta$
+and so stays fixed on unprojected success.
+
+Repeat the summation with $W$ until this change, then $W^+$,
+dropping the correction at any live terminal comparison. The new
+cost at entry is $O(H)$, so all expected savings still total
+$O(H)$. At live termination the correction saved is at least a
+constant times $\eta X$ when $X\ge40\eta$. At unprojected attempts
+the conditional failure probability times the correction is an
+additional saving for the same reason it stays fixed on success.
+Summing these terms controls the correction frozen just before
+unprojected failure, even though this preceding time need not be
+a stopping time. Thus the final expected $X$ on paths making
+the change is $O(\eta)$ under the radius accounting convention.
+Apply (\ref{f:loss}) from the change onward. This proves the
+last load estimate and completes the proof.
+\end{proof}
+
+\subsection{Extracting an efficient set of labels}
+
+The moment in (\ref{f:moment}) controls the likelihood of exhausting
+a quota while substantial actual space remains. We first show that
+on many paths a large bank must be accumulated by unprojected
+actions before this space is lost.
+
+\begin{proposition}\label{f:stock}
+Assume all hypotheses and estimates of
+Proposition~\ref{f:stability}, including $R\ge3R_k-\tau^2$ and
+the terminal error bounds through the comparison horizon, with
+$H=O(\tau^2)$ and absolute constants. Use a rule with the following
+properties.
+\begin{enumerate}
+\item Live cutoffs other than actual termination require either
+$\theta\le .01$ or $X\ge .0001$. All unprojected prices satisfy
+$x_i=o(1)$ uniformly.
+\item While $\theta>.01$, project every non-tiny attempt until
+at least $\lfloor k/8\rfloor$ such attempts have been projected.
+Project also tiny attempts with $v_i>V_*\tau/k$ until at least
+$\lfloor k/8\rfloor$ of these have been projected, where $V_*$
+is a sufficiently large absolute constant. In either class a rule
+may continue projecting beyond this minimum.
+\item On unprojected tiny attempts retain the savings of
+(\ref{f:exchange}) and assume
+\[
+ \mathbb E\sum_{\substack{\text{unprojected tiny successes}\\
+                p>0,\ q\le x_i+4x_i z}} x_iY_i=O(\tau^2).
+\]
+\end{enumerate}
+Stop at $c\ge1.03$, $\theta\le .01$, $X\ge .0001$ or earlier
+comparison termination. For sufficiently large $k$ and sufficiently
+small $\tau$, the probability of reaching $c\ge1.03$ with
+$\theta>.01$ is at least $.04$, and at least $.02$ even excluding
+reaching either of these two counts. The expected sum of defects on unprojected
+tiny successes is $O(\tau^2)$. In particular for some absolute
+$V_*'$ there exists a deterministic set of labels with
+\[
+ \sum x_i\ge1.01,\qquad v_i\le V_*\tau/k,\qquad
+ \ell_i\le(1+V_*'\tau^2)x_i
+\]
+individually for the last two conditions.
+\end{proposition}
+
+\begin{proof}
+Use $W$ at the stop, zero on failure, replacing $W$ by actual
+payment at voluntary termination or exhaustion of stock. The
+expectation of this quantity is at least
+$R/\lambda-O(H)\ge3/e-O(H)$ by the comparison on the remaining
+path and (\ref{f:close}). At live stops with $\theta\ge .005$,
+(\ref{f:moment}) bounds the expected contribution of $X$ by
+$O(\tau)$. On an unprojected jump below $.005$ the previous
+$X<.0001$ is unchanged. On a projected jump from $\theta>.01$
+to $\theta'<.005$ with $X'\ge .0001$, increase $r'$ by
+$\min(.002,X'/(2h))$. As in the first phase of the load proof,
+(\ref{f:derivative}) and the slope excess above $d'=2$ give
+$\Gamma\ge c_3 X'$ for an absolute $c_3>0$. Indeed the parent
+has $X<.0001\le .01r$, and on the interval of integration $Q$
+is bounded below by a fixed positive constant. Hence the expected
+$4X$ contribution is at most $.0004+o(1)$ in total.
+
+The credit overshoot is $o(1)$. By (\ref{f:edge}) stops with
+$\theta\le .01$ cost at most $1.04+4X+o(1)$ and all live stops
+at most $2.04+4X+o(1)$ in potential. At voluntary termination
+or stock exhaustion the payment is at most
+$1.03+o(1)+X/h+o_b$ by (\ref{f:reserve}), with the omission
+charged in expectation. An $X$ crossing with $\theta>.01$ has
+probability $o(1)$ by (\ref{f:moment}). Consequently
+\[
+ 3/e\le 1.04+.0004+\Pr(c\ge1.03,\ \theta>.01)+o(1),
+\]
+which proves the first probability bound.
+
+Upon reaching the indicated non-tiny count while $\theta>.01$,
+$X\ge ha\ge c_4 k\tau$. By (\ref{f:moment}) the probability is
+$O(k^{-2}+\tau/k)$, using both branches of the minimum.
+At the corresponding tiny count $X\ge c_4 V_*\tau$,
+so the probability is $O(V_*^{-2})$ for fixed $V_*$ and
+sufficiently small $\tau$. Choose $V_*$ large, then $k$ large
+and $\tau$ small, to make the total loss below $.01$.
+On the remaining crossing paths all credit came from tiny labels
+with $v_i\le V_*\tau/k$.
+
+Finally take an unprojected tiny attempt with $p>0$ and write
+$x=x_i$. If $q\le x+4xz$, then $z\le2x$, $p\ge1/2$, and
+$\ell_i\le q+z^2\le x+6xz$. The assumed load charge thus pays
+for its expected successful defect by conditioning before the draw.
+Otherwise $d_i\le C(q-x)$. For $z\le2x$ use
+$\ell_i\le q+2xz$, for $2x<z\le1/2$ use $\ell_i\le2q$
+and $q-x\ge q/2$, and above $1/2$ use $d_i\le1$.
+Equation (\ref{f:exchange}) pays for these successful defects
+since $u\le x$. Therefore the expected total is $O(\tau^2)$.
+For $\ell_i>(1+V_*'\tau^2)x_i$, the defect is at least
+$V_*'\tau^2 x_i$ for fixed $V_*'$ and sufficiently small $\tau$,
+even with the cap at one. Choose $V_*'$ large enough that the
+probability of rejecting more than $.01$ such nominal is below
+$.01$. A surviving crossing supplies the required deterministic
+set since the credit never exceeds nominal.
+\end{proof}

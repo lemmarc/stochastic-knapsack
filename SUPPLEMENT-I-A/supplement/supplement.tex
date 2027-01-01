@@ -2,10 +2,10 @@
 \usepackage[letterpaper,margin=1.12in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Technical companion to The Value of Adaptivity and Feedback in Risky Stochastic Knapsack},pdfauthor={Lemmarc},
-  pdfsubject={Supplement to The Value of Adaptivity and Feedback in Risky Stochastic Knapsack, version 1.0.0}}
+\hypersetup{pdftitle={Parallel Monitoring in Risky Stochastic Knapsack},pdfauthor={Lemmarc},
+  pdfsubject={Supplement to Finite Saturation and Inventory Laws for Risky Stochastic Knapsack, version 2.0.0}}
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -14,83 +14,216 @@
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
 \raggedbottom
+\clubpenalty=6000\widowpenalty=6000
 \setlength{\emergencystretch}{1em}
-\widowpenalty=6000
-\clubpenalty=6000
-\title{Technical companion to\\The Value of Adaptivity and Feedback\\in Risky Stochastic Knapsack}
+\title{Parallel Monitoring in Risky Stochastic Knapsack}
 \author{Lemmarc}
-\date{Version 1.0.0 --- December 30, 2026}
-\input{paper-numbers}
-\newcommand{\Main}[1]{\csname foreign@#1\endcsname}
-\renewcommand{\thetheorem}{S\arabic{theorem}}
-\renewcommand{\theequation}{S\arabic{equation}}
-\renewcommand{\thesection}{S\arabic{section}}
+\date{Version 2.0.0 --- January 1, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give the supporting proofs for the inventory and one-inspection
-theorems of the parent paper, version 1.1.0 of December 30, 2026. The first two sections
-establish the uniform supply of efficient items and the path
-estimates needed for the logarithmic bound. Sections S3 and S4
-can be read independently of those estimates. They prove the
-single-inspection comparison and its strict finite variants.
-Section S5 sharpens the lower bound without feedback.
-Section S6 applies the monitoring argument to several budgets.
-The model and preliminary results are those of the parent paper.
+An inspection of a block may occupy several instruments in parallel.
+Each instrument has a total time budget, and each reading costs
+the longest individual time in that block on the instrument.
+How much can full observation gain over this technology when an
+overflow forfeits all rewards? If each individual cost is sufficiently
+small and each item needs a bounded number of instruments, the
+deficit of the worst ratio from three has order
+$\log(eT)/T$ for maximum row sum $T\ge1$.
+We derive this result from the monitoring test in the accompanying
+paper. We also explain how that test bounds the prices of items
+that must be present near equality, even with unbounded incidence.
+These results continue the several-budget analysis of the earlier
+technical companion.
 \end{abstract}
-\setcounter{tocdepth}{2}
-\tableofcontents
-\section*{Guide to the proof}
-Sections, equations and results of this companion have an S prefix.
-Unprefixed results refer to the paper. In the first two sections,
-nominal means the sum of rewards before multiplying by any
-success probability. We set the best fixed value equal to one.
 
-\begin{center}
-\begin{tabular}{@{}lp{.73\linewidth}@{}}
-\toprule
-Symbols & Role in the comparison\\
-\midrule
-$\lambda,t$ & Nominal and cost of the fractional optimum at the
-current cutoff. Payments are divided by $\lambda$ after localization.\\
-$a,c$ & Bank on inspected items and credit for other successful draws.\\
-$r,\theta,s$ & Space in the comparison, actual space and their
-difference $s=r-\theta$.\\
-$D,d,X$ & Comparison value, its normalization with a reserve,
-and the surplus $X=d-r e^{-t}$.\\
-$W,V$ & The envelope and its correction for the stopped moment estimate.\\
-$T,H$ in S2 & Preliminary discrepancy and error allowance before
-closing the induction. The latter is written $\mathcal H$ in
-Section~\Main{sec:inventory} of the paper.\\
-\bottomrule
-\end{tabular}
-\end{center}
+\section{From instruments to inspections}
 
-\paragraph{Where to return to the paper.}
-Theorem~\ref{i:uniform} proves Theorem~\Main{stock}. For the
-logarithmic improvement take Lemmas~\ref{i:block} and~\ref{i:clip}
-and Corollary~\ref{i:charges} back to Proposition~\Main{loglaw}.
-Lemma~\ref{f:suffix} supplies the continuation score there.
-The restriction to one arbitrary inspection is checked below.
-The one-inspection argument starts again with the original sizes
-$X_i$ and its own normalization. See the reproduction guide for
-the exact checks of the global and one-inspection bounds.
+Consider two instruments. If a label takes time $s$ on the first
+and none on the second, and another has the reverse costs,
+reading them jointly costs $s$ on each instrument. The two
+separate readings cost the same in total and reveal more.
+When both labels use the same instrument, block readings can instead save
+time. We seek a guarantee uniform in the arrangement of costs.
+
+We use the model of \cite[Section~1]{stochastic-knapsack-component-PAPER-I-2.0.0}, version 2.0.0.
+There are $n\ge1$ labels with independent nonnegative Borel sizes,
+known laws and finite deterministic nonnegative rewards $v_i$.
+A label can be attempted once. At capacity one a strict overflow
+ends play and forfeits the whole bank. Stopping or successful
+exhaustion pays the bank. Write $R$ for optimal expected payment
+with every successful size observed and $B$ for the best fixed
+payment. Without an inspection the player must continue the
+committed block until completion or overflow.
+
+Let $(c_{ji})$ be a finite nonnegative matrix with
+one column per label, at least one row and between one and $d$
+positive entries per column. Each row has budget one. Inspecting
+block $S$ costs $\max_{i\in S}c_{ji}$ in row $j$, with all
+budgets enforced on every path. A final unobserved block is free.
+An inspection reveals only the cumulative load on survival.
+A player may stop after a reading. No decision depends on the
+unread portion of a committed block.
+Write $D$ for the optimal payment. The finite Bellman recursion
+can include the remaining budgets, which take finitely many values.
+Put $T=\max_j\sum_i c_{ji}$ and $g(T)=\psi(1/\max(1,T))$,
+where $\psi(p)=p\log(e/p)$.
+
+\begin{theorem}\label{cost:row}
+There is an absolute $c_0>0$ such that for maximum entry at most $c_0$, uniformly over
+these matrices, with absolute $c,C>0$,
+\[
+ c\,g(d\max(1,T))\le 3-\sup_{I:B(I)>0}R(I)/D(I)\le C g(T).
+\]
+This holds also for rational stocks at fixed matrix.
+For bounded $d$ the order is $g(T)$ independently of the number
+of rows.
+\end{theorem}
+\begin{proof}
+Use Proposition~9.1 of \cite{stochastic-knapsack-component-PAPER-I-2.0.0} with $k=K$, its absolute
+threshold. Take $c_0\le\min(1/K,1/4)$. Even $K$ arbitrary block
+readings fit, so the short comparisons can use their one exceptional
+block at any position. We now provide the separate long test with
+a choice of singleton probes after an initial block.
+Select each label independently with probability
+$q=1/(8d\max(1,T))$. Delete all selected labels incident
+to any row whose selected sum exceeds $1/2$. Given selection
+of $i$, overload on an incident row requires more than $1/4$
+from other labels and so has probability at most $4qT$.
+The total conditional loss is at most $4dqT\le1/2$.
+The survivors have minimum marginal at least $q/2$ and
+fit after any initial block, since that block consumes at most
+$1/4$ on each row. The surviving sets are feasible choices. A player
+can omit any labels already bought and only reduces the cost.
+The choice part of the proposition thus gives a deficit at least
+a constant times $\psi(q/2)$, since $q/2=1/(16d\max(1,T))$. The surviving
+indicators need not be pairwise independent.
+
+For large $T$ take a maximizing row with entries $t_i$, and put
+$L=\log T$, $z_i=L t_i/T$ on its positive columns. Pad the others
+with zeros. In Lemma~10.1 of \cite{stochastic-knapsack-component-PAPER-I-2.0.0} the charge
+on a block is at most $L/T$ times its row cost. Indeed the least positive-price index in the block has row cost
+no larger than that maximum. Thus both the total charge $J$ and
+the largest reward $\eta$ are at most $L/T$. The lemma gives
+\[
+ R/D\ge e^{-2\eta}(3-e^{2+2\eta-L})/(1+J)
+       \ge 3-O(L/T).
+\]
+Here $L\ge2+2\eta$ for all sufficiently large $T$. At fixed matrix
+and binary sizes, every deterministic plan has a continuous payment
+in the rewards and probabilities. There are finitely many such plans,
+so rational approximation preserves this limiting bound. For bounded $T$ use the trivial
+upper bound two.
+\end{proof}
+
+\paragraph{Why incidence matters.}
+If $T\le1$ all singletons can be read. For a contrast take
+$n=N^2$ and one budget. Charging $1/N$ for each label gives
+$T=N$, while charging that much for $N$ labels and $1/N^3$
+elsewhere gives $T<2$. The guaranteed counts of arbitrary
+readings agree but only the former worst ratio tends to three.
+
+Unrestricted incidence defeats a bound based on $T$ alone.
+Fix $m\ge K$ with $1/m\le c_0$. On $n>m$ labels use a row for
+each $(m+1)$-set, charging $1/m$ on its members and zero elsewhere.
+Then $T=1+1/m$. Any $m$ readings fit, but one representative
+from each of $m+1$ observed blocks gives a violated row.
+Thus the worst ratio tends to three as $n$ grows.
+
+\section{Which prices can survive near equality?}
+
+The uniform stock theorem in the parent proves a supply bound
+before the long-path test. Once the test is available, we can
+charge an offer by its own inspection cost. This direction of
+dependence matters. The sharper supply estimate cannot be used
+to start the induction that provides the offers.
+
+Put $c_i=\max_j c_{ji}$. Work under the same cost hypothesis,
+with $B=1$ and $R\ge3D-u^2$ for sufficiently small $u>0$.
+As in the proof of Proposition~9.1 of \cite{stochastic-knapsack-component-PAPER-I-2.0.0} take $k=K$
+and an allowed scale $u\le\tau<2u$, and write $H=\tau^2$.
+Use the parent's optimizing nominal $\lambda$ at that scale,
+$x_i=v_i/\lambda$ and
+$\ell_i=-\log(1-\mathbb E\min(X_i,1))$ for size $X_i$,
+with infinite cost at mean one.
+
+\begin{proposition}
+With absolute constants, some set of distinct labels of total
+$x$ exceeding $1.01$ satisfies
+\[
+ v_i\le C u^2 c_i,\qquad \ell_i\le(1+C u^2)x_i .
+\]
+Another set at the same $\lambda$ and price cutoff has total
+$x$ at least $c\log(1/u)$ and $\sum_i(\ell_i-x_i)_+\le C u$.
+No bound on $d$ is required.
+\end{proposition}
+\begin{proof}
+We use the virtual simulation in the proof of Proposition~9.1,
+through the paragraph on gain per test. Its benchmark covers the
+short comparison by the cost hypothesis. The part we need is
+the estimate \emph{before} choosing a random trigger. For any
+feasible predictable choice among the offers, tested through at most
+the first crossing of the fixed small weight $\alpha$, the expected
+simulated tested weight on successful starts is at most $C'H$.
+Here weight means the sum of $x_i$, with zero on failed starts.
+The score telescopes on actual tests and the conditional reach
+probability is bounded below on the simulated path.
+
+Test only offers with $x_i>A H c_i$, through the first crossing
+of $AH/2$ in their weight. Before a test each row has used
+less than $1/2$ on probes. The initial block and crossing probe
+cost at most $1/4$ each. For fixed $A$ and small enough $H$ the
+weight, including the overshoot, is $o(1)$ since the largest offer
+is $o(1)$. Thus the estimate applies with $C'$ independent of $A$.
+The probability of a successful start whose virtual path offers
+at least $AH/2$ above cutoff is at most $2C'/A$.
+
+By the long-path estimate of that proof, with probability bounded
+below there is a successful start with at least
+$Z-1$ offered weight for $Z=.01\log(1/H)$, including at least
+three through unprojected nominal five. Choose $A$ large enough
+that the preceding exclusion costs less than half this probability.
+Also require the parent's defect charges to satisfy
+$\sum e_i\le C''H$ through nominal five. The likelihood bound
+to this fixed nominal is at most $\exp(15+o(1))$. Corollary~8.8
+of \cite{stochastic-knapsack-component-PAPER-I-2.0.0} and Markov's inequality therefore make the
+additional loss arbitrarily small by increasing $C''$.
+
+On a remaining path discard offers above cutoff. This leaves
+at least two units in the short prefix and $Z-2$ on the full path.
+For offers $\ell_i\le x_i+d_i$ with $d_i\le e_i$ as in the parent.
+In the short prefix discarding $\ell_i>(1+2C''H)x_i$ therefore costs
+at most half a unit. On the full path the simulation already caps
+the sum of charges by $\sqrt H$. The claims follow from $H<4u^2$
+and $\lambda\le6$.
+\end{proof}
+
+In particular with one row of costs $1/k$, $k$ sufficiently large,
+the price bound is $O(u^2/k)$. This is a consequence of the test,
+whereas $O(u/k)$ suffices to restart the parent's induction.
+
 \clearpage
-\input{foundation}
-\input{induction}
-\input{one}
-\input{refinement}
-\input{costs}
+\section{Relation to the earlier companion}
+Theorem~S28 and the following price refinement in the
+\href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf}{earlier companion},
+version 1.0.0 to \cite{stochastic-knapsack-component-PAPER-I-1.1.0}, are the source of both arguments.
+We retain parts of the earlier text. Results S1--S17 now appear
+in Sections~7 and~8 of \cite{stochastic-knapsack-component-PAPER-I-2.0.0}. For the separate one-inspection
+proofs S18--S26 and the fixed-set example S27 use the earlier
+companion together with its own parent \cite{stochastic-knapsack-component-PAPER-I-1.1.0} and the
+\href{https://github.com/lemmarc/stochastic-knapsack/tree/v1.1.0/PAPER-I/verification}{original verification programs}.
+The present arguments use neither of those numerical comparisons.
+
 \section*{Contributions and AI use}
-Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex constructed the proofs, developed the verification software, performed the computations and drafted and revised the manuscript. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The checks used the verification programs distributed with the parent paper. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This supplement has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex constructed the proofs, investigated prior work and drafted and revised the manuscript. Separate reviews using OpenAI Codex examined the mathematical arguments and checked the results. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This supplement has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
 
-\noindent{\small Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+\begin{samepage}
+{\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
 Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+\end{samepage}
 
-\noindent\href{https://github.com/lemmarc/stochastic-knapsack/tree/v1.1.0/SUPPLEMENT-I-A}{Sources and reproduction instructions for this edition.}
-\begingroup\small\raggedright
 \bibliographystyle{plain}
 \bibliography{references}
-\endgroup
 \end{document}

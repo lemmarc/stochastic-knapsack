@@ -1,64 +1,62 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1.12in]{geometry}
-\usepackage{amsmath,amssymb,booktabs}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={One Deadline or Two? Choosing a Stochastic Path Before the Deadline Is Revealed},pdfauthor={Lemmarc},pdfsubject={Scientific summary, version 1.0.0}}
+\hypersetup{pdftitle={How Many Routes Must Be Approved Before the Deadline Law Is Known?},pdfauthor={Lemmarc},
+  pdfsubject={Scientific summary, version 2.0.0}}
 \pagestyle{empty}
 \raggedbottom
-\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
 \begin{document}
-\noindent{\LARGE One Deadline or Two? Choosing a Stochastic Path\\
-Before the Deadline Is Revealed\par}
-\medskip
-\noindent Lemmarc · Scientific summary · Version 1.0.0 · December 30, 2026\par
+{\LARGE How Many Routes Must Be Approved\\Before the Deadline Law Is Known?\par}
+Lemmarc · Scientific summary · Version 2.0.0 · January 1, 2027\par
 \smallskip\hrule\medskip
 
-\paragraph{The decision.}
-A dispatcher picks one route before observing travel times. Each
-arc takes a fixed positive time plus a possible delay. Delays occur
-independently with a common probability and their sizes decrease
-along every route through a layered network. Throughout a given
-interval every single delay fits, but no three fit. Write $F_P(x)$
-for the probability of arriving by $x$ on route $P$, including ties.
+\textbf{A decision in three steps.}
+First approve a menu of paths. Then learn a probability law on at most
+$k$ deadlines and dispatch one approved path. Only then are the deadline
+and independent arc times drawn. The goal is to come within $\varepsilon$
+of the best expected on-time probability attainable with knowledge of
+the law. Equality counts as on time.
 
-\paragraph{Knowing the deadline changes the computation.}
-For one supplied deadline we maximize $F_P(x)$ exactly in polynomial
-time. Suppose instead that two equally likely deadlines $x_1,x_0$
-are supplied and the dispatcher must commit before learning which
-applies. The objective becomes
+\textbf{How many approvals?}
+For layered networks with finite nonnegative rational time tables,
+write $N$ for the input bit length before the request and
+$r=1/\varepsilon$. Degree is the infimum of admissible exponents of
+$N$ in the worst case, allowing factors depending on the fixed
+parameters. A single unknown deadline costs degree zero. For $k\ge2$
+and large $r$ the degree is of order
 \[
-                   \max_P \tfrac12\big(F_P(x_1)+F_P(x_0)\big).
+   \min\{ak,\ r,\ k\log(2r)/\log(2k)\}.
 \]
-Even with unit travel times before delays, a deterministic algorithm
-within additive $\varepsilon$ in $f(r)N^{o(r^{1/4})}$ time would give
-a deterministic $g(k)n^{o(k)}$ algorithm for $k$-Clique on $n$ vertices.
-Here $N$ counts explicit input bits, $r=1/\varepsilon$, and the
-parameter factors are arbitrary computable functions. This also
-rules out a relative efficient polynomial-time approximation scheme
-under the same hypothesis. Both tasks print one path.
+Here at most $a$ arcs can exceed their minimum times on any realization
+meeting an admissible deadline. Drop $ak$ without this restriction.
+The lower bound holds even for equal weights and examples where the
+announced request identifies the optimal path.
 
-\paragraph{Why two cuts matter.}
-One cut lets us read delays out of route order, each new delay
-compatible with all earlier ones or none. The selected arcs form
-a contiguous segment of the route. At two cuts we can check both
-horizontal and vertical agreement in a grid encoding a clique.
-The same obstruction occurs at a single deadline if three delays
-can fit, even when every pair fits and no four fit.
+\textbf{Why the logarithm?}
+Several intervals carrying appreciable mass in a sum of independent
+times share a short list of differences of input values. Permuting
+independent copies within each row bounds the chance that all
+copies succeed at high rank. Before saturation, sharing saves a
+factor of order $\log k$ over treating each interval separately.
+About $r$ probability levels suffice for the whole line.
 
-\paragraph{Where a whole interval becomes tractable.}
-On ordered binary paths with varying rates, suppose each route
-has only a bounded number of distinct possible arrival times in
-$(L,H]$. At fitting width two, in time polynomial in $N,r$ we can
-print a list giving each route one substitute retaining at least
-$1-\varepsilon$ of its success at every cut in $[L,H]$.
+\textbf{One joint test can be expensive.}
+In fixed dimension at least two, with common totals of designated
+marginal locations, one unknown lower orthant costs degree of order
+$\log(2r)/\beta$ when each location has mass at least $\beta$
+for $0<\beta\le1/2$. Merely requiring mass $\beta$ on each closed
+side costs order $r^2/\beta$. A rare median can leave a digit visible
+in almost every draw. Opposing coordinates can test its sum exactly.
 
-\paragraph{Two other costs.}
-Without that bound, printing substitutes can require degree
-$\Omega(r)$ in $N$ even on ordered routes. Separately, with one
-matroid given by an oracle, a single chance constraint can force
-degree $\Omega(r)$ in expected rank queries. Neither result gives
-a linear degree lower bound for computing one path on an explicit graph.
+\textbf{Scope.}
+For two unknown deadlines without a width promise the count has
+degree $\Theta(\log r)$. Our construction uses degree $O(r)$.
+Even a supplied pair can be hard under a deterministic Clique
+hypothesis.
 
-\smallskip
-\noindent See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-III/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
+\medskip
+See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-III/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
 \end{document}

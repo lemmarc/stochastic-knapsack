@@ -1,0 +1,185 @@
+\section{One lottery and its payment curve}\label{sec:lottery}
+
+We need ways of testing how much an adaptive continuation could be worth.
+If it has high value on little space, can a list chosen in advance
+recover much of that value on larger spaces? A list obtained by copying
+a successful adaptive path is biased toward favorable outcomes. We
+will price its prefixes on fresh sizes, accounting for the probability
+of realizing each prefix.
+
+Keep three roles separate. The virtual trajectory selects a word.
+At each step a separate draw, independent of the virtual draw
+given the past and from the same conditional law, estimates the load.
+The payment
+curve concerns execution on sizes having the original laws,
+independent of that selection.
+
+For example, let a single item pay one and take size zero or two
+with equal probabilities. At capacity one a simulation conditioned
+on fitting always sees zero. It chooses the one-item word. Playing
+that word on the physical item still pays only $1/2$ in expectation.
+Below, the factor $p_1=1/2$ restores exactly this missing probability.
+
+\begin{lemma}[Fresh replay, (A)]\label{lem:fresh}
+Fix a residual family $T$ and $0<b\le1$. Let $M=C_T(b)$, with no price
+normalization. There is one distribution on words of $T$, chosen
+independently of the physical sizes, whose expected payment
+$H(R)=\E_\pi B_\pi(R)$ for $R\ge0$ satisfies
+\begin{equation}\label{eq:fresh}
+ \int_0^1 H(R)\,dR\ge M(1-b),\qquad
+ H(R)\ge M\bigl(1-f(R/b)\bigr)\quad(R\ge0).
+\end{equation}
+Here $f(z)=1$ for $0\le z\le1$, and
+\begin{equation}\label{eq:loss}
+ f(k+t)=2^{-k}/t \qquad(k=0,1,\ldots,\quad 1\le t\le2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $M=0$, use the empty word. Suppose $M>0$.
+
+\paragraph{Simulation and redraw.}
+Start at virtual capacity $b$ with a deterministic Bellman selector.
+Stop at zero continuation value. At step $j$ let $T_{j-1}$ and
+$u_{j-1}$ denote the current family and room, starting from $T_0=T$
+and $u_0=b$. Let $i_j$ be the selected label, $v_j$ its price in this
+step notation, and $p_j=F_{i_j}(u_{j-1})$. This probability is positive
+because the selected action has positive expected value. Draw a
+\emph{virtual} size $X_j$ (indexed here by step) from the original law restricted to
+$[0,u_{j-1}]$ and divided by $p_j$. Update the family to
+$T_j=(T_{j-1})_{i_j}$ and set $u_j=u_{j-1}-X_j$.
+The kernels are Borel by integration, including at zero room when
+a zero atom fits. The resulting list is feasible by construction and
+has bounded length $\tau$. It is this entire list that the lottery
+commits to, before the physical experiment.
+
+At the same step draw a \emph{copy} $Y_j$ independently from the same
+conditional law given the past. Only the virtual sizes drive the
+selector. Use fresh independent randomness for every draw. Thus given
+the entire virtual trajectory the copies are independent with the
+indicated successive laws. They need not be unconditionally independent.
+Neither the virtual sizes nor the copies serve as the physical sizes.
+
+Set $P_0=1$, $P_j=\prod_{\ell\le j}p_\ell$ and
+$S_j=\sum_{\ell\le j}Y_\ell$, with $S_0=0$. Given the virtual trajectory,
+the physical draws for the list still have their original product law.
+The probability of meeting all the virtual cutoffs through $j$ is
+$P_j$. Conditional on that event, the physical prefix has the law of
+the first $j$ copies. Since sizes are nonnegative, total size at most
+$R$ suffices for every item of the prefix to pay. Counting only these
+payments gives
+\begin{equation}\label{eq:count}
+ H(R)\ \ge\ \E\sum_{j=1}^\tau P_jv_j\ind_{\{S_j\le R\}} .
+\end{equation}
+The cutoffs are imposed only in counting payment. They are never tested
+to change a physical decision.
+
+\paragraph{From prices to a probability law.}
+The weights $P_jv_j$ in \eqref{eq:count} need not sum to $M$ along
+a path. Replace them under the expectation by weights which do.
+Let
+\[
+ M_j=P_j C_{T_j}(u_j),\qquad \Delta_j=M_{j-1}-M_j .
+\]
+This is continuation value discounted by the chance of meeting the
+cutoffs. It starts at $M$, ends at zero and decreases weakly on each
+path. Indeed $P_j\le P_{j-1}$, room can only decrease and deletion
+gives $T_j\subseteq T_{j-1}$. In particular $\Delta_j\ge0$ even if
+the observed virtual size is much smaller than its mean.
+
+Let $\mathcal H_{j-1}$ include virtual draws and copies through $j-1$.
+Whether the step is reached, the action and $P_j$ are known then.
+On reaching the step, \eqref{eq:bell} gives
+\[
+ M_{j-1}=P_j\bigl(v_j+
+   \E[C_{T_j}(u_j)\mid\mathcal H_{j-1}]\bigr).
+\]
+The next copy reveals nothing about $X_j$ given this past. Hence
+\begin{equation}\label{eq:drop}
+ \E[\Delta_j\mid\mathcal H_{j-1},Y_j]=P_jv_j .
+\end{equation}
+This is a stepwise identity. Conditioning also on the completed virtual
+path here would generally reveal the very draw being averaged.
+Since $\ind_{\{S_j\le R\}}$ is measurable under the conditioning in
+\eqref{eq:drop}, we can substitute $\Delta_j$ in \eqref{eq:count}
+one term at a time, taking missing terms after stopping to be zero.
+
+Now, given the path and copies, choose an auxiliary index $J$ with
+probabilities $\Delta_j/M$. They sum to one by telescoping. Set $L=S_J$.
+For the same law of $L$ at every threshold we have
+\begin{equation}\label{eq:cdf}
+ H(R)\ge M\Pr(L\le R).
+\end{equation}
+Selecting $J$ samples a location for the analysis. It neither selects
+the word nor truncates its execution.
+
+\paragraph{Why a geometric law appears.}
+We must control how much copy load can accumulate while virtual space
+is spent. For a nondecreasing convex function $\phi$ we will use a
+potential $Z(s,u)=\E\phi(s+uG)$ at accumulated copy load $s$ and
+virtual room $u$. We need only $\phi(t)=t$ and
+$\phi(t)=(t-kb)_+$, so a finite mean suffices. For a step with both
+draws supported at $0,u$, the two unequal outcomes have the same
+probability. Their new potentials are $\phi(s)$ and $Z(s+u,u)$.
+To make their average equal the current potential, choose
+\[
+ \Pr(G=j)=2^{-j-1}\quad(j=0,1,\ldots),\qquad
+ 2Z(s,u)=\phi(s)+Z(s+u,u).
+\]
+The identity follows by separating the atom at zero and shifting the
+rest by one. Also $\Pr(G\ge j)=2^{-j}$ and $\E G=1$.
+
+For general draws condition on the past, write $s=S_{j-1}$,
+$u=u_{j-1}>0$, and put $p=\E[X_j\mid\mathcal H_{j-1}]/u$.
+The potential $Z(s+y,u-x)$ is convex separately in $x$ and $y$.
+Bounding a convex function on $[0,u]$ by the chord through its
+endpoints, first for one draw and then for the other, bounds the
+conditional expectation from above by that for independent endpoint
+draws with probability $p$ of $u$. Conditional independence keeps
+each mean unchanged when the other draw is fixed. The bound is
+\begin{align*}
+ &(1-p)^2 Z(s,u)+p(1-p)\{\phi(s)+Z(s+u,u)\}+p^2\phi(s+u)\\
+ &\hspace{1cm}=(1-p^2)Z(s,u)+p^2\phi(s+u)\le Z(s,u),
+\end{align*}
+where the last inequality is Jensen's inequality using $\E G=1$.
+At $u=0$ both fitting draws are zero and the potential is unchanged.
+Freeze the process at termination. Iterating the conditional bounds
+for at most the maximum word length and using $L\le S_\tau$ gives
+\[
+ \E\phi(L)\le \E\phi(S_\tau)\le \E Z(S_\tau,u_\tau)
+              \le Z(0,b)=\E\phi(bG).
+\]
+All copy loads are bounded by the maximum length times $b$. No
+moment of an unconditioned item size entered this calculation.
+
+\paragraph{Area and tails together.}
+It follows that $\E L\le b$ and, for integers $k\ge0$,
+\[
+ \E(L-kb)_+\le b\,\E(G-k)_+
+       = b\sum_{j=k+1}^{\infty}2^{-j}=b\,2^{-k}.
+\]
+Integrating \eqref{eq:cdf} on $[0,1]$ gives at least
+$M\E(1-L)_+\ge M(1-b)$. At $R=b(k+t)$, Markov's inequality gives
+$\Pr(L>R)\le \E(L-kb)_+/(bt)\le 2^{-k}/t$.
+This proves \eqref{eq:fresh}, including $R>1$ by the same prefix
+formula. At $t=2$ the next interval gives the same bound at $t=1$.
+\end{proof}
+
+\begin{lemma}[Chords of the gain]\label{lem:chord}
+The function $f$ is continuous and nonincreasing, with $f(z)\le1/z$
+for $z\ge1$. For $1\le z\le z_0$ and $z_0>1$,
+\begin{equation}\label{eq:chord}
+ 1-f(z)\ge (1-f(z_0))\,\frac{z-1}{z_0-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The adjoining formulas agree, including at one. For $z=k+t$ we have
+$2^k t\ge (k+1)t\ge k+t$. On each open piece the derivative of
+$(1-f(z))/(z-1)$ is nonpositive precisely when
+\[
+ 1/t+(k+t-1)/t^2\le 2^k .
+\]
+The left side has derivative $-2(k+t-1)/t^3\le0$ and starts at
+$k+1\le 2^k$. Continuity across the joins proves the claim for $z>1$,
+and at one both sides of \eqref{eq:chord} vanish.
+\end{proof}

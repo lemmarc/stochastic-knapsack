@@ -1,12 +1,14 @@
-# The Value of Adaptivity and Feedback in Risky Stochastic Knapsack
+# Finite Saturation and Inventory Laws for Risky Stochastic Knapsack
 
-Lemmarc · Version 1.1.0 · December 30, 2026
+Lemmarc · Version 2.0.0 · January 1, 2027
 
-An inspection reveals the cumulative load after a block of attempts. Read the summary for the guarantees by budget and the paper with its [essential proof companion](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf) for the inventory argument.
+**Why can three survive a large inspection budget?** Large draws, a long sequence of small draws and a last scan can each contribute roughly one best fixed payment. With the stock held fixed, enough inspections reveal everything needed. To approach three with a fixed budget $k\ge K$, the stock must grow.
+
+Start with [Theorem 1.1](manuscript/manuscript.pdf#page=2), then see the proof route on page 4 and the budget table on page 18. The threshold $K$ need not be optimal. See optional [Supplement I-A](../SUPPLEMENT-I-A/README.md) for parallel monitoring and prices.
 
 ## Main Results
 
-When overflow erases all reward, a sufficiently large fixed number of load inspections guarantees one third of the fully observed value. The factor three is sharp across inventories. Every finite stock of positive fixed-set value does strictly better.
+With independent sizes, fixed nonnegative rewards and complete forfeiture, compare full observation with $k$ inspections. For some absolute $K$ and every $k\ge K$, the supremum of this value ratio over stocks with positive fixed value is three. No finite stock attains it. For $n\ge k\ge K$, the shortfall of the $n$-item supremum is $\Theta((k/n)\log(en/k))$.
 
 ## Manuscript
 
@@ -14,7 +16,7 @@ When overflow erases all reward, a sufficiently large fixed number of load inspe
 
 ## Supplementary Material
 
-- [Technical companion to The Value of Adaptivity and Feedback in Risky Stochastic Knapsack](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/README.md) · version 1.0.0 · essential proofs
+- [Parallel Monitoring in Risky Stochastic Knapsack](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/SUPPLEMENT-I-A/README.md) · version 2.0.0
 
 ## Verification and Reproducibility
 
@@ -26,11 +28,11 @@ Not formalized.
 
 ## Citation
 
-Cite the manuscript as version 1.1.0 using the BibTeX entry above.
+Cite the manuscript as version 2.0.0 using the BibTeX entry above.
 
 ## Licensing
 
-No additional reuse license is granted for the manuscript and its editable sources. Applicable research software is licensed under the Apache License 2.0. File-specific terms take precedence for `verification/unicode_pdf.py` (Excluded from project grants). [Full licensing guide](LICENSING.md)
+No additional reuse license is granted for the manuscript and its editable sources. [Full licensing guide](LICENSING.md)
 
 ## Contributions and AI Use
 

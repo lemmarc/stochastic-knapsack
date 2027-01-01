@@ -1,0 +1,384 @@
+\section{A finite exclusion and the end of the induction}\label{sec:exclusion}
+
+The conflict is now quantitative. A large continuation on missed ranks
+is needed to break the common suffix test. But the corresponding child
+would make money under other fixed tests, each limited to $c$. The
+following lemma is the only computer-assisted part of the proof.
+
+\begin{lemma}[Exclusion at $4/3$]\label{lem:exclude}
+There is no simultaneous solution of the following conditions at
+$\lambda=4/3$. Take
+\[
+ 0\le c\le 2/3,\quad 0<r,\theta,Q\le1,\quad
+ w=1-c,\quad h=\lambda-w,\quad z=\lambda-r,\quad V=r\theta,\quad A=z+V.
+\]
+Use $\good=(0,1-Q]$ and $\bad=(1-Q,1)$ up to endpoints. Allow any
+bounded measurable nonnegative $W,J,K$ on the rank interval. Require
+$h<D\le1$, $0\le M\le D+V$, $G_*\ge0$, and the following tests.
+\begin{enumerate}
+\item $K=D+A-W$, $J\ge[A-W]_+$, $\int K\le w$, $\int J\le1-D$.
+On $\bad$, $W\le M$ and $\beta=\int_{\bad}(D+V-W)$.
+Require $G_*\ge\int_{\good}[\lambda+V-W]_+$ and \eqref{eq:strict}.
+\item Require \eqref{eq:rank} on the indicated ranks. On bad ranks with
+$W>0$ require the inequality in \eqref{eq:refined} for some $e=e(u)\ge0$
+satisfying
+\eqref{eq:angle}, with $a_0=\min(r,D+V)$ and $J_g=\int_{\good}J$.
+Here $e$ is an auxiliary variable subject only to these inequalities.
+Pointwise conditions are required almost everywhere.
+\item With $\gamma=1-f(\lambda/V)$ require $\gamma M\le1$,
+\eqref{eq:ordinary}, \eqref{eq:small} when $\theta<1/2$,
+\eqref{eq:shift} at every allowed pivot, and \eqref{eq:area} with
+$\delta=1-M(1-V/\lambda)\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Computer-assisted proof]
+One rejection illustrates the logic. Suppose $.45\le c\le .50$,
+$.4\le r\le .5$ and $.8\le Q\le1$, with any allowed $\theta$.
+On the bad ranks, $W\le M\le D+V$ gives $K\ge z$.
+Thus $\int K\ge Qz\ge .8(4/3-.5)=2/3$, whereas $w\le .55$.
+A single comparison excludes this whole box. Harder cells need
+bounds on averages over subintervals of ranks.
+
+Appendix~\ref{sec:certificate} derives interval rejection rules from
+these conditions. The program \texttt{boxes.cpp} with argument
+\texttt{43} applies them to the closed outer box
+$[0,2/3]\times[0,1]^3$. It exhausts the box by binary subdivision,
+with 362,328 terminal rejections and no undecided cell. A second
+implementation \texttt{panels.c} also exhausts it, with 360,879 terminal
+rejections. Each traversal alone suffices with its rounding argument.
+Table~\ref{tab:runs} records the checks.
+In \texttt{verification/code}, build the two sources with assertions
+enabled, respectively as C++20 and C17 with signed 128-bit support.
+Run the first executable with argument \texttt{43} and the second
+with no arguments. Compare with \texttt{verification/results}.
+See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-VI/REPRODUCE.md}{reproduction guide}
+for the exact sanitizer commands and the
+\href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-VI/VERIFICATION.md}{verification guide}
+for the correspondence between rejection codes and inequalities.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The quantities from a failure of \eqref{eq:test} meet the lemma's
+conditions. In particular the integrand for $G_*$ in \eqref{eq:G}
+is nonnegative and dominates $\lambda+V-W$, hence its positive part.
+Equation~\eqref{eq:KJ} gives the two budgets, and a bad rank with
+$W>0$ must fit at $a$. Sections~\ref{sec:rank} and~\ref{sec:area}
+therefore supply the remaining tests. Lemma~\ref{lem:exclude} rules
+out the failure. The first label and $\sigma$ were fixed before $y$
+was considered. They give \eqref{eq:line} for every $y$, hence
+\eqref{eq:main} for every pair. Completion in the unrestricted case
+was justified in Section~\ref{sec:model}.
+\end{proof}
+
+\subsection{Where the comparison loses information}
+
+The proof counts only physical prefixes meeting all virtual cutoffs.
+It bounds the copy process by endpoint draws, uses tail bounds instead
+of its whole law, and retains only part of the dependence between
+ranks. A point surviving some of the tests need not come from
+any inventory. The value $4/3$ is a slope for which the exclusion
+closes. Neither its optimality nor the necessity of computation for
+other proofs follows. A slope of one would give the desired upper bound
+of two, but the failure domain would grow to $c\le1$, and both the
+charges and comparison widths would change. A successful calculation
+at one slope supplies no certificate at the other.
+
+A sharper bound on $C(1)/B(1)$ would still leave the question of a
+common suffix at the improved slope. Can one strengthen the simultaneous
+guarantee, or find a good order efficiently with a specified representation
+of the input laws? The present proof uses adaptive optimization over
+residual capacities and gives no running-time bound for finding the order.
+
+\appendix
+\section{Specification of the exclusion}\label{sec:certificate}
+
+This appendix describes how to verify Lemma~\ref{lem:exclude} using
+integer bounds. There are no sampled item laws and no grid assumption
+on the four real coordinates. Unknown functions enter only through
+integral bounds and panel means. An upper bound on a mean need not
+hold at each point.
+
+\subsection{Intervals and initial charges}
+
+A subscript $-$ or $+$ on a variable denotes a lower or upper endpoint.
+Square brackets with a subscript $+$ still denote positive part.
+Write $q=Q_-$ for the lower mass, with $Q_+$ the upper mass. Maintain
+$d<D\le D_+$, $m<M\le M_+$
+and $\overline W\le W_+$. Here $d,m$ are strict lower bounds, local
+to this calculation. The unit of the integer scale is $1/U$. Addition
+and subtraction are exact on this scale, reversing endpoints for a
+subtracted interval. For nonnegative scaled integers $i,j$ use floor
+and ceiling of $ij/U$ for products and of $iU/j$ for quotients with
+$j>0$. Higher products can instead be divided once after multiplication.
+Intersect valid bounds, rounding lower bounds down and upper bounds up.
+
+Form $w,h,z$ by subtraction, and use
+\[
+ V_-=r_-\theta_-,\quad V_+=r_+\theta_+,\qquad
+ A_-=\lambda-r_+(1-\theta_-),\quad
+ A_+=\lambda-r_-(1-\theta_+)
+\]
+with outward rounding. The box includes zero faces. A failure needs
+$r,\theta,Q>0$ and $h<1$. Discard a box if an upper endpoint of a
+required positive coordinate vanishes or $h_-\ge1$. Binary splits
+always leave strictly positive upper endpoints for $r,\theta$.
+On $\bad$, $K=z+b$ and $J\ge z-D$. Thus clip $Q_+$ using
+\begin{equation}\label{eq:clip}
+ Q\le w_+/z_-,\qquad
+ Q\le(1-h_-)/(z_--h_-)\quad\text{if }z_->1 .
+\end{equation}
+Indeed $(1-D)/(z-D)$ decreases in $D$ when $z>1$. Reject if
+$Q_+<q$ or $Q_+=0$. We always have $z_-\ge1/3$.
+
+For nonnegative parameters define
+$I(p,s,y)=\int_0^y[p-s/u]_+\,du$.
+It vanishes for $py\le s$ and equals $py$ for $s=0$. Otherwise put
+$t=1-s/(py)$. Integrating from $s/p$ to $y$ gives
+\begin{equation}\label{eq:series}
+ I=py\{t+(1-t)\log(1-t)\}
+   =py\sum_{j=2}^\infty\frac{t^j}{j(j-1)} .
+\end{equation}
+Use lower $py$, upper $s$, then lower $t$ and positive terms only.
+The C++ function \texttt{area} accumulates powers through 18.
+The C function \texttt{integral} uses Horner's rule through 24,
+including the factor $py$ in the coefficients. Both give lower bounds
+even when the rounded product is too small to use the series.
+
+Set $Y=1-Q_+$ and $P=(1+A_+)c_+$. By \eqref{eq:rank} take
+\begin{align*}
+ G_-&=I(\lambda+V_-,P,Y), & K_g^-&=I(d+A_-,P,Y),\\
+ J_g^-&=I(A_-,(1+A_-)c_+,Y),&
+ J_{\rm all}^-&=I(A_-,(1+A_-)c_+,1).
+\end{align*}
+These bound $G_*$, good $K$, good $J$ and total $J$ from below.
+For $J$, the use of $A_-$ twice is deliberate. The positive part of
+$A-(1+A)c/u$ increases weakly with $A$, since it can be positive
+only if $c/u<1$. Start with
+\begin{equation}\label{eq:start}
+ d=h_-+G_-/Q_+,\qquad D_+=1-J_{\rm all}^-,
+ \qquad N=d+V_-,\qquad m=N .
+\end{equation}
+Use this initial $d$ to define the fixed $N$ before updating $d$.
+By \eqref{eq:limits} we have $D>d$ and $M\ge\overline W>N$.
+Evaluate $K_g^-$ with the current $d$. Start the upper caps for $M$
+and $\overline W$ at two and the interval for $\beta$ at
+$[0,w_+-qz_-]$. In particular $N\ge1+V_+$ is impossible. If
+$\theta_+<1/2$, \eqref{eq:small} has decreasing coefficient and
+$\int_{\bad}W>q(h_-+V_-)+G_-$. Reject if the resulting lower payment
+exceeds $c_+$.
+\subsection{Propagating the chord and area constraints}
+
+Reject crossed intervals, including $d\ge D_+$ or $m\ge M_+$.
+For a lower gain $1-f(l/v)$ take lower numerator $l$ and upper
+denominator $v$ with $l>v$. At $v=0$ take gain one by the limiting
+formula. Otherwise write $l/v=k+t$ using
+$k=\lfloor(l-v)/v\rfloor$ and $1\le t<2$.
+Round the loss $2^{-k}v/(l-kv)$ up. One program rounds the reciprocal
+factor up before division by $2^k$, the other uses a single ceiling.
+One mesh unit bounds the loss for $k\ge28$ at $U=63{,}000{,}000$
+and for $k\ge29$ at $U=300{,}000{,}000$, since $2^k>U$ there.
+
+Use $\gamma_-=1-f(\lambda/V_+)$ rounded down,
+$\ell_-=\min(A_-,\lambda-V_+)$ and
+$P_0=h_--V_+-Q_+r_+(1-\theta_-)$. Then
+\begin{equation}\label{eq:prop}
+ \begin{aligned}
+ \gamma_- M &\le 1,\qquad M\le D_++V_+,\\
+ \gamma_- M[\ell_--w_+]_+ &\le c_+\ell_-,\\
+ \gamma_- M[P_0+\beta]_+ &\le c_+(\lambda-V_-),\\
+ \beta &\le \min\{Q_+(D_+-h_-)-G_-,\,w_+-qz_--K_g^-\}.
+ \end{aligned}
+\end{equation}
+The first chord uses monotonicity of $[1-w/\ell]_+$ in $\ell$.
+The last line uses \eqref{eq:strict} and the $K$ budget. Solve for
+upper caps on $M$ with $\beta_-$, or on $\beta$ with $m$, only for
+positive divisors. Direct contradiction tests can use the same
+inequalities without division. A cap may be tested without storing it.
+In particular $\gamma_-m\ge1$ is impossible by strictness.
+
+Put $a_*=\min(r_-,d+V_-)$, $w_*=1-c_+$,
+$\delta^+=1-m(1-V_+/\lambda)$ rounded up.
+A negative $\delta^+$ is impossible. If
+$P_1=a_*w_*-\delta^+(a_*+w_*)>0$, raise
+$\beta_-$ to at least a lower rounding of $P_1/(1-\delta^+)$.
+Indeed both lower factors then exceed $\delta^+$, so $\delta^+<1$.
+Solving \eqref{eq:area} gives the expression
+$(aw-\delta(a+w))/(1-\delta)$ at $a=a_0$. It increases in
+$a,w$ in this range and decreases in $\delta$ since $aw-a-w\le0$
+for $a,w\in[0,1]$. A cell touching zero cannot create a spurious
+positive update.
+
+For the shifted chord use the pivot $T_0=[D_+-r_-]_+$ if
+$L_0=\lambda-V_+-T_0>0$. By \eqref{eq:strict} an upper cost for $G_*$ is
+\[
+ P_2=\min\{Q_+(D_+-h_-)-\beta_-,
+             Q_+[W_+-h_--V_-]_+\}.
+\]
+Reject negative cost. Otherwise use \eqref{eq:shift} with lower
+$m$, lower gain at $(\lambda-T_0)/V_+$, upper mass, upper cost and
+lower width $L_0$. Reject if this lower payment exceeds $c_+$.
+Cross multiplication by the positive width is equivalent when the
+bracket is positive. A nonpositive bracket gives no rejection.
+
+\subsection{A pass over the bad interval}
+
+At each pass split the actual reversed interval $0\le x'=1-u\le Q$
+into $n$ equal panels. Fractions of $Q$ have endpoints bounded above
+by the same fractions of $Q_+$. Use
+\[
+ s=\min(A_-,\lambda-D_+),\qquad j=1-d-J_g^-,\qquad R_+=r_+ .
+\]
+Reject $j<0$. On panel $i=0,\ldots,n-1$ take an upper endpoint
+$X_+=(i+1)Q_+/n$ rounded up. Bound $e$ by $X_+$, $Q_+$,
+$\beta_+/a_*$ if $a_*>0$, and
+\begin{equation}\label{eq:panel}
+ \begin{cases}
+ X_+-[sX_+-j]_+/R_+,&s\le R_+,\\
+ j/s,&s>R_+ .
+ \end{cases}
+\end{equation}
+Indeed \eqref{eq:angle} gives $x'-[sx'-j]_+/R_+$. This is
+nondecreasing in the first case and has maximum $j/s$ at the
+intersection of the two lines in the second. Round these upper bounds
+outwards. Denote the resulting minimum by $e_i$.
+
+Let $l_i=iQ_+/n$ and $r_i=(i+1)Q_+/n$. An upper bound on the mean of
+$1/u$ on the actual panel is
+\[
+ Z_i=\tfrac12\big((1-l_i)^{-1}+(1-r_i)^{-1}\big)
+ \quad\text{if }r_i<1 .
+\]
+The convex reciprocal lies below its secant and both endpoint values
+increase with $Q$. Thus an upper bound on the mean of $W$ is
+\begin{equation}\label{eq:means}
+ p_i=\min\{M_+,\ (1+\lambda\theta_+)c_+ Z_i,\
+                     c_++\lambda c_+(\theta_++e_i)Z_i\}.
+\end{equation}
+The latter two bounds use \eqref{eq:rank} and \eqref{eq:refined}.
+Zero $W$ needs no $e$ estimate. If an endpoint reaches one, even
+through rounding, omit both reciprocal tests. C++ rounds the endpoints
+up and then the quotients up. Clipping these terms at ten has no effect
+since $M_+\le2$. In C, with integer mass endpoint $Q_I=U Q_+$,
+put $a_I=nU-iQ_I$, $b_I=a_I-Q_I$. For scaled numerator $y_I$
+and $b_I>0$ the upper result for its product with $Z_i$ is
+$\lceil y_I nU(a_I+b_I)/(2a_I b_I)\rceil$.
+
+Let $S_i$ be the sum of the first $i$ bounds $p_j$, with $S_0=0$.
+For $i<n$ we must have
+\[
+ nN<S_i+(n-i)M,\qquad M>(nN-S_i)/(n-i).
+\]
+Use these for early rejection against $M_+$ or to raise $m$.
+A negative quotient cannot improve the positive strict lower bound,
+so truncation toward zero there is harmless. At the end reject
+$S_n\le nN$. Form
+\[
+ P_W=S_n/n,\quad
+ P_b=\frac1n\sum_{i=0}^{n-1}[d+V_--p_i]_+,\quad
+ P_J=\frac1n\sum_{i=0}^{n-1}[A_--p_i]_+ .
+\]
+Round $P_W$ up and the two charges down. By convexity of positive
+part these charges bound the conditional means of $b$ and $J$ on
+$\bad$ from below. Apply
+\begin{equation}\label{eq:passes}
+ \begin{aligned}
+ \overline W&\le P_W, & \beta&\ge q P_b,\\
+ D&>\max\{m-V_+,\ h_-+G_-/Q_++P_b\},&
+ D&\le 1-J_g^--qP_J .
+ \end{aligned}
+\end{equation}
+For the strict update use \eqref{eq:limits} with
+$\beta/Q\ge P_b$. For $q>0$ also take
+\[
+ D\le(w_+-K_g^-)/q-A_-+P_W,\qquad
+ D\le\beta_+/q-V_-+P_W .
+\]
+These follow by integrating $K$ on $\bad$ and using the definition of
+$\beta$, respectively. Repeating the pass propagates information
+between the two intervals. Stopping the passes without a contradiction
+always sends the box to subdivision or reports an unresolved search.
+
+\subsection{Integer safety and coverage}\label{sec:coverage}
+
+Both programs use signed integers with assertions enabled. Prices and
+ranks are scaled, counts are ordinary integers. In C++ $U=63{,}000{,}000$
+and argument \texttt{43} sets $\lambda U=84{,}000{,}000$ exactly.
+In C $U=300{,}000{,}000$ and $\lambda U=400{,}000{,}000$ are built in.
+The C implementation uses signed 128-bit intermediates for the large
+products. The following bounds explain the arithmetic margins.
+
+\begin{itemize}
+\item Ranks and gains are at most one, $A\le4/3$, $V\le1$.
+After the crossing tests, active surplus bounds are at most one,
+$\beta$ bounds at most one and active $M$ bounds at most two.
+A quotient with a one-unit denominator may be large. Initial lower
+bounds are checked before multiplication, caps are intersected before
+reuse, and partial sums are converted to means before ordinary price
+products. A new partial lower bound on $M$ in C++ is compared with its
+cap before further price products.
+\item In C++ the reciprocal numerators are below four units of value,
+so even two quotients at a one-unit integer denominator sum to less
+than $10U^2$ in integer units. The remaining ordinary price factors
+are bounded by ten in value, the panel counts by 160. Sums of panel
+charges are at most $320U$ before division. A conservative envelope
+$1024U^2$ for raw intermediates fits in signed 64 bits.
+\item In C the ordinary scaled products and differences use less than
+$16U^2$, within signed 64 bits. There are at most 67 panels per pass.
+The reciprocal numerator is below $30{,}000U^3$ since $y_I\le3U$,
+and the shifted comparison uses less than $8U^4$ in absolute value.
+These and the widened products of accumulated charges fit in signed
+128 bits. Upward wide quotients are checked before narrowing.
+Both executions also use a nonrecovering undefined-behavior sanitizer.
+\end{itemize}
+
+Start at the full closed box. At depth $k$ and pass number $j$ counted
+from zero, the C++ panel count is
+$\min(160,4+\lfloor k^2/240\rfloor+\lfloor j^2/2\rfloor)$
+for up to 12 passes, with early stopping on selected unchanged bounds.
+C uses $5+\lfloor k/4\rfloor+\lfloor j^2/3\rfloor$ for up to 13 passes.
+A surviving cell is split along a coordinate of largest weighted
+width, in the order $(c,r,\theta,Q)$. C++ uses weights $(17,10,6,8)$,
+first coordinate on ties, floor midpoint and lower child first.
+C uses $(16,11,7,9)$ among splittable coordinates, last on ties,
+ceiling midpoint and upper child first. Each midpoint belongs to
+\emph{both} children. An unsplittable choice, unresolved depth limit
+(76 or 58), node guard or failed assertion cannot certify the box.
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\caption{Exact exclusion at $\lambda=4/3$. Nodes include internal
+splits. Panels count visits across passes, including partial passes
+when applicable.}\label{tab:runs}
+\smallskip
+\begin{tabular}{lrrrr}
+\toprule
+Source & Nodes & Leaves & Max.\ depth & Panels\\
+\midrule
+\texttt{boxes.cpp} & 724,655 & 362,328 & 37 & 112,380,908\\
+\texttt{panels.c} & 721,757 & 360,879 & 37 & 136,999,072\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading the two traversals.}
+In \texttt{boxes.cpp}, \texttt{prune} works with a strict lower bound
+\texttt{M} on the virtual value. It uses \texttt{Wmax} for its upper
+bound and \texttt{maxW} for an upper bound on the bad mean. In
+\texttt{panels.c}, \texttt{exclude} calls these three quantities
+\texttt{m}, \texttt{cap} and \texttt{W}. In both programs the names
+\texttt{d}, \texttt{D} bound the surplus, and \texttt{v}, \texttt{V}
+bound the scaled excess $V$. The price of the initial item no longer
+appears separately. It entered the calculation through $c$.
+
+The first program records rejection counts by reason. The second
+also checks the full binary tree identity and the sum of $2^{-k}$ over
+leaves at their respective depths, using denominator $2^{58}$.
+These are consistency checks. Coverage follows from the actual child
+endpoints, validity of each rejection over the entire cell and
+exhaustion of the traversal. The two implementations share the
+inequalities. The second was written with knowledge of the first and
+uses a different scale, integral evaluation, secants, propagation and
+traversal. Their agreement checks implementation choices while leaving
+the physical reduction a separate mathematical obligation.

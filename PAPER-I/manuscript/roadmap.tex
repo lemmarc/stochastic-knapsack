@@ -1,0 +1,210 @@
+\section{From convergence to a finite plateau}\label{sec:inventory}
+
+The error in Theorem~\ref{fb:upper} pays for rounding a small
+item. Merely calling more items small makes this error worse.
+Calling fewer items small might require more inspections than we
+have. The way out is to ask what the inventory would have to look
+like if \emph{no} comparison with the given budget produced a
+noticeable gain.
+
+\subsection{What near equality forces}
+
+Take $B=1$ and write $Y_i=X_i$ for sizes, reserving $X$ below for
+a surplus. Keep zero rewards in $n$ but ignore them in play by
+private simulation. Put $A_0=2\cdot10^{12}$. For $k$ sufficiently
+large use any of the scales
+\[
+ \tau_0=A_0/k,\qquad
+ \tau\in[\tau_0,\delta_0]\ \cup\ \{2^{-j}\tau_0:j=1,2,\ldots\},
+\]
+where $\delta_0$ is an absolute small constant. For $v_i\le\tau$
+put $\ell_i=-\log(1-\mathbb E\min(Y_i,1))$, taking $+\infty$
+at mean one. Maximize the fractional nominal reward times the
+exponential of minus total cost, at total cost at most one, using costs $\ell_i$ and omitting
+infinite costs. Denote the optimizing nominal and cost by $\lambda,t$,
+write $P=1-t$, $h=e^{-t}$, and put $x_i=v_i/\lambda$ for all
+labels when $\lambda>0$. This is a local normalization.
+
+\begin{theorem}[Supply of efficient items]\label{stock}
+There are absolute $U,K,\delta_0>0$ such that, at every such scale
+for $k\ge K$, if $R\ge3R_k-\tau^2$, then
+\[
+ \lambda\ge1/4,\qquad 0\le P\le U\tau^2,\qquad
+ |R_k/\lambda-h|\le U\tau^2 .
+\]
+Some set of distinct labels has total $x$ at least $1.01$, each
+with $v_i\le U\tau/k$ and $\ell_i\le (1+U\tau^2)x_i$.
+\end{theorem}
+
+The full proof is in Theorem~\ref{i:uniform}. We give
+the logic of the induction here because its order matters. There
+is no policy that pays for an inspection at every scale.
+
+\paragraph{Who chooses the next item?}
+It is useful to audit the proof with an even more restricted
+benchmark. Allow $k$ inspections, at most one of them covering
+several items. That inspection can come first or late. All of the
+following comparisons leave the final fixed suffix unread.
+\begin{center}
+\begin{tabular}{@{}p{.20\linewidth}p{.39\linewidth}p{.33\linewidth}@{}}
+\toprule
+Comparison & Information used & Expense on one path\\
+\midrule
+Projection at one cutoff &
+The analyst sees the full path and selects an inequality for
+a singleton available to the comparison player. Its draw is fresh
+given the past. &
+On coarse scales at most $\lceil k/2\rceil$ large and
+$\lfloor k/2\rfloor$ other projections. On fine scales use the
+quotas below, including a possible late block replay.\\[4pt]
+Test at the root &
+Fix a list suggested by a history. Evaluate it from the start
+on independent draws. The test has no access to that history in play. &
+A single read for a block test. The longer test in
+\eqref{i:probe} adds at most $k-1$ singleton reads.\\[4pt]
+Long-path test &
+A private simulation chooses the initial block. Afterwards only
+readings and private draws determine the next offer.
+A high at a probe ends the test. &
+One block, then only permitted singleton probes. In the ordinary
+budget application reserve at most $k-1$ probes.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only estimates on the stock pass from one cutoff to the next.
+At the last scale the price bound alone forces order $k/u$
+labels for error $u^2$. The same scale also supplies path estimates.
+They buy a simulated history of logarithmic length in reward units,
+so a sparse set of probes can still reach considerable value.
+Section~\ref{mon:test} converts that opportunity into the stronger
+deficit bound. The restriction after Corollary~\ref{i:charges}
+checks the short comparisons one by one.
+
+\paragraph{The two accounts.}
+Follow a fully informed optimal history. Some attempts are projected,
+meaning that we compare against the action of inspecting that single
+item in a second Bellman problem. This problem has bank $a$ in
+$\lambda$ units and space $r$, and retains all unprojected labels.
+The actual space is $\theta\le r$. A projection is a legal candidate
+in the Bellman maximum at its current state. We need no rule by which
+a player seeing only that state could infer the full history.
+The final test below is different. It must be executable with
+only paid observations, permitted free readings and private coins.
+At unprojected successes credit a price, usually
+$\min(x_i,\ell_i)$, against the difference in the banks.
+
+The envelope of Section~\ref{fb:analysis} uses a floor
+$d_r(a)$ for the normalized comparison value. Deleting some small
+labels by projection changes the supporting list. Rounding a
+fractional prefix near its stationary value costs only second order,
+and an extra reserve proportional to $\tau(1-r)$ covers deterioration
+as space is used. A further $P$ suffices if small labels can be
+projected. This follows from
+$\sum_{v_i\le\tau}(x_i-\ell_i)_+=P$ and the fact that deleted
+rewards are already in the bank (Lemmas~\ref{f:price}
+and~\ref{f:floor}). Let $d$ include these reserves and put $X=d-rh$.
+In particular $X\ge ha$.
+
+\paragraph{Why slack is useful.}
+In the near-equality range $t>.99$ the root envelope has loss
+at least $.04P+.8(d-h)$ from $3d$ (Lemma~\ref{f:envelope}).
+At a projected step an affine majorant pays for the expected
+successor. It leaves a gap on success and an intercept on failure.
+The latter still pays a constant times $\theta$ when the remaining
+space is large. The slope at the boundary and the derivative with
+respect to space control different losses. In particular a tangent
+must cover successors whose budget has fallen below the old boundary.
+Proposition~\ref{f:stability} converts a total error
+allowance $\mathcal H$ into
+\[
+ \mathbb E[\theta\min(X^2,X)\mathrm 1_{\rm live}]=O(\mathcal H),
+ \qquad L=O(\sqrt{\mathcal H}),
+\]
+at arbitrary stops for the first bound and for total expected
+successful projected load $L$ in the second. A small convex
+correction measures excursions from the boundary. In the region
+where its curvature cannot immediately be used, the proof stops
+and restarts the comparison. Dropping $\theta$ in the first bound
+would demand control just where the failure intercept vanishes.
+
+\paragraph{One induction step.}
+The base covers \emph{all} real $\tau\ge\tau_0$ up to $\delta_0$.
+Large items can be projected until their bank alone justifies
+the replay estimate. Separate tests projecting one price band at a
+time control the rounding error by $O(\tau\sqrt{\mathcal H})$.
+In particular, when $\tau>\tau_0$ the tests can still spend order
+$k$ observations, essential for the factor $1/k$ in the stock bound.
+
+At a finer scale, the preceding set of mass $1.01$ remains eligible
+if $k\ge2U$. A fall of the supporting price by more than the previous
+relative error would make all those items strictly profitable and
+force their purchase, contradicting the fall. In the other direction
+the optimized objective can only decrease. Multiplying the resulting
+ratios costs a geometric sum of squared scales, uniformly over depth.
+This gives only
+\[
+ T=\max\{\tau^2,P,|R_k/\lambda-h|\}=O(U\tau^2).
+\]
+Iterating this estimate alone would lose a factor at each step.
+
+Use a fresh comparison at the current cutoff. Reserve half the
+budget, rounded up, for $v_i>\tau_0$. At actual space above half
+inspect a quota of order $k$ of the difficult intermediate items.
+Those with $x_i>M\sqrt T$ pay through a singleton test. When
+$\theta\le1/2\le r$, separate fit tests bound the number of
+dangerous attempts before $\theta\le\varepsilon\sqrt T$, where
+one inspected replay suffices. Below $r=1/2$ use a conditional
+charge. Spare quotas test the supply of items. The total is at
+most $k$ independently of depth (Section~\ref{i:rules}).
+
+At exhaustion of the intermediate quota the stopped moment bounds
+its live probability with $\theta>1/2$ by $O(\mathcal H/(k\tau)^2)$.
+Missing premiums cost $O(UM^2T)$ there, hence only
+$O(U^2M^2/k^2)\mathcal H$ in expectation. The other dangerous term
+is price times load on nearly efficient unprojected successes.
+An inspected block followed by a fixed suffix controls low draws.
+For high draws before a small nominal $a_0$ has accumulated, test
+whether there is still a valuable continuation. If so, the singleton
+test pays. Otherwise full play loses a fixed amount against its
+envelope. Later, an initial block fitting the observed load lets a
+fresh inspection profit from a high draw. Its usable price depends
+on defects already seen, so rare costly histories must enter the
+averaging (Sections~\ref{i:compatible} and~\ref{i:high}).
+
+In all, writing $\mathcal H$ for Section~\ref{i:section}'s $H$,
+\[
+ \mathcal H\le \tau^2+C\tau\sqrt{\mathcal H}
+       +(C\varepsilon^2+C_M a_0+o(1))\mathcal H .
+\]
+Take $\varepsilon$ small, fix the singleton constant $M$, take $a_0$ small,
+then take $U$ large enough for the recovered bounds and finally
+$K$ large. The last error tends to zero uniformly in depth.
+Thus $\mathcal H=O(\tau^2)$ independently of the inductive $U$.
+To see the price cutoff, project the first quota of small attempts
+above $V\tau/k$. Exhausting it alive with substantial space forces
+$X$ of order at least $V\tau$. The moment bound makes this unlikely
+for large fixed $V$. On surviving histories of sufficient nominal,
+discard inefficient items using their summed defect. The remaining
+mass exceeds one and restarts the argument.
+
+
+\paragraph{Dictionary for the induction.}
+In the next two sections a nominal is a sum before survival
+weighting. The following quantities refer to a single cutoff.
+\begin{center}
+\begin{tabular}{@{}lp{.70\linewidth}@{}}
+\toprule
+Symbols & Interpretation\\\midrule
+$\lambda,t,P$ & Optimizing nominal, log cost and unused cost. The
+earlier envelope used clipped means in the optimization.\\
+$a,c$ & Bank from inspected labels and credit for unprojected successes.\\
+$r,\theta,s$ & Comparison space, actual space and unprojected load
+$s=r-\theta$.\\
+$D,d,X$ & Bellman payment, normalized value including reserve,
+and surplus $d-rh$.\\
+$W,V$ & Envelope and its correction for the stopped moment.\\
+$T,H$ & Preliminary discrepancy and total error in
+Section~\ref{i:section}. The latter is $\mathcal H$ above.\\
+\bottomrule
+\end{tabular}
+\end{center}

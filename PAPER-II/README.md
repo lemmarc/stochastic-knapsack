@@ -1,12 +1,16 @@
-# Simultaneous Approximation at Exact Capacities for Stochastic Packing and Paths
+# Recovering Feasible Decisions at Exact Stochastic Capacities
 
-Lemmarc · Version 1.1.0 · December 30, 2026
+Lemmarc · Version 2.0.0 · January 1, 2027
 
-A decision has to remain useful when the threshold or the law of an independent onward trip is revealed later. One feasible substitute must work at every cut, including ties.
+A distributional sketch cannot be dispatched down a road. The list must contain actual choices. The profit coordinates are part of the input. Without a profit requirement even the empty set would meet every nonnegative weak capacity bound. Loads are independent across labels and may be dependent within a label. Choose the representative before seeing the thresholds. The guarantee covers any mix of strict and weak coordinate tests.
+
+[Theorems 1.1–1.2](manuscript/manuscript.pdf#page=2) give the construction and a lower bound on the cost of printing a list. That bound alone says nothing about the cost of optimizing a single supplied query. Both results carry over from the earlier edition (§1.4).
+
+For paths, [Theorem 1.4](manuscript/manuscript.pdf#page=3) gives one listed route per target that loses at most $\varepsilon/2$ in on-time probability at every deadline. At a supplied rational deadline one can get within $\varepsilon$ of optimal.
 
 ## Main Results
 
-With independent loads, one list can approximate every feasible target across all thresholds without enlarging capacity. On some networks even randomized advance approval needs a polynomial degree proportional to inverse error, although the announced optimum is easy to find.
+For every feasible target, one listed feasible set simultaneously preserves the specified nonnegative additive profit coordinates within factors $1\pm\varepsilon$. The same set loses at most $\varepsilon$ in success probability across all tests at the original capacities. This holds for all subsets or the independent sets of one matroid, with independent rational load tables and fixed load and profit dimensions.
 
 ## Manuscript
 
@@ -22,11 +26,11 @@ Not formalized.
 
 ## Citation
 
-Cite the manuscript as version 1.1.0 using the BibTeX entry above.
+Cite the manuscript as version 2.0.0 using the BibTeX entry above.
 
 ## Licensing
 
-No additional reuse license is granted for the manuscript and its editable sources. Applicable research software is licensed under the Apache License 2.0. File-specific terms take precedence for `verification/unicode_pdf.py` (Excluded from project grants). [Full licensing guide](LICENSING.md)
+No additional reuse license is granted for the manuscript and its editable sources. [Full licensing guide](LICENSING.md)
 
 ## Contributions and AI Use
 

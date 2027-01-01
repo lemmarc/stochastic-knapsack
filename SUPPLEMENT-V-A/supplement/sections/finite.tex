@@ -1,0 +1,296 @@
+\section{Rounding with an explicit additive constant}\label{sec:finite}
+
+At full retention, an early payment is safe even if the next item
+overflows. This makes it possible to keep the entire first payment
+while estimating later ones by products. There is still a difficulty
+with long lists. An error bound for a single pair of positions, charged
+once to every prefix that contains it, could swamp the gain from a good
+first choice. We keep the product factors at the other positions in
+each such charge. They make the sum of the charges finite on the part
+of the inventory where long lists are needed.
+
+\begin{theorem}\label{thm:finite}
+For $\alpha=1$ and every integer $d\ge1$,
+\[
+ C\le\LP\le\left(\frac{4d}{3}+774\right)B.
+\]
+For explicitly listed finite joint laws with probabilities, sizes and
+prices given as binary rationals, a deterministic algorithm running in
+polynomial bit time returns a permutation with expected payment at least
+$\LP/(4d/3+774)$.
+\end{theorem}
+
+The proof uses the original program without the additional failure
+constraint. It builds on the use of clipped loads in stochastic
+packing and on the pair estimates and conditional expectations for binary vectors in \cite[Sections~3 and~5]{dgv}. The coefficient $4/3$ will come from a quadratic
+in the clipped mean of the first label. The additive constant pays
+for four sufficient thresholds in the analysis and two preliminary
+estimates. We make no optimality claim for it.
+
+\subsection{Finding enough excess in one interval}
+
+Put $K=4d/3+774$. For $\LP=0$ any permutation works. Otherwise multiply
+all prices by $K/\LP$ and use the scaled prices throughout the proof.
+We seek a list worth at least one. Let $y$ be an optimum of the
+program. If some $w_i\ge1$, take that label first. Henceforth $w_i<1$
+for all $i$. Define the excess
+\[
+ e_i=w_i-\tfrac43 c_i.
+\]
+Since the program permits total expected clipped load $d+1$,
+\begin{equation}\label{f:excess}
+ \sum_i y_i e_i\ \ge\ K-\tfrac43(d+1)=774-\tfrac43 .
+\end{equation}
+A large sum can arise from many very small payments. In that case the
+cost of losing the payment on the failing attempt is small as well.
+
+\begin{lemma}\label{f:cheap}
+Let $J=\{i:e_i>0,\ v_i\le1/3\}$. If $\sum_{i\in J}e_i\ge1$,
+listing all of $J$ in any fixed order gives expected payment at least one.
+\end{lemma}
+
+\begin{proof}
+Let $A_i$ be the probability of reaching $i$ and let $H$ be the
+probability of an overflow on this list. Credit each reached label
+if its size fits the empty knapsack. The expected sum of these
+credits is $\sum_{i\in J} A_i w_i$ by independence. Only a failed
+attempt can receive this credit without earning its price, at a loss
+of at most $1/3$. On any overflow the attempted loads, clipped at one
+in total for each individual vector, sum to at least one. Indeed, a
+single vector of norm at least one suffices, and otherwise the
+violated coordinate alone has sum greater than one. Thus
+$\sum_{i\in J} A_i c_i\ge H$. Since $A_i\ge1-H$, the payment in
+expectation is at least
+\[
+ \sum_{i\in J} A_i\bigl(\tfrac43 c_i+e_i\bigr)-H/3
+ \ \ge\ H+(1-H)\sum_{i\in J} e_i
+ \ \ge\ 1. \qedhere
+\]
+\end{proof}
+
+If this test fails, the labels with positive excess, $y_i>0$ and
+$v_i>1/3$ have total weighted excess strictly greater than
+$774-7/3$, by \eqref{f:excess} and $y_i\le1$. Each has
+$c_i<3/4$ because $4c_i/3<w_i<1$. Split these labels into four
+classes by $c_i$, as in Table~\ref{f:classes}. For a class $G$ write
+\[
+ E_G=\sum_{i\in G}y_i e_i,\qquad N=\sum_{i\in G} y_i.
+\]
+Here $E_G\le N\le |G|$. Since the thresholds sum to $771<774-7/3$,
+some class meets its threshold. It remains to show how to use any
+such class.
+
+\begin{table}[htbp]
+\centering
+\caption{Sufficient weighted excess for rounding within a single
+class. Each random position uses probabilities $y_i/N$ in that class.
+The indicated prices enter the lower bound on payment.}\label{f:classes}
+\smallskip
+\begin{tabular}{@{}lrlc@{}}
+\toprule
+Range of $c_i$ & $E_G$ required & First position & Later prices\\
+\midrule
+$[0,1/6]$   & $200$ & Random, price $1/3$ & $1/3$\\
+$(1/6,2/5]$ & $260$ & Maximum $c_i$, full credit & $w_i$\\
+$(2/5,3/5]$ & $133$ & Maximum $c_i$, full credit & $w_i$\\
+$(3/5,3/4)$ & $178$ & Maximum $c_i$, full credit & $w_i$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A lower bound that can be optimized one position at a time}
+
+Fix a qualifying class $G$. Put
+\[
+ \pi_i=y_i/N\quad(i\in G),\qquad
+ \overline{f}=\sum_{i\in G}\pi_i f_i,\qquad
+ \mu=\overline{c},\quad q=1-\mu,\quad m=\max_{i\in G} c_i.
+\]
+Generate a sequence $I_1,\dots,I_k$ of labels before executing any
+attempts. Each position is an independent sample from $\pi$, except
+that we may fix the first position at a label $o$ with $c_o=m$.
+Cut the sequence immediately before the first repeat, keeping the
+entire sequence if there is none. A repeat causes no physical attempt.
+We analyze a score on the original sequence so that we can take
+expectations using independent positions.
+
+Let $H_i=1-c_i$. For the payment at position $j$, use a scoring
+price $r_j=r_j(I_j)$ between $0$ and $v_{I_j}$. Form a starting
+term $S_j$ and a deduction $D_{abj}$ for each pair $1\le a<b\le j$,
+\begin{equation}\label{f:score}
+ \begin{aligned}
+ S_j &= r_j\prod_{u=1}^j H_{I_u},\\
+ D_{abj} &=
+ \mathbf{1}_{\{I_a=I_b\}} S_j
+ +2r_j\langle z_{I_a},z_{I_b}\rangle
+   \prod_{\substack{1\le u\le j\\u\ne a,b}} H_{I_u},\\
+ U_j &= S_j-\sum_{1\le a<b\le j}D_{abj}.
+ \end{aligned}
+\end{equation}
+For a fixed first label $o$ we replace $U_1=S_1$ by $w_o$, leaving
+all terms for $j\ge2$ unchanged.
+
+\begin{lemma}\label{f:valid}
+For each given sequence of labels, the expected payment of the cut
+list is at least $\sum_{j=1}^k U_j$.
+\end{lemma}
+
+\begin{proof}
+If the prefix through $j$ contains a repeat, at least one deduction
+removes the entire starting term, so $U_j\le0$. For a distinct
+prefix its payment at $j$ is the actual price times the indicator of
+joint fit, which also justifies the separate singleton rule.
+We detail the product estimate underlying \eqref{eq:pair} because
+the factors left in \eqref{f:score} are essential here.
+
+At position $u$ let $X$ be the vector drawn there and set
+$h_u=(1-\|X\|_1)_+$ and $Z_u=X\mathbf{1}_{\{\|X\|_1<1\}}$.
+In \eqref{f:score} replace $H_{I_u},z_{I_u}$ by $h_u,Z_u$.
+On joint fit the resulting score is at most the price. On overflow
+a zero starting term needs no further check. Otherwise let $x_u$
+be the load on a violated coordinate and $s=\sum_{u\le j}x_u>1$.
+After division by the starting term, the pair deductions sum to at least
+\[
+ 2\sum_{a<b\le j}\frac{x_ax_b}{h_a h_b}
+ \ \ge\ \sum_{a=1}^j\frac{x_a(s-x_a)}{h_a}
+ \ \ge\ s .
+\]
+The first inequality uses $h_u\le1$ and the second uses
+$h_a\le1-x_a<s-x_a$. This makes the score nonpositive.
+Independence of distinct labels recovers \eqref{f:score} on taking
+expectations. For a repeated prefix the same products can be
+interpreted using independent virtual draws at each occurrence.
+The nonpositive score for that prefix already suffices.
+\end{proof}
+
+\begin{lemma}\label{f:cost}
+Suppose $c_i\le\beta$ throughout $G$ and $r_j\le r$ for every
+possible label at position $j\ge2$. Then each pair in that prefix costs
+\[
+  \E D_{abj}\le \frac{r(1+4\beta)}{N}\,q^{j-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+First replace $r_j$ by $r$ in both deductions. This permits separation
+even when the price belongs to one of the paired positions. The
+remaining $j-2$ positions contribute an expected product at most
+$q^{j-2}$, since a fixed first position has $H_o=1-m\le q$.
+For the repeat term drop the two factors at $a,b$. The probability
+of a match is at most $\max_i\pi_i\le1/N$, since at least one
+position is sampled from $\pi$ independently of the other.
+
+For the dot product, each coordinate $t$ of the mean of $z$ under
+$\pi$ satisfies
+\[
+ \sum_{i\in G}\pi_i(z_i)_t
+ \ \le\ \frac1N\sum_{i\in G} y_i\,\E\min(1,X_{it})
+ \ \le\ \frac2N .
+\]
+The other position has $\|z_i\|_1\le c_i\le\beta$ for every possible
+choice of its label. Thus the expected dot product is at most
+$2\beta/N$, which enters with coefficient two.
+\end{proof}
+
+\subsection{Short lists and a distinguished first label}
+
+For the first row of Table~\ref{f:classes}, take six independent
+positions, all with scoring price $1/3$. This is allowed since all
+actual prices in $G$ exceed $1/3$. We have $N\ge200$ and $q\ge5/6$.
+The expected starting term at $j$ is $q^j/3$. The six prefixes have
+$\sum_{j=1}^6\binom j2=35$ pair occurrences in total. Applying
+Lemma~\ref{f:cost} with $\beta=1/6$ and bounding $q^{j-2}$ by one
+for the deductions gives
+\[
+ \E\sum_{j=1}^6 U_j
+ \ \ge\ \tfrac13\sum_{j=1}^6(5/6)^j
+        -\frac{35\cdot5}{9\cdot200}
+ \ =\ \frac{141547}{139968}>1.
+\]
+In particular, no division by the mean load is needed when it vanishes.
+
+Now take one of the last three rows with left and right endpoints
+$a,\beta$. Use a fixed first label $o$ with $c_o=m$, then sample
+independent labels with scoring prices $w_i\le v_i$.
+The reason to spend a large clipped load first is that the first
+attempt earns its entire singleton credit in expectation. Every
+later position bears the product factor $1-m$ from this choice, but
+we can also bound all its own factors $1-c_i$ below by $1-m$.
+
+For the calculation, extend the independent suffix indefinitely.
+As $\mu>a>0$, the expected starting terms sum to
+\begin{equation}\label{f:quadratic}
+ \begin{aligned}
+ w_o+\sum_{j=2}^{\infty}(1-m)q^{j-2}\,\overline{w(1-c)}
+ &=w_o+(1-m)\frac{\overline{w(1-c)}}{\mu}\\
+ &\ge \tfrac43 m+(1-m)^2\frac{\overline w}{\mu}\\
+ &=\tfrac43\bigl[m+(1-m)^2\bigr]
+       +(1-m)^2\frac{E_G}{N\mu}.
+ \end{aligned}
+\end{equation}
+Here $w_o\ge4m/3$ and $\overline w=4\mu/3+E_G/N$.
+The bracket equals $3/4+(m-1/2)^2$. Thus even at the worst balance
+between the first credit and later survival, the first term on the
+last line pays one. We use the remaining excess for all deductions.
+
+Since $w_i\le1$, Lemma~\ref{f:cost} bounds their expected sum by
+\[
+ \frac{1+4\beta}{N}\sum_{j=2}^{\infty}\binom j2 q^{j-2}
+ =\frac{1+4\beta}{N\mu^3},
+\]
+using the second derivative of the geometric series. In particular
+the score series is absolutely integrable. Comparing this bound
+with \eqref{f:quadratic}, it suffices that
+\[
+ E_G\ge\frac{1+4\beta}{a^2(1-\beta)^2},
+\]
+because $\mu\ge a$ and $m\le\beta$. Substitution gives, in order,
+$260$, $2125/16$ and $1600/9$. Rounding up gives exactly the last
+three entries of the table. Therefore the expected total score is at
+least one. For every $j>n$ there must be a repeat in the prefix, so
+$U_j\le0$. Keeping just the first $n$ positions preserves the bound.
+
+\subsection{Deterministic selection and bit cost}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:finite}]
+The singleton and low-price tests use only scaled data and the
+class test uses the solution $y$. In either sampling scheme,
+fix positions in order. For each label of positive sampling
+probability, evaluate the conditional expectation of the total
+score with that label at the next position. Choose one maximizing
+this expectation, breaking ties by input order. Its value is at
+least the previous conditional mean. After the last choice the
+score is at least one. Cut before the first repeat as above.
+Lemma~\ref{f:valid} proves the payment guarantee, and appending all
+unused labels cannot harm an earlier payment at full retention.
+Undoing the scaling gives the asserted bound. This argument also
+proves the value comparison for Borel laws, since the positions
+range over finitely many labels and all moments used are bounded.
+
+For the bit claim, the joint tables give $P_i,c_i,z_i$ and all
+coordinate costs by rational sums. The exact rational program
+yields an optimum of polynomial encoding length in polynomial
+bit time. To compute a conditional expectation, assign each fixed
+position its point mass and each undecided position its law $\pi$.
+For a starting term take the product of the means of the factors,
+combining $r_j$ with $H_{I_j}$ at the last position. For each
+deduction, sum over the two labels at its paired positions. Include
+the repeat test or dot product and all factors at those positions,
+including $r_j$ if $j$ is one of them. For all remaining positions
+multiply the corresponding one-position means. These calculations
+use independent choices even when equal labels are possible. No
+conditional distribution given distinctness is needed.
+
+There are $O(n^3)$ pair occurrences, at most $n^2$ label pairs
+per occurrence, and at most $n^2$ trial choices over the whole
+selection procedure. Each calculation uses polynomially many sums
+of products of $O(n)$ rational factors of polynomial bit length.
+For instance one may first tabulate the one-position means and
+the pair coefficients, then use the product of their denominators
+and the other input denominators, raised to a power $O(n)$, as a
+common denominator. The numerators also have polynomial bit length
+by the product lengths and the number of summands. Recomputing
+from these tables for each trial avoids growth from repeated
+conditioning. The algorithm compares lower bounds on payment
+without evaluating the law of a long list's accumulated load.
+\end{proof}

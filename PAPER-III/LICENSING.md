@@ -1,17 +1,10 @@
 # Licensing and Attribution
 
-Lemmarc. *One Deadline or Two? Choosing a Stochastic Path Before the Deadline Is Revealed*, version 1.0.0, December 30, 2026.
+Lemmarc. *How Many Routes Must Be Approved Before the Deadline Law Is Known?*, version 2.0.0, January 1, 2027.
 
-The original manuscript, scientific summary and their editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials. Applicable research software is licensed under the Apache License 2.0.
-
-[Apache License 2.0](LICENSES/Apache-2.0.txt)
+The original manuscript, scientific summary and their editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials.
 
 ## File Groups
-
-### Apache License 2.0
-
-- [verification/peel.py](verification/peel.py)
-- [verification/routes.py](verification/routes.py)
 
 ### Reserved where applicable
 
@@ -21,21 +14,18 @@ The original manuscript, scientific summary and their editable sources are publi
 - [README.md](README.md)
 - [REPRODUCE.md](REPRODUCE.md)
 - [VERIFICATION.md](VERIFICATION.md)
-- [manuscript/algorithm.tex](manuscript/algorithm.tex)
-- [manuscript/discussion.tex](manuscript/discussion.tex)
-- [manuscript/grid.tex](manuscript/grid.tex)
-- [manuscript/literature.tex](manuscript/literature.tex)
+- [manuscript/computation.tex](manuscript/computation.tex)
+- [manuscript/introduction.tex](manuscript/introduction.tex)
+- [manuscript/location.tex](manuscript/location.tex)
 - [manuscript/manuscript.pdf](manuscript/manuscript.pdf)
 - [manuscript/manuscript.tex](manuscript/manuscript.tex)
-- [manuscript/oracle.tex](manuscript/oracle.tex)
-- [manuscript/ordered.tex](manuscript/ordered.tex)
-- [manuscript/output.tex](manuscript/output.tex)
+- [manuscript/rank.tex](manuscript/rank.tex)
 - [manuscript/references.bib](manuscript/references.bib)
-- [manuscript/sets.tex](manuscript/sets.tex)
+- [manuscript/selection.tex](manuscript/selection.tex)
 - [manuscript/summary.pdf](manuscript/summary.pdf)
 - [manuscript/summary.tex](manuscript/summary.tex)
-- [manuscript/ternary.tex](manuscript/ternary.tex)
-- [manuscript/verifier.tex](manuscript/verifier.tex)
+- [manuscript/timing.tex](manuscript/timing.tex)
+- [manuscript/words.tex](manuscript/words.tex)
 
 ## Scope and Exclusions
 

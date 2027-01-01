@@ -1,0 +1,172 @@
+\section{Benchmarks and main results}\label{sec:model}
+
+\subsection{The experiment}
+
+There are $n<\infty$ labels and $d\ge1$ unit capacities. Label $i$ has a finite deterministic reward (or price) $v_i\ge0$ and a random vector $X_i$ with Borel law $\mu_i$ on $[0,\infty)^d$. Vectors are independent across labels. Coordinates of one vector may be arbitrarily dependent. No moment assumption is needed. We write $\mathbf 1$ for the all-ones vector and use componentwise inequalities.
+
+Start with load zero and bank zero. At each decision one may stop or try one unused label. The entire vector is revealed on attempt. If adding the vector leaves the load at most $\mathbf 1$, the attempt succeeds, the load increases accordingly and $v_i$ enters the bank. Otherwise play ends immediately with payment $\alpha$ times the bank \emph{before} this attempt, $0\le\alpha\le1$. Stopping and exhaustion pay the entire bank. Put $b=1-\alpha$.
+
+An adaptive policy makes measurable decisions from the revealed history and independent private randomness. Its optimal expected payment is $C$. A fixed list is an ordered sublist without repetitions, possibly empty, chosen before observing any sizes and executed without skipping up to its end or first failure. Its optimal expected payment is $D_0$. We call these policies physical to stress that they operate on the original stock. A lottery over lists cannot improve $D_0$. At $\alpha=1$ we can append unused labels without loss and also write $B=D_0$. At smaller $\alpha$ such an extension risks the bank.
+
+Given the history just before each attempt, including any policy coins, unused labels have their original product law. This follows by induction since the next index is decided before its vector is exposed. A finite backward induction suffices to optimize $C$. The state can include the unused set, load and bank. Each continuation value is bounded by the sum of prices, integration against a fixed Borel kernel preserves measurability and ties between finitely many actions can be broken by index. We use this existence argument without a computational claim.
+
+For a particular list, index prices by position and let $F_j$ be the probability that the first $j$ loads fit together. Nonnegativity identifies this event with success through position $j$. The expected payment of a list of length $\ell\ge1$ is
+\begin{equation}\label{eq:pay}
+         \alpha\sum_{j=1}^{\ell} v_j F_j+
+             b F_\ell\sum_{j=1}^{\ell}v_j .
+\end{equation}
+Indeed every successful price keeps its $\alpha$ share, and all the remaining shares are returned together on complete survival. In particular, at zero retention a bound on the first few $F_j$ says little unless the list can end at a useful length.
+
+\subsection{Attempt probabilities}
+
+Define
+\[
+ P_i=\Pr(X_i\le\mathbf 1),\quad w_i=v_i P_i,\quad
+ c_i=\E\min(1,\norm{X_i}_1),\quad c_{ih}=\E\min(1,X_{ih}).
+\]
+The load statistics in Section~\ref{sec:opening} can be compared directly. By taking expectations of the pointwise bounds for clipped loads,
+\[
+ \max_h c_{ih}\ \le\ \E\min(1,\max_h X_{ih})
+ \ \le\ c_i\ \le\ \sum_h c_{ih}.
+\]
+We budget the expected clipped sum $c_i$ in the linear program
+\begin{equation}\label{eq:lp}
+\begin{aligned}
+ \LP=\max\quad &\sum_i y_i w_i\\
+ \text{subject to}\quad &0\le y_i\le1,\qquad \sum_i y_i c_i\le d+1,\\
+ &\sum_i y_i c_{ih}\le2\qquad (1\le h\le d).
+\end{aligned}
+\end{equation}
+Write $\LP^+$ for the maximum after adding $\sum_i y_i(1-P_i)\le1$. The superscript means an additional constraint. Neither objective depends on $\alpha$.
+
+\begin{lemma}[Attempt bounds]\label{lem:attempt}
+For each policy its attempt probabilities are feasible for $\LP^+$ and its expected payment is at most their objective. Thus
+\[
+             D_0\le C\le\LP^+\le\LP .
+\]
+\end{lemma}
+\begin{proof}
+Let $I_i$ indicate an attempt and $y_i=\E I_i$. If $R_i$ is the residual vector just before that attempt, the expected gross contribution is
+\[
+ v_i\,\E\big[I_i\,\mu_i([0,R_i])\big]\le y_i w_i
+\]
+with the integrand zero on nonattempt. Settlement can only decrease the gross sum. The successful loads use at most $d$ units in total and one in each coordinate. The single possible failure costs at most one extra unit under each clipping. An attempted vector that fails on its own necessarily causes that failure. Taking expectations, using freshness on attempt, gives all three budgets.
+\end{proof}
+
+The aggregate constraint saves almost a factor of two over adding the coordinate bounds. The latter are indispensable to our proof as well. For $d\ge2$ take two deterministic unit vectors per axis, all prices one. The coordinate constraints allow value $2d$, the aggregate reduces it to $d+1$. Conversely $d+1$ copies on just one axis give value $d+1$ without that coordinate constraint but only two with it. The aggregate controls how much we buy, the coordinate bounds how often the purchases interfere.
+
+\begin{example}[A wrong credit and an impossible plan]\label{ex:small}
+Take one axis and unit prices at permanent payment. Two deterministic unit loads permit both attempts, but the second cannot earn. Both programs pay two. Thus realizable marginals alone would still leave a credit error.
+
+With two independent fair draws from $\{0,2\}$, the all-ones attempt vector meets even the extra budget, yet no order can guarantee reaching the second attempt. One label alone allows every marginal by tossing a coin. If instead each draw equals zero with probability $1/4$ and two otherwise, the two optima differ. The box point earns $1/2$ in $\LP$, whereas $\LP^+$ limits the sum of attempts to $4/3$ and earns $1/3$.
+
+Now require sure singleton fit. Any two labels can both be attempted, so randomizing over subsets realizes the whole box. Three independent fair draws from $\{0,1\}$ suffice to break this property. Trying all three with certainty would require two initial attempts, which both draw one with probability $1/4$. That event precludes a third attempt. Both programs still credit three, using $3/2$ units of expected clipped load. The true optimum is $1+3/4+1/2=9/4$ by the identical fresh laws. The failure budget is blind to this obstruction.
+\end{example}
+
+\subsection{Three comparisons}
+
+All ratios below require $D_0>0$. Equivalently some $w_i>0$, by singletons and Lemma~\ref{lem:attempt}. Otherwise all values are zero. At each fixed $d,\alpha$, define separate suprema over all such finite stocks by
+\[
+ \Gamma_d(\alpha)=\sup\frac C{D_0},\qquad
+ \Lambda_d(\alpha)=\sup\frac{\LP}{D_0},\qquad
+ \Lambda_d^+(\alpha)=\sup\frac{\LP^+}{D_0}.
+\]
+In particular, a stock witnessing a large $\Lambda_d$ need not witness a large $\Gamma_d$.
+
+For $0<u\le1$ let $q=1-u$. In the diagonal stock of Section~\ref{sec:opening} with replacement probability $u$, every singleton fits. A longer prefix must avoid every replacement. This gives the stopping tests
+\begin{equation}\label{eq:T}
+ T_1(u)=1,\qquad
+ T_\ell(u)=\alpha\Big(1+\sum_{j=2}^{\ell}q^j\Big)+b\ell q^\ell
+ \quad (\ell\ge2).
+\end{equation}
+Here and below a list length is a positive integer unless the empty list is expressly allowed. Put
+\begin{equation}\label{eq:curve}
+\begin{aligned}
+ L(\alpha)&=\alpha+b e^{-1/b}\quad(b>0),\qquad L(1)=1,\\
+ f(\alpha,u)&=\sup_{\ell\ge1}uT_\ell(u)\quad(u>0),\qquad
+ f(\alpha,0)=L(\alpha),\\
+ M(\alpha)&=\min_{0\le u\le1} f(\alpha,u).
+\end{aligned}
+\end{equation}
+The factor $u$ expresses the cost of an item in units of expected capacity. With unit prices the budget buys about $d/u$ labels. Dividing their total credit by $d$ and then by the best list payment gives $1/(u\sup_\ell T_\ell)$. The list chooses its length knowing the law. Thus $M$ minimizes over replacement probabilities \emph{after} optimizing the integer length. The boundary value $L$ tests only rare replacements, as $u\downarrow0$.
+
+\begin{theorem}[Relaxation and physical separation]\label{thm:main}
+The functions $M,L$ are continuous with $0<M<L$ throughout $[0,1]$,
+$M(0)=1-3^{-1/3}$ and $M(1)=3/4$. As $d\to\infty$,
+\[
+  \frac{\Lambda_d(\alpha)}d,\quad
+  \frac{\Lambda_d^+(\alpha)}d
+       \ \longrightarrow\ \frac1{M(\alpha)}
+       \qquad\text{uniformly on }[0,1].
+\]
+There exist absolute $g>0$ and $d_0$ such that, for every $d\ge d_0$ and every $\alpha\in[0,1]$,
+\begin{equation}\label{eq:strict}
+            \frac{\Gamma_d(\alpha)}d\le\frac1{M(\alpha)}-g.
+\end{equation}
+For each $\alpha$, $\liminf_{d\to\infty}\Gamma_d(\alpha)/d\ge1/L(\alpha)$.
+\end{theorem}
+
+For algorithms, an input specifies each price and an explicit finite joint table of vector outcomes and their probabilities. All entries are binary rationals in the sense of ratios of binary-encoded integers. Time is measured in the total bit length, including every coordinate of the listed outcomes. At a factor $F$ against a benchmark we promise a legal fixed list with expected payment at least that benchmark divided by $F$.
+
+\begin{theorem}[Effective comparison]\label{thm:alg}
+For fixed rational $\alpha\in[0,1]$ and rational $\varepsilon>0$ a deterministic polynomial bit-time algorithm achieves a factor
+\[
+         (1/M(\alpha)+\varepsilon)d+O_{\alpha,\varepsilon}(1)
+                   \quad\text{against }\LP .
+\]
+\end{theorem}
+
+The exponent of the polynomial can depend on both parameters. The algorithm evaluates lower bounds for lists. It needs neither exact long-list evaluation nor an optimal adaptive policy. The matching lower construction in Section~\ref{sec:envelope} makes the leading coefficient optimal against either program, even with unlimited computation. It leaves room to improve the algorithmic factor against $C$.
+
+\begin{theorem}[Sharp restricted regimes]\label{thm:regimes}
+Let $s=\max(1,\max_i \E|\{h:X_{ih}>0\}|)$. At fixed $\alpha$ and every $\varepsilon>0$,
+\begin{align*}
+ \frac{\LP}{D_0}&\le (1/L(\alpha)+\varepsilon)d+
+                         O_{\alpha,\varepsilon}(1+s),\\
+ \frac C{D_0}&\le (1/L(\alpha)+\varepsilon)d+
+                         O_{\alpha,\varepsilon}(1+\log(d(n+1))).
+\end{align*}
+The first factor is constructive as in Theorem~\ref{thm:alg}.
+
+Along sequences with $d\to\infty$ and arbitrary $\alpha=\alpha_d$, the sharp coefficient for $C/(dD_0)$ is $1/L(\alpha)$ under any one of the following conditions.
+\begin{enumerate}
+\item $\log n=o(d)$.
+\item $s=o(d)$.
+\item On a joint realization of the stock, possibly enlarged by auxiliary randomness, each label can be marked or unmarked so that the realized unmarked labels fit together almost surely and the largest individual mark probability tends to zero.
+\end{enumerate}
+In the last two cases this holds also for both relaxation ratios divided by $d$. Sharpness means that the limsup of the difference from $1/L(\alpha_d)$ is nonpositive on every qualifying sequence and that the difference tends to zero on a qualifying sequence for any prescribed $\alpha_d$.
+\end{theorem}
+
+The inventory condition alone controls only the physical ratio. The first stock in Section~\ref{sec:opening} has just $2d$ labels and makes both LPs too large at $\alpha=1$. The joint-fit condition will follow from a necessary obstruction to excess loss, Theorem~\ref{thm:joint}. The support estimate uses the original LP and allows a tolerance in the leading term. It gives no claim of a finite bound with slope exactly one at $\alpha=1$.
+
+\begin{theorem}[Permanent payment]\label{thm:permanent}
+At $\alpha=1$ the following three comparisons hold.
+\begin{enumerate}
+\item For physical policies,
+$\displaystyle \limsup_{d\to\infty}\frac{\Gamma_d(1)}d
+ \le\frac{5756017514}{5120000000}<\frac98$.
+\item For the relaxation, $\LP\le(4d/3+774)B$. This factor is achievable by a deterministic polynomial bit-time permutation algorithm on the stated rational inputs.
+\item For labels each confined almost surely to one predetermined coordinate, the supremum of $C/B$ is at least $d+1$ in every dimension and equals $d+1$ for $d\ge3$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Guide to the proofs.}
+All benchmarks use the best fixed list as denominator. The algorithms below construct lists on the rational inputs of Theorem~\ref{thm:alg}. The strict saving against $C$ uses successful histories of the competing policy and is existential.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Benchmark & Comparison & Proof\\
+\midrule
+$\LP,\LP^+$ & Sharp limit and LP algorithm & Sections~\ref{sec:envelope}--\ref{sec:round}, \ref{sec:separation}\\
+$C$ & Uniform saving and lower bound & Sections~\ref{sec:histories}--\ref{sec:regimes}\\
+$\LP$ & Expected support algorithm & Proposition~\ref{r:sparse}\\
+$C$ & Inventory bound & Proposition~\ref{r:inventory}\\
+\midrule
+$C$ at $\alpha=1$ & Limsup below $9/8$ & Supplement, Section~2\\
+$\LP$ at $\alpha=1$ & $4d/3+774$ algorithm & Supplement, Section~3\\
+$C$ on fixed axes at $\alpha=1$ & Exact gap for $d\ge3$ & Supplement, Section~4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:regimes} also gives the joint-fit criterion and the common sharp example.
+All three parts of Theorem~\ref{thm:permanent} require the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/SUPPLEMENT-V-A/supplement/supplement.pdf}{scientific supplement}, \emph{Rank Bounds and Fixed Orders Under Permanent Payment} (version 1.0.0), in the collection at \texttt{SUPPLEMENT-V-A/\allowbreak supplement/\allowbreak supplement.pdf}. Only the first part uses the history estimates in Section~\ref{sec:histories} and a computer-assisted integral bound. The two other proofs are independent.

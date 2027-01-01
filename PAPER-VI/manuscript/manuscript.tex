@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One Order for All Residual Capacities in Stochastic Knapsack},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 1.0.0}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title{One Order for All Residual Capacities in Stochastic Knapsack}
+\author{Lemmarc}
+\date{Version 1.0.0 --- January 1, 2027}
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\good}{\mathcal U}
+\newcommand{\bad}{\mathcal V}
+\newcommand{\calF}{\mathcal F}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a stochastic knapsack in which the first overflow ends play and
+earlier rewards are permanent. A fixed order chosen before the first draw
+must use the same suffix however much space remains. For finite inventories
+with independent nonnegative sizes and fixed nonnegative rewards, normalize
+the best fixed value at capacity one to be at most one. We prove that a
+single deterministic order at every residual capacity $x$ earns in expectation
+at least the optimal adaptive value at any capacity $a$ minus
+$4(1-x+a)/3$, simultaneously for $x,a\in[0,1]$. This holds also for one
+feasible word when both policies face the same subsequence-closed family of
+nonrepeating attempts. At full capacity the adaptivity gap is at most $7/3$,
+leaving a gap to the known lower bound of two. The proof constructs a
+common suffix by induction. An auxiliary lottery of orders, evaluated on
+fresh sizes, yields both integral and tail estimates through a geometric
+random variable. A finite integer calculation excludes failure of the
+induction over a continuous four-dimensional domain.
+\end{abstract}
+
+\input{comparison.tex}
+\input{replay.tex}
+\input{induction.tex}
+\input{exclusion.tex}
+
+\section*{Contributions and AI use}
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer asked for a comparison over the entire capacity range and supplied earlier AI-assisted exploratory work on potentials. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The two programs check the same mathematical reduction. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+
+\begin{samepage}
+{\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+\end{samepage}
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

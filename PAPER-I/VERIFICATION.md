@@ -1,13 +1,7 @@
 # Verification and evidence
 
-An inspection reveals the cumulative load after a block of attempts. Read the summary for the guarantees by budget and the paper with its [essential proof companion](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf) for the inventory argument.
+**Why can three survive a large reading budget?** Large draws, a long sequence of small draws and a last scan can each contribute roughly a fixed payment. The [finite comparison](manuscript/manuscript.pdf#page=2) is strict for every stock with positive fixed value. For $n\ge k\ge K$ the shortfall from three has order $(k/n)\log(en/k)$. The absolute threshold $K$ need not be the least possible one. See optional [Supplement I-A](../SUPPLEMENT-I-A/README.md) for parallel monitoring and prices.
 
-The finite saturation, inventory and monitoring arguments are analytical. Read the paper together with the [technical companion](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/README.md). Its first two sections supply the induction and path estimates. The numerical work concerns separate comparisons.
-
-* Theorem 9 uses the [512-rank example](verification/lower.py). Companion Theorem S27 strengthens the global lower bound to $G>3.030627306126$. Its [three-gate certificate](verification/refinement.py) reconstructs four price lists at 5,000 ranks and checks the finite payment bounds using integer Taylor enclosures and rational arithmetic.
-* Theorem 10 uses [scalar inequalities](verification/scalar.py) and a [closed box cover](verification/verify.py) for the upper bound $5000/(511e)$. Companion Theorem S18 uses a different crossing for one inspection, checked with [integer](verification/crossing.py) and [rational](verification/crossing_rational.py) subdivisions. Both rely on the same written reduction.
-* [Local checks](verification/local_checks.py) test the terminal scope, one transfer and implementation margins. [Monitoring examples](verification/monitoring.py) test a fractional trigger and overlapping reports. These are diagnostics only.
-
-The programs do not prove the physical case splits, the external conditional product bound or the reductions to the tested inequalities. They do not establish sharp constants or implement the general approximation schemes.
+Go from [the route on page 4](manuscript/manuscript.pdf#page=4) to [the table on page 18](manuscript/manuscript.pdf#page=18). Each price scale tests a different possible policy. Adding their reading counts would change the comparison. Sections 7–8 contain the earlier technical core. The strict fit estimate uses [Han and Nie, Theorem 1.2](https://arxiv.org/pdf/2608.22816v2). Continue to optional [I-A](../SUPPLEMENT-I-A/README.md) for simultaneous monitoring budgets. The earlier numerical comparisons play no role in the saturation proof.
 
 The proofs have not been formally verified in a proof assistant.

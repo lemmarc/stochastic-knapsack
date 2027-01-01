@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 1.0.0}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\given}{\,\vert\,}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\dd}{\mathrm{d}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{When Attempt Probabilities Overstate\\Adaptivity in Stochastic Knapsack}
+\author{Lemmarc}
+\date{Version 1.0.0 --- January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can the worst gap between a relaxation and a fixed order be realized by an adaptive policy?
+We consider stochastic knapsack with $d$ unit capacities, independent item vectors and arbitrary dependence within each vector. Overflow ends play and leaves a fraction $\alpha$ of past rewards.
+We study an attempt-probability linear program with clipped load budgets.
+Its worst ratio to the best fixed sublist is asymptotic to $d/M(\alpha)$, uniformly in $\alpha$, where $M$ comes from an integer stopping problem.
+The worst adaptive ratio is at most $d/M(\alpha)-g d$ for an absolute $g>0$ in all sufficiently large dimensions.
+The distinction comes from compatibility.
+A nearly full coordinate on a successful history limits the total load of its companions.
+Ranking residual capacities across histories turns these limits into extra surviving prefixes of a fixed list.
+For fixed rational retention and accuracy, a deterministic polynomial-time algorithm on explicit rational tables attains the relaxation coefficient to the prescribed accuracy.
+The stronger physical comparison is existential.
+We identify the sharp physical coefficient for subexponential inventories and for sublinear expected support.
+With permanent rewards the relaxation coefficient is $4/3$, whereas the physical upper coefficient is below $9/8$.
+\end{abstract}
+
+\input{sections/opening.tex}
+\input{sections/model.tex}
+\input{sections/envelope.tex}
+\input{sections/rounding.tex}
+\input{sections/histories.tex}
+\input{sections/separation.tex}
+\input{sections/regimes.tex}
+\input{sections/discussion.tex}
+
+\section*{Contributions and AI use}
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. This work included the design and analysis of the algorithms. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational checks cover the integral enclosure and selected finite calculations. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+
+\begin{samepage}
+{\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+\end{samepage}
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

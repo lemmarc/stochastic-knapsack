@@ -1,12 +1,12 @@
-# Feedback and Partial Forfeiture in Binary Stochastic Knapsack
+# Partial Protection and the Limits of Ordered Stochastic Knapsack
 
-Lemmarc · Version 1.0.0 · December 30, 2026
+Lemmarc · Version 2.0.0 · January 1, 2027
 
-Overflow leaves a guaranteed fraction of previously earned rewards. The order condition constrains which sets fit. The player still chooses the order of attempts.
+Start with the ordered one-high stock in §1. [Theorem 1.2](manuscript/manuscript.pdf#page=3) uses independent size and mark pairs across labels. All lows fit together, any $m+1$ marks overflow and each nonempty subset designates a fitting sole mark. With $d\ge m$, fixed reading budget and variable common mark probability, one cutoff controls all reward layers. The player need never see a mark directly.
 
 ## Main Results
 
-In an ordered binary stock with a common probability of a high draw, the worst ratio for any fixed inspection budget falls from three to two as more earned reward is protected. Near full protection the finite-stock correction changes scale, even after optimizing over reward weights.
+How much does feedback buy if some earnings survive overflow? The paper gives a sharp protection curve for designated compatible stocks with variable common mark risk. Against fixed lists the unrestricted scalar supremum exceeds the one-mark curve by more than $0.000022$ throughout the protection range $[0,0.11]$.
 
 ## Manuscript
 
@@ -22,7 +22,7 @@ Not formalized.
 
 ## Citation
 
-Cite the manuscript as version 1.0.0 using the BibTeX entry above.
+Cite the manuscript as version 2.0.0 using the BibTeX entry above.
 
 ## Licensing
 

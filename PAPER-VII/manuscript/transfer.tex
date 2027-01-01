@@ -1,0 +1,46 @@
+\section{Removing the extra supply}\label{transfer}
+
+The extras separate risky waiting from safe exploration. The same
+leading values are possible without them. This matters because
+an extra can fail by itself, unlike a regular label.
+
+\begin{proposition}\label{regular}
+The limits for $C,O_K,D_k,J_{k,K}$ above apply after deleting
+all extras. This includes the absolute comparisons for vanishing
+and diverging $kp$.
+\end{proposition}
+\begin{proof}
+Adding extras can only help, since approved permutations can be
+extended. For the converse simulate the original experiment of
+size $n'=\lfloor n/3\rfloor$ on each axis, using the smallest
+indices for its regular labels. On axis one reserve the upper
+half of the physical indices. Prepend the smallest reserved index
+as a guard and map the simulated extras injectively to larger
+reserved indices. This fits for all sufficiently large $n$.
+
+On a low guard, any simulated extra high fails because the guard
+has a smaller index. Its low fits whenever the simulated prefix
+fits, by the minimum criterion. Regular tests are unchanged since
+their indices are smaller than all reserved ones. Include the
+guard in the first block without a new read. At each reading
+subtract the guard's presumed low load once, plus the low loads
+of exactly those mapped extras already attempted. The guard is
+reserved but is never a mapped extra. This recovers the simulated
+observation on the low-guard event. With full feedback ignore
+the guard outcome and treat surviving simulated extras as zero.
+A high guard may cause failure inside a block. If it instead
+leads to an inconsistent reading, settle at that decision.
+No action changes inside a committed block. On an initially empty
+policy one can simply stop.
+
+Every approved word is mapped with the same guard and completed
+to a permutation. Thus both caps are respected, also if the guard
+is high and creates an unexpected failure. Its probability $p$
+costs at most the forgone independent simulated payment times
+$p$ in expectation. On low the added scaled bank changes receipts
+by at most $p$. The uniform scaled bound and $n'p\to\infty$
+prove the limit claims. For $kp\to\infty$ the direct truncation
+comparison with $O_K$ also works on regulars alone.
+\end{proof}
+This simulation does not preserve finite minima or relative
+errors in a vanishing deficit.

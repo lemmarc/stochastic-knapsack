@@ -1,0 +1,53 @@
+\section{Two comparisons for residual capacity}
+\subsection{Charging an adaptive path}
+
+The following elementary exchange will also allow us to charge an
+unobserved run of small rewards.
+
+\begin{lemma}[Space and survival]\label{gu:trade}
+Let $W(b,r)\ge0$ be affine in $r\in[0,r_0]$ and locally absolutely
+continuous in $b\ge0$, with
+$0\le W_b\le\min(W,W_r)$ almost everywhere in $b$ for each $r$.
+When $r_0=0$ omit the condition on $W_r$. If $0<s\le1$ and $0\le y\le r$,
+then
+\[
+ s W(b+y-\log s,r-y)\le s W(b-\log s,r)\le W(b,r).
+\]
+\end{lemma}
+\begin{proof}
+Trading space for bank has derivative $W_b-W_r\le0$, while at fixed
+space $e^{-b}W$ is nonincreasing. These integrations are valid along
+the entire segments since the endpoint functions in space are locally
+absolutely continuous and the derivative inequalities interpolate
+between them.
+\end{proof}
+
+\subsection{What the fixed payments imply}
+
+We use the following form of the conditional inequality of Han and
+Nie~\cite[Theorem~1.2]{HanNie}. Its strict event gives a lower bound
+even though the knapsack pays at equality.
+
+\begin{lemma}[Conditional product]\label{gu:cap}
+Let $S$ be a sum of independent $[0,1]$-valued variables with means
+$m_i$ and $A=\sum_i m_i<1$. Write $E=\mathbb E[S\mid S<1]$.
+There are $0\le r_i\le m_i$ with $\sum_i r_i=A-E$ and
+\[
+ \Pr(S<1)\ge\prod_i\left(1-\frac{r_i}{1-E}\right).
+\]
+\end{lemma}
+\begin{proof}
+Strict success has positive probability by Markov's inequality.
+Order the means decreasingly and fill them to total $A-E$ in that
+order, with at most one partial fill. These fills are exactly the
+numerators in the cited theorem with gap $1-A$, reversing its
+increasing order. The empty sum gives the empty product.
+\end{proof}
+
+We use Theorem 1.2 of version 2 as an external result.
+For a positive residual $r$, apply it to $\min(X_i/r,1)$ only
+when their total mean is below one. The strict event before and
+after clipping is identical. The original payoff may include
+additional mass at equality. At zero residual use the zero atoms
+directly. Conditioning each label on its own fit preserves
+independence. Conditioning on a joint fit generally does not.

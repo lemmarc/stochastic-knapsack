@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rank Bounds and Fixed Orders Under Permanent Payment},pdfauthor={Lemmarc},
+  pdfsubject={Supplement to When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack, version 1.0.0}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\given}{\,\vert\,}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\dd}{\mathrm{d}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{Rank Bounds and Fixed Orders Under Permanent Payment}
+\author{Lemmarc}
+\date{Version 1.0.0 --- January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For multidimensional stochastic knapsack with permanent payment we give three refinements of the comparison between policies and lists.
+Summing compatible prefixes before averaging slack ranks yields a reciprocal bound on the price per occupied coordinate.
+An integer calculation encloses its integral and puts the physical leading coefficient below $9/8$.
+A different argument gives a deterministic construction with factor $4d/3+774$ against the attempt relaxation on explicit rational tables.
+Finally, when each item has one predetermined axis, local survival estimates and fractional filling give the exact supremum $d+1$ for $d\ge3$.
+These are essential proofs for the permanent-payment results of the accompanying article.
+\end{abstract}
+
+\input{sections/setup.tex}
+\input{sections/integral.tex}
+\input{sections/finite.tex}
+\input{sections/axes.tex}
+
+\section*{Contributions and AI use}
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. This work included the design and analysis of the algorithms. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational checks cover the integral enclosure and selected finite calculations. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This supplement has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+
+\begin{samepage}
+{\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+\end{samepage}
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

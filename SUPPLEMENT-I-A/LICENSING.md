@@ -1,6 +1,6 @@
 # Licensing and Attribution
 
-Lemmarc. *Technical companion to The Value of Adaptivity and Feedback in Risky Stochastic Knapsack*, version 1.0.0, December 30, 2026.
+Lemmarc. *Parallel Monitoring in Risky Stochastic Knapsack*, version 2.0.0, January 1, 2027.
 
 The original scientific supplement and its editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials.
 
@@ -14,13 +14,7 @@ The original scientific supplement and its editable sources are publicly availab
 - [README.md](README.md)
 - [REPRODUCE.md](REPRODUCE.md)
 - [VERIFICATION.md](VERIFICATION.md)
-- [supplement/costs.tex](supplement/costs.tex)
-- [supplement/foundation.tex](supplement/foundation.tex)
-- [supplement/induction.tex](supplement/induction.tex)
-- [supplement/one.tex](supplement/one.tex)
-- [supplement/paper-numbers.tex](supplement/paper-numbers.tex)
 - [supplement/references.bib](supplement/references.bib)
-- [supplement/refinement.tex](supplement/refinement.tex)
 - [supplement/supplement.pdf](supplement/supplement.pdf)
 - [supplement/supplement.tex](supplement/supplement.tex)
 

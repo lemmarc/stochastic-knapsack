@@ -1,7 +1,7 @@
 # Verification and evidence
 
-Overflow leaves a guaranteed fraction of previously earned rewards. The order condition constrains which sets fit. The player still chooses the order of attempts.
+Start with the ordered one-high stock in §1. [Theorem 1.2](manuscript/manuscript.pdf#page=3) uses independent size and mark pairs across labels. All lows fit together, any $m+1$ marks overflow and each nonempty subset designates a fitting sole mark. With $d\ge m$, fixed reading budget and variable common mark probability, one cutoff controls all reward layers. The player need never see a mark directly.
 
-[Direct enumeration](verification/settlement.py) compares the unit-reward record formula with dynamic programming on ordered stocks. At zero salvage, [weighted checks](verification/weighted.py) compare the score with a direct optimization on peelable stocks. [Batch tests](verification/batches.py) compare the deadline recurrence with explicit assignments. The limiting laws, stability estimates and approximation claims require the proofs.
+For [Theorem 4.1](manuscript/manuscript.pdf#page=10), follow the physical construction through the [ten bands](manuscript/manuscript.pdf#page=12) and [330-cell check](verification/README.md). The unrestricted scalar comparison exceeds the one-mark curve by more than 0.000022 throughout $[0,0.11]$ against fixed lists. The witness may change with the protection level.
 
 The proofs have not been formally verified in a proof assistant.

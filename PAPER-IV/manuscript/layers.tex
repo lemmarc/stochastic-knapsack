@@ -1,0 +1,188 @@
+\section{Paying for a finite stock}\label{finite}
+Set $c_x=(e^x-1)/x$ with $c_0=1$. Use $\gamma=1$ in general
+and $\gamma=1/\max_i q_i$ under designation.
+
+\begin{theorem}[Finite comparison]\label{bound}
+For every compatible stock in any dimension and every $k\ge0$,
+\[
+ \frac C{D_k}\le\frac C{D_0}
+ <\frac{m e^\delta+I_m c_\delta}{\gamma L}
+ \le \frac{P_m e^\delta}{\gamma}.
+\]
+\end{theorem}
+
+The idea is to change units from items to cumulative hazard. One
+unit of hazard buys one unit of bank in an ideal experiment.
+First bound the value of a finite supply priced in these units.
+An arbitrary stock then decomposes into nested supplies. The danger
+is to optimize their stopping points independently. The sum of
+these separate optima would bound the fixed player's value in the
+wrong direction. For example, two labels with hazards $1/2,1/2$
+and rewards $1,1/2$ have reward densities $2,1$. One layer
+assigns both labels their hazard as nominal reward. A second
+layer adds $1/2$ on the first label alone. The unprotected
+share of each payment depends on survival of the entire list.
+We use one lottery between two lengths for all layers.
+
+\subsection{The clock and its remaining opportunities}
+If the bank is $y$ and one unit accrues per unit time until a
+rate-one exponential failure, stopping at time $v$ gives expected
+increment $\int_0^v e^{-t}(1-b(y+t))\,dt$. This follows by
+integrating the rate of earning less the expected loss on failure.
+The optimal additional time is $(h-y)_+$. Put
+\[
+ g(y)=\int_0^\infty e^{-t}(1-b(y+t))_+\,dt,\qquad
+ J(y)=y+g(y)=
+ \begin{cases}\alpha(y+1)+b e^{y-h}&y\le h,\\ y&y>h.\end{cases}
+\]
+At $b=0$ use $J(y)=y+1$. Thus $J(0)=L$. It is convex and
+continuously differentiable, $\alpha\le J'\le1$ and $J'\le J-\alpha y$.
+
+Allowing $j$ safe arrivals before failure becomes possible gives
+$M_j(y)=\mathbb E J(y+T_j)$ where $T_j$ sums $j$ independent
+rate-one exponentials, $T_0=0$. These functions retain convexity
+and the slope bounds. Integration by parts in the first exponential
+gives $M_j'=M_j-M_{j-1}$ for $j\ge1$. In particular
+$M_j(y)\ge y+j$. Integrating $g(T_m)$ against the gamma density
+and interchanging nonnegative integrals gives
+\[
+ M_m(0)=m+\int_0^\infty e^{-t}(1-bt)_+
+             \int_0^t\frac{s^{m-1}}{(m-1)!}\,ds\,dt=U_m .
+\]
+This calculation explains the factorial in the answer. We now
+use these functions on individual purchases with finite risks.
+
+\subsection{Exhaustion and the last safe mark}
+
+Fix one physical policy. Price a nonempty layer of positive-risk
+labels at $x_i$ and all others at zero, keeping the original
+decisions. Write $t=\sum_{\rm layer}x_i$, $Q=e^{-t}$ and
+$\eta=\delta/(1-e^{-\delta})-1$, zero by continuity at zero.
+Define the comparison payment
+\[
+ D(t)=
+ \begin{cases}\alpha(1-e^{-t})+bzt&t<h,\\L&t\ge h.\end{cases}
+\]
+It is at least $L(1-e^{-t})$, since $t\ge1-e^{-t}$.
+
+\begin{lemma}\label{debit}
+The expected layer payment is strictly less than
+$(U_m+m\eta)D(t)/L$.
+\end{lemma}
+\begin{proof}
+Grant the player all layer lows and the first $m$ layer marks as
+successes. Fail on the next layer mark. Simulate sizes and outside
+actions, even revealing past flags to this comparison. A forced
+failure cannot precede a physical one since $m+1$ marks cannot fit.
+An earlier physical failure can be replaced by settlement with at
+least the physical layer payment. At a stop with safe marks left,
+continue until exhaustion or the $m$th mark, without risk.
+Every new flag is still fresh at choice time.
+
+At bank $y$ with $j\ge1$ safe marks left and next hazard $x=x_i$,
+the expected new potential is $q_iM_j(y+x)+p_iM_{j-1}(y+x)$.
+Integrating the derivative of $e^{-u}M_j(y+u)$, its excess over
+$M_j(y)$ equals
+\[
+ \int_0^x e^{-u}[M_{j-1}(y+x)-M_{j-1}(y+u)]\,du
+ \le x-p_i\le\eta p_i .
+\]
+At $j=0$ integration of $J'\le J-\alpha y$ with the same discount
+gives $J(y)\ge q_i J(y+x)+p_i\alpha y$. Only the preceding bank
+is paid on failure. The sum of $p_i$ over attempts before using up
+the safe marks has expectation equal to the expected number of
+marks accepted then, at most $m(1-Q)$ by sampling unused flags
+as well. Telescoping therefore allows $U_m+m\eta(1-Q)$, less
+the expected potential left unused on successful settlement.
+
+For $m\ge2$ both zero and one mark in the entire layer force
+exhaustion. The respective unused values are at least $U_m-bt$
+by the slope bound, and $m-1$. The debit is at least
+\[
+ Q\left[U_m-bt+(m-1)\sum_i(e^{x_i}-1)\right]>QU_m .
+\]
+Indeed the probabilities of zero and one mark are $Q$ and
+$Q\sum_i(e^{x_i}-1)$, respectively, and
+$\sum_i(e^{x_i}-1)>t$ since $t>0$. Thus $m-1\ge b$ suffices for
+strictness. Subtracting the debit leaves strictly less than
+$(U_m+m\eta)(1-Q)$, which proves the claim.
+
+For $m=1$ a single mark uses the last safe opportunity. Settlement
+can then occur before exhaustion. On the event of exactly one mark
+in the layer no later layer mark can force failure. The bank at
+settlement is at most $t$, leaving unused gain at least $g(t)$
+since $g$ is nonincreasing.
+With no marks exhaustion leaves $M_1(t)-t$. Since
+$\sum_i p_i/q_i\ge t$, the bound before adding $\eta(1-Q)$ becomes
+\[
+ Y(t)=U_1-Q[M_1(t)-t+t g(t)]<U_1 .
+\]
+This suffices for $t\ge h$. Below $h$, differentiating gives
+$Y'=Q(1+t-bt^2)$ and $Y(0)=0$, hence
+$Y=2\alpha(1-Q)+t(1-2\alpha+bt)Q$.
+If $b=0$ the gap $P_1D(t)-Y(t)$ is $tQ$.
+Otherwise $P_1=2+z/L$ by direct integration, and
+\[
+ \frac{P_1D(t)-Y(t)}{bt}
+ =P_1z+(P_1-2)(h-1)\frac{1-Q}{t}-(2-h+t)Q .
+\]
+The middle term is at least its value $(3-P_1)z$ at $h$.
+The subtracted function peaks at $h-1$ with value $ez$.
+The gap after division is at least $(3-e)z>0$. Adding the error
+uses $1-Q\le D(t)/L$.
+\end{proof}
+
+\subsection{One cutoff for every layer}
+\begin{proof}[Proof of Theorem~\ref{bound}]
+List all zero-risk labels first, with total price $f$. Sort the
+rest by decreasing $v_i/x_i$, and write $\Delta_l$ for successive
+drops in these densities, ending at zero. Then
+$v_i=x_i\sum_{l\ge i}\Delta_l$ on the risky part. Thus every
+receipt splits into the free part and a weighted sum of layers
+on the first $l$ risky labels. For the upper bound split the
+receipt of \emph{one} maximizing policy and use Lemma~\ref{debit}.
+
+Set $t_j=\sum_{i\le j}x_i$ on the risky list and $Q_j=e^{-t_j}$,
+including $t_0=0$. If the hazard never reaches $h$, take the whole
+list. Otherwise at the first crossing $t_{N-1}=h-u$, $t_N=h+v$,
+put $s=u+v$. Choose an endpoint $A\in\{N-1,N\}$ independently of
+the sizes so that $\mathbb E Q_A=z$. Equivalently
+\[
+ \Pr(A=N)Q_N=z\frac{e^u-1}{e^s-1}.
+\]
+It is survival that multiplies the exposed bank, explaining this
+choice of interpolation variable. Every layer ending before the
+crossing has its full nominal price at either endpoint. For each
+endpoint the same final survival probability multiplies every
+such layer in the completion term.
+For instance, if $h=1$ and the
+crossing goes from $1/2$ to $3/2$, take the longer endpoint with
+probability $e^{1/2}/(1+e^{1/2})$.
+
+The all-low probability of each nonempty risky prefix is $Q_j$.
+Under designation the disjoint sole-mark event for that prefix
+raises the guarantee to at least $\gamma Q_j$. This label can
+change with $j$. Put $\beta=1/c_\delta$. Since
+$x_iQ_i\ge\beta(Q_{i-1}-Q_i)$, the protected part on layer $l$
+earns at least $\alpha\gamma\beta(1-Q_{\min(A,l)})$
+conditional on the endpoint. If $t_l<h$, both possible endpoints
+include the whole layer. The completion term in expectation earns
+at least $b\gamma z t_l$, using $\mathbb E Q_A\ge z$.
+For $t_l\ge h$ both endpoints are within the layer and
+\[
+ c_s\mathbb E[Q_A t_A]/z=c_s(h-u)+e^u-1\ge h .
+\]
+Since $c_s\le c_\delta$, the protected part and the completion
+term together earn at least $\gamma\beta[\alpha(1-z)+bzh]
+=\gamma\beta L$. A zero endpoint contributes zero layer payment,
+so we never multiply its survival by $\gamma$. Thus each layer
+earns at least $\gamma\beta D(t_l)$ on average.
+
+The free part earns at least $Lf$ since those items fit first
+and $\mathbb E Q_A\ge z$. One physical endpoint attains at least
+the average total. The layer ratio is strictly below
+$c_\delta(U_m+m\eta)/(\gamma L)$, which equals the claimed bound
+by $c_\delta(1+\eta)=e^\delta$. If $f>0$ then $\gamma=1$ and
+the bound exceeds $1/L$, sufficient even for a stock with no risky
+rewards. Finally $c_\delta\le e^\delta$ and $D_k\ge D_0$.
+\end{proof}

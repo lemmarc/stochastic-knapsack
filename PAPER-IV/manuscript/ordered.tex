@@ -1,0 +1,270 @@
+\section{What does the bank insure?}
+
+Suppose a full knapsack contains several valuable successes. A final
+gamble might fit at no cost. If failure wipes out the bank, the
+exact space left can decide whether to take that gamble. If earlier
+earnings are safe, the same information can still tell us \emph{which}
+gamble to take. An exact curve between the two contracts would have
+to price both uses of information.
+
+Take three unit rewards with independent low or high sizes $4^{-i}$ or
+$1-4^{-i}$, $i=1,2,3$, high with probability $2/3$. A list of length
+$j$ fits with probability $(1/3)^{j-1}$. Its only possible high on
+success is at its smallest index. The following are expected
+receipts when failure retains fraction $\alpha$ of the preceding bank
+\cite[Example~1]{stochastic-knapsack-component-PAPER-IV-1.0.0}.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Length & $\alpha=0$ & $\alpha=1/2$ & $\alpha=1$\\\midrule
+1 & 1 & 1 & 1\\
+2 & $2/3$ & 1 & $4/3$\\
+3 & $1/3$ & $8/9$ & $13/9$\\\bottomrule
+\end{tabular}
+\end{center}
+Each row interpolates linearly. Maximizing at half protection
+gives one, below the average $11/9$ of the endpoint optima. We will
+find the exact worst ratio on a larger class by asking how many
+adverse outcomes can coexist on a successful path.
+
+\subsection{Settlement and observations}
+A finite stock consists of distinct single-use labels with known
+independent laws across labels. Each carries a deterministic finite
+reward $v_i\ge0$ and a random nonnegative finite Borel size vector
+in $d\ge1$ coordinates. Within a label the coordinates may depend
+arbitrarily on one another. All capacities are one. Start empty,
+choose before drawing and add the reward on coordinatewise fit,
+including equality. Voluntary stopping or successful exhaustion pays
+the bank. The first strict overflow ends play, earns nothing on the
+failed item and pays $\alpha\in[0,1]$ times the bank immediately
+before it. Put $b=1-\alpha$. Thus a list of length $l$, with prefix
+survival probabilities $S_i$ and prices in execution order, pays
+in expectation
+\begin{equation}\label{pay}
+ \alpha\sum_{i=1}^l v_i S_i + b S_l\sum_{i=1}^l v_i .
+\end{equation}
+The first term protects part of each success. The second requires
+the entire list to fit.
+
+Let $C$ be optimal expected payment seeing each successful size.
+For $D_k$, commit to an ordered block before seeing any of its
+outcomes. On survival a reading reveals the cumulative load vector
+and permits a new decision. Allow at most $k\ge0$ readings pathwise
+after nonempty blocks, and a final unread block. No skipping or
+change of mind inside a block is allowed. Thus $D_0$ optimizes an
+ordered sublist. Policies are measurable and may use independent
+private coins. Finite action sets and backward integration of bounded
+Borel values give deterministic maximizers, choosing the first in a
+tie. Unused pairs remain independent with their original laws because
+each history involves only earlier choices, coins and attempted labels.
+Ratios require positive denominator.
+
+At $\alpha=0$ a fixed set must fit in full, as in blackjack
+knapsack~\cite{LV}. At $\alpha=1$ previous rewards are permanent,
+and extending a fixed list to a permutation cannot decrease payment
+\cite{DGV}. These identifications keep the stock, dimension, stopping
+rights and observations fixed. They give no relation between
+optimizers in different experiments. Our block observations follow
+the cumulative query model of Barak and Talgam-Cohen~\cite{BT}.
+Stopping under insurance risk also has an extensive history, for
+instance the utility problem of Muciek and Szajowski~\cite[Theorem~4.1]{MS}.
+Here the difficulty is implementing one physical list that works
+for many reward densities.
+
+\subsection{A structural protection law}
+
+Pair each size with a binary mark. The pairs are independent across
+labels. A mark may depend on its size and need never be revealed.
+Write $p_i$ for its probability, $q_i=1-p_i>0$,
+$x_i=-\log q_i$ and $\delta=\max_i x_i$.
+\begin{definition}\label{class}
+A stock is compatible with integer $m\ge1$ if all lows (unmarked outcomes)
+fit jointly almost surely and any $m+1$ marked labels overflow
+together almost surely. It is designated if additionally all
+$p_i>0$ and in every nonempty subset there is a label whose sole
+mark in that subset gives fit almost surely. Tests of a pattern
+are conditional on it when it has positive probability.
+\end{definition}
+The integer $m$ measures compatibility, independently of dimension.
+For designation, remove any valid sole mark of the current set
+and repeat. If removal succeeds throughout, the first removed
+member of any subset certifies that subset. This follows from
+independence across labels and nonnegative sizes. A stalled suffix
+violates the test. One must still check joint low fit and overflow
+of the stipulated marked subsets. In the opening example the smallest
+index always works. There is no instruction to look for a mark
+during play.
+
+For example, take three independent labels $A,B_1,B_2$ on one axis
+with common mark probability $p\in(0,1)$. Every mark gives size
+$.6$. On low, $B_1,B_2$ have size zero and $A$ has size chosen
+uniformly from $0,.2,.6$. All lows fit and every pair of marks
+overflows. Designate $A$ whenever present. In the pair $B_1,B_2$
+either label works. Seeing $.6$ on $A$ alone raises its mark
+probability to $3p/(1+2p)$ but leaves the flag uncertain.
+This is a designated stock with $m=1$.
+
+Use the following notation, with $h=\infty$, $z=0$ when $b=0$.
+\[
+ h=1/b,\quad z=e^{-h},\quad L=\alpha+bz,
+\]
+\[
+ I_m=\int_0^\infty e^{-t}\frac{t^m}{m!}(1-bt)_+\,dt,\quad
+ U_m=m+I_m,\quad P_m=U_m/L .
+\]
+Here and below dependence on $\alpha$ is implicit. To see the
+origin of the ratio, let the bank grow at unit rate with arrivals
+at rate one on a Poisson clock. When the next arrival is fatal,
+the expected gain rate at bank $y$ is $1-by$, so stop at $h$.
+From zero this gives $L$. Allowing $m$ safe arrivals first buys
+mean time $m$. Averaging the remaining positive gains gives $I_m$,
+since the density of arrival $m$ at $s$ times survival from $s$
+to $t$ integrates to
+$\int_0^t e^{-s}s^{m-1}e^{-(t-s)}\,ds/(m-1)!=e^{-t}t^m/m!$.
+Section~\ref{finite} compares finite stocks to this clock.
+\begin{theorem}[Protection with compatible marks]\label{law}
+For each fixed integer $k\ge0$ and $d\ge m$, the supremum of
+$C/D_k$ over finite designated compatible stocks with common
+$p\in(0,1)$ allowed to vary is $P_m$. Prescribing $p$ gives a
+strictly smaller supremum. Without requiring designation or equal risks,
+the supremum with $\delta\le\varepsilon$ lies in
+$[P_m,e^\varepsilon P_m]$ for every $\varepsilon>0$.
+For fixed $m$ the rare limit is uniform in protection.
+The curve $P_m$ is strictly decreasing and strictly convex, with
+$P_m(1)=m+1$. In particular $P_1=2+z/L$.
+\end{theorem}
+
+Even for $m=1$, this description has a limit. Write $\Gamma(\alpha)$
+for the unrestricted scalar supremum of $C/D_0$. We will prove
+\begin{equation}\label{outside}
+ \Gamma(\alpha)>P_1(\alpha)+0.000022
+ \qquad(0\le\alpha\le0.11).
+\end{equation}
+A nearly full knapsack can have many distinguishable residuals,
+each admitting its own continuation. The fatal risk of a continuation
+taken alone will matter.
+
+\subsection{The ordered baseline}
+An ordered scalar stock has distinct low and high outcomes per item,
+common high probability $p\in(0,1)$, and fit exactly on all lows or
+a sole high at the minimum index, for every subset. The controller
+freely chooses the order. With $n\ge1$ explicitly listed labels and $q=1-p$ we reproduce
+the unit-reward calibration and proof of
+\cite[Theorem~2]{stochastic-knapsack-component-PAPER-IV-1.0.0}
+to explain what the more general comparison must replace.
+The proof of Theorem~\ref{law} is independent of this formula.
+
+Let
+\[
+ l_*=1+\left\lfloor\frac{q}{bp}\right\rfloor,\qquad
+ B_j=\alpha \frac{1-q^j}{p}+b j q^{j-1},\qquad
+ T(i,u)=\max_{i\le j\le u} B_j .
+\]
+Use $l_*=\infty$ when $\alpha=1$. A fixed list of length $j$ earns $B_j$.
+The first $i$ labels fit with probability $q^{i-1}$, each successful
+attempt earns the fraction $\alpha$, and the fraction $b$ is paid only
+if the list finishes. As
+\begin{equation}\label{eq:diff}
+ B_{j+1}-B_j=q^{j-1}(q-bpj),
+\end{equation}
+one may take the maximizer at $l_*$ clipped to the interval, including
+ties. 
+
+\begin{theorem}[Record formula]\label{thm:finite}
+For all $n,k,p,\alpha$ in the ordered scalar model with unit rewards,
+\begin{equation}\label{eq:finite}
+ D_k=\max_{1\le r\le\min(n,k+1)}
+ \left\{T(r,n)+\sum_{i=1}^{r-1}
+ \big[pT(i,n-r+i)-\alpha(1-q^i)\big]\right\}.
+\end{equation}
+An optimal rule can use singleton readings in descending label order
+until a high or the end of its probes, then one uninspected block.
+For rational input it can be found in polynomial bit time.
+\end{theorem}
+
+\begin{proof}
+After a fitting first high on attempt $s$, a second high always busts.
+So does any smaller label, even on low. Such a certain failure can be
+replaced by stopping. Otherwise all future successes must be lows.
+The continuation along these lows is fixed, with a planned total
+length $j\ge s$. Let $F_{s,j}$ be its conditional value. Then
+\begin{align}
+ F_{j,j}&=j,\qquad F_{s,j}=qF_{s+1,j}+p\alpha s\quad(s<j),\notag\\
+ q^{s-1}(F_{s,j}-\alpha s)&=B_j-\alpha(1-q^s)/p .\label{eq:F}
+\end{align}
+For the last identity check $j=s$, then increase $j$ by one.
+The left side increases by $q^{s-1}q^{j-s}(q-bpj)$.
+Thus a horizon $u$ gives the maximum by replacing $B_j$ with $T(s,u)$.
+
+Fix a deterministic rule and follow its all-low path, of length
+$l\ge1$ since an empty rule is dominated. Compare with that entire
+list played without feedback on the same draws. This reference
+includes payments on failures inside a block. A change of actions
+requires a first high in an inspected block that survives to the
+reading. Such a high must be at the smallest index through the end
+of that block. Record this index if it belongs to the block, in each
+inspected block. Record also the global minimum of the list if it has
+not already been recorded. These $r$ records decrease in label index
+and the global minimum is the last. Thus $1\le r\le\min(n,k+1)$.
+
+At record $i$ in time order let $s\ge i$ be its position. A first high
+there leaves at most $n-s-(r-i)$ compatible unused labels, because
+later records are smaller. Hence even immediate knowledge gives horizon
+$u=n-r+i$. At a nonfinal record the reference pays at least $\alpha s$.
+The expected improvement on the event of that first high is at most
+\[
+ pq^{s-1}\big(\max_{s\le j\le u}F_{s,j}-\alpha s\big)
+ =pT(s,u)-\alpha(1-q^s)\le pT(i,u)-\alpha(1-q^i).
+\]
+At the last record the reference has conditional value $F_{s,l}$,
+since all later labels are compatible on low. The improvement is at
+most $p(T(s,n)-B_l)$ even if the record goes unobserved. Adding this
+to $B_l$ gives at most $T(r,n)$ since $l\ge s\ge r$. These disjoint
+events account for every possible improvement.
+
+For equality choose $l$ attaining $T(r,n)$. Probe $r,r-1,\ldots,2$
+individually, then take label one followed by $l-r$ arbitrary labels
+above $r$ without inspection. On a first high at probe $i$ the
+reference would bust at the next attempt, paying exactly $\alpha i$.
+Instead complete with labels above $r$ to the maximizing total
+in $[i,n-r+i]$. This attains each bound, with no change at the
+final record. Only powers up to $n$ are needed to evaluate all
+candidates, so rational arithmetic has polynomial bit cost.
+\end{proof}
+
+
+Theorems 3 and 4 of~\cite{stochastic-knapsack-component-PAPER-IV-1.0.0}
+give the unattained unit supremum $P_1$ for fixed $k$, including full
+protection. At fixed settlement, convergence to it requires and
+suffices that $p\to0$, $np\to\infty$ and $kp\to0$.
+At $\alpha=1$, with $a=\min(k,\lfloor(n-1)/2\rfloor)$, the exact
+formula is $pD_k=1-q^n+q(1-q^a)(1-q^{n-1-a})$.
+At full protection Argmina~\cite[Lemma~1, Theorems~1--2 and Proposition~1]{Argmina}
+gives both the fixed-reading lower example, with indices reversed,
+and the upper bound for stocks with at most one possible size at or
+below half capacity per label. This already settles the protected
+factor two on the shared ordered subclass, including the
+even-size example. The hidden-mark example above allows two
+sizes below half on $A$. For the geometric pair and descending scan see
+\cite[Section~7.1, Lemma~10]{BT}. Related size geometry with
+execution costs appears in \cite[Theorem~4.4]{pandora}, also
+discussed in \cite[Section~1]{stochastic-knapsack-component-PAPER-I-1.1.0}. For arbitrary
+nonnegative rewards of positive sum, Theorems 6 and 8 of~\cite{stochastic-knapsack-component-PAPER-IV-1.0.0} add a rank condition at fixed interior protection and
+when approaching full protection. The linearly interpolated sum
+of the top $x/p$ rewards divided by that of the top $1/p$ must
+tend to $x$ at each fixed $x>0$, padding with zeros.
+See also its Theorem 5 for moving settlement and Theorem 10
+and Corollary 11 for the zero-retention peeling comparison.
+Here we extend the supremum question beyond ordered binary sizes.
+Our proof will use neither a unique favorable mark nor a visible one.
+
+In fact every ordered stock above satisfies Definition~\ref{class}
+with $m=1$. Use the high as the mark. All lows fit, no two highs
+can coexist, and the smallest index certifies the sole-mark test
+in every subset. Thus Theorem~\ref{law} retains exactly $P_1$ at
+each fixed reading budget even after dropping the uniqueness of
+the favorable index and the observability of the mark. The
+finite record and reward-profile statements use more structure.
+The ordered paper~\cite{stochastic-knapsack-component-PAPER-IV-1.0.0} also retains Proposition~9 on varying salvage,
+Theorem~12 through Theorem~15 on compatibility and its examples,
+and Theorem~16 on policy approximation.

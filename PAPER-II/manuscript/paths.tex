@@ -102,9 +102,9 @@ The choices of larger values giving a sum in a closed unit interval
 form an antichain. A uniformly permuted chain of initial segments
 meets it at most once and hits each specified $j$-set with probability
 $1/\binom{k}{j}$. Thus the antichain has probability at most
-$2^{-k}\binom{k}{\lfloor k/2\rfloor}\le\sqrt{2/k}$. For $k=2r$,
+$2^{-k}\binom{k}{\lfloor k/2\rfloor}\le\sqrt{2/k}$. For $k=2v$,
 square the product of $1-1/(2j)$ and use
-$(1-1/(2j))^2\le j/(j+1)$ for $1\le j\le r$. The next odd index
+$(1-1/(2j))^2\le j/(j+1)$ for $1\le j\le v$. The next odd index
 only decreases the probability bound given by the binomial coefficient.
 
 Otherwise, outside the exceptional event,
@@ -367,8 +367,8 @@ and omit that feature. Skip inconsistent guesses.
 \begin{enumerate}
 \item Enumerate the $O(1/\delta)$ anchors from the signed increment
 tables, the grids of Corollary~\ref{s:active} and all sets of at most
-$160r$ exceptional labels to keep exact, where $r$ is the grid
-index for the largest $2^{-5r}\le\delta/10^9$. Require the guessed
+$160\kappa$ exceptional labels to keep exact, where $\kappa$ is the grid
+index for the largest $2^{-5\kappa}\le\delta/10^9$. Require the guessed
 exact labels. Give them cost zero and keep their increments unchanged.
 Other exceptional labels remain available.
 \item At every other exceptional label allow parallel choices
@@ -399,6 +399,12 @@ totals. For all class vectors run over the possible counts, with at
 most $(n+1)^k$ vectors. The existential case uses finite minimization
 within the same cells.
 \end{enumerate}
+Here $s=\delta/4$ in feature recovery is distinct from
+the dyadic grid precision $2^{-5\kappa}$. The dispersion and weight
+coordinates cost at most $8K$ in total, and the rounded nonzero
+mass costs at most $4K+8K$, even if every exceptional offset
+creates a nonzero jump.
+
 The offsets are local computational choices. Only one variant per
 selected label is used, so projection restores feasibility. The
 physical length law is unchanged, since the deterministic cost
@@ -430,7 +436,7 @@ gives the single-threshold conclusion.
 There are polynomially many scale guesses for fixed profit dimension.
 The anchor and exact-label identities cost
 $N^{O(1/\varepsilon)}$ and $N^{O(\log(2/\varepsilon))}$ respectively.
-The sparse parameter $2^{-5r}$ has reciprocal $O(1/\varepsilon)$.
+The sparse parameter $2^{-5\kappa}$ has reciprocal $O(1/\varepsilon)$.
 Hence the grid enumeration beyond identities costs
 $2^{\mathrm{poly}(1/\varepsilon)}$ and each individual grid has
 polynomial size in $1/\varepsilon$. This last bound keeps the
@@ -461,8 +467,10 @@ $C$ & 1 & 4 & 1 & 3 & 3\\
 \end{center}
 Every label has $D_i=3/8$, jump probability $1/4$ and $w_i=0$.
 Hence scale zero suffices and all three are ordinary at cutoff $1/2$.
-Choose the anchors $-1,3$ and the grid $-1,0,3$ augmented by
-$\pm 9/2$ for ambient coverage. The target $BC$ rounds exactly.
+Choose anchors $-1,3$ and grid entries $-1,0,3,\pm9/2$.
+The ambient coverage points $\pm6$ from the enumeration are unused.
+All these values have bounded coefficients on the two anchors.
+The target $BC$ rounds exactly.
 
 All three labels are large in Lemma~\ref{s:types}. At the union,
 $A$ and $B$ have identical features, including mass $1/4$ at $-1$.
@@ -477,38 +485,6 @@ in Lemma~\ref{s:filter}, singleton bins suffice since all resulting
 atoms weigh at least $1/16$. Route $AC$ succeeds with probability
 $3/4$ against $3/16$ for $BC$. With strict fit these become $3/16$
 and zero. The scan therefore dispatches $AC$.
-
-\input{assignment}
-
-\subsection{Limits of exact side conditions}
-
-Exact class counts have a special role. One arbitrary polynomial-range
-integer total already obstructs deterministic polynomial independence
-queries for bases. The same holds for a binary class count on common
-bases with a second partition matroid. See
-\cite[Theorem~1.3]{DKS} and \cite[Theorem~1.2]{DKS2} for
-randomized oracle hardness. The elementary examples below describe
-the specific feasibility obstruction even when all loads vanish.
-
-On $2r$ elements, $r\ge2$, forbid a collection of $r$-sets meeting
-pairwise in at most $r-2$ elements. Take all smaller sets and all
-remaining $r$-sets as independent. Augmenting an $(r-1)$-set toward
-an allowed $r$-set works because among two possible extensions at
-most one is forbidden, and a sole candidate gives the allowed set.
-Smaller sizes are immediate. Freeing one forbidden set changes
-only its own answer. A deterministic test distinguishing the
-unmodified oracle from every such modification must query each
-forbidden set on its unmodified run.
-
-With weights $1,\ldots,2r$ forbid a largest equal-sum class of
-$r$-sets, of size at least $\binom{2r}{r}/(2r^2+1)$. One exchange
-always changes the sum. Alternatively, partition into pairs and
-forbid the transversals taking exactly $\lfloor r/2\rfloor$ second
-elements. Two such words differ in at least two positions. Enforce
-transversality by the second matroid. There are then
-$\binom{r}{\lfloor r/2\rfloor}$ forbidden sets. In either case inspecting a
-list preserving the exact total would decide whether such a basis
-exists. These arguments concern oracle access.
 
 \section{Static routes at exact deadlines}\label{p:routes}
 
@@ -551,12 +527,21 @@ sum to zero with probability $1/4$.
 
 A listed walk can traverse a physical edge more than once. Remove
 waits and erase cycles deterministically from the walk, without
-looking at the draws. The surviving copies have distinct physical
+looking at the draws. Scan the vertex sequence with a stack and a
+position for each vertex currently present. Append a new vertex
+with its entering arc. On a repeated vertex discard the closed
+segment back to its earlier occurrence, including the entering arc
+that closes the segment. The stack remains a path from the source
+to the current vertex. Each arc is processed and removed at most
+once. The surviving copies have distinct physical
 edges, so their joint law is exactly the original product law on the
 simple path. In this coupling their sum is no larger than the walk
 length, since all removed lengths are nonnegative. Thus its CDF only
-improves, at every deadline. We make no claim about preserving other
-attributes after erasure.
+improves, at every deadline. For example, a walk going from the source to $v$, back to
+the source and then to the destination loses two units of an
+attribute counting traversals. Thus exact attributes or profits on
+the walk need not survive. A directed network with every arc advancing exactly one
+layer uses the circuit directly and needs no erasure.
 
 For a specified deadline, evaluate each resulting path by
 Lemma~\ref{s:filter} with $\eta=\varepsilon/2$ and return one with
@@ -572,13 +557,13 @@ graph, one choice per group. Give each option its own intermediate
 vertex and a second edge of length zero to avoid parallel edges.
 Change the jump probabilities to
 \[
-      p_r=\frac{1}{h-r+2}.
+      p_i=\frac{1}{h-i+2}.
 \]
 The all-inactive event and each possible position of the first jump
 have equal probability $1/(h+1)$ by telescoping. At the first
 differing digit a smaller choice loses this much at the target
 minimum, and a larger choice loses at least this much at the
-target cut $x_r$. The case of taking two options in one group cannot
+target cut $x_i$. The case of taking two options in one group cannot
 occur. Thus for small $\varepsilon$ and
 $h=\lfloor1/\varepsilon\rfloor-2$, all $b^h$ paths are necessary
 even with allowed loss $\varepsilon$. The input has $O_h(b\log b)$

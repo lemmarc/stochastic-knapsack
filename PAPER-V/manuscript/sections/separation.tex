@@ -1,0 +1,99 @@
+\section{A strict saving for physical policies}\label{sec:separation}
+
+We now use the extra term in \eqref{eq:replay}. Two obstacles remain. A small gain at one length might leave the best stopping test unchanged. Even a gain for most peak tickets would be of little help if the few exceptional ones carried most of the value. We handle the first issue at the minimizers of $f$ and the second by charging \emph{whole price intervals} to occupied axes.
+
+\subsection{Improving a maximizing test}
+
+For $0<u\le1$, $q=1-u$ and $0\le z\le1$ set
+\[
+ s_1=1,\qquad s_j=q^j+j u q^{j-1}z^{j-1}\quad(j\ge2),\qquad
+ W_\ell(u,z)=\alpha\sum_{j=1}^{\ell}s_j+b\ell s_\ell .
+\]
+For a retained bin pass to a subsequence along which $m/r$ and $z_d=\E_*U_J$ converge to $u$ and $z$, respectively. We use $u$ here for the limit. It is positive by Lemma~\ref{lem:survive}. Jensen's inequality for the power gives
+$\E_* U_J^{j-1}\ge z_d^{j-1}$.
+By \eqref{eq:pay} applied to the single lottery at each fixed length, and the lower price $v$ of the bin,
+\begin{equation}\label{eq:limit}
+                         1\ge v W_\ell(u,z)\qquad(\ell\ge1).
+\end{equation}
+The discarded empty list contributes zero to all terms. We let $d$ tend to infinity for each finite $\ell$ before optimizing. No uniform error estimate for growing lengths is used.
+
+\begin{lemma}[A gain at the minimum]\label{lem:gain}
+Fix $\alpha$. For all $u>0$ in the unit interval, $\sup_\ell uW_\ell(u,z)\ge M$. For $z\ge1/8$ it is at least $M+\delta_0$ with $\delta_0>0$ depending only on $\alpha$.
+\end{lemma}
+\begin{proof}
+The first assertion follows from $W_\ell(u,0)=T_\ell(u)$. If the second fails, monotonicity allows setting $z=1/8$. A sequence approaching $M$ has a subsequence tending to an interior minimizer $u_*$ of $f$, by Lemma~\ref{lem:min}. At $u_*$ the longer tests must tie or beat the singleton in supremum. Indeed their envelope is continuous there by \eqref{eq:geometric}. If strictly smaller, $f$ would locally equal the increasing function $u$, impossible at a minimum.
+
+For $\alpha>0$ the second prefix of every longer test adds at least $2\alpha u_*^2(1-u_*)/8$ after scaling. Even when the best longer value is only a limit, a sufficiently good finite length therefore improves strictly on $M$. For $\alpha=0$ the longer terms tend to zero and a finite maximizing length exists. Its terminal survival gains a strictly positive amount. The improved finite test in either case stays strictly above $M$ in a neighborhood, contradicting the sequence.
+\end{proof}
+
+\subsection{How many successes can have small ranks?}
+
+Put $B_* = 1/M$ and
+\[
+          B'=\max\left\{R,\ \frac{B_*}{2},\
+                               \frac1{M+\delta_0}\right\}< B_* .
+\]
+Choose the middle price intervals with upper price at most $(1+\kappa)v$ for lower price $v$. On the cells of Section~\ref{sec:cell}, take the subsequences for \eqref{eq:limit} simultaneously over the finitely many retained bins. Combining \eqref{eq:limit} and Lemma~\ref{lem:gain} gives
+\[
+       vr\le B_* m+o(d),\qquad
+       vr\le B' m+o(d)\quad\text{if }z>1/8 .
+\]
+Indeed $v\le u/M$ in the first case, $v\le u/(M+\delta_0)$ in the improved case, and $ur=m+o(d)$.
+
+Call a retained bin low in rank if $z\le1/8$. Let $S$ denote the conditional expected number of tickets in these bins having exactly one peak coordinate. The total expected rank of their single peaks is at most
+\[
+       \sum_{\text{low in rank}}m z_d\le d/8+o(d).
+\]
+The sum includes nonnegative contributions of $U_J$ from tickets with several peaks and uses $\sum m\le d$. Conversely let $s_c^*$ be the conditional probability that axis $c$ carries such a single peak. The rank measure restricted to this event has mass $s_c^*$ and is dominated by Lebesgue measure on $[0,p_c]$. Its first moment is at least $(s_c^*)^2/2$ since at most mass $t$ lies below $t$. Integrating the remaining mass and summing over axes gives
+\[
+          \frac{S^2}{2d}\le \frac12\sum_c(s_c^*)^2
+                    \le d/8+o(d),\qquad S\le d/2+o(d).
+\]
+Thus rank $1/8$ is simply a cutoff that makes half the axes available for a saving. It is unrelated to the optimal physical coefficient.
+
+A low-rank bin can be charged $B_*$ per peak ticket. If a ticket has several peaks, this is at most $B_*/2$ per occupied coordinate when divided equally. In the improved bins even a single peak costs at most $B'$ in the same accounting. This allocation bounds $vr$ for the entire bin. It need not bound the individual price of any selected peak. Since discarded bins contribute $o(d)$ price and their axes may still be counted, we have
+\begin{equation}\label{eq:axis}
+ \E[H\mid\mathcal E]\le
+ (1+\kappa)\big((B_*-B')S+B'\E[A\mid\mathcal E]\big)+o(d).
+\end{equation}
+This is why no joint independence of ranks on a multi-peak ticket was needed. Any failure of the union estimate to give useful rank there is paid for by the extra coordinates.
+
+\subsection{Removing the conditioning}
+
+For this fixed $\alpha$, choose $R$ strictly between $1/L$ and $B_*$, then $\eta,T$ as in Lemma~\ref{lem:prices}. Lemma~\ref{lem:gain} fixes $\delta_0$ independently of bins and peak thresholds. Now choose $0<\kappa,\zeta<1/2$ so small that
+\begin{equation}\label{eq:slack}
+               (1+\kappa)(B_*+B')/2+R\zeta<B_* .
+\end{equation}
+Only now freeze the price partition. We claim that for any sequence of normalized stocks and policies,
+\[
+ Y=\frac{H-R(1-\zeta)A}{d},\qquad
+ \limsup \E Y\le a:=(1+\kappa)(B_*+B')/2-R(1-\zeta).
+\]
+Indeed $a\ge0$ and $Y\le2N/d$. If the claim failed by $2e>0$ along a subsequence, Lemma~\ref{lem:select} would give cells with $Y>a+e$. Extract the subsequences used above. By \eqref{eq:axis}, $S\le d/2+o(d)$ and $A\le d$, their conditional means are at most $a+o(1)$, since $(1+\kappa)B'-R(1-\zeta)\ge0$. This contradicts the choice of the cells.
+
+Returning to the unconditional bound~\eqref{eq:price} gives
+\[
+      \limsup_{d\to\infty}\Gamma_d(\alpha)/d
+          \le (1+\kappa)(B_*+B')/2+R\zeta < 1/M(\alpha).
+\]
+We may take suprema because a violation would give a sequence of witnesses. The LP bound already proves the suprema finite at fixed dimension.
+
+\subsection{A single saving for every settlement}
+
+Pointwise strict inequalities need not give a uniform gap. Here the same stock at two nearby settlement parameters supplies the missing comparison.
+
+\begin{lemma}\label{lem:move}
+For either optimum $V=C,D_0$ of a fixed stock, $V(1)\le4V(0)$. At any two parameters $\alpha,\beta$ all three ratios, and their stock suprema, compare in either direction by the factor $1+4|\alpha-\beta|$.
+\end{lemma}
+\begin{proof}
+Put $V_0=V(0)>0$ and $W=V(1)$, the zero case being trivial. Run a permanent-payment optimizer until its bank first reaches $2V_0$ or play ends. Write $F$ for successful crossing, $s=\Pr(F)$ and $K$ for the bank at crossing on $F$. The zero-retention policy settling there obtains at least $\E[K\ind_F]$, hence this expectation is at most $V_0$ and $s\le1/2$. For a fixed list this truncation is legal because the crossing index on survival is the first nominal prefix reaching $2V_0$.
+
+On noncrossing paths the permanent payment is at most $2V_0$. Given any crossing history, the expected additional permanent payment is at most $W$. Start with empty load, ignore the used labels and simulate the continuation with the old load recorded privately. Stop if the simulated policy would fail while the real one survives. The fresh unused laws and nonnegative payments give the bound. For a fixed list use its suffix from empty. Thus
+\[
+       W\le 2V_0(1-s)+V_0+sW,\qquad
+       W\le 2V_0+V_0/(1-s)\le4V_0 .
+\]
+Every fixed policy has affine payment as a function of retention with slope between zero and its permanent value. Each optimum is nondecreasing and Lipschitz with constant $4V_0$. For increasing retention use only numerator growth in the forward ratio and denominator growth in the reverse ratio. Both LP numerators are constant. This also proves the assertion after suprema.
+\end{proof}
+
+If \eqref{eq:strict} failed, we could choose $d_k\to\infty$ and, after extraction, $\alpha_k\to\alpha_*$ with $\Gamma_{d_k}(\alpha_k)/d_k>1/M(\alpha_k)-1/k$. Lemma~\ref{lem:move} and continuity of $M$ contradict the fixed-parameter saving at $\alpha_*$. The same subsequence argument in both directions transfers the two relaxation limits to uniform convergence. This proves all of Theorem~\ref{thm:main} except the physical lower bound supplied in Section~\ref{sec:regimes}.

@@ -1,5 +1,5 @@
 # Verification and evidence
 
-Read S1–S2 with the inventory proof in Paper I, S3–S4 for one inspection, S5 for the stronger fixed-set example and S6 for monitoring costs. Unprefixed theorem numbers refer to Paper I.
+The [four-page companion](supplement/supplement.pdf) uses estimates already proved in [Paper I](../PAPER-I/README.md). One reading may consume budget in several rows. The row incidence matters even with the same maximum total. The refinement of individual prices follows after the induction. It is optional for the saturation proof.
 
-The inventory and resource estimates in S1, S2 and S6 are analytical. Theorem S18 relies on a finite cover after the single-inspection reduction. Theorem S27 uses a 5,000-rank certificate for a stronger lower bound without inspections. The [programs and limitations](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-I/VERIFICATION.md) belong to Paper I.
+For sufficiently small individual costs, bounded instrument incidence and maximum row sum $T\ge1$, the deficit from three has order $\log(eT)/T$. Use Paper I, Corollary 8.8 and Proposition 9.1, before applying the parallel budget test. The separate price refinement allows unbounded incidence.

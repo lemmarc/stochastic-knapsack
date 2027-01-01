@@ -1,6 +1,6 @@
 # Licensing and Attribution
 
-Lemmarc. *Feedback and Partial Forfeiture in Binary Stochastic Knapsack*, version 1.0.0, December 30, 2026.
+Lemmarc. *Partial Protection and the Limits of Ordered Stochastic Knapsack*, version 2.0.0, January 1, 2027.
 
 The original manuscript, scientific summary and their editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials. Applicable research software is licensed under the Apache License 2.0.
 
@@ -10,9 +10,7 @@ The original manuscript, scientific summary and their editable sources are publi
 
 ### Apache License 2.0
 
-- [verification/batches.py](verification/batches.py)
-- [verification/settlement.py](verification/settlement.py)
-- [verification/weighted.py](verification/weighted.py)
+- [verification/code/intervals.py](verification/code/intervals.py)
 
 ### Reserved where applicable
 
@@ -22,18 +20,18 @@ The original manuscript, scientific summary and their editable sources are publi
 - [README.md](README.md)
 - [REPRODUCE.md](REPRODUCE.md)
 - [VERIFICATION.md](VERIFICATION.md)
-- [manuscript/compatibility.tex](manuscript/compatibility.tex)
-- [manuscript/finite.tex](manuscript/finite.tex)
+- [manuscript/abstract.tex](manuscript/abstract.tex)
+- [manuscript/escape.tex](manuscript/escape.tex)
+- [manuscript/layers.tex](manuscript/layers.tex)
 - [manuscript/manuscript.pdf](manuscript/manuscript.pdf)
 - [manuscript/manuscript.tex](manuscript/manuscript.tex)
-- [manuscript/moving.tex](manuscript/moving.tex)
+- [manuscript/ordered.tex](manuscript/ordered.tex)
 - [manuscript/references.bib](manuscript/references.bib)
-- [manuscript/stability.tex](manuscript/stability.tex)
+- [manuscript/sharpness.tex](manuscript/sharpness.tex)
 - [manuscript/summary.pdf](manuscript/summary.pdf)
 - [manuscript/summary.tex](manuscript/summary.tex)
-- [manuscript/weighted.tex](manuscript/weighted.tex)
-- [manuscript/window.tex](manuscript/window.tex)
-- [manuscript/zero.tex](manuscript/zero.tex)
+- [verification/README.md](verification/README.md)
+- [verification/certificates/intervals.txt](verification/certificates/intervals.txt)
 
 ## Scope and Exclusions
 

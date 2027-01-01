@@ -1,0 +1,150 @@
+\section{Requests that identify their routes}\label{sec:words}
+
+We first make one lost comparison decisive. Give each possible
+activation set its own time range, in the same order for all routes.
+A change of route can then affect just one outcome at a designated
+cut. To prevent one route from winning at every cut we balance
+the changes so their sum is zero.
+
+\begin{theorem}[Exact ranges at limited width]\label{th:exact}
+Let $a\ge1$, $k\ge2$ be integers and write
+$\lambda(s)=s^{-a}(1-1/s)^{a(s-1)}$ for $s\ge2$.
+With variable baselines the degree is exactly $ak$ if
+$\varepsilon<\lambda(k)/k$. With a common baseline it is at most
+$a(k-1)$, and at least $a\lfloor k/2\rfloor$ if
+$\varepsilon<\lambda(2\lfloor k/2\rfloor)/k$.
+In particular for $k=2$ the common-baseline answer is exactly $a$
+when $\varepsilon<2^{-2a-1}$.
+\end{theorem}
+
+\begin{proof}
+The upper bounds are in Section~\ref{sec:scalar}.
+Let $b\ge2$ be an alphabet size. Set $m=ka$, $M=b^m$,
+$C=(k+2)M$ and $A=2^m C$. At each position $i=0,\ldots,m-1$
+choose a digit $j\in\{0,\ldots,b-1\}$ on parallel arcs. Write
+$d_i=jb^i$. The minimum is $M-d_i>0$, the activation probability
+is $1/k$ and the mark is
+\[
+                   A+2^{m-1-i}C+k d_i .
+\]
+Marks strictly decrease along the route. For word $y$ write
+$S_T(y)=\sum_{i\in T}d_i$ and $S(y)$ for the whole digit sum.
+At activation set $T$ the time is
+\[
+ t_T(y)=mM+|T|A+C\sum_{i\in T}2^{m-1-i}+kS_T(y)-S(y).
+\]
+The last two terms together are in $(-M,kM)$. The binary tag is
+an integer from zero to $2^m-1$. Its spacing $C$ exceeds the
+perturbation range. Thus the time ranges are disjoint in order of
+cardinality and then tag. The interval $[mM+aA,mM+(a+1)A]$
+contains all outcomes of size $a$ and no others. All smaller sets
+fit throughout and all larger ones miss.
+
+Partition the positions into $k$ successive blocks $T_j$ of size
+$a$. For word $x$ request the $k$ times $t_{T_j}(x)$ with equal
+weights. Their sum is independent of the word. Moreover, subtracting
+the known constant parts, taking differences and dividing by $k$
+recovers all block-sum differences. The first block sum is below
+$b^a$ and the second divisible by $b^a$, so reduction modulo $b^a$
+recovers the first and hence every digit. The tags identify the
+blocks even after sorting. Distinct words therefore cannot improve
+weakly at all the designated times. At each cut only the designated
+activation set can change status and the matching word passes it.
+A different word loses at least $\lambda(k)/k$ on average.
+
+For a common baseline put $u=\lfloor k/2\rfloor$. Use $u$ blocks
+with $a$ digits each. Each digit uses a private two-arc branch, so
+the layered network is simple. Use $m=2au$, $M=b^a$,
+$C=(2u+2)M$, $A=2^m C$, minima one and rate $1/(2u)$.
+At arc position $i$ use mark
+\[
+                A+2^{m-1-i}C\ \pm j b^\ell ,
+\]
+with local digit position $0\le\ell<a$, plus on its first arc and
+minus on its second. On any activation set the perturbation has
+magnitude at most $u(M-1)$ by cancellation. Thus strict order and
+separation persist, with interval $[m+aA,m+(a+1)A]$.
+In each block designate all its first arcs alone and all its second
+arcs alone. The two times are known constants plus and minus the
+block integer. These $2u$ cuts decode the word. For odd $k$ include
+the lower interval endpoint, a distinct cut with constant success.
+Every wrong word loses at least $\lambda(2u)/k$.
+
+Both networks and the rule for requests use $O_{a,k}(b\log b)$
+bits, and a request uses $O_{a,k}(\log b)$ bits. In either case,
+with $h$ digits and gap $\Delta>\varepsilon$, a menu of size at
+most $M_0$ contains a uniform word with probability at most
+$M_0/b^h$, even after averaging over tapes. Thus mean service needs
+$M_0\ge(1-\varepsilon/\Delta)b^h$ and service with probability
+$2/3$ needs $M_0\ge2b^h/3$. These bounds prove the stated degrees.
+\end{proof}
+
+For example with $a=k=2$ and $\varepsilon=1/40$, the two degrees
+are four and two. The distinguished mask has probability $1/16$
+and its loss on one of two tests is worth $1/32$. Equality at
+$\varepsilon=1/32$ would allow that loss. The theorem gives
+sufficient ranges, without locating the transitions outside them.
+
+\subsection{From one mistake to many}
+
+For $2\le k\le r^{1/4}$ use the preceding common-baseline example
+with width
+\[
+        a'=\min\{a,\lfloor\log r/(2\log(ek))\rfloor\},
+\]
+omitting $a$ without a width restriction. For large $r$ the floored
+term is uniformly of order $\log r/\log(2k)$ and at least one.
+Since $(1-1/s)^{s-1}\ge1/e$, one designated set has probability
+at least $(ek)^{-a'}\ge1/\sqrt r$. Its mean loss exceeds $1/r$.
+This accounts for the logarithmic transition from the lower side.
+To require every single activation to fit and every triple to miss,
+use width two throughout this range, since $1/(e^2 k^3)>1/r$ for
+sufficiently large $r$.
+
+For $k>r^{1/4}$ the desired lower order is $\min\{k,r\}$.
+Here losing only one comparison can be too cheap. We will instead
+force agreement on a positive fraction of a word. Put
+\[
+ h=\lfloor\min\{k,r\}/(256e)\rfloor,\quad A=100hb,\qquad
+ c_i^\pm(j)=4(h-i+1)b\pm j .
+\]
+For large $r$ we have $h\ge2$. In each successive block $i=1,\ldots,h$
+choose a digit $1\le j\le b$ by a private two-arc branch, with marks
+$8A+c_i^+(j)$ and $8A+c_i^-(j)$ in that order. All minima are one
+and the common rate is $1/m$ where $m$ is the number of arcs per
+route. The marks strictly decrease. Subtract the common baseline
+in the following description.
+\begin{itemize}
+\item For width one take just these branches and $[8A,9A]$.
+For $x$ use the $2h$ comparisons at $8A+c_i^\pm(x_i)$.
+\item For the promise about singles and triples, append $h$ compulsory
+arcs with marks $5A-t/(4h)$ for $t=1,\ldots,h$. Use $[13A,14A]$
+and $13A+c_i^\pm(x_i)$. All singles and compulsory pairs fit,
+branch pairs miss, and triples miss. A mixed pair tests the branch
+code against an integer with a downward adjustment of at most $1/4$
+to its arrival.
+\end{itemize}
+Replace each indicated integer by either $\lfloor k/(2h)\rfloor$
+or $\lceil k/(2h)\rceil$ distinct cuts just above it, allocating the
+remainder in a fixed order. Offsets $j/(4(k+1))$, $1\le j\le k$,
+suffice. Flooring decodes the integer and no relevant comparison
+changes, even in the mixed case. Use uniform weights. Each original
+comparison has weight at least $1/(4h)$.
+
+At a designated cut only the corresponding signed code can change
+the score. A larger digit loses the plus comparison, a smaller one
+the minus comparison, and neither gains elsewhere. The mass lost
+is at least $1/(2eh)$ at width one, from one specified activation
+alone. In the second version the $h$ possible compulsory partners
+give $hm^{-2}(1-1/m)^{m-2}\ge1/(9eh)$. Mean loss is thus at least
+the Hamming distance divided by $36eh^2$.
+
+Mean service under the uniform prior implies expected distance at
+most $36eh^2/r\le36h/256$, hence distance at most $h/2$ with
+probability at least $1/2$. The probability version implies this
+as well. Each route covers at most $2^h b^{\lfloor h/2\rfloor}$
+words in this radius. The union bound on each tape gives a required
+cap at least $2^{-h-1}b^{\lceil h/2\rceil}$. The network and rule
+use $O_{h,k}(b\log b)$ bits, each request $O_{h,k}(\log b)$.
+The signed codes recover the optimal word in polynomial time.
+This completes the proof of Theorem~\ref{th:scalar}.

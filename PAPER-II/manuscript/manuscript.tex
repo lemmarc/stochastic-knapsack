@@ -2,10 +2,10 @@
 \usepackage[letterpaper,margin=1.12in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Simultaneous Approximation at Exact Capacities for Stochastic Packing and Paths},pdfauthor={Lemmarc},
-  pdfsubject={Preprint, version 1.1.0}}
+\hypersetup{pdftitle={Recovering Feasible Decisions at Exact Stochastic Capacities},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 2.0.0}}
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -14,53 +14,51 @@
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
 \raggedbottom
 \setlength{\emergencystretch}{1em}
 \widowpenalty=6000
 \clubpenalty=6000
-\title{Simultaneous Approximation at Exact Capacities\\for Stochastic Packing and Paths}
+\title{Recovering Feasible Decisions at Exact Stochastic Capacities}
 \author{Lemmarc}
-\date{Version 1.1.0 --- December 30, 2026}
+\date{Version 2.0.0 --- January 1, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-How many routes must a carrier approve before learning the law of
-an independent onward trip? Even when the announcement identifies
-the optimal route, randomized advance approval can require
-$N^{\Omega(1/\varepsilon)}$ distinct routes to lose at most
-$\varepsilon$ in mean on-time probability. Here $N$ counts the input bits before announcement, including a succinct catalogue rule. We match the order of this
-degree by constructing a list in which each target has one feasible
-substitute at all thresholds. Success drops by at most $\varepsilon$
-and, where specified, profits change by at most a relative $\varepsilon$.
-For independent finite rational tables of input length $N$, deterministic
-work is $2^{\mathrm{poly}(1/\varepsilon)}N^{O(1/\varepsilon)}$ at fixed
-dimensions for subsets and matroid independent sets, and in one
-resource for bases and static paths. We round signed sparse sums
-upward and recover decisions by deletion or exact cost minimization.
-For fixed numbers of machines and scenarios we also obtain sharp list degree
-for compulsory assignment when each processing time has a
-polynomially bounded integer atom of mass at least half.
-A simpler polynomial scheme at fixed accuracy suffices for a single
-exact deadline. For packing and paths we separate existence under general independent
-laws from learning and numerical evaluation.
+A list of decisions must serve capacity tests that have yet to be
+specified. Every feasible target must have one listed substitute
+working at all thresholds. This revision of Lemmarc's Paper~II
+(version 1.1.0) focuses on its recovery theorems and proofs. For subsets and independent sets of one
+matroid with independent finite nonnegative rational load tables,
+we construct such lists in $2^{\mathrm{poly}(r)}N^{O(r)}$ deterministic
+bit operations and at most as many independence queries, where
+$r=1/\varepsilon$ and $N$ is the input bit length. In fixed load and
+profit dimensions the substitute loses at most $\varepsilon$ in
+joint success probability and changes each additive nonnegative
+profit by at most a relative $\varepsilon$. The thresholds stay
+fixed. Even unit profits and two positive sizes per label can force
+degree $\lfloor r-3-\ln r\rfloor$ for small $\varepsilon$.
+A sparse signed rounding argument charges the input exponent only
+for a short list of anchors. Hereditary feasibility permits deletion
+to absorb rounding errors. For compulsory scalar decisions we instead
+minimize an exact translation. This yields the same order of work for
+static paths and for matroid bases with a fixed number of class counts.
 \end{abstract}
 \input{introduction}
-\input{approval}
 \input{lists}
 \input{rounding}
 \input{recovery}
 \input{finish}
 \input{paths}
-\input{transfer}
 \input{discussion}
-\input{catalogue}
 \section*{Contributions and AI use}
-Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions and supplied literature leads. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. The results concern representation, approval, assignment and transfer. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational tests cover finite examples. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions and supplied literature leads. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational checks concern finite examples. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
 
-\noindent{\small Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+\begin{samepage}
+{\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
 Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+\end{samepage}
 
-\noindent\href{https://github.com/lemmarc/stochastic-knapsack/tree/v1.1.0/PAPER-II}{Sources and reproduction instructions for this edition.}
 \begingroup\small\raggedright
 \bibliographystyle{plain}
 \bibliography{references}

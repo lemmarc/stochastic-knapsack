@@ -1,0 +1,238 @@
+\section{When different histories use one order}\label{local}
+
+At an intermediate transition $1\le h<d$, a useful order may
+serve several different histories of $h$ marks. Counting minima
+at a single time misses an important constraint. If the histories
+start their continuations at widely different times, a permutation
+might appear able to serve one group after another. We show that
+this can only matter on an asymptotically negligible set.
+
+Write $F(r,h)$ for the largest product of $h$ positive integers
+summing to $r\ge h$. Transferring one from a part at least two
+larger than another increases the product. Thus balanced parts
+are best. Set $F=F(d,h)$ and, for $h<d$, $H=F(d-1,h)$. A largest
+part $\ell$ can be placed last. Reducing it by one realizes $H$,
+so $H/F=1-1/\ell$.
+
+\begin{lemma}[Localization]\label{sync}
+Truncate at $T/p$, fix the coins and consider a policy respecting
+the menu, possibly with paid observations. Simulate each tuple of
+$h\le d$ mark positions with all other flags low. For tuples with
+a fitting $h$th mark assign one approved permutation extending the
+whole simulation, including any failing edge. In estimating positive
+scaled gains after mark $h$ through the next mark we may discard
+tuples at cost $o(1)$ so that on each assigned order the remaining
+tuples agree in each scaled mark time up to $o(1)$, and number
+at most $F(d,h)$. If a specified axis is unused by the marks of
+a subcollection, its count is at most $H$ for $h<d$.
+\end{lemma}
+\begin{proof}
+Actions until and including the next mark agree with the simulation
+by causality. To see the choice of windows, consider two tapes
+with two marks each,
+\[
+ \begin{array}{c|cc}
+ &\text{first mark}&\text{second mark}\\ \hline
+ \text{Tape 1}&s&t\\
+ \text{Tape 2}&\tilde s&\tilde t
+ \end{array}
+ \qquad |s-\tilde s|\le L_1,\quad \tilde t>t+L_2 .
+\]
+If these tapes share an order and survive long enough, the first
+tape needs the item at $t$ to remain a minimum through $t+L_2$.
+Until then the second tape follows the all-low continuation from
+$\tilde s$, provided $\tilde s<t$. Such persistent minima on
+one axis are spaced more than $L_2$ apart. Given $s$, test all
+$2L_1+1$ possible neighboring first positions before grouping
+simulations by order. Conditioning on the assigned order could
+bias the next wait. Taking $L_1\to\infty$, $L_1/L_2\to0$ and $pL_2\to0$
+makes the union of these sparse sets negligible in probability
+and keeps the scaled windows vanishingly short.
+
+For general $h$ write the positions as $a_1',\ldots,a_h'$ and put
+\[
+ L_i=\lfloor p^{-3^{i-h-1}}\rfloor,\qquad
+ pL_h\to0,\qquad\prod_{j<i}(2L_j+1)=o(L_i).
+\]
+The last relation follows by summing the geometric exponents.
+Discard intermark gaps at most $4L_h$, at probability cost $O_d(pL_h)$.
+Also discard simulations without $4L_h$ further surviving low
+steps. Their positive contribution after the last mark is at most
+$4pL_h$ in conditional scaled units, even if the next mark comes
+sooner.
+
+For each $i$, condition only on the true earlier tape positions.
+Consider every alternative vector of earlier positions within
+$L_j$ of position $j<i$. From each such parent simulate without
+further marks. Exclude a true next position $a_i'$ if on one of
+these simulations it follows that parent, play reaches $a_i'+L_i$
+and the regular item at $a_i'$ remains the minimum index on its
+axis through $a_i'+L_i$. On a single such path two candidates
+on one axis must be more than $L_i$ apart, since otherwise each
+index would have to be the smaller one. Each point of the true
+next geometric wait has mass at most $p$. Thus the cost in
+probability is bounded by
+\[
+ d(p+T/L_i)\prod_{j<i}(2L_j+1)=o(1).
+\]
+In particular we have not conditioned on which order will later
+be assigned.
+
+Take two remaining tuples on the same order. Induct in $i$ that
+their positions differ by at most $L_i$. If the second is later
+by more, its parent is one of the alternatives, ending before the
+first position by the gap condition. Its low simulation reaches
+$L_i$ steps past the first position. The two action strings agree
+that far because both extend along this order. The first history
+certifies that its mark remains the minimum through that time.
+This is precisely the excluded event. Interchange the tuples for
+the other direction. This explains the need to test neighboring
+parents in addition to the actual one.
+
+All tuples therefore share the action prefix through their latest
+$h$th position and fit through it. The sets of possible positions
+for different ranks are disjoint by separation of the gaps. Each
+possible position is the unique minimum of a distinct axis in
+this common prefix. If rank $i$ has $l_i$ possibilities then
+$\sum l_i\le d$ and the tuple count is at most $\prod l_i\le F$.
+Excluding an axis gives the $H$ bound. In particular at $h=d$
+there is at most one tuple per order.
+\end{proof}
+
+\subsection{The price of sharing}
+For $h<d$ set $w(s)=e^{-s}$, $\nu(ds)=s^{h-1}ds/(h-1)!$ and
+\[
+ U(s)=\int_s^\infty e^{-t}\max\{H,F(1-bt)\}\,dt,\qquad
+ R_z(s)=\max\{0,w(s)-z/H,(U(s)-z)/F\}.
+\]
+Here $U(s)$ is a group gain, distinct from $U_d$.
+\begin{theorem}[Intermediate order prices]\label{inter}
+If $1\le h<d$ and $Kp^h\to c\in(0,\infty)$ then
+\[
+ \lim pO_K=h+\min_{z\ge0}\left[cz+\int_0^\infty R_z(s)\,\nu(ds)\right].
+\]
+\end{theorem}
+\begin{proof}[Upper bound]
+Through mark $h$ the scaled positive gain is at most $h$ in
+expectation. After mark $h+1$ the expected scaled attempt count
+is $\mathbb E(M-h-1)_+=O_d(Kp^{h+1})=o(1)$ by \eqref{count}.
+Use Lemma~\ref{sync} on the intervening stretch.
+
+Take a group of $m\le F$ tuples with earliest scaled last time $s$.
+Their starts differ by at most $pL_h$. At absolute step $t$
+after the latest start each still active history with no further
+marks has the same probability $p^h q^{t-1-h}$. If a mark cannot
+fit on any history, the expected increment per active history is
+at most $q-bp(t-1)$. If it can fit somewhere, the common next
+label must set a new regular minimum. Every history already marked
+on that axis fails even on low. At most $\min(m,H)$ histories can
+gain, by the subcollection bound. This precludes a tempting
+allocation in which one order offers safe service to some histories
+and profitable risky service to all the others at the same step.
+
+After scaling, the bound per group is $p^h(f_m(s)+o(1))$, where
+\[
+ f_m(s)=\int_s^\infty e^{-y}
+           \max\{\min(m,H),m(1-by)\}\,dy .
+\]
+The discrepancy of starts costs $O_d(pL_h)$ inside the parentheses.
+Riemann errors on the truncated horizon are uniform, and extending
+the positive integral only increases it. There are at most $K$
+groups. For $m\le H$, $f_m=mw$. Between $H$ and $F$ it is convex
+in $m$ with endpoints $Hw,U$. Linear interpolation therefore gives
+$f_m\le z+m R_z$ for each $z\ge0$. Charge $z$ once per group and
+use continuity to charge each tuple at its own starting time.
+There are at most $\binom{t-1}{h-1}$ possible tuples ending at
+$t$, giving $\nu$ by Riemann summation. Sending $T$ to infinity
+and minimizing proves the upper bound.
+\end{proof}
+
+\begin{proof}[Matching allocation]
+Write $\tau=(1-H/F)/b$ with infinity at $b=0$. To decide whether
+to reserve an axis, define
+\[
+ D(s)=\frac{H(Fw(s)-U(s))}{F-H}
+     =H\int_s^\infty e^{-t}\min(t/\tau,1)\,dt .
+\]
+Then $D\le Hw\le U$, with equality throughout at $s\ge\tau$.
+For $b>0$, both $D,U$ decrease strictly. At $b=0$, $D=0$ and
+$U=Fw$. For $0<z<U(0)$ let $a,A$ be the lengths of $\{D>z\}$
+and $\{U>z\}$ respectively. Comparing the affine options in
+$R_z$, use the $H$ alternative before $a$, the $F$ alternative
+between $a$ and $A$, and no extension later. If $a<A$ then
+$A\le\tau$. The required density
+\begin{equation}\label{balance}
+ \frac{a^h}{h!H}+\frac{A^h-a^h}{h!F}
+\end{equation}
+decreases continuously and strictly from infinity to zero as $z$
+increases. Choose the unique price with density $c'<c$, positive,
+to allow rounding. When $b>0$ the two changes occur at prices
+$D(0)$ and $U(\tau)$, with $a=0$ above the first and $a=A$ below
+the second.
+
+Partition the axes into $h$ successive balanced groups with a
+largest last. A round uses one new label on each participating
+axis, descending on each from index $n$. Complete a round even on
+seeing a mark. Retire the group at the first marked round,
+settling on multiple marks or exhaustion without a mark.
+Cap the first $h-1$ groups at
+$\min(n,\lfloor p^{-1-1/(2h)}\rfloor)$ rounds each. In the last
+group omit one distinguished axis in rounds starting before
+absolute scaled time $a$ and include it thereafter. Use at most
+$\lfloor n/2\rfloor$ rounds in that group. Continue the base scans
+even beyond $A$ as needed to reach the stopping rule.
+
+Approve one base order with a full final scan per vector of early
+round counts, $o(p^{-h})$ in total, including one if $h=1$.
+For each count vector including the final marked round starting
+below $A$, approve one extension. Before $a$ append a descending
+scan on the unused axis through its first mark or exhaustion.
+Between $a$ and $A$ append extras to time $\tau$ or exhaustion.
+At finite $\tau$, settle if the distinguished axis was marked.
+Otherwise scan the remaining smaller indices there down to its
+first mark or exhaustion. Both actions use the same approved
+order since one stops at a prefix. All permutations can be
+completed arbitrarily and cover premature stops and failures.
+
+For example $d=4,h=2$ gives groups of size two and two. One
+extension with a reserved axis covers two mark-position pairs,
+whereas a full pair of groups shares it four ways. After the
+risky stretch only two of those four histories can use the
+distinguished axis. Their total rate takes over from
+$4(1-by)$ where this drops below two.
+
+In scaled round-endpoint coordinates $0<t_1<\cdots<t_h<A$
+the lattice spacings are $p$ times the group sizes, with the
+last size changing from $\ell-1$ to $\ell$. On compact ranges
+the inventory and caps eventually suffice. The single crossing
+round and endpoint errors have vanishing scaled volume. Thus
+$p^h$ times the extension count tends to \eqref{balance} by
+integrating densities $1/H$ and $1/F$ on the simplex.
+The slack covers the base orders and rounding.
+
+Base reward tends to $h$ in scaled units by geometric waiting
+with at most $d$ rounding steps per group. Multiple marks within
+a round cost probability $O_d(Tp)$ on the bounded horizon.
+With exactly one mark per group the first type of cell has $H$
+equally weighted tuples, all earning unit increments up to the
+next mark. The second has $F$ tuples earning $q-bp(t-1)$ per
+live history before $\tau$, and exactly $H$ with unit increments
+afterward. With the same tape weights as in the upper bound this
+gives $p^h Hw(s)$ or $p^h U(s)$ per cell up to vanishing aggregate
+error after truncation and then removal of the tail. The gain
+is therefore
+\[
+ \int_0^a w(s)\,\nu(ds)+\int_a^A U(s)/F\,\nu(ds).
+\]
+The price cancels by \eqref{balance}, attaining the upper expression
+at $c'$. Take $c'\uparrow c$ by continuity of the boundaries.
+\end{proof}
+
+At $b=0$ the gain is the rate-one gamma distribution function
+$G_h((h!Fc)^{1/h})$ of shape $h$. This holds also for $h=d$
+with $F=1$, by integration by parts in $I_d$. For $b>0$ and
+$h<d$, test $z=F\exp(-(h!Fc)^{1/h})$. Both positive options
+are strictly below $w-z/F$ wherever the latter is positive,
+since $H<F$ and $U<Fw$, and nonpositive elsewhere. There is
+strict loss relative to full protection. No finite positive
+intermediate density reaches $h+1$.

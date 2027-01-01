@@ -2,10 +2,10 @@
 \usepackage[letterpaper,margin=1.12in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The Value of Adaptivity and Feedback in Risky Stochastic Knapsack},pdfauthor={Lemmarc},
-  pdfsubject={Preprint, version 1.1.0}}
+\hypersetup{pdftitle={Finite Saturation and Inventory Laws for Risky Stochastic Knapsack},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 2.0.0}}
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -14,56 +14,38 @@
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
 \raggedbottom
+\clubpenalty=6000\widowpenalty=6000
 \setlength{\emergencystretch}{1em}
-\widowpenalty=6000
-\clubpenalty=6000
-\title{The Value of Adaptivity and Feedback\\in Risky Stochastic Knapsack}
+\title{Finite Saturation and Inventory Laws\\for Risky Stochastic Knapsack}
 \author{Lemmarc}
-\date{Version 1.1.0 --- December 30, 2026}
-\input{companion-numbers}
-\newcommand{\Supp}[1]{S\csname foreign@#1\endcsname}
+\date{Version 2.0.0 --- January 1, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-A risky knapsack pays nothing if the last item overflows it.
-How much is it worth to see every size as it is drawn? We allow
-a player to inspect the cumulative load after committed blocks.
-For independent nonnegative sizes and deterministic nonnegative
-rewards, every sufficiently large constant inspection budget gives
-exactly three as the supremum of the ratio of fully observed to
-limited expected reward. No finite inventory attains this value.
-For $n$ items and $K\le k\le n$ inspections, the worst ratio falls
-short of three by order $(k/n)\log(en/k)$, uniformly for an
-absolute $K$. Near equality forces a supply of small, efficient
-items. A long sequence of these items gives the player many chances
-to stop before losing the bank. For constrained singleton
-inspections from a downward closed family containing every set
-of at most $K$ labels, plus one freely placed aggregate, the best
-minimum coverage probability replaces
-$k/n$ in this law. Binary examples match both orders.
-Without inspections the worst ratio lies between $3.03$ and $3.6$.
-On explicit rational inputs one inspection suffices for a polynomial-time
-factor of $3.4$.
+\input{abstract}
 \end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
 \input{introduction}
 \input{binary}
-\input{lower}
-\input{ceiling}
+\input{exchange}
 \input{feedback}
+\input{roadmap}
+\input{foundation}
+\input{induction}
 \input{inventory}
 \input{monitoring}
-\input{policy}
-\input{discussion}
-\appendix
-\input{moderate}
+
 \section*{Contributions and AI use}
-Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions and supplied literature leads. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. This work included the feedback bounds, inventory proof, monitoring laws and one-inspection results. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. Some checks reused the same mathematical reductions and numerical witnesses. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions and supplied literature leads. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational checks concern the cited numerical comparisons in the earlier edition. Some checks reused the same mathematical reductions and numerical witnesses. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
 
-\noindent{\small Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+\begin{samepage}
+{\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
 Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+\end{samepage}
 
-\noindent\href{https://github.com/lemmarc/stochastic-knapsack/tree/v1.1.0/PAPER-I}{Sources and reproduction instructions for this edition.}
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

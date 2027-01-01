@@ -1,0 +1,153 @@
+\section{Which parts of a distribution need names?}\label{sec:scalar}
+
+Write $Q_S(v)$ for the first support point at which the cumulative
+mass reaches $v>0$. This convention includes a jump spanning several
+levels. For one unknown deadline retain a route minimizing $Q_S(v)$
+for each positive multiple of $\varepsilon$ up to one, and any route
+for level zero. Rounding down proves the singleton assertion of
+Theorem~\ref{th:scalar}. The same proof serves any nonempty finite
+scalar family without profits.
+
+\subsection{Limited activation}
+
+Let $\mathcal U$ contain zero and all sums of at most $a$ input
+marks, allowing repetitions. Padding gives $|\mathcal U|\le(1+N)^a$.
+For each route use the distribution of its total increment restricted
+to outcomes with at most $a$ activations. This is a subprobability
+measure. Do not divide by its mass. Write $u_S(v)$ for its first
+crossing of $v$, omitting unattained levels. This restricted law gives
+the correct probability at every admissible deadline after subtracting
+the baseline.
+
+Use levels in multiples of $\varepsilon/2$, including zero with a
+dummy location. For each choice of $k$ levels and their $k$ incremental
+locations, retain a minimum-baseline route realizing the record if
+possible. A target can round down each actual success probability.
+At every positive rounded level $v$ the deadline is at least
+$B(S)+u_S(v)$. The retained route thus reaches all required levels.
+If all baselines agree, record only the first $k-1$ locations and
+minimize the last among routes attaining its level. This proves
+degrees at most $ak$ and $a(k-1)$ respectively. For the uniform
+prefactor we need these counts only when $ak\le r$. Otherwise use
+the following argument.
+
+\subsection{A catalogue independent of the route}
+
+Work on an inventory of $n$ independent scalar rows with finite
+tables of rational values and rational probabilities. Values may
+be signed. Subtracting row minima translates every
+interval for a given subset equally. Let $B$ be a common denominator
+obtained by multiplying all input location denominators and $H_0$
+the sum of the row ranges. Subset sums after translation lie in
+$[0,H_0]\cap B^{-1}\mathbb Z$. Both bounds have polynomial bit length.
+Call a closed interval \emph{heavy} at level $\eta$ if its endpoints
+are support points of the selected sum and its mass is at least $\eta$.
+
+\begin{theorem}[Relative locations]\label{th:relative}
+For rational $0<\eta\le1/2$ and $1\le l\le1/\eta$ one can enumerate
+a catalogue of rational tuples $(0,d_2,\ldots,d_l)$ in deterministic
+bit work including output at most
+\[
+  2^{\mathrm{poly}(1/\eta)}
+       N^{O(l\log(2/\eta)/\log(2l))}.
+\]
+For every subset, every $l$ heavy intervals $J_i$ for its sum indexed
+by nondecreasing length, and every real $t\in J_1$, some tuple
+satisfies $t+d_i\in J_i$ for all $i$, with $d_1=0$.
+\end{theorem}
+
+For each significant cut we will reserve an interval between two
+quantiles just below its success level. A jump from $0.20$ to $0.50$
+at time four puts the $0.30$ and $0.40$ quantiles both at four.
+For intervals $[4,4]$ and $[6,7]$, offsets $(0,2)$ work. In general
+the route argument uses the left endpoint of a shortest interval as
+origin. Recovering a route that reaches the required levels at those
+offsets from an even earlier origin also suffices. The freedom to
+start \emph{anywhere} in the shortest interval is used for absolute
+locations in Lemma~\ref{lem:absolute}. We first prove the pair case
+to identify what must be saved when $l$ grows.
+
+\begin{proof}[Proof for two intervals]
+Take independent copies of the sum. Their difference is in
+$J_2-J_1$ with probability at least $\eta^2$. Condition on each
+row's unordered pair of values, fixing pairs that preserve this
+lower bound. The difference is now a sum of independent fair signs
+times magnitudes $z_i$ from the within-row difference alphabet.
+Put $w_i=|J_i|$ for interval length and $u=w_1+w_2$.
+
+Take a maximal indexed collection $E$ of magnitudes whose distinct
+indexed subset sums are more than $u$ apart. Given the other signs
+at most one sign pattern on $E$ hits, so $|E|\le 2\log_2(1/\eta)$.
+On adjoining an excluded magnitude two subset sums come within $u$.
+Exactly one uses the new index. Thus each excluded magnitude is
+within $u$ of a combination on $E$ with coefficients $0,\pm1$.
+In a hitting realization, substitution gives an integer combination
+$c$ on $E$ with coefficients of magnitude at most $n$ and distance
+at most $nu$ from $J_2-J_1$.
+
+Enumerate these combinations from the whole inventory. If $w_2=0$
+the hit is exact. Otherwise enumerate dyadic powers between $1/(2B)$
+and $\max(1,H_0)$, including one step $s$ with $w_2/2<s\le w_2$.
+For any $t\in J_1$, $J_2-t$ contains some $c+js$.
+It is within $(n+1)u$ of $c$, so $|j|\le4n+6$ suffices.
+There are polynomially many scales. This gives the stronger pair
+bound $N^{O(\log(2/\eta))}$, including bit costs. For the ordinary difference claim the set
+is symmetric, so one may reverse the intervals if necessary. The
+pair result at $\eta>1/2$ follows by using $1/2$. Using this against
+the same first interval proves the theorem for $l<16$, with $l=1$
+immediate.
+\end{proof}
+
+\paragraph{From hits to routes.}
+Suppose $2\le k\le r$. Set $\eta=\varepsilon/6$. At each actual cut
+of a target $S$, let $y_i=F_S(x_i)$. Ignore entries with $y_i<3\eta$.
+For the others put
+\begin{equation}\label{eq:reserve}
+ a_i=(\lfloor y_i/\eta\rfloor-2)\eta,\qquad
+ J_i=[Q_S(a_i+\eta),Q_S(a_i+2\eta)].
+\end{equation}
+The mass strictly before the left endpoint is less than $a_i+\eta$.
+The right endpoint reaches $a_i+2\eta$ and is at most $x_i$. These
+intervals are heavy even when both endpoints coincide. Order by
+length and let $t_0$ be the first left endpoint. Theorem~\ref{th:relative}
+locates every interval relative to $t_0$.
+
+Enumerate each tuple length $1\le l\le k$, each order of its $l$
+entries, the $l$ positive levels $a_i$ in multiples of $\eta$ up to
+$1-2\eta$, and the corresponding catalogue of $l$ offsets.
+For each record retain a route minimizing
+$\max_i(Q_T(a_i)-d_i)$. Include any one route for an empty record.
+On the target record the minimum is at most $t_0$, so the retained
+route reaches $a_i$ by $x_i$. Loss is less than $3\eta$ on each
+test. The number of level and order choices fits $2^{\mathrm{poly}(r)}$.
+The catalogue exponent for shorter tuples is $O(g(k,r))$ since
+$z/\log(2z)$ increases for $z\ge2$ and the singleton is harmless.
+
+\begin{lemma}[Bracketing by probability levels]\label{lem:gaps}
+For a finite scalar measure of mass at most one, place a point
+in each interval $[Q(jt),Q((j+1)t)]$ for integers $j\ge1$ with
+$(j+1)t$ attained, where $0<t<1$. Every open gap between distinct
+successive points, including the exterior gaps, has mass at most $3t$.
+\end{lemma}
+\begin{proof}
+If an open gap has greater mass, two consecutive positive levels
+lie strictly between the cumulative mass through its left boundary
+and the mass strictly before its right boundary. Both quantiles and
+the interval between them lie inside, forcing a point in the gap.
+Use zero and total mass at the two infinite ends.
+\end{proof}
+
+For $k>r$ serve the whole line. Use $t=\varepsilon/8$ in the lemma.
+The intervals have mass at least $t$. Apply Theorem~\ref{th:relative}
+at level $t$, taking the left endpoint of a shortest interval as
+origin. For each route choose a working tuple. Record the offsets
+and, at every translated location, the probabilities of both strict
+and weak comparisons rounded down in units of $t$. Include infinite
+endpoints. Retain a route with smallest origin per record.
+For any cut use the identical comparison at a grid point, or the
+closed predecessor elsewhere. The target loses at most $3t$ and
+binning costs at most $t$. A smaller origin makes the recorded test
+sufficient for the original cut. The same route works everywhere.
+There are $O(r)$ levels and the resulting degree is $O(r)$.
+This completes the scalar upper bound, subject to the shared catalogue
+proved next. No step here requires efficient minimization over routes.

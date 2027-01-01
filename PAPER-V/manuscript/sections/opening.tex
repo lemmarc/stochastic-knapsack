@@ -1,0 +1,51 @@
+\section{The price of forgetting the past}\label{sec:opening}
+
+Jobs have known rewards but random resource requirements. We can commit to an ordered subset of jobs, or decide what to run next as costs are revealed. The first budget overrun ends play. How much is the second option worth?
+
+A natural way to answer this question is to put a variable on each job, equal to the probability of trying it. The variables satisfy budget constraints, and a weighted sum of them bounds the value of any adaptive policy. If we can turn that sum into the value of a fixed order at a loss of a factor $F$, then feedback is worth at most a factor $F$. There are two plausible explanations for a large $F$. We may be missing a better rounding algorithm. Or we may be asking the algorithm to compete with something no adaptive policy can do.
+
+In multidimensional stochastic knapsack both the relaxation and the adaptive policy can beat a fixed list by factors linear in the dimension $d$. We show that the best leading constants for the two comparisons are separated by an absolute positive amount. This persists as we vary the fraction $\alpha$ of accumulated rewards kept after an overflow, even if we choose it anew in every dimension. It also persists if we constrain attempts by a budget for items that fail on their own. The relaxation admits a deterministic rounding algorithm matching its worst leading constant up to arbitrary fixed accuracy. Thus improving that rounding step alone cannot close the separation.
+
+\subsection{Two ways to spend a unit of capacity}
+
+Consider the following stocks of unit-price items. All random choices for different items are independent. Equality with a capacity is allowed.
+
+\paragraph{A little of everything.}
+Adapt the random diagonal of Dean, Goemans and Vondr\'ak \cite[Section~6]{dgv}. Give each of $2d$ items a tiny positive load on every coordinate. In pairs, assign them to the $d$ coordinates. Independently with probability $1/2$ each item replaces its load on its assigned coordinate by one. The background can be so small that the aggregate expected load is barely above $d$, and every item fits alone. But no two items can coexist if either has made the replacement. With permanent rewards, every policy gets at most
+\[
+       1+\sum_{j=2}^{2d}2^{-j}=\tfrac32-2^{-2d},
+\]
+and every permutation gets that much. The relaxation credits all $2d$ items. Its ratio to a fixed list is asymptotic to $4d/3$ on a stock where feedback has no value at all.
+
+\paragraph{One coordinate at a time.}
+Now let an item use just one axis. On each axis give the items successively smaller positive sizes, with a small chance of taking one minus that size instead. Choose the sizes to decrease so fast that the sum of all smaller sizes is less than the current size. Scan from smallest to largest. The first large draw fits, and we can retire this axis and start a fresh scan on another. A fixed list faces a different prospect. Among the items it uses on an axis only the one with largest ordinary size can have taken its complement if the whole list is to fit. With rare large draws the policy collects about $d$ scans' worth of rewards while the list collects about one at permanent payment. The detailed construction in Example~\ref{r:scan} also handles forfeiture.
+
+The first stock is bad for an expected budget because a negligible background can consume \emph{all} the slack next to a unit load. The second is good for feedback because the choice of where to go next preserves compatibility. To separate the two worst cases we must exclude adaptive policies that somehow achieve both effects, possibly by choosing among extremely many items with different prices.
+
+\subsection{What a successful history certifies}
+
+Suppose a successful item took $1-y$ on some coordinate. The \emph{sum} of all the other loads on that coordinate along the successful part of the run is at most $y$. Consider borrowing one item from a second run to put beside the first item. If the second run also used that coordinate, leaving slack at most $y$ at its own large item, every other successful item there passes this coordinate test. Even if we need several companions from different runs, few of the available items in any one run can cost more than their share of $y$.
+
+The chance that a second run supplies this certificate is controlled by the rank of $y$ among the slacks on that coordinate. A policy might favor small ranks, for which the certificate is rare. But many successes cannot all have exceptional ranks on a limited supply of axes. This counting fact is where the physical comparison gains over the relaxation.
+
+There is an apparent flaw in the borrowing experiment. We selected items \emph{because they succeeded}. An order must be fixed before their sizes are drawn. We handle this by sampling uniformly among many successes in a narrow price interval. A concentration estimate for predictable attempts permits replacement of the resulting distribution of label and size by one with fresh sizes. It does so after the particular conditioning we need, with a quantitative error. The replacement concerns a mixture. Conditioning a specified item on success can change its law substantially.
+
+\subsection{Prior comparisons and scope}
+
+Dean, Goemans and Vondr\'ak developed truncated-load bounds, density orderings and greedy approximation for stochastic packing. Their coordinate program already uses attempt variables, singleton values and the unit box \cite[Definitions~3.1--3.2 and Lemmas~3.1--3.2]{dgv}. Their multidimensional result gives $1+6d$ \cite[Lemma~4.1 and Theorem~4.1]{dgv}. Vondr\'ak's thesis \cite[Theorems~19--21]{vondrak} gives a coordinate relaxation with potentially smaller individual budgets, a randomized greedy $32d/7$ approximation and a hardness construction with unit diagonal and small positive entries on adjacent vertices. The complete-graph matrix also illustrates integrality gaps \cite[Theorem~26 and Lemma~24]{vondrak}.
+
+The first example in \cite[Section~6]{dgv} is especially close. A fair random diagonal with positive off-diagonal entries already hides a linear loss when only coordinate means are visible. The deterministic stock with the same means fits in full. We vary the diagonal probability, tune the stock to asymptotically exhaust a clipped aggregate budget, and optimize the stopping length. Our comparison is between two values on the \emph{same} stock and ultimately between two suprema over stocks. The difference between summing coordinatewise clipped loads and clipping their sum will matter even though each operation gives a valid upper bound.
+
+The scalar comparison in \cite[Theorem~3.1 and Example~3]{mor} already distinguishes a fractional expected-load bound from what a policy can earn. For example, deterministic sizes slightly above one half let a fractional bound with budget two credit nearly four items when only one fits. Blado, Hu and Toriello \cite[Theorem~3.11 and Corollary~3.12]{bht} study stronger scalar bounds via relaxations of the dynamic program. Lu and Squillante \cite[Section~3.1]{ls} study multiple multidimensional knapsacks. Their single-knapsack analysis with independent components uses expected-load constraints and randomized ordering by a density based on the largest clipped coordinate mean. Their reference~4 lists the May 2010 IBM Research Division report \emph{Approximations for multiple multidimensional stochastic knapsacks}. Our comparison is with the short paper.
+
+Erich124's public materials \cite{erich} use the random maximum coordinate as a scalar size. They bound the sum of its clipped values on attempts by $d+1$ and lift scalar orders to vector orders. They report factors
+\[
+             \frac{16(d+1)}7
+     \quad\text{and}\quad
+             \frac{2(d+1)}{1-\exp(-(d+1))}.
+\]
+The notes refer to a manuscript for a subset domination argument. We have not been able to consult either that manuscript or the longer IBM report. We make no inference about stronger guarantees in those texts. The clipped maximum is at most the clipped sum used here, strictly so on many diffuse loads. Our improvement in leading algorithmic factor at permanent payment does not imply a better finite bound in every dimension.
+
+Argmina \cite[Section~6]{argmina} gives the permanent-payment lower bound $d+1$ and an upper bound $2d+1$, with the sharper comparison $(d+1)B+d\max_i w_i$ for the best fixed value $B$ and singleton values $w_i$. For fixed $d$, the supremum under $\max_i w_i\le\delta B$ tends to $d+1$ as $\delta\downarrow0$. In fact that finite lower example has an equivalent realization with just one predetermined axis per item. Even the observations on surviving prefixes can be translated both ways. Example~\ref{r:scan} explains this for the regular classes and the supplement treats the full example. The matching upper bound in the predetermined-axis class for $d\ge3$ allows arbitrary singleton values.
+
+At the other endpoint, loss of the entire bank is the blackjack rule studied, for example, by Levin and Vainer \cite{lv}. For feedback and stopping precedents see Barak and Talgam-Cohen \cite{bt} and the scalar and binary analyses \cite{stochastic-knapsack-component-PAPER-I-1.1.0,stochastic-knapsack-component-PAPER-IV-1.0.0}. We use the elementary stopping calculation explicitly. Our question concerns many capacities with a single global failure, unrestricted vector laws and a prescribed fixed sublist as comparator. The settlement rule changes the best length of that list and hence the worst relaxation ratio.

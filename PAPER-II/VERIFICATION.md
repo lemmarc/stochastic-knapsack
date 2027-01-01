@@ -1,9 +1,7 @@
 # Verification and evidence
 
-A decision has to remain useful when the threshold or the law of an independent onward trip is revealed later. One feasible substitute must work at every cut, including ties.
+A distributional sketch cannot be dispatched down a road. [Theorems 1.1–1.2](manuscript/manuscript.pdf#page=2) separate representing a target from printing the whole list. For all subsets or one matroid’s independent sets, require simultaneous $1\pm\varepsilon$ factors on the nonnegative additive profit totals. Without this requirement an empty set could meet every load test. Use independent rational tables across labels and fixed dimensions. Dependence within a label is allowed. The same physical witness faces every stated threshold test. Success can lose an additive tolerance while capacities stay fixed. These construction and output results are inherited (§1.4). For paths, [Theorem 1.4](manuscript/manuscript.pdf#page=3) gives a one-sided guarantee. For every target route, one listed route loses at most $\varepsilon/2$ in on-time probability at every deadline. At a supplied rational deadline one can get within $\varepsilon$ of optimal.
 
-[Layered graphs](verification/examples.py) test route separation, menu loss, signed increments, cycle erasure and dispersion. [Transfer checks](verification/transfer.py) compare physical choices and strict or weak vector cuts. [Packing and oracle tests](verification/stress.py) include repeated choices in a digit group and negative controls for conditional reinsertion. [Assignment checks](verification/assignment.py) exercise the signed route trace and the small scheduling construction.
-
-These exact finite tests illustrate individual steps. The list size, running time and recovery guarantees depend on the analytical proofs. The scripts do not implement a general rounding or routing solver.
+Inspect the signed rounding and recovery steps separately. Restoring physical loads must preserve one witness across all mixed strict and weak tests. Check the printed-list obstruction separately from the guarantees at a single supplied deadline.
 
 The proofs have not been formally verified in a proof assistant.

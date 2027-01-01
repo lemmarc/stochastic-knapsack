@@ -1,0 +1,302 @@
+\section{The cost of locating the first interval}\label{sec:center}
+
+For a vector law it is tempting to eliminate a translation separately
+on each axis. The two minima may belong to different decisions.
+We instead enumerate the position of one heavy interval per marginal
+relative to a specified center. Write
+\[
+     L_{\rm a}(R)=\log(2R)/\beta,\qquad L_{\rm q}(R)=R^2/\beta ,
+\]
+using $L_*$ for the relevant expression.
+
+\begin{lemma}[Absolute locations]\label{lem:absolute}
+For independent signed scalar rows with the atom or quantile hypothesis, write
+$m(S)$ for the sum of the designated points of the selected rows.
+For $R=1/\eta$, $0<\eta\le1/2$ rational and $1\le l\le R$, a
+single catalogue hits any $l$ heavy intervals of any subset sum
+after translation by $m(S)$. That is, some tuple $z$ satisfies
+$m(S)+z_i\in J_i$ for every $i$. Count and deterministic bit work
+are at most
+\[
+       2^{\mathrm{poly}(R,1/\beta)}N^{O(g(l,R)+L_*(R))}.
+\]
+For sufficiently large $R$ this order of degree is necessary
+uniformly in $\beta$ even for point intervals.
+\end{lemma}
+\begin{proof}[Proof of the upper bound]
+Subtract row minima as before, translating centers too. Take a
+shortest interval $J$ of length $w$. Under the atom hypothesis expose
+each row by a coin choosing its center $c_i$ with probability $\beta$,
+and otherwise using an independent sample $Y_i$ from the residual law
+after removing and renormalizing this mass. Fix the samples so the
+remaining sum hits $J$ with probability at least $\eta$. Relative
+to $m(S)$ this is a biased subset sum of offsets $Y_i-c_i$.
+
+Choose a maximal indexed subfamily with distinct subset sums more
+than $w$ apart. At most one pattern on this subfamily works given
+the other coins. A prescribed pattern of length $s$ has probability
+at most $(1-\beta)^s$, hence $s\le\log(1/\eta)/\beta$.
+As in the pair proof, maximality expresses every other offset within
+$w$ by coefficients $0,\pm1$. A hitting sum is within $nw$ of an
+integer combination of the chosen offsets with coefficient magnitudes
+at most $n$. The exponent counts only these chosen offsets.
+
+Under the quantile hypothesis we cannot force a center coin.
+Apply Lemma~\ref{lem:pairs} to $J$. A draw above $c_i+w$ can be
+paired with an independent copy at most $c_i$ with probability at
+least $\beta$ conditional on the draw. Similarly a draw below
+$c_i-w$ can be paired with a copy at least $c_i$. The count $D$ of
+deviations exceeding $w$ in absolute value therefore has expectation
+at most $128/(\beta\eta^2)$. Independence gives
+$\mathbb E e^D\le\exp((e-1)128/(\beta\eta^2))$. The probability
+of more than $\lceil300/(\beta\eta^2)\rceil$ deviations is below
+$\eta$. Some hit thus has at most this many large offsets. Omitting
+all others costs at most $nw$.
+
+Enumerate the indicated combinations from all inventory offsets,
+including zero. To implement the atom budget one may use
+$\lceil\lceil\log_2(1/\eta)\rceil/\beta\rceil$. When $w=0$ the
+hit is exact. Otherwise the earlier dyadic scales and multipliers
+of magnitude at most $2n+4$ hit $J-m(S)$. Combine each candidate
+with every relative tuple of Theorem~\ref{th:relative} by addition,
+permuting back to the original order. That theorem accepts every
+anchor in the shortest interval, so the price of absolute location
+is paid just once. The bit and count bounds follow.
+\end{proof}
+
+\subsection{Joint probabilities from marginal locations}
+
+Consider the distinct vectors $m(S)$ partially ordered coordinatewise.
+Write $W$ for the size of a largest antichain. We first give the
+upper bounds of Theorem~\ref{th:vector} allowing a factor $W$ for
+physical lists. This can matter even with deterministic loads.
+In the example following Theorem~18 of
+\cite{stochastic-knapsack-component-PAPER-II-1.1.0},
+choosing $(2^i,0)$ or $(0,2^i)$ for each $i$ yields mutually
+incomparable totals. Each word alone passes at its own total.
+
+For a fixed number $q$ of optional nonnegative additive rational
+profits we may also require every profit within factors
+$1\pm\varepsilon$ of the target. Separate zeros and use common
+geometric bins of ratio $1+\varepsilon$ on positive totals.
+The lower ratio $1/(1+\varepsilon)$ suffices. Each profit has
+$O(1+Nr)$ bins by the binary lengths of positive extremes.
+Rational endpoints obtained by repeated multiplication have polynomial
+bit lengths in $N,r$. Group by these bins in addition to every
+record below.
+
+\paragraph{Tuples.}
+Set $t=\varepsilon/(32d)$ and first take $k\le r$.
+For a target, discard a joint test if any marginal passing
+probability is below $t$. At each remaining test and axis let $y$
+be the marginal passing probability. Use the marginal interval
+\[
+                          [Q(y-t/2),Q(y)] .
+\]
+Its mass is at least $t/2$. Its right endpoint passes even when the
+original comparison is strict, since the passing values form a finite
+prefix. Any point in this interval used as a weak cut loses at most
+$t/2$ on that axis. Apply Lemma~\ref{lem:absolute} per axis at level
+$t/2$. Take products of catalogues in matching test order, allowing
+every shorter length, including zero.
+
+For each candidate tuple of vectors record, in bins of width
+$\varepsilon/4$, the \emph{joint} probabilities of the centered
+sum $X(S)-m(S)$ at those weak cuts. In each occupied class retain
+one member for each minimal distinct center. These centers are
+incomparable, so there are at most $W$. A target has such a member
+with center below or equal to its own. At the working offsets the
+member's physical thresholds therefore imply the desired tests.
+Under the target, moving to the working thresholds loses at most
+$dt/2$ by a union bound. Binning costs at most $\varepsilon/4$,
+and discarded tests cost at most $t$.
+
+For example, uniform laws on $(0,0),(1,1)$ and on $(0,1),(1,0)$
+have identical marginals. Their probabilities at the origin are
+$1/2$ and zero. This is why marginal quantiles choose only the
+locations of the tests. We store the joint answers.
+
+\paragraph{All cuts and diameter.}
+On each axis use the intervals of Lemma~\ref{lem:gaps} at level $t$
+and choose a canonical first working offset tuple. Store the offsets
+and record all centered joint probabilities on the resulting grid in
+bins of width $t$. Include strict and weak cuts and both infinite ends.
+For a given centered orthant keep any comparison at a grid location
+exactly as requested. Between locations use the closed lower neighbor
+and the open upper neighbor. The two brackets differ by at most
+$3dt$ in probability under either member of the same record. Using
+one member's bracket difference and the bin discrepancy at the common
+lower bracket bounds the difference in either direction by $(3d+1)t$.
+This gives the partition assertion. Minimal centers again give the
+physical comparison at unchanged thresholds.
+
+There are $O_d(t^{-d})$ entries per full grid, so the strings of
+probability bins contribute only a parameter factor. Including the
+profit bins, the physical counts are bounded by
+\[
+ W(1+Nr)^{O(q)}\,2^{\mathrm{poly}_d(r,1/\beta)}
+ N^{O_d(g(k,r)+L_*(r))}
+\]
+for tuples, replacing $g$ by $r$ everywhere for the full grid.
+For $k>r$ the full grid suffices. For quantile centers $r^2/\beta$
+absorbs the relative term. The centered partition does not need
+the factor $W$ or profit bins.
+
+\subsection{An equality test for a hidden displacement}\label{sec:modal}
+
+Let a word choose one of $b$ alternative rows at each of $h$ stages.
+Digit $j_i\in\{0,\ldots,b-1\}$ at position $0\le i<h$ contributes
+$u_i=j_i b^i/b^h$. The sum $U$ of these fractions is in $[0,1)$
+and determines the word. Use rows $(Y_i,4-Y_i)$, all designated
+centers $(2,2)$. The joint test at $(z,4h-z)$ requires the first
+sum to equal $z$. The graph and public rule take
+$O_{h,r,\beta}(b\log b)$ bits. Zero axes extend all examples to
+larger fixed dimension.
+
+\paragraph{A frequent point.}
+Let $Y_i=2$ with probability $\beta$ and $1+u_i$ otherwise. Take
+$h=\lfloor\log r/(4\beta)\rfloor$. At $z=h+U$ a center draw
+anywhere makes the first sum at least $h+1$. Only the chosen word
+without centers can pass. Its mass is $(1-\beta)^h\ge e^{-2\beta h}
+\ge1/\sqrt r$. Thus logarithmically many digits divided by $\beta$
+can be forced in one request.
+
+\paragraph{A point with substantial mass on both sides.}
+Take $h=\lfloor r^2/(4096\beta)\rfloor$ and
+$\delta=1/(100hr)$ for large $r$. Give $Y_i$ a central atom at
+two of mass $\delta$. Otherwise it takes $1+u_i$ and $3+u_i$
+with conditional probabilities $1-\beta$ and $\beta$. Both
+marginals satisfy the quantile hypothesis. For $\beta=1/2$ two
+is the unique median on each axis. With no central draws the sum
+has the form
+\[
+                        h+U+2J,\qquad J\sim\mathrm{Bin}(h,\beta).
+\]
+The digit is carried by \emph{both} outer outcomes. Changing the
+number of high draws moves the sum by integers and cannot change its
+fractional part.
+
+A most likely integer $j$ has probability at least
+$(3/4)/(4\sqrt{h\beta}+2)$ by Chebyshev's inequality on a radius
+$2\sqrt{h\beta}$ and counting integers. This exceeds $4/r$ uniformly
+for large $r$. Use $z=h+U+2j$. The chosen word succeeds with
+probability at least $4/r-h\delta$. Any other word can succeed only
+with a central draw, of probability at most $h\delta$. The gap
+exceeds $2\varepsilon$. Hence $b^h$ words are required for worst-case
+service, and the cap argument of Theorem~\ref{th:exact} forces a
+constant fraction even for the two randomized criteria. Both examples
+also separate centered classes, since all center totals agree.
+
+\paragraph{The remaining relative cost.}
+Append zero axes to the common-baseline examples of
+Section~\ref{sec:words}. Their minima have probability at least
+$1/2$ and may serve as centers under either hypothesis. This gives
+the $g$ lower bound for $k\ge2$, and the $r$ bound for all-cut
+substitution by taking $k\ge r$. An all-cut partition at common
+centers gives a physical menu by taking a member per class. The
+maximum of the separate lower bounds is at least half their sum.
+At $k=1$ the location bound already covers $g$. This proves
+Theorem~\ref{th:vector}.
+
+To finish Lemma~\ref{lem:absolute}, use the first marginal of the
+two equality examples with $r=R$. The chosen singleton positions
+are distinct offsets of mass at least $1/R$, and they may be repeated.
+For $2\le l\le R^{1/4}$ use the paired block example with $k=l$
+and $a'=\lfloor\log R/(2\log(el))\rfloor$. The designated singleton
+arrivals each have mass at least $1/\sqrt R$. Drop a dummy cut and
+pad by repetition if needed. For $R^{1/4}<l\le R$ use the $2h$
+signed branch arrivals at width one before splitting the cuts,
+padding to $l$. Each has mass at least $1/(2eh)>1/R$. In either
+case the tuple recovers every digit at common center total, proving
+the required relative degree.
+
+\section{Two kinds of minimum information}\label{sec:width}
+
+Suppose each vector row has a possible coordinatewise minimum and
+all minimum totals agree. An activation is a draw different from that
+vector minimum. Fix a public set of admissible tests. Assume every
+outcome passing any admissible test on any feasible choice has at
+most $a$ activations.
+
+\begin{theorem}\label{th:minima}
+For fixed $d\ge2$, integers $a,k\ge1$ and sufficiently large $r$, the tuple
+and response degrees without profits are as follows.
+\begin{enumerate}
+\item For fixed $0<\beta\le1/2$, minima of mass at least $\beta$ give degree
+
+$\Theta_{d,\beta}(\min\{ak,g(k,r)\})$.
+\item If minimum probabilities need only be positive and the
+designated support median totals also agree, the degree is
+$\Theta_d(\min\{ak,a+g(k,r),r^2\})$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Restrict each law to at most $a$ activations, keeping its original
+mass. Two fair activations at width one, for example, leave mass
+$3/4$. Every passing event is unchanged. For a test of positive
+target probability lower each boundary to the greatest passing
+marginal support value of this restriction, using a weak comparison.
+Every originally passing outcome still passes. There are at most
+$(1+N)^a$ possible locations per axis above the common baseline.
+Record the tests and bin the restricted joint probabilities in units
+of $\varepsilon/4$, omitting zero targets. A representative in that
+class gives degree at most $dak$. Theorem~\ref{th:vector} gives the
+other bound in part 1 and the quadratic bound in part 2.
+
+For the remaining upper bound use the marginal quantile intervals
+of the preceding section on the restricted measures, stopping at
+attained levels. Although the restriction can destroy independence,
+each interval has at least its restricted mass under the \emph{full}
+independent sum and its endpoints are still support points there.
+Apply Theorem~\ref{th:relative} to that full sum. The left endpoint
+of a shortest restricted interval is available at cost of degree
+$a$ per axis. Use it as origin and store absolute test locations.
+Bin only restricted joint probabilities. For $k>r$ use the full
+grid, including the number of levels, possibly zero. The gap proof
+works up to total mass, even in the final partial bin. This costs
+degree $O_d(a+g(k,r))$.
+
+For $k\ge2$ the common-minimum examples in Section~\ref{sec:words}
+give the first lower bound under both promises. For $k=1$ use
+$h=\min\{a,\lfloor(\log_2 r)/2\rfloor\}$ stages and the same
+fractions as in Section~\ref{sec:modal}. Each row is zero or
+$(1+u_i,2-u_i)$ equiprobably. Test at $(h+U,2h-U)$.
+Every proper activation subset passes for every word, since all
+fractions together are below one. With all rows active exactly the
+matching word passes. The gap is $2^{-h}>\varepsilon$.
+
+For part 2 take the median example of Section~\ref{sec:modal} with
+$\beta=1/2$, $h=\min\{a,\lfloor r^2/2048\rfloor\}$, recalculating
+$\delta=1/(100hr)$. Replace each row by zero independently with
+probability $\delta/4$. The minimum is possible and the median is
+still unique since
+$\delta/4+(1-\delta/4)(1-\delta)/2<1/2$, with smaller upper tail.
+Any probability changes by at most $h\delta/4$ by coupling, so the
+gap still exceeds $2\varepsilon$. This forces degree
+$\Omega(\min\{a,r^2\})$. Taking the larger of this and
+$\Omega(\min\{ak,g(k,r)\})$ gives the claim, since $a\le ak$
+and $g(k,r)\le r^2$.
+\end{proof}
+
+\begin{proposition}[The role of profits]\label{prop:profit}
+For free subsets in fixed dimension $d\ge2$, deterministic rows and
+unit profits, even one joint test requires degree $\Theta_d(r)$
+for tuple substitution with profit preservation, without a center
+promise.
+\end{proposition}
+\begin{proof}
+Take $h=\lfloor r/2\rfloor$ groups of $b$ labels. Use the load
+$(1+u_i,2-u_i)$ with $u_i=j_i D^i/D^h$, $D=hb+1$,
+$1\le j_i\le b$, one label per possible digit in each group.
+For a target with one per group test its own load. Profit forces
+at least $h$ labels since $\varepsilon h<1$. Fit forces at most
+$h$ by total load, and hence equality on both axes. There is no
+carry in base $D$ even with $h$ labels from one group. Every group
+must contribute its positive digit, forcing the exact target.
+The $b^h$ targets take $O_h(b\log b)$ input bits to specify via
+the inventory. For the upper bound apply the free-subset list
+theorem of \cite[Theorem~1]{stochastic-knapsack-component-PAPER-II-1.1.0}
+to these deterministic input laws, retaining unit profit. It gives
+degree $O_d(r)$ even for all cuts. Without profits the empty set
+dominates every choice for success alone.
+\end{proof}

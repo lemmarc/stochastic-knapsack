@@ -1,0 +1,21 @@
+\section{Scope and dependencies}\label{sec:setup}
+
+This supplement accompanies version 1.0.0 of \emph{When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack} \cite{stochastic-knapsack-component-PAPER-V-1.0.0}. It supplies the three proofs of Theorem~2.6 there, in order. Theorem~\ref{thm:integral} bounds the physical limsup using the article's Lemmas~5.2--5.4 on selection, fresh draws and ranks, followed by the integer enclosure in Section~\ref{sec:cert}. That comparison is existential. Theorem~\ref{thm:finite} constructs a permutation against the relaxation. Theorem~\ref{thm:axes} determines the physical supremum on predetermined axes for $d\ge3$. These last two proofs are independent of the rank argument, the enclosure and each other.
+
+There are $d\ge1$ unit capacities, finitely many single-use labels, deterministic finite prices $v_i\ge0$ and independent finite nonnegative Borel vectors $X_i$ with arbitrary dependence within each vector. A policy may stop or choose an unused label from the observed past and independent private randomness. Its vector is revealed after the choice. Each item that fits pays its price permanently. Equality fits. The first strict overflow in any coordinate terminates all play with no reward for the failed item. Let $C$ be the best adaptive expected payment and $B$ the best expected payment of a fixed ordered sublist without skipping. Appending the other labels never hurts here. Use only $B>0$ for ratios. Write $\Gamma_d(1)=\sup C/B$ over such stocks.
+
+Put $P_i=\Pr(X_i\le\mathbf1)$, $w_i=v_iP_i$, $c_i=\E\min(1,\norm{X_i}_1)$ and $c_{ih}=\E\min(1,X_{ih})$. The linear program $\LP$ maximizes $\sum_i y_i w_i$ subject to
+\[
+ 0\le y_i\le1,\qquad \sum_i y_i c_i\le d+1,\qquad
+ \sum_i y_i c_{ih}\le2\quad(1\le h\le d).
+\]
+A choice precedes its independent draw. Thus attempt probabilities satisfy these bounds by charging the successful loads and at most one clipped failure. The same argument bounds expected payment by their objective, and gives $\sum_i y_i(1-P_i)\le1$ for physical attempts. Adding this last constraint defines $\LP^+$. In particular $C\le\LP^+\le\LP$. On explicit rational tables the bounded rational program admits polynomial bit-time optimization \cite[Chapter~13]{schrijver}.
+
+For $z_i=\E[X_i\ind_{\{\norm{X_i}_1<1\}}]$ we use the product estimate for distinct labels in $I$,
+\begin{equation}\label{eq:pair}
+   \Pr\Big(\sum_{i\in I}X_i\le\mathbf1\Big)
+      \ge\prod_{i\in I}(1-c_i)-
+               2\sum_{\{i,j\}\subset I}\langle z_i,z_j\rangle .
+\end{equation}
+Lemma~\ref{f:valid} gives the proof with the factors outside each pair retained. This is the ingredient needed for a finite additive guarantee.
+

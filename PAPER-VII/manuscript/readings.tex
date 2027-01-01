@@ -1,0 +1,168 @@
+\section{What a reading can rescue}\label{reads}
+
+Calling a position safe merely because its mark fits on arrival
+would overcount what a block can accomplish. On one axis try
+indices $2,1$ in a single block. A mark at 2 fits, yet even a low
+at 1 then overflows. The first credit is partly protected on failure.
+To understand the leading value we must control both the missing
+decision and the delay until the loss.
+
+\subsection{Eligible positions and delayed failure}
+
+Fix the coins and truncate at $T/p$ as before. The block is fixed
+given prior readings. If even its all-low continuation would fail
+at a known position, stop just before that position on survival,
+without an additional read. This weakly improves payment because
+each mark increases its own load. At the beginning of an inspected
+block with $r$ unmarked axes, a position is \emph{eligible} if a
+sole new mark there fits through the entire block. At most $r$
+positions qualify, one minimum on each remaining axis. Assign no
+eligible position to the last unread block.
+
+\begin{lemma}\label{delay}
+In calculating scaled expected payment on this bounded horizon,
+one may fail at the first ineligible mark, accept a first eligible
+mark and fail on any second mark in its block, with error $o(1)$
+uniformly in the rule. After a surviving block follow the real
+decisions on the resulting history.
+\end{lemma}
+\begin{proof}
+Given the past, in a block of length $l$ a first eligible mark
+followed by another mark has probability at most $dp^2l$ by the
+union bound. In the single unread final block at most $d$ positions
+could survive as sole marks, at probability cost at most $dp$.
+In all remaining cases an ineligible first mark either fails
+immediately or fits initially as a new minimum and is superseded
+by a smaller index before the end. Failure then occurs by that
+next record, even if other marks intervene. On one axis the
+intervals between successive record positions have total length
+at most $l$. Each possible first mark has probability at most $p$.
+The expected difference in scaled settlement due to delay is
+therefore at most $dp^2l$ conditional on reaching this block.
+Sum over reached blocks up to first disagreement using total
+length at most $T/p$ on every trace. The exceptional probabilities
+times the bounded scaled horizon and the accumulated delay both
+vanish.
+\end{proof}
+This change is for accounting only. The physical policy cannot
+react to the location of a mark before a reading. In particular
+the all-low continuations of the eligible histories used below
+are real action prefixes.
+
+\subsection{Continuation versus settlement}
+For a bank $x$ in scaled units the best unread use of extras
+has limiting value
+\[
+ J(x)=x+g(x),\quad g(x)=\int_0^\infty e^{-u}(1-b(x+u))_+\,du.
+\]
+Indeed at unscaled bank $j$ the next marginal is $q-bpj$.
+Summing until its sign changes gives the integral by geometric
+discount and Riemann summation, uniformly at bounded $x$.
+At $b=0$ use an arbitrarily large bounded scaled tail first.
+For $x\le x_0$, $J(x)=\alpha(x+1)+b e^{x-x_0}$, and beyond
+$x_0$ it is $x$. Use $J(x)=x+1$ at $b=0$. Thus $J(0)=L$ and
+$J'$ is Lipschitz.
+
+Use $J$ as a potential before each attempt $t$ at $x=p(t-1)$,
+and actual settlement on termination. A risky step, one failing
+on a mark in this accounting, changes expected potential by
+\[
+ qJ(x+p)+p\alpha x-J(x)=-p(bx-1)_++O(p^2).
+\]
+An eligible step before the first mark in its block changes it by
+$pJ'(x)+O(p^2)$. If required to settle on that mark, subtract
+$p g(x+p)$, leaving $p\min(bx,1)+O(p^2)$. Any other voluntary
+stop loses $g(x)\ge0$. The remainders sum to $O_T(p)$.
+The kernels that price an eligible step are therefore
+\begin{equation}\label{kernels}
+ \begin{aligned}
+ A(t)&=e^{-t}J'(t),& W(t)&=e^{-t}\min(bt,1),\\
+ E(t)&=A(t)-W(t)=e^{-t}g(t).
+ \end{aligned}
+\end{equation}
+Here $A$ is nonincreasing, equal to $\alpha e^{-t}+b e^{-x_0}$
+through the cutoff. $W$ need not decrease. $E$ is the premium
+for continuing instead of settling and decreases strictly until
+the cutoff, vanishing thereafter.
+
+A potential $i$th success at position $t$ means a possible
+$i$th \emph{mark} at an eligible position. The tape with the
+specified $i-1$ preceding marks and all other positions low
+through $t-1$ has probability $p^{i-1}q^{t-i}$. Multiplying
+by the expected change gives $p^i A(pt)$, or $p^i W(pt)$ on
+forced settlement, up to vanishing aggregate error. Indeed the
+geometric factor differs relatively from $e^{-pt}$ by
+$O_{d,T}(p)$ and there are $O_{d,T}(p^{-i})$ tuples.
+Telescoping from $L$, retaining only these gains gives an upper
+bound. To attain it we must avoid long risky gaps beyond $x_0$
+and spend any remaining profitable terminal value.
+
+\subsection{Spending readings by rounds}
+\begin{theorem}\label{reading}
+For $kp\to\lambda<\infty$,
+\[
+ \lim pD_k=L+\sum_{i=1}^d\int_{\Omega_i} A(s_i)\,du=V_d(0,\lambda),
+\]
+where $V_0(x,\lambda)=J(x)$ and for $r\ge1$
+\[
+ V_r(x,\lambda)=\int_0^{r\lambda}e^{-s}
+ V_{r-1}(x+s,\lambda-s/r)\,ds+e^{-r\lambda}J(x+r\lambda).
+\]
+The limit increases strictly from $L$ to $U_d$ as $\lambda$ runs
+from zero to infinity.
+\end{theorem}
+\begin{proof}
+For example, use descending rounds on two axes. Suppose the
+third eligible position is marked and its round ends on a low.
+After retiring that axis, let the second eligible position on
+the remaining axis be marked. These marks occur at attempts
+$3$ and $6$. The ordinals $(3,2)$ cost
+$\lceil3/2\rceil+\lceil2/1\rceil=4$ readings through detection.
+The sum $3+2=5$ omits the fourth attempt, which completes
+the first marked round before the next count starts.
+
+After $i-1$ eligible marks, number the eligible slots in subsequent
+inspected blocks along the no-new-mark continuation, starting at
+one. The remainder of the preceding marked block has no slots.
+Slot $j_i$ consumes at least $\lceil j_i/r_i\rceil$ readings
+through its block. A tuple of ordinals determines at most one
+actual tuple, by following the causal rule up to each specified
+slot. Its absolute time is at least $\sum j_l$. Put $u_l=pj_l$.
+Its cost forces $a_i\le kp$. Since $A$ decreases weakly, packing
+the slots as early as possible bounds the sum by the stated
+simplex integral in the limit. The boundaries have zero volume,
+including the degenerate domain when $\lambda=0$.
+
+For equality, take descending rounds of one fresh item per
+unmarked axis, reading at the end of each. Retire every marked
+axis. Settle on multiple marks in a round, an event of probability
+$O_d(kp^2)$. At exhaustion of readings or axes, use an optimal
+unread extra tail. Every tuple with
+$\sum_{l\le i}\lceil j_l/r_l\rceil\le k$ is represented on the
+tape with those marks and all other flags low before the last
+one. The absolute time exceeds $\sum j_l$ by at most $d^2$
+from earlier round remainders. These bounded remainders after
+marks also cost only $O_d(p)$ in scaled accounting on bounded
+horizons. The ordinal domains are squeezed between $a_i\le kp-dp$
+and $a_i\le kp$. All bounded schedules are available eventually
+since $np\to\infty$. The same Riemann sums now give equality.
+
+Let $X_l$ be independent rate-one exponential waits. Each integral
+is the expectation of $J'(\sum_{l\le i}X_l)$ restricted to
+$\sum_{l\le i}X_l/r_l\le\lambda$. Condition on the first wait.
+For a starting bank $x$, combine $J(x)$ and the first increment
+$\int_0^{r\lambda}e^{-s}J'(x+s)\,ds$ by integration by parts.
+The remaining increments use one fewer axis and budget $\lambda-s/r$,
+giving the recursion. The first integral alone grows strictly.
+At infinity, integrating by parts against successive gamma
+densities makes the sum telescope to
+$\mathbb E J(\sum_{l=1}^d X_l)=d+I_d(\infty,b)$ by reversing the
+integrals in $g$.
+\end{proof}
+For $kp\to\infty$, monotonicity and the full upper bound give
+$pD_k\to U_d$. By subsequences, $pD_k-L\to0$ exactly when
+$kp\to0$, and $p(C-D_k)\to0$ exactly when $kp\to\infty$.
+Compactness gives both conclusions for moving protection as well.
+For $d=1$ the only increment integrates
+$\alpha e^{-s}+b e^{-x_0}$ up to $\min(\lambda,x_0)$ and $e^{-s}$
+thereafter, recovering the ordered scalar regimes.

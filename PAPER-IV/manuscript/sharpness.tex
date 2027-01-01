@@ -1,0 +1,133 @@
+\section{Attaining the limit with regular items}\label{sharp}
+
+Under designation with common $p$, $\gamma=e^\delta$. Thus
+Theorem~\ref{bound} gives the strict uniform ceiling
+$(m+I_m p/\delta)/L<P_m$ at prescribed $p$. To see why the loss
+can vanish, take $m$ unit axes, padding by zeros if $d>m$.
+On each axis take $n$ independent unit rewards indexed by $i=1,\ldots,n$
+of size $3^{-i}$ on low and $1-3^{-i}$ on a mark, only in their
+own coordinate. Use independent marks of common probability $p$.
+On each axis a successful set contains at most one mark, necessarily
+at the least index present. Conversely all larger lows together
+use less than half the corresponding slack. A least index on
+any occupied axis certifies designation for the whole subset.
+Two marks on one axis overflow, so the stock is compatible.
+Every individual high is visible under full observation. This visibility belongs to the construction.
+In the upper comparison the flags were granted only to the relaxation.
+
+These are the regular classes of the $m+1$ lower example of
+Argmina~\cite[Section~6]{Argmina} in an equivalent form. Delete the
+terminal class, match indices in increasing order within each
+regular class and couple the marks. In the original construction
+all foreign loads on axis $j$ come from higher classes with larger
+global indices. Their small terms together with the later lows of
+class $j$ fit inside the slack of a marked minimum. A nonminimum
+mark still forces overflow. Thus the same prefixes fit. On survival
+in either model the load exceeds $1/2$ exactly on marked axes,
+since all small terms together on one axis sum to less than $1/2$.
+The minimum used index there identifies the mark. Given the
+attempted prefix, either reading recovers the other, preserving
+decisions and payment under the same rules even on paths ending
+in failure.
+
+Argmina also remarks that the terminal high can be reduced to
+size one. Here we omit the whole terminal class to keep the
+sole-mark guarantee on every subset. Reserved regular labels will
+supply the risky continuation after a mark on their own axis.
+
+Let $p\to0$ with $np\to\infty$ and $q=1-p$. At length $j$ any
+fixed prefix has survival between $q^j$ and $q^{j-m}$, since at
+most $m$ positions can admit a mark. By \eqref{pay}, a fixed
+list of length $l$ earns after scaling by $p$
+\[
+ \alpha(1-q^l)+bpl q^l+O_m(p).
+\]
+The error is uniform by geometric summation and boundedness of
+$plq^l$. At $pl\to u<\infty$ the limit is
+$\alpha(1-e^{-u})+bu e^{-u}$, with derivative $e^{-u}(1-bu)$.
+At $pl\to\infty$ the limit is $\alpha$. All finite $u$ are
+approachable. Hence $pD_0\to L$.
+
+\begin{lemma}[Rare benefit of a bounded number of readings]\label{rare}
+On these stocks
+\[
+ 0\le p(D_k-D_0)\le
+ \sqrt{(m+1)(m+2)\min(1,kmp)}.
+\]
+\end{lemma}
+\begin{proof}
+Fix the coins and take as reference the entire list played on all
+lows. Until the first surviving reading containing a mark, the
+two plays agree, including on a delayed failure inside a block or
+a mark in the unread last block. Each inspected reference block
+has at most one eligible index per axis, its minimum there.
+The exceptional probability is at most $kmp$ by the union bound
+on these predetermined positions. No conditioning on survival
+enters this bound.
+
+In actual attempt order the flags are fresh. Extend this sequence
+independently after stopping. The number attempted is bounded by
+the time $W$ of mark $m+1$. Summing independent geometric waits
+gives $\mathbb E(pW)^2=(m+1)^2+(m+1)q$. Receipts are nonnegative
+and at most the number attempted. Apply Cauchy--Schwarz to the
+exceptional event, then average over coins and optimize.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{law}]
+Reserve the largest $\lfloor n/2\rfloor$ indices on axis one.
+Scan each axis in turn in descending order on the rest, retiring
+it at its first mark. Stop on premature exhaustion. The probability
+of this event vanishes by $np\to\infty$. The scaled bank upon
+completing the scans converges in law to $T_m$, with uniformly
+bounded second moments by the same geometric bound. All reserved
+lows still fit, and any reserve mark now fails. At absolute attempt
+$j$ the expected increment on survival to the attempt is
+$q-bp(j-1)$. Continue while this is positive and stock remains.
+At a scaled starting bank $y$ the scaled expected increment is
+a geometric sum converging to $g(y)$, uniformly for bounded $y$
+by Riemann sums. Beyond $\lfloor A/p\rfloor$ additional draws the
+omitted positive gain is bounded by $q^{\lfloor A/p\rfloor}$.
+Thus the strategy tends in scaled value to $\mathbb E J(T_m)=U_m$.
+Lemma~\ref{rare} gives $pD_k\to L$ whenever $kp\to0$, in particular
+at every fixed budget. This proves sharpness without any extra
+items that fail by themselves. Taking $p$ arbitrarily small also
+gives the lower bound for the larger class with $\delta\le\varepsilon$.
+The upper bound follows from Theorem~\ref{bound}. Since
+$P_m\le e(m+1)$ the squeeze is uniform in $\alpha$ for fixed $m$.
+\end{proof}
+
+\subsection{Why the curve bends}
+\begin{proof}[Shape in Theorem~\ref{law}]
+Let $G_j$ denote the distribution function of $T_j$. For $b>0$,
+integration and the finite gamma tail expansion give
+\[
+ I_m=G_{m+1}(h)-(m+1)bG_{m+2}(h),\qquad
+ U_m-(m+1)L=bz\sum_{i=1}^m(m+1-i)h^i/i! .
+\]
+This gives $P_1=2+z/L$. At $\alpha=0$ substitute $h=1$ and
+$L=1/e$. At $\alpha=1$ one has $I_m=L=1$.
+Differentiate with respect to $\alpha$. The boundary term vanishes,
+so $L'=G_2(h)$ and $U_m'=(m+1)G_{m+2}(h)$. The ratio
+$R=U_m'/L'$ is the mean of $t^m/m!$ under density proportional to
+$t e^{-t}$ through $h$. Thus it increases strictly to $m+1$ and
+lies below $P_m$ in the interior. Hence
+\[
+ P_m'=(R-P_m)L'/L<0,\qquad
+ P_m''=R'L'/L+(P_m-R)(2L'^2-LL'')/L^2>0 .
+\]
+For the last sign, $L''=h^3z$. Multiplying $2L'^2-LL''$ by $e^{2h}$
+gives $2(e^h-1-h)^2-h^2[(h-1)e^h+1]$. Coefficients through degree
+five vanish. At degree $j\ge6$ the coefficient times $j!$ is
+$2(2^j-2-2j)-j(j-1)(j-3)>0$, positive at six with the first term
+more than doubling and the second at most doubling.
+Continuity gives strict shape on the closed interval. The left
+slope at one is zero and the right slope at zero is
+$e[(m+1)G_{m+2}(1)-(1-2/e)P_m(0)]$.
+\end{proof}
+
+The marginal value $U_{m+1}-U_m=M_{m+1}'(0)=\mathbb E J'(T_{m+1})$
+increases strictly with $m$ between $L$ and one when $b>0$, by
+coupling and strict increase below $h$. It equals one for $b=0$.
+Since $I_m\le\min(1,h^{m+1}/(m+1)!)$, we have $P_m=m/L+o(1)$
+at fixed $b>0$, with $|P_m/m-1/L|\le e/m$ uniformly in protection.
+The dimension for the matching construction must still be available.

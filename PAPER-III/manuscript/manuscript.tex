@@ -2,10 +2,10 @@
 \usepackage[letterpaper,margin=1.12in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={One Deadline or Two? Choosing a Stochastic Path Before the Deadline Is Revealed},pdfauthor={Lemmarc},
-  pdfsubject={Preprint, version 1.0.0}}
+\hypersetup{pdftitle={How Many Routes Must Be Approved Before the Deadline Law Is Known?},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 2.0.0}}
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -14,160 +14,49 @@
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
 \raggedbottom
 \setlength{\emergencystretch}{1em}
 \widowpenalty=6000
 \clubpenalty=6000
-\title{One Deadline or Two? Choosing a Stochastic Path\\Before the Deadline Is Revealed}
+\title{How Many Routes Must Be Approved\\Before the Deadline Law Is Known?}
 \author{Lemmarc}
-\date{Version 1.0.0 --- December 30, 2026}
+\date{Version 2.0.0 --- January 1, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-A route must be fixed before travel times are observed. In a layered
-network independently delay each arc with the same probability, with
-delay sizes decreasing along every route. Suppose every single delay
-fits and no three fit. Given a deadline we maximize the on-time
-probability exactly in polynomial time. For two equally likely deadlines, a parameterized Clique hypothesis
-rules out deterministic time $f(r)N^{g(r)}$ with $g(r)=o(r^{1/4})$
-for additive error $1/r$ in mean success on inputs of $N$ bits.
-This holds even with unit travel times before delays. Both problems ask for one route. The obstruction
-persists at a single deadline if three delays can fit. With arbitrary
-finite laws we give a relative approximation scheme controlled by the
-order of the increments and the number of distinct arrival times that
-can change the answer. We distinguish the cost of computing a route
-from two other costs, printing simultaneous substitutes and learning
-feasibility from a matroid oracle.
+A carrier approves routes before learning a law on at most $k$
+deadlines, then chooses one route before observing any draws.
+For independent nonnegative rational arc tables on layered graphs,
+how many approvals suffice for additive error $\varepsilon$ in
+expected on-time probability? Put $r=1/\varepsilon$. At $k\ge2$
+and large $r$ the worst minimum degree in the input bit length is
+$\Theta(\min\{ak,r,k\log(2r)/\log(2k)\})$ when every fitting
+realization has at most $a$ activations above arc minima. Omit $ak$
+without this promise. One unknown deadline has degree zero.
+A shared catalogue locates several heavy intervals of a sum using
+few input differences. In fixed dimension at least two, even one
+joint threshold distinguishes location assumptions. At common
+designated totals the degree is $\Theta_d(\log(2r)/\beta)$ for
+marginal atoms of mass at least $\beta$, but $\Theta_d(r^2/\beta)$
+when only both closed sides have that mass, $0<\beta\le1/2$.
+We separate these representation bounds from construction time.
 \end{abstract}
-\section{When is the connection announced?}
-
-A consignment can catch either of two departures. The departure to
-which it will be assigned is random, with a known distribution. Does
-the dispatcher need more computation to commit to one route before
-the assignment than to find a route once the assignment is known?
-
-Let $F_P(x)$ be the probability that route $P$ arrives by time $x$,
-including equality. For equally likely times $x_1<x_0$, commitment
-means maximizing
-\[
-             \tfrac12\big(F_P(x_1)+F_P(x_0)\big).
-\]
-The optimum need not maximize either term. For example, take three disjoint four-arc routes between the same
-terminals, with unit minima, common rate $1/4$ and increments $200$
-plus the entries of the corresponding row,
-\[
- (40,-18,-19,-20),\qquad (4,3,2,1),\qquad (8,4,1,-5).
-\]
-At deadlines $404$ and $414$ respectively the counts of passing
-pairs are $(3,3)$, $(0,6)$ and $(2,5)$. All singles fit and triples
-miss. Thus the third route uniquely maximizes the mean while losing
-at each separate cut. The question here concerns the time to
-compute the compromise, beyond the difference in values.
-
-\paragraph{Model.}
-A finite directed graph has consecutive layers with source and sink in
-the first and last layers. Arcs join consecutive layers. Give arcs
-distinct identifiers, allowing parallel arcs. A route is a source--sink
-path. Every arc has an independent nonnegative travel time with an
-explicit finite rational law. Omit zero masses and merge ties. The
-baseline $B(P)$ is the sum of the minima. A positive increment above
-the minimum is a \emph{mark}. A draw of a mark is an activation.
-All choices precede all draws. A supplied deadline or a finite law on
-deadlines is independent of the times. The algorithm prints the arcs
-of the chosen route. Disconnection and a path with no arcs are handled
-directly.
-
-On a closed interval $I=[L,H]$ the \emph{fitting width} is at most $a$
-if no outcome with more than $a$ activations on any path fits at $H$.
-One can check this by a shortest path calculation counting activations
-up to $a+1$, with larger counts grouped into the last state.
-A singleton interval represents a fixed test. A binary arc has at most two outcomes. We call a path of binary arcs
-ordered if its marks decrease in the order (increment, arc identifier),
-ignoring deterministic arcs. The same order is used on every path.
-
-We count deterministic bit operations unless stated otherwise. The bit
-length $N\ge2$ includes all data, binary numerators and denominators,
-and any supplied rational $0<\varepsilon<1$. Write $r=1/\varepsilon$.
-An additive answer loses at most $\varepsilon$ in probability, a
-relative answer achieves at least $1-\varepsilon$ times optimum. An
-FPTAS runs in polynomial time in $N,r$. An EPTAS allows $f(r)N^{O(1)}$.
-Parameter factors are computable, with uniform algorithms and
-asymptotic exponents. All lower bounds on time in $r$ suffice on
-integer reciprocals.
-
-\paragraph{Clique hypothesis.}
-There is no deterministic $f(k)n^{o(k)}$ algorithm for deciding
-$k$-Clique in explicit simple undirected graphs on $n$ vertices.
-We use this statement directly.
-
-\begin{theorem}[Information before commitment]\label{th:timing}
-Consider ordered binary paths where every arc has a positive minimum
-and the same probability $p\in(0,1)$ of activation. Throughout $I$ every single
-activation fits and no three fit.
-\begin{enumerate}
-\item For any supplied rational $x\in I$, one can maximize $F_P(x)$
-exactly in polynomial time.
-\item For the uniform law on two supplied rational points in $I$,
-under the Clique hypothesis no algorithm returns an additive answer
-in time $f(r)N^{o(r^{1/4})}$. This holds on simple layered graphs
-with every minimum one, strictly decreasing increments, and a common
-activation probability equal to the reciprocal of the path length
-in arcs.
-\end{enumerate}
-\end{theorem}
-
-Thus the change already occurs with two possible deadlines, with the
-same additive guarantee on both tasks. Even simultaneous substitution
-at two cuts needs only $1+\lfloor r\rfloor$ paths in principle
-(Section~\ref{s:print}). The separation also holds for relative
-answers since probabilities are at most one. Revealing the realized
-deadline first permits the algorithm in part 1. An independent random
-start time before a fixed delivery deadline has exactly the same effect
-as a random residual deadline if the route is fixed before that start.
-Two possible start times suffice, by subtracting each deadline from
-the larger one.
-
-\paragraph{What controls the change?}
-At one cut, after guessing the baseline comparisons we can read the
-marks in an order in which a new mark fits together with all earlier
-marks or with none. We recover a path while reading its arcs out of
-order. For two cuts we arrange two families of consistency checks on
-a grid. A single order of arcs serves both cuts, but the second cut
-allows us to check vertical as well as horizontal consistency.
-Section~\ref{s:grid} also converts this obstruction to a single test at
-width three. Section~\ref{s:algorithm} gives the general scheme and
-a converse in its order parameter. A small number of changing arrival
-times on each path suffices even for a whole interval of tests.
-
-Several different sources of complexity can look alike in this
-problem. Section~\ref{s:print} isolates a lower bound from writing
-many answers. Section~\ref{s:sets} compares paths with freely chosen
-subsets. Section~\ref{s:oracle} proves an unconditional
-$\Omega(r)$ lower bound on the input degree for one supplied test
-when feasibility is accessed through a single matroid oracle. For one cut with unrestricted
-order we obtain a conditional $f(r)N^{o(r^{1/3})}$ exclusion
-(Appendix~\ref{a:verifier}). The explicit time question with an arbitrary prefactor and degree $o(r)$
-on general paths remains open.
-
-\input{literature}
-\input{grid}
-\input{algorithm}
-\input{output}
-\input{sets}
-\input{oracle}
-\input{discussion}
-\appendix
-\input{verifier}
-\input{ternary}
-\input{ordered}
-\clearpage
+\input{introduction}
+\input{selection}
+\input{rank}
+\input{words}
+\input{location}
+\input{computation}
+\input{timing}
 \section*{Contributions and AI use}
-Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. The arguments include ordered reductions, path recovery, support comparisons and an oracle construction. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational tests cover finite examples. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational checks concern finite examples. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
 
-\noindent{\small Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+\begin{samepage}
+{\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
 Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+\end{samepage}
 
-\noindent\href{https://github.com/lemmarc/stochastic-knapsack/tree/v1.1.0/PAPER-III}{Sources and reproduction instructions for this edition.}
 \begingroup\small\raggedright
 \bibliographystyle{plain}
 \bibliography{references}

@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Preapproved Orders and Paid Observations in Stochastic Knapsack},pdfauthor={Lemmarc},
+  pdfsubject={Scientific summary, version 1.0.0}}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\begin{document}
+{\LARGE Preapproved Orders and Paid\\Observations in Stochastic Knapsack\par}
+Lemmarc · Scientific summary · Version 1.0.0 · January 1, 2027\par
+\smallskip\hrule\medskip
+
+\textbf{Two decisions.}
+Approve at most $K$ complete orders before any draws.
+Every attempted sequence, including the failing attempt, must be a
+prefix of one of them. During execution spend at most $k$ readings
+of the cumulative load after surviving committed blocks.
+A final unread block is free. A reading identifies which axes can safely
+take their next descending regular job. The menu determines whether you can send
+that job next.
+
+\textbf{A family with $d$ fixed unit capacities.}
+On each axis $n$ regular items have sizes $3^{-i}$ or $1-3^{-i}$,
+$i=1,\ldots,n$. Another $n$ on axis one have sizes zero or two.
+The larger outcomes are independent marks of probability $p$.
+Each success earns one. A stop keeps the bank. Overflow ends play
+and pays fraction $\alpha$ of the preceding bank.
+
+\textbf{The joint limit.}
+Let $p\to0$, $np\to\infty$, $kp\to\lambda<\infty$ and
+$Kp^d\to c$, with $Kp^{d-1}\to\infty$ if $d>1$. Multiplying
+expected payment by $p$, the joint optimum matches the limiting
+value with readings alone exactly when
+\[
+ c\ge\operatorname{vol}\left\{u>0:
+ \sum_{i=1}^d\frac{u_i}{d-i+1}\le\lambda,\quad
+ \sum_{i=1}^d u_i<\frac{1}{1-\alpha}\right\}.
+\]
+Use infinity at full protection. A round can test each remaining
+axis once. Only histories with profitable continuation after the
+last mark need another order. This gives the two cuts on scaled
+waiting times.
+
+\textbf{Neither resource replaces the other.}
+With one axis, full forfeiture, $kp\to1$ and $Kp\to0$, joint value
+tends after scaling to $e^{-1/e}$, below $2/e$ with readings alone
+and one with orders alone. The laws are specific to the family.
+With extras, $\alpha<1$ and $n\ge\lceil(1-p)/((1-\alpha)p)\rceil$,
+the minimum for exact recovery with unrestricted orders is
+$n-1$ readings.
+
+\medskip
+See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-VII/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
+\end{document}

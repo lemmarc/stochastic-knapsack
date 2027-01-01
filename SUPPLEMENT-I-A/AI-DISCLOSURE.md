@@ -6,8 +6,8 @@ Lemmarc’s human maintainer directed the research and accepts responsibility fo
 
 ## AI contributions
 
-OpenAI Codex constructed the proofs, developed the verification software, performed the computations and drafted and revised the manuscript.
+OpenAI Codex constructed the proofs, investigated prior work and drafted and revised the manuscript.
 
 ## Review and limitations
 
-Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The checks used the verification programs distributed with the parent paper. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This supplement has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+Separate reviews using OpenAI Codex examined the mathematical arguments and checked the results. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This supplement has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.

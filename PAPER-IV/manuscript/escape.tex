@@ -1,0 +1,238 @@
+\section{When a residual selects a continuation}\label{escape}
+
+\begin{theorem}[Unrestricted scalar comparison]\label{escape-thm}
+For every real $\alpha\in[0,0.11]$, inequality~\eqref{outside}
+holds, already with finite stocks that may depend on $\alpha$.
+\end{theorem}
+
+A fixed list must choose a final purchase before knowing the
+remaining space. We give the informed player a choice of purchases
+indexed by that space. It is important to price also the competing
+lists which try a final purchase \emph{first}. Our construction
+uses the ordinary pool and residual selection of
+\cite[Lemma~6 and Theorem~9]{stochastic-knapsack-component-PAPER-I-1.1.0}.
+The additional task here is to control partial payment even on
+lists that ultimately fail. On each short interval of retention
+we use one stock, bounding the adaptive payment from below at
+the left endpoint and every fixed order from above at the right.
+We compare their ratio to the decreasing curve $P_1$ at the left.
+The certificate checks the margin after clearing denominators
+in the limiting comparison. Strict slack then gives a finite stock.
+
+\subsection{A finite stock and a policy}
+
+Use integers $H\ge2$, $a\ge1$. Take $(H+1)a$ ordinary labels of
+price $1/a$ with sizes $4^{-i},1-4^{-i}$ indexed from one and low
+probability $e^{-1/a}$. Measure small exceptional sizes and residuals
+in units $\xi=4^{-(H+1)a}/1000$. A high leaving residual $w$ has
+actual size $1-w\xi$. There are two openers $A,X$, sometimes a
+third $Y$. All labels are independent. For each of $A,X$, a high
+chooses a uniform rank $i\in\{1,\ldots,N\}$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+ & Price & Low probability & Low size in units of $\xi$ & High residual\\\midrule
+$A$ & $x=.17$ & $r$ & $0$ with chance $t$, else $2$ & $1.20-.01i/N$\\
+$X$ & $y$ & $q$ & $.90$ with chance $s$, else $2$ & $1.10-.01i/N$\\
+$Y$ & $y$ & $q$ & $2$ & $.95$\\\bottomrule
+\end{tabular}
+\end{center}
+Call the first low option at $A$ or $X$ a pass. Use $t=.40,s=0$
+without $Y$, and $t=.37,s>0$ with $Y$. Each rank of each of
+$A,X$ has its own terminal of price $\ell$, size equal to the
+matching residual times $\xi$ with probability $\pi$, and actual
+size two otherwise. The parameters are fixed separately for each
+interval below. In particular $x+2y\le1$.
+
+Try $A$, advancing on a pass to $X$ and similarly to $Y$ if present.
+At a high of $A$ or $X$ take the matching terminal, then stop.
+A preceding pass at $A$ used zero, so the purchase fits exactly
+on success. Stop at a high of $Y$. On other lows begin ordinary
+play, with load at most $4\xi$. At bank $j\le1$ reserve the
+largest $\lceil ah\rceil$ ordinary indices. Scan the others
+in descending order through the first high or exhaustion. At a high
+with current bank $u$, take $\lfloor a(h-u)_+\rfloor$ reserves
+and stop if still alive. All the earlier and remaining compatible
+lows fit since the sum of larger-index sizes on low is at most
+$4^{-i}/3$ and the initial load is at most $4\xi$.
+Another high overflows.
+
+First let $a$ grow at fixed $H$, then let $H$ grow. After a high
+the geometric sum of gains on the reserve converges to $g(u)$
+as in Section~\ref{sharp}, now with hazard $1/a$. The waiting
+time divided by $a$ tends to an exponential variable truncated at
+$H+1-h$. Its tail at $v$ is bounded by $\exp(1/a-v)$ before
+truncation, so the terminal bank on exhaustion contributes vanishing
+error as $H$ grows. The resulting ordinary payment is
+\[
+ W(j)=\int_0^\infty e^{-v}J(j+v)\,dv
+     =\alpha(j+2)+bz e^j(2+h-j),\quad W(0)=U_1.
+\]
+The formula follows by splitting at $h-j$. For $S=x+y$ let $J_A,J_X$
+average $\alpha j+\pi(\ell+bj)$ over the respective ranks, at
+$j=x,S$. Put $O=qW(S+y)+(1-q)(S+y)$ when $Y$ is used and zero
+otherwise. The adaptive limit is
+\begin{align*}
+ V_X&=(1-q)J_X+q[(1-s)W(S)+sO],\\
+ V&=(1-r)J_A+r[(1-t)W(x)+tV_X].
+\end{align*}
+All decisions use only sizes already seen.
+
+\subsection{Bounding every interleaving}
+
+For each closed cell $[l,r']$ use the same stock parameters at
+both ends. In this subsection evaluate at $\alpha=r'$. Cut an
+arbitrary fixed word just before its first ordinary item, its
+second terminal, or its first simultaneous presence of $Y$ and a
+terminal, whichever happens first. Let $B$ be the initial word
+before the cut, possibly empty or the entire word. Its labels
+lie in $\{A,X,Y\}$ or $\{A,X,T\}$ for a single terminal $T$.
+Let $j$ be its nominal reward, $G$ the sum of each price times
+survival through that position, $F$ the fit probability and $Q$
+the probability all openers are low and any terminal succeeds.
+The finite tests below give
+\begin{equation}\label{tests}
+ \alpha G+bjF\le L,\qquad
+ \alpha G+Q K(j)\le L,\qquad K(j)=\alpha+bz e^j .
+\end{equation}
+The first covers stopping there.
+
+On every longer surviving prefix, all exceptional highs are
+excluded. An ordinary item costs at least $1000\xi$. Two successful
+terminals exceed $2\xi$ together. A $Y$ high excludes any terminal,
+and a $Y$ low excludes every opener high. Any ordinary high must
+be at the least ordinary index present. Thus each longer prefix
+has survival at most $e^{1/a}Q$ times the product of the subsequent
+ordinary low, opener low and terminal success probabilities. This
+bound uses the prefix events directly, without assuming fresh
+conditional laws within $B$.
+
+Give a remaining ordinary label or opener effective hazard $w$
+equal to its price, and a terminal the positive $w$ from the
+certificate. The corresponding probability is at most $e^{-w}$
+and its price $v$ satisfies
+$v\le bw+\alpha(e^w-1)$. With $u$ total suffix hazard, the protected
+new prices and full completion term in \eqref{pay}, before applying
+$e^{1/a}Q$, are bounded by
+\[
+ \alpha(1-e^{-u})+b(j+u)e^{-u}.
+\]
+For the empty suffix this is $bj$. Prepending a step of hazard $w$
+to a remaining suffix of hazard $v'$ reduces the induction to
+$\alpha v+b(v-w)e^{-v'}\le\alpha(e^w-1)$. This follows from
+$e^w-1\ge w$ when $v\le w$ and the price bound otherwise.
+For an upper bound extend the maximization to all real $u$.
+The maximum occurs at $h-j$, giving $K(j)$. If $j>h$ this
+extends past the feasible boundary $u=0$, where the maximum
+over nonnegative hazards occurs.
+The second test therefore bounds every longer list by
+$L+O(1/a)$ uniformly, since $j$ is bounded. Randomization cannot
+increase the optimum.
+
+\subsection{An interval certificate}\label{cert}
+The accompanying \texttt{verification/code/intervals.py} is
+part of this proof. It specifies the rational choices and checks
+them independently of the rule used to propose them. Input endpoints
+and widths in the table are in units of $10^{-5}$. For each cell
+the code computes an outward-rounded lower bound in units of
+$10^{-12}$ on
+\begin{equation}\label{excess}
+ V(l)L(l)-W_l(0)L(r')
+\end{equation}
+Here the subscript on $W$ specifies the settlement. Each row
+partitions a band into closed cells sharing endpoints. The last
+two columns give the minimum computed bound across those cells
+and the acceptance floor imposed by the checker.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Left & Right & Width & $1000y$ & $N$ & $100s$ & Minimum & Floor\\\midrule
+0&6200&100&360&128&0&302496348&302496342\\
+6200&8000&50&380&128&0&74713235&74713229\\
+8000&8500&20&390&128&0&77204418&77204412\\
+8500&8800&10&390&128&0&11239166&11239160\\
+8800&8950&5&392&256&0&5791695&5791689\\
+8950&9000&2&393&512&0&12499720&12499713\\
+9000&9700&50&393&64&14&118962425&118962419\\
+9700&10400&25&393&128&16&71295431&71295424\\
+10400&10800&10&397&128&16&26287496&26287491\\
+10800&11000&5&398&256&16&3553662&3553656\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Inputs and rounding.}
+The function \texttt{propose} generates $r,q$ and rank parameters
+at integer scale $M=10^{12}$. It searches hazards in thousandths
+and tries to maximize a terminal contribution under tentative
+caps. No guarantee about that search is needed. The function
+\texttt{verify} starts again with these physical choices. It checks
+their ranges, the probability and price bounds and \eqref{tests}.
+At scale $M^2$, floor the exact Taylor sum for $\exp(v)$ through
+degree 36 and add two integer units for an upper bound. All
+arguments are in $[0,2]$ and the tail is at most
+$2^{38}/37!<10^{-24}$. Use opposite bounds for reciprocals,
+lower $L$ and upper $K$ in \eqref{tests}, and a lower $V(l)$
+and upper $W_l(0)$ in \eqref{excess}. The implementation evaluates
+$W$ by division by $\exp(h-j)$ and rounds each positive mixture
+outwards.
+
+\paragraph{What the finite enumeration covers.}
+For each allowed subset sum Cartesian outcome probabilities on fit.
+Use size units $\xi/(100N)$ with proxy capacity $10^6N$, subtracting
+the stated residuals from that capacity for highs. This preserves
+fit because all small costs fit together, two highs fail and a
+single high just tests its residual. Missing terminal mass always
+fails. Without a terminal no opener rank range straddles a possible
+sum of other low costs. With terminal rank $i$, a high of the
+matching opener fits at zero additional cost precisely for ranks
+through $i$. The other opener's residuals lie entirely above or
+below the tested range. A further $.90$ or $2$ exceeds every
+relevant residual difference. Thus ranks $1,\ldots,i$ and
+$i+1,\ldots,N$ can be grouped exactly, including the equality case.
+Since $N$ divides $M$, denominator $M^2$ per item suffices.
+For each subset $E$ compute the maximum protected base over orders
+by the last-label identity
+\[
+ G(E)=\max_{i\in E}\{G(E\setminus\{i\})+v_i F(E)\},
+ \qquad G(\varnothing)=0 .
+\]
+For instance, $E=\{A,T\}$ gives
+$G(E)=\max\{x+\ell F(E),\pi\ell+xF(E)\}$.
+The second term puts the terminal first and credits its price
+whenever it succeeds alone. All other quantities in \eqref{tests}
+depend only on the set.
+The empty tests follow directly. The code checks the opener
+subsets and the four subsets containing each particular terminal
+with either, both or neither of $A,X$. The saved output lists
+330 cells and covers 119,808 terminal choices.
+
+\begin{proof}[Completion of Theorem~\ref{escape-thm}]
+The value of each fixed policy is nondecreasing in retention.
+For any $\alpha\in[l,r']$ the left policy gives a lower comparison
+and the right tests an upper comparison for all fixed lists.
+The smallest computed bound is $3553662$ in the table's units.
+We use only the common floor $3553656$. Since $P_1$ decreases and
+$L(l),L(r')<.4$ by the same enclosures,
+\[
+ \Gamma(\alpha)-P_1(\alpha)
+ \ge \frac{V(l)}{L(r')}-\frac{W_l(0)}{L(l)}
+ \ge \frac{3553656\cdot10^{-12}}{L(l)L(r')}>0.000022 .
+\]
+Strict slack allows finite $H$ and then sufficiently large finite
+$a$. The certificate needs no claim of a specific finite pool
+length. Continuity on the resulting finite observation tree would
+also allow rational approximation of probabilities.
+\end{proof}
+
+\section{Where the comparison stops}
+A terminal can fail alone. Joint low fit and designation on its
+singleton would preclude this. Moreover the highs of $A$ and $X$
+cannot coexist. If all lows fit, at least one of these labels must
+mark every high up to null events by independence. Its hazard is
+at least $.17$ by the opener probability tests. Thus the example
+also escapes the rare limit. It uses information about which
+terminal fits, beyond the count of safe marks.
+Neither an exact unrestricted curve nor an unrestricted separation
+at positive reading budgets follows. Extending the interval would
+require new comparisons against mixed orders, even if a stronger
+zero-retention example were available.

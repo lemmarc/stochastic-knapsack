@@ -1,73 +1,55 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1.12in]{geometry}
-\usepackage{amsmath,amssymb,booktabs}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The Value of Adaptivity and Feedback in Risky Stochastic Knapsack},pdfauthor={Lemmarc},pdfsubject={Scientific summary, version 1.1.0}}
+\hypersetup{pdftitle={Finite Saturation and Inventory Laws for Risky Stochastic Knapsack},pdfauthor={Lemmarc},
+  pdfsubject={Scientific summary, version 2.0.0}}
 \pagestyle{empty}
+\raggedbottom
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{7pt}
 \begin{document}
-{\LARGE The Value of Adaptivity and Feedback\\in Risky Stochastic Knapsack\par}
-Lemmarc · Scientific summary · Version 1.1.0 · December 30, 2026\par\smallskip
+{\LARGE Finite Saturation and Inventory Laws\\for Risky Stochastic Knapsack\par}
+Lemmarc · Scientific summary · Version 2.0.0 · January 1, 2027\par
+\smallskip\hrule\medskip
 
-\hrule
-\medskip
-A single overflow wipes out the entire reward. Each of $n$ items
-has a known reward and an independent random size, both nonnegative.
-An item can be tried only once. Equality fits. The player can stop
-to keep the bank, but must commit to a block before seeing its total
-size. How often must the player inspect the load?
+\textbf{How much does continuous observation buy?}
+Items have independent nonnegative random sizes and known nonnegative
+rewards. Once the total exceeds one, the entire bank is lost.
+Equality fits. A player may stop and keep the bank.
+Full observation gives optimal expected reward $R$. A player with
+value $R_k$ can read the cumulative load after at most $k$ surviving
+blocks of precommitted items on any path. A final unread block is free.
 
-\textbf{A finite budget suffices for one third.}
-Let $R$ be the best expected payment observing every draw,
-$R_k$ the best with at most $k$ readings, and $B_k(n)$ the
-supremum of $R/R_k$ on stocks with positive fixed-set value.
-For some absolute finite $K$, uniformly for $n\ge k\ge K$,
+\textbf{A plateau in the worst ratio.}
+Take the supremum $B_k(n)$ of $R/R_k$ over stocks of $n$ labels with
+positive fixed value. Write $B_k=\sup_n B_k(n)$. For some absolute
+finite $K$, every $k\ge K$ satisfies
 \[
- \boxed{\displaystyle 3-B_k(n)=\Theta\!\left(\frac{k}{n}
-             \log\frac{en}{k}\right).}
+ B_k=3,\qquad R<3R_k,\qquad
+ 3-B_k(n)=\Theta\!\left(\frac{k}{n}\log\frac{en}{k}\right)
+ \quad(n\ge k).
 \]
-For each such fixed budget, every finite stock with positive
-fixed value does strictly better
-than one third, yet no larger share works for all counts. At
-$k\ge n-1$ full value is recovered. The first sufficient budget is
-unknown.
+The same bounds hold for rational tables. The constants are uniform.
+The least threshold is unknown. Every fixed stock has $R=R_k$
+once $k\ge n-1$. With no readings the worst ratio exceeds three.
 
-\textbf{Why inventory matters.}
-In the matching examples a player can respond to the first large
-draw by completing a carefully reserved set. A block can hide that
-draw at many different positions. Conversely, approaching the worst
-ratio forces a supply of increasingly small rewards. Following a
-long history of low draws reveals many possible interruptions.
-An inspection can save the bank when a large draw still fits.
+\textbf{Why three?}
+On an ordered stock a rare large draw ends a descending scan. A reserve
+can complete the bank on early hits. Early completions, the bank on
+reaching the target and the remaining scan each contribute about one
+best fixed payment. A reading can rescue only one first deviation in
+its block.
 
-\textbf{Which items can be watched?}
-Allow one freely placed aggregate reading and singleton reads
-from any feasible set. Suppose feasibility is downward closed
-and includes every set of at most $K$ labels. Let $p$ be the
-largest minimum inclusion probability over lotteries on feasible
-sets. The worst ratio falls short of three by order $p\log(e/p)$.
-Random outages can change this law.
+\textbf{Why a logarithm?}
+A stock close to equality must contain enough efficient items even
+after successive halvings of the price cutoff. No positive finite
+stock can do this forever. For the sharper estimate, simulate a
+history biased toward small outcomes. The likelihood ratio grows at most
+exponentially in total nominal reward along the simulated history. The affordable length is logarithmic
+in the reciprocal error, and a player can check a fraction of the
+offers along that history.
 
-\textbf{What can be implemented.}
-For explicit rational tables, the following deterministic guarantees
-use the original capacity. Polynomial time counts bit operations
-with the budget and accuracy fixed, with $\varepsilon>0$.
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Readings & Guaranteed payment & Method\\
-\midrule
-None & $5R/18$ & Fixed prefixes and small sets\\
-At most one & $R/3.4$ & Inspect one item, stop or append\\
-Fixed $k\ge K$ & $R/(3+\varepsilon)$ & Approximate the block policy\\
-\bottomrule
-\end{tabular}
-\end{center}
-Without inspections the worst ratio lies between $3.03$ and $3.6$.
-One reading strictly improves the worst ratio at each fixed count
-$n\ge2$. Whether it does so across all counts remains open.
-
-\smallskip
-\noindent See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-I/manuscript/manuscript.pdf}{full manuscript} and its scientific supplements for proofs, references and Contributions and AI use.
+\medskip
+See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-I/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
 \end{document}

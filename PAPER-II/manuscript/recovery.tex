@@ -105,6 +105,11 @@ separately and ratio $1+t/(D+1)$ starting at $t/n$. At each state
 keep one choice of minimum exact cost. At products form all pairs,
 and at unions pool the two lists before grouping. Resolve ties in
 input order and retain the child pointers for reconstruction.
+One may store the actual set as an $n$-bit vector with each entry,
+taking bitwise union at a product and copying the chosen child at
+a union. This charges polynomial work per entry even with repeated
+uses of the same subcircuit. Equivalently, memoize the pointer
+traversal. A recursive expansion without sharing could be much larger.
 
 At depth $\ell$ from the leaves, any target obeying the count caps
 has a representative of no larger cost and equal counts and exact
@@ -188,8 +193,8 @@ The small-feature procedure of Lemma~\ref{s:types} works for one
 matroid, including the cost comparison.
 \end{lemma}
 \begin{proof}
-Take the original rank $r$ by greedy extension before deletions.
-For independent sets enumerate the desired size up to $r$ and
+Take the original rank $R$ by greedy extension before deletions.
+For independent sets enumerate the desired size up to $R$ and
 truncate the matroid to that rank by rejecting larger sets.
 For a given prescription partition the retained elements into
 the specified large types and one small cell per physical class.
@@ -234,6 +239,12 @@ in both directions is feasible. Thus
  L+U\le (L+U)/2+L/2+k+p,\qquad U\le2(k+p).
 \]
 
+Notice the cancellation of $L$. Charging once for every prescribed
+large type without also counting its fractional entries would give
+a bound depending on $H$. Since $H$ itself grows as $\theta$ shrinks,
+the resulting estimate on the movement of small totals could be
+useless.
+
 \paragraph{Returning to a basis.}
 Without the boxes, $P$ is integral. For completeness, at any vertex
 of $P$ form a bipartite multigraph with a fractional entry as an
@@ -254,9 +265,12 @@ All large counts survive.
 We detail the bit model because the feasible faces may have empty
 interior. We use the equivalence of strong separation and optimization
 for full-dimensional rational polytopes of known vertex height bound
-\cite[Theorems~2.5--2.6]{GLS}. Remove loops, rejecting a required
+\cite[Theorem~2.6(a,b)]{GLS}. Remove loops, rejecting a required
 loop, and handle empty ground directly. The rank polytope alone
-contains the unit simplex and lies in the unit cube. Optimize linear
+contains the unit simplex and lies in the unit cube. With $m>0$
+remaining elements, the simplex contains the Euclidean ball of
+radius $1/(4m)$ about the vector with all entries $1/(2m)$.
+Optimize linear
 functions greedily by processing positive weights in decreasing
 order, accepting each independent addition. Summation by parts
 against the successive prefix ranks proves optimality over the
@@ -265,8 +279,11 @@ the cited result gives strong separation.
 
 Write every additional row as $a\cdot x\le b$, splitting equalities.
 Allow slack $Mt$ in every such row for $0\le t\le1$ with
-$M>4(1+\max(\|a\|_1+|b|))$ over the rows, taking an integer just above this bound. At $t=1/2$ all are
-slack throughout the cube. This full-dimensional extension has
+$M>4(1+\max(\|a\|_1+|b|))$ over the rows, taking an integer just
+above this bound. For $1/4\le t\le3/4$ all these rows are slack
+throughout the cube. Appending $1/2$ to the preceding center gives
+an interior ball of the same radius in the extra dimension.
+This full-dimensional extension has
 strong separation by the preceding oracle and explicit tests.
 Bounds on vertex numerators and denominators have polynomial bit
 length by clearing denominators row by row and bounding determinants,

@@ -1,0 +1,301 @@
+\section{A common suffix}\label{sec:induction}
+
+We prove Theorem~\ref{thm:main} by induction on the maximum length of
+a word, simultaneously for all laws and all prices satisfying the
+normalization. The family of length zero is immediate. If $d_S=0$ any
+word suffices. Otherwise fix \emph{one} maximizing $a$ in
+\eqref{eq:surplus} and \emph{one} optimal first label there. Denote
+its size by $X$, its distribution function by $F$, its price by $v$,
+and its child family by $T$. Write
+\begin{equation}\label{eq:parameters}
+ \begin{aligned}
+ D&=d_T, & A&=\lambda a, &
+ W&=\begin{cases}C_T(a-X)&X\le a,\\0&X>a,\end{cases}\\
+ w&=vF(1), & c&=1-w, & h&=\lambda-w.
+ \end{aligned}
+\end{equation}
+Thus $w$ is the full-capacity expected payment from the first attempt
+alone. Any committed continuation contributes at most $c$ in expectation
+at capacity one, since prepending is feasible. More precisely,
+for any independent lottery on $T$ with payment curve $H$,
+\begin{equation}\label{eq:budget}
+ \E[\ind_{\{X\le1\}}H((1-X)_+)]\le c .
+\end{equation}
+This also holds for a deterministic word. We will compare several
+different left sides to this one ceiling separately.
+
+\subsection{The inequality to be certified}
+
+By deletion $B_T(1)\le B_S(1)\le1$, so induction gives a single suffix
+$\sigma\in T$ satisfying \eqref{eq:line} with $D$ in place of $d_S$.
+In particular $D\le B_\sigma(1)\le1$. Fix the first label followed
+by $\sigma$. Evaluating its suffix at $1-y-X$ on a fit shows that it
+suffices to prove the following inequality for every $y\in[0,1]$.
+
+\paragraph{(B) The common suffix test.}
+\begin{equation}\label{eq:test}
+ d_S-\lambda y\ \le\
+ \E\big[\ind_{\{X\le 1-y\}}(v+[D-\lambda(y+X)]_+)\big].
+\end{equation}
+Nonnegativity will then give the positive part on the left of
+\eqref{eq:line}. No future test will change the chosen word.
+
+The Bellman identity, deletion $C_T\le C_S$ and the definition of $D$
+give
+\begin{equation}\label{eq:basic}
+ D\le d_S=vF(a)+\E W-A,\qquad
+ W\le D+A-\lambda X\quad(X\le a).
+\end{equation}
+If $a\le1-y$, subtract $A+\lambda y$ inside the expectation for
+$d_S-\lambda y$. On $X\le a$ use
+$W-A-\lambda y\le D-\lambda(X+y)$, and on $X>a$ the left integrand
+is nonpositive. This proves \eqref{eq:test} in this range.
+In particular $y=0$ gives $d_S\le1$, since the proposed word at one
+earns at least the right side and at most one.
+
+Assume henceforth that \eqref{eq:test} fails for some $y$. Then
+$0<r=\lambda y<d_S\le1$ and $a>1-y$. Put
+\begin{equation}\label{eq:coords}
+ \theta=\frac{a-1+y}{y}\in(0,1],\qquad
+ V=r\theta,\qquad z=\lambda-r,\qquad A=z+V .
+\end{equation}
+The number $V/\lambda$ is the most comparator room that can remain
+after a size too large for the physical cutoff. Let
+$M=C_T(V/\lambda)$. In particular $0<V\le r<1$ and $M\le D+V$.
+
+\subsection{What a failure must cost}
+
+Represent $X$ by its nondecreasing quantile $X(u)$ for uniform
+$0<u<1$. Use Lebesgue measure $du$ for all rank integrals, suppressing
+$du$ when clear. Define the good and bad intervals
+\[
+ \good=\{X\le1-y\},\qquad \bad=\{X>1-y\},\qquad Q=1-F(1-y).
+\]
+They have lengths $1-Q,Q$. A bad rank can still fit at $a$.
+A \emph{fit} in the rank analysis means $X\le a$ and a \emph{failure
+at $a$} means $X>a$. A tie can occupy many ranks. This representation
+provides no extra observation to a policy.
+
+We need two charges, the first comparing the child with its own
+surplus, the second with its guaranteed payment at the actual remaining
+space after a full-capacity start. Define
+\begin{equation}\label{eq:KJ}
+ \begin{aligned}
+ K&=D+A-W\ge\lambda\min(a,X), & \E K&\le w,\\
+ J&=A-W+[D-\lambda X]_+\ge0, & \E J&\le1-D .
+ \end{aligned}
+\end{equation}
+Indeed \eqref{eq:basic} gives both pointwise bounds, including on
+failures at $a$, and $\E K=D-d_S+vF(a)\le w$.
+For $J$, the suffix $\sigma$ in \eqref{eq:budget} yields
+$\E[D-\lambda X]_+\le c$ since the bracket vanishes for $X>1$.
+Thus $\E J=vF(a)-d_S+\E[D-\lambda X]_+\le1-D$.
+
+On $\bad$ we have $W\le M$ by monotonicity, and we write
+\begin{equation}\label{eq:debit}
+ b(u)=D+V-W(u)\ge0,\qquad
+ \beta=\int_{\bad} b(u)\,du .
+\end{equation}
+Here $b(u)$ measures lost continuation, distinct from the virtual
+capacity in Lemma~\ref{lem:fresh}. On this interval $K=z+b(u)$
+and $J\ge z-D$. In particular
+\begin{equation}\label{eq:goodcost}
+ \int_{\good}\lambda X\le w-Qz-\beta,\qquad
+ Q(z-D)\le1-D .
+\end{equation}
+
+\paragraph{(C) A strict lower bound on the missed continuation.}
+The good ranks pay the initial price in both comparisons. Define
+\begin{equation}\label{eq:G}
+ G_*=\int_{\good}\bigl(\lambda+V-W+[D-r-\lambda X]_+\bigr)
+       \ \ge\ \int_{\good}[\lambda X-D+r]_+\ge0 ,
+\end{equation}
+by \eqref{eq:basic} and $A+r=\lambda+V$. The lost first payment satisfies
+\[
+ v(F(a)-F(1-y))\le v(F(1)-F(1-y))\le Qw
+\]
+since $F(1-y)\ge F(1-y)F(1)$. This handles even sizes larger than one.
+Subtract the right side of \eqref{eq:test} from the left using
+\eqref{eq:basic}. The difference is the lost first payment minus
+$G_*$ plus $\int_{\bad}W-Q(\lambda+V)$. It must be positive. Hence
+\begin{equation}\label{eq:strict}
+ \int_{\bad}W>Q(h+V)+G_*,
+ \qquad G_*<Q(D-h)-\beta .
+\end{equation}
+The second form follows by substituting \eqref{eq:debit}. Thus $Q>0$,
+$D>h$ and $0\le c<2-\lambda$ since $h=\lambda-1+c$ and $D\le1$.
+If $\overline W=Q^{-1}\int_{\bad}W$, the necessary inequalities include
+\begin{equation}\label{eq:limits}
+ h+V+G_*/Q<\overline W\le M\le D+V,\qquad
+ D>h+(G_*+\beta)/Q .
+\end{equation}
+In particular the failure needs a large average across the entire
+missed interval. Very high values on a few ranks will not suffice.
+
+\section{Testing at a specified rank}\label{sec:rank}
+
+Pick a rank $u$ fitting at $a$ and hold $X=X(u)$ fixed for the moment.
+Write $R=1-X$ and $g=B_T(R)$. Imagine choosing the best suffix for
+this $R$ and prepending the first label. Test it at capacity one with
+an \emph{independent} size $X'=X(u')$ on the first label, with $u'$
+uniform. Whenever $u'\le u$, at least $R$ remains. Nonnegative payments
+and \eqref{eq:budget} imply $ug\le c$. This reasoning also applies
+in the interior of a tied block. The suffix in this test was selected
+before $u'$ was drawn.
+
+\paragraph{(D) Rescaling the child.}
+For $R,g>0$ divide the sizes in $T$ by $R$ and the prices by $g$.
+The new fixed optimum at one equals one and the family is strictly
+shorter than the parent's. Apply induction at comparator capacity
+$(a-X)/R$. This ratio is at most $a$ since $a\le1$. On bad fits
+it is at most $\theta$, since it equals $1-(1-a)/R$ and $R\le y$.
+At normalized physical capacity one the resulting word earns at
+most one. Undoing the scaling gives $W\le(1+A)g$ and on bad fits
+$W\le(1+\lambda\theta)g$. Thus
+\begin{equation}\label{eq:rank}
+ W\le (1+A)c/u\quad\text{on all ranks},\qquad
+ W\le (1+\lambda\theta)c/u\quad\text{on }\bad .
+\end{equation}
+For $g=0$ use the singleton argument at $R$. For $R=0$ a fit requires
+$a=X=1$, so $W=C_T(0)=g$. On failures at $a$ we have $W=0$.
+
+For a bad fit we get a second bound from the \emph{same rescaled word}
+at every residual $\rho'=(1-X')_+$. When $R,g>0$ its payment curve
+at $\rho'$ is at least
+\[
+ W-\lambda g\{\theta+(1-\rho'/R)_+\}
+\]
+by induction at $\min(1,\rho'/R)$ and monotonicity. On $X'>1$ the
+actual continuation pays zero, which still dominates the displayed
+quantity because $W\le (1+\lambda\theta)g$ and $\lambda\ge1$.
+Taking the expectation and applying \eqref{eq:budget} and $ug\le c$
+gives
+\begin{equation}\label{eq:refined}
+ W\le c+\lambda c(\theta+e)/u,\qquad e=\E(1-\rho'/R)_+ .
+\end{equation}
+For $g=0$ the bound is automatic. For $R=0$ set $e=\Pr(X'>1)$.
+A zero-capacity optimizer gives $W\Pr(X'\le1)\le c$.
+Thus $W\le c+We\le c+(c/u)e$, sufficient for \eqref{eq:refined}.
+The bounds on $W$ used below are nonnegative and also cover the
+zero contribution on failures at $a$.
+
+\paragraph{(E) How much residual can be lost?}
+Set $x'=1-u$, $a_0=\min(r,D+V)>0$, and $J_g=\int_{\good}J$.
+For every bad fit the loss in \eqref{eq:refined} satisfies
+\begin{equation}\label{eq:angle}
+ \begin{aligned}
+ e&\le\min(x',\beta/a_0),\\
+ e&\le x'-\frac{[\min(A,\lambda-D)x'-(1-D-J_g)]_+}{r}.
+ \end{aligned}
+\end{equation}
+Only later ranks can contribute to $e$. For $R>0$, on later ranks
+$\rho'\le R\le r/\lambda$, so the loss is at most $1-\lambda\rho'/r$.
+On a later fit, \eqref{eq:basic} gives
+$b(u')\ge r-\lambda\rho'$. On a failure at $a$ we have
+$b(u')=D+V\ge a_0$. This proves the first bound. At $R=0$ later
+ranks have $\rho'=0$ and only strict oversizes cost anything, which
+gives the same bounds on the integrand.
+
+For the second bound, on a later fit
+$J\ge A-W\ge\lambda-D-\lambda\rho'$.
+On a failure at $a$, $J\ge A$. Integrate over the last $x'$ ranks,
+which have at most $1-D-J_g$ of the $J$ budget. Their integral of
+$\lambda\rho'$ is therefore at least the positive part in
+\eqref{eq:angle}. Subtraction proves the claim, also when this integral
+is zero. The two estimates use the same $e$ but charge different
+features of the tail.
+
+\section{Testing with one lottery}\label{sec:area}
+
+The rank tests control the size of individual continuation values. We
+next exploit a constraint they do not express directly. A child worth
+$M$ at $V/\lambda$ supplies, by Lemma~\ref{lem:fresh}, one lottery with
+high payment over a range of residuals. Prepending the first label
+must still respect \eqref{eq:budget}. Write
+\[
+ \rho=(1-X)_+,\quad H_{\rm paid}=\ind_{\{X\le1\}}H(\rho),\quad
+ \gamma=1-f(\lambda/V).
+\]
+Then $\E H_{\rm paid}\le c$, and $H(R)\le1$ on $[0,1]$ by the child
+ceiling. In particular $\gamma M\le1$. We use the following tests
+separately, without adding their payments.
+
+\paragraph{(F) Chords from zero load.}
+For $\ell=\min(A,\lambda-V)>0$ we have
+\begin{equation}\label{eq:ordinary}
+ \begin{aligned}
+ c&\ge \gamma M[\ell-w]_+/\ell,\\
+ c&\ge \gamma M[h-V-Q(r-V)+\beta]_+/(\lambda-V).
+ \end{aligned}
+\end{equation}
+Indeed, use \eqref{eq:chord} at $z_0=\lambda/V$ and
+$z=(\lambda-\lambda X)/V$ when $z\ge1$. For larger loads use
+nonnegativity. Thus
+\[
+ H_{\rm paid}\ge\gamma M[1-\lambda X/(\lambda-V)]_+
+     \ge \gamma M[1-\lambda\min(a,X)/\ell]_+ .
+\]
+The second bracket vanishes for $X>a$. The first inequality of
+\eqref{eq:ordinary} follows by $\E K\le w$ and convexity of the
+positive part. Integrating the first bracket only on $\good$, the
+numerator after using \eqref{eq:goodcost} is at least
+$(1-Q)(\lambda-V)-w+Qz+\beta=h-V-Q(r-V)+\beta$.
+This proves the second inequality.
+
+For $\theta<1/2$ there is also the test
+\begin{equation}\label{eq:small}
+ c\ge\frac{1-2\theta}{1-\theta}\int_{\bad} W .
+\end{equation}
+On bad fits $\lambda\rho\ge\lambda-A=r-V$, and
+$(r-V)/V=(1-\theta)/\theta>1$. Apply $f(t)\le1/t$ there and use
+$M\ge W$. The other bad ranks have $W=0$.
+
+\paragraph{(G) Moving the origin of the chord.}
+For any $T_0\ge[D-r]_+$ with $T_0<\lambda-V$,
+\begin{equation}\label{eq:shift}
+ c\ge M\bigl(1-f((\lambda-T_0)/V)\bigr)
+       \left[1-Q-\frac{G_*}{\lambda-V-T_0}\right]_+ .
+\end{equation}
+For scaled load $\lambda X\le T_0$ use monotonicity to keep the gain
+at $T_0$. Above $T_0$ use the chord from
+$z_0=(\lambda-T_0)/V$ down to one, and zero thereafter.
+This replaces $\lambda X$ in the loss fraction by
+$[\lambda X-T_0]_+$ and the width by $\lambda-V-T_0$.
+On good ranks the integral of this excess is at most $G_*$ by
+\eqref{eq:G}. Integration gives \eqref{eq:shift}. This shift is useful
+when much of the good load falls below $D-r$ and hence is invisible
+in the lower bound on $G_*$.
+
+\paragraph{(H) An area budget.}
+Let $\delta=1-M(1-V/\lambda)$. By \eqref{eq:fresh} the nonnegative
+decreasing deficit $1-H$ on $[0,1]$ has integral at most $\delta$,
+so $\delta\ge0$. Its height at $\rho>0$ is at most $\delta/\rho$
+by integrating on $[0,\rho]$. We claim
+\begin{equation}\label{eq:area}
+ w a_0\le\delta(a_0+w)+(1-\delta)\beta .
+\end{equation}
+On good ranks $\rho\ge r/\lambda$, so $1/\rho=1+X/\rho\le
+1+\lambda X/r$. On bad ranks use
+\begin{equation}\label{eq:badarea}
+ 1-H_{\rm paid}\le\lambda\delta/r+b(u)/a_0 .
+\end{equation}
+For failures at $a$ the second term alone reaches one. On a bad fit
+$b(u)\ge r-\lambda\rho$, with $a_0\le r$. If $\rho\le\delta$, the
+right side reaches one, including at $\rho=0$. Otherwise its excess
+over $\delta/\rho$ is at least
+\[
+ \frac{\lambda\delta}{r}+\frac{r-\lambda\rho}{r}
+ -\frac{\delta}{\rho}
+ =\frac{(\rho-\delta)(r-\lambda\rho)}{r\rho}\ge0 .
+\]
+Averaging and using \eqref{eq:goodcost} now gives
+\begin{align*}
+ w&\le\E(1-H_{\rm paid})\\
+  &\le\delta\left(1-Q+\frac{w-Qz-\beta}{r}
+                   +\frac{\lambda Q}{r}\right)+\beta/a_0\\
+  &=\delta\left(1+\frac{w-\beta}{r}\right)+\beta/a_0 .
+\end{align*}
+The $Q$ terms cancel because $z=\lambda-r$. Multiply by $a_0$ and
+use $a_0\le r$ and $w\ge\beta$ to obtain \eqref{eq:area}. This step
+uses the area of a single curve. Independently selecting the best
+suffix after each first draw would invalidate \eqref{eq:budget}.

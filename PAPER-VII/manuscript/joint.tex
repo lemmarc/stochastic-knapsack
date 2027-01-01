@@ -1,0 +1,215 @@
+\section{Joint budgets and the price of the last order}\label{joint}
+
+A read that can save the bank need not be best spent early.
+To allow a delay, for $s,R\ge0$ write
+\[
+ \operatorname{Top}(f;s,R)=
+ \sup_{\substack{S\subseteq[s,\infty)\ \mathrm{measurable}\\ |S|\le R}}
+       \int_S f(t)\,dt .
+\]
+Use Lebesgue length and put
+\[
+ Q_h=L+\sum_{i=1}^{h-1}\int_{\Omega_i}A(s_i)\,du,\qquad
+ T_h(f)=\int_{\Omega_{h-1}}
+ \operatorname{Top}(f;s_{h-1},r_h(\lambda-a_{h-1}))\,du .
+\]
+
+\begin{theorem}[Joint values]\label{jointlaw}
+Let $kp\to\lambda<\infty$. On the open plateau at $h$,
+\begin{equation}\label{plateau}
+ \lim pJ_{k,K}=Q_h+T_h(W).
+\end{equation}
+At the terminal scale with $Kp^d\to c\in[0,\infty]$ and the
+preceding scale available,
+\begin{equation}\label{dual}
+ \lim pJ_{k,K}=Q_d+\inf_{z\ge0}\{cz+T_d(f_z)\},\qquad
+ f_z=W+(E-z)_+ .
+\end{equation}
+Use just $z=0$ with no price term at infinity.
+For arbitrary $K$, $kp\to0$ gives $pJ_{k,K}-L\to0$ and
+$kp\to\infty$ gives $p(O_K-J_{k,K})\to0$.
+\end{theorem}
+The last claims follow by squeezing between the static and reading
+values, or truncating an observed order policy at $k$ attempts
+and reading singletons. The positive scaled tail vanishes by
+the geometric bound.
+
+The table locates the limits for $kp\to\lambda\in(0,\infty)$.
+In each row assume the preceding scale at $1\le h\le d$ is
+available, meaning $h=1$ or $Kp^{h-1}\to\infty$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order regime & Free feedback, $pO_K$ & Paid readings, $pJ_{k,K}$\\
+\midrule
+$Kp^h\to0$ & $h$ & \eqref{plateau}\\
+$Kp^h\to c\in(0,\infty)$, $h<d$ & Theorem~\ref{inter} & Open\\
+$Kp^d\to c\in(0,\infty]$, $h=d$ & Theorem~\ref{terminal} & \eqref{dual}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two formulas for paid readings agree at $h=d$ and $Kp^d\to0$.
+
+\subsection{The upper bound}
+On the plateau we may force settlement at the $h$th accepted mark
+for an upper comparison up to $o(1)$. The expected scaled number
+of later physical attempts is at most
+$\sum_{l=h}^d\Pr(M\ge l+1)=O_d(Kp^h)$ by \eqref{count}.
+The accounting process agrees up to its termination or the
+negligible discrepancies of Lemma~\ref{delay}. This analytical
+settlement need not be a legal observation.
+
+At the terminal scale, after the $d$th eligible mark no further
+eligible position is possible. Allowing continuation instead of
+settlement gains at most the corresponding $p^d E(pt)$ in the
+sum, up to the preceding errors. If the continuation on lows
+lasts at most $4L_d$ steps, this gain can be discarded at cost
+at most $4pL_d$ in conditional scaled units. On the remaining
+histories apply Lemma~\ref{sync} to the original policy at $h=d$.
+After negligible exclusions, at most $K$ distinct tuples can
+have such extensions. Assigning a permutation after simulation
+is a counting argument only. For finite $c$, charge $zp^d$ per
+extended tuple. Adding back at most $zKp^d$ leaves kernel
+$\max(W,A-z)=f_z$. At infinite density just use $A$.
+
+All earlier levels contribute at most $Q_h$ including the initial
+$L$. For a parent ordinal tuple through level $h-1$ the remaining
+eligible positions have scaled times at least $s_{h-1}$ and
+number at most
+$r_h(k-\sum_{l<h}\lceil j_l/r_l\rceil)$.
+Replace each grid position by a disjoint interval of length $p$.
+The cost is $o(1)$ after weighting parents by $p^{h-1}$, by
+uniform continuity and bounded scaled length on compact parent
+domains. Their total length is at most $r_h(kp-a_{h-1})$.
+Changing either endpoint parameter of $\operatorname{Top}$ costs
+at most the removed length times $\sup f$. Thus parent Riemann
+sums give $T_h(f)$, including the single empty parent when $h=1$.
+Removing the time truncation yields the upper bounds.
+
+\subsection{Which continuations deserve an order?}
+For each parent choose up to $R$ units of the highest positive
+values of $f_z$ on $[s,\infty)$, taking earliest ties. This is
+optimal by integrating lengths of superlevel sets. Serve a selected
+time by continuing on a detected mark precisely when $E(t)>z$.
+Other selected times settle on detection. For $W$ alone use no
+service.
+
+For $b>0$ service is available on an initial interval ending no
+later than $x_0$. There $A-z$ is nonincreasing. On the complement
+$W$ increases to time one and decreases thereafter, restricted
+to that complement. Thus the selection consists of a served
+prefix and at most one other interval, allowing empty intervals.
+Any selected part above $x_0$ starts at $\max(s,x_0)$ there.
+At $b=0$ only the decreasing positive part of $e^{-t}-z$ matters.
+In all cases chosen times need not exceed $\max(s,1)+R$.
+
+Let $M(z)$ be the integral over $\Omega_{d-1}$ of the selected
+served length with $s=s_{d-1}$ and $R=\lambda-a_{d-1}$.
+Comparing the two optimal scores at two prices shows $M$ is
+nonincreasing. Its continuity needs care. Except at $\alpha=0$
+the positive levels have zero length. At $\alpha=0$ a positive
+plateau of $f_z$ can only be in the served part up to null
+endpoints. Filling a prescribed length of that plateau always
+uses the same amount of service. Zero ties never require service.
+Hence the optimal served length is unique even if the set is not.
+
+For converging $(s,R,z)$ take a convergent subsequence of the
+bounded interval endpoints, separating served and unserved
+pieces. The limiting selection optimizes by uniform convergence
+of the kernels and continuity of $\operatorname{Top}$. A served
+interval of positive limiting length stays served almost everywhere.
+For $b>0$ it is before $x_0$, where $E=z$ has at most one solution.
+Beyond $x_0$ service never occurs, including at zero price. For
+$b=0$ the positive part of $A-z$ cannot limit to a positive-length
+tie either. An unserved interval remains outside $E>z$. This
+proves continuity of the served length and of the unpriced value,
+which adds back price times that length. Integration on the
+compact parent domain proves the assertion for $M$.
+
+At zero price all slots strictly before $x_0$ outrank all slots
+strictly beyond it, even at $\alpha=0$. Hence
+\begin{equation}\label{volume-price}
+ \begin{aligned}
+ M(0)&=\int_{\Omega_{d-1}}\min\{\lambda-a_{d-1},
+                             (x_0-s_{d-1})_+\}\,du\\
+ &=\operatorname{vol}\{u\in\Omega_d:s_d<x_0\}.
+ \end{aligned}
+\end{equation}
+For $z\ge E(0)$ the served length vanishes. For $0<c<M(0)$
+choose $z$ with $M(z)=c$. The price then cancels exactly. Every
+feasible selection has unpriced value at most every dual objective,
+so this realizes the infimum. Use no service at $c=0$ and zero price
+at $c\ge M(0)$. The infimum for finite $c$ can be restricted to
+$[0,E(0)]$, making the value Lipschitz in $c$.
+
+\subsection{From a length allocation to executable orders}
+We show why the continuous solution survives rounding and the
+information restrictions. Use the rounds of Theorem~\ref{reading}
+until $h-1$ marked rounds or exhaustion of readings. On earlier
+exhaustion append the optimal unread extras. Otherwise at each
+parent use its actual scaled time and $r_h p$ times the actual
+remaining reading count as the length cap. These differ from
+the ordinal approximations by $O_d(p+|kp-\lambda|)$. Compute
+the selection above with $W$ for \eqref{plateau} or $f_z$ for
+\eqref{dual}. For positive finite $c$ first allocate at $0<c'<c$.
+
+In each selected interval play rounds of one descending regular
+item per remaining axis. Read at round end. In a gap use extras,
+including them in the next committed block without a separate
+reading. A surviving extra must be low, so cannot hide an earlier
+mark. On a marked unserved round settle at the reading. On a
+served one there is only one remaining axis, so switch after
+the reading to the optimal unread extras. Settle on multiple
+marks. If there is no detection, finish the schedule through the
+later of the last chosen interval and $x_0$, stopping immediately
+if already beyond both. Use extras for the remaining profitable
+time, with a large finite tail truncation at $b=0$.
+
+Round the selected intervals inward to full rounds on the
+$r_hp$ mesh starting at the parent. Locate gaps and cutoff on
+integer attempts within $O_d(p)$ in scaled time. Inward rounding
+can only reduce the number of readings. There are at most two
+intervals. Because any chosen portion beyond the cutoff starts
+there or at the parent, no positive-length gap of risky steps
+beyond the cutoff is needed, apart from rounding errors.
+Detection is at most $d$ steps late. All these schedules have
+bounded scaled lengths at fixed parameters and tail truncation.
+The inventory eventually suffices. By Lemma~\ref{delay}, the
+potential calculation and the ordinal sums, the scaled payment
+attains the selected integrals. In particular an unserved
+detection earns the settlement increment $W$. Any surplus lost
+on a no-mark stop vanishes with the mesh or the tail truncation.
+
+For each earlier history approve one base order following the
+last schedule on all lows. Also include earlier histories ending
+before $h-1$ marks. Counting the actual earlier mark positions,
+there are $O_{d,\lambda}(1+p^{-(h-1)})$ such words, just one at
+$h=1$. Stops on multiple marks are prefixes since their last
+round is unchanged. For each terminal served slot at each parent,
+approve one further order through that slot with its unread tail.
+Complete all orders without reuse. Their additional count times
+$p^d$ tends to $M(z)$ by continuity of served length and the
+same Riemann sums. The preceding-scale assumption covers base
+orders, with slack for the extra orders at $c'<c$. At $c=0$
+there are none to add. Let $c'\uparrow c$ when needed. These
+preapprovals cover even a failing attempt in a gap. They require
+no knowledge of any future flag. This proves Theorem~\ref{jointlaw}.
+
+\begin{proof}[Proof of Theorem~\ref{volume}]
+At zero price $f_0=A$, so taking the earliest available times
+recovers Theorem~\ref{reading}. The right difference quotient
+of $T_d(f_z)$ from zero lies between $-M(0)$ and $-M(z)$ by
+testing each optimizer at the other price. Continuity gives
+right derivative $-M(0)$. Thus if $c<M(0)$ a small price strictly
+reduces the objective. If $c\ge M(0)$ full service is feasible
+in the limit. Equation~\eqref{volume-price} gives zero at
+$\lambda=0$, $\lambda^d$ at $b=0$ by the Jacobian $d!$, and
+$x_0^d/d!$ at $b>0$ once $\lambda\ge x_0$.
+
+For one axis, full forfeiture and $\lambda=1$, the plateau rule
+picks one unit of $W(t)=e^{-t}\min(t,1)$. The interval
+$[1/e,1+1/e]$ has equal endpoint heights and contains the peak.
+Its integral plus $1/e$ is $e^{-1/e}$. Reading alone adds
+$1/e$ to $L=1/e$. The order plateau gives one. At full retention
+this strict example would fail since even the static limit is one.
+\end{proof}

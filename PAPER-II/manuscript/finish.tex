@@ -21,8 +21,8 @@ $B=2q+4dK+1$. Store normalized profits, all $\mathbb E Z_{ij}$ and
 a single probability block for the nonzero \emph{joint} marks of
 $\widehat Y_i$. Restore required light labels to each result, obtaining
 a light set $U$.
-\item For every $j$ with $a_j>0$, sort $U$ in decreasing order of
-$\mathbb E Z_{ij}/w_i$ and mark a prefix through weight $s$ or
+\item For every $j$ with $a_j>0$, sort the same $U$ in decreasing order of
+$\mathbb E Z_{ij}/w_i$ (breaking ties by input order) and mark a prefix through weight $s$ or
 exhaustion. Remove the union of these prefixes to obtain $U'$.
 Output $U'$ with the required heavy labels restored.
 \end{enumerate}
@@ -120,9 +120,46 @@ nonnegative linear combination inherits the profit comparison. The
 finite list of tests contributes only polynomial filtering cost.
 \end{proof}
 
-The two physical deletions are the only uses of downward closure in the
-probabilistic argument. Removing the first would leave no translation
-for rounding. Removing the second would leave no room for fluctuations
+\subsection{A light exception that can disappear}
+
+Here is a branch of the construction with a mixed boundary. The large
+numbers come from using the proof constants literally. The instance
+is given as a formula for repeated labels, with each label still
+counted in the input. Take $d=q=2$ and list accuracy $1/8$, as used
+for chance accuracy $1/4$. The least allowed $m$ in the translation
+proof is 82, by direct substitution. Thus
+\[
+  s=2^{-50},\qquad W=8,\qquad
+  K=10^4\cdot64\cdot53\cdot2^{100},\qquad n_0=4K.
+\]
+Take the free matroid and select every label as target. One label
+has profits $(1,0)$ and load $(2H,H)$ for a fair bit $H$. There
+are $n_0$ light labels, each of profits $(1/(8K),0)$ and load
+$(1,0)$, except the first whose load is $(1,4J)$ for an independent
+fair bit $J$. The first profit total is $3/2$ and its scale is one.
+The second profit stays exactly zero.
+
+Choose clipping scales $(2,0)$, giving means $(2K,0)$. No positive
+translation level qualifies, so $R=S_0$. Only the first light label
+is exceptional. Every free excess is zero. Each free label is large
+for feature recovery because of its clipped mean $1/2$. Its type
+must occur $n_0-1$ times. Thus recovery takes every free label,
+and restoring the exception gives all $n_0$ light labels. The first
+axis densities tie. In input order the prefix removes $8Ks$ labels,
+an integer, including the exception. The heavy label returns and the
+profit loss is precisely $s$.
+
+At first load at most $n_0+2$ and second load strictly below five,
+the target fails exactly when $H=J=1$. The recovered choice always
+passes. Weakening the second test to include five would credit that
+atom too. This example distinguishes a requirement imposed during
+recovery from membership in the final output.
+
+The deletion defining $R$ is analytical. We never need to locate
+the deleted labels of the unknown target. The prefix deletion on $U$
+is performed on the actual recovered light set. Both rely on downward
+closure. Omitting the first would leave no translation
+for rounding. Omitting the second would leave no room for fluctuations
 of the clipped load. For a route, either deletion might disconnect the
 endpoints. We next replace both sources of slack by an exact comparison
 of one additive cost and a different treatment of dispersion.

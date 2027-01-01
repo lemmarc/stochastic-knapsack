@@ -12,8 +12,8 @@ certain, the other takes either zero or one with equal probability.
 Every fixed set earns at most one in expectation. Inspecting the
 random item first and continuing only at zero earns $3/2$. Now
 replace this one informative draw by a long series of tiny rewards,
-any one of which might fill almost the entire knapsack. An inspection
-after a block may merely confirm a loss. Can a constant number of readings
+any one of which might fill almost the entire knapsack. A block can
+overflow before the next inspection. Can a constant number of readings
 retain one third of full value? Can they secure more than that
 uniformly over all inventories?
 
@@ -75,47 +75,52 @@ with small deficit $\Delta=3-R/R_k$ in this regime needs at least
 order $k\log(e/\Delta)/\Delta$ labels. Indeed $k/n\le\Delta/c$,
 so the logarithm in the lower bound is at least $\log(ec/\Delta)$.
 
-\paragraph{What changed.}
-The earlier version~\cite{stochastic-knapsack-component-PAPER-I-1.0.0}
-proved the following comparison and asked whether the limiting
-value was reached at any finite budget.
-\begin{theorem}[Information gap]\label{mdl:main}
-For both finite-support and arbitrary Borel stocks,
-\[
- 3\le B_k\quad(k\ge0),\qquad
- B_k\le3+6\cdot10^{12}/k\quad(k\ge10^{12}),\qquad
- 3.03<G\le\frac{5000}{511e}<3.6 .
-\]
-\end{theorem}
-The effective estimate still has a use because we do not give
-a numerical $K$. Convergence would permit $B_k=3+1/(k+2)$
-at every large $k$. The new ingredient ruling this out is the
-supply theorem in Section~\ref{sec:inventory}. At each price scale,
-near equality forces more than one normalized unit of reward in
-efficient items small enough to be used at the next scale. A finite
-stock cannot supply them forever. Keeping track of the opportunities
-for stopping along an unusually long history gives the logarithm.
 
-\begin{theorem}[One inspection]\label{one}
-For the same model,
+\paragraph{Small budgets and earlier editions.}
+All budgets are nonnegative integers. With zero readings the
+comparison is full information against a fixed set. In fact
 \[
- 3\le B_1\le\frac{3}{.32462e}<3.4,\qquad
- B_1(n)<B_0(n)\quad(n\ge2).
+  3.030627306126<G\le 5000/(511e)<3.6 .
 \]
-If each positive reward is at least $aB$, the corresponding
-suprema over all counts satisfy the same strict comparison for
-$0<a<2$ and both equal one for $a\ge2$.
-\end{theorem}
+These are cited bounds. The lower one is Theorem S27 of the
+\href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf}{technical supplement, version 1.0.0}
+to~\cite{stochastic-knapsack-component-PAPER-I-1.1.0}. The upper one is
+Theorem 10 of that paper. The
+\href{https://github.com/lemmarc/stochastic-knapsack/tree/v1.1.0/PAPER-I/verification}{exact checks}
+use respectively the 5,000-rank construction in \texttt{refinement.py}
+and the subdivision in \texttt{verify.py} with \texttt{scalar.py}.
+In reading the older construction use the correction in
+Section~3 of version 1.1.0. The exclusion for exceptional highs
+does not apply to every ordinary high. The separate estimate
+for sets containing ordinary labels remains necessary.
+Neither numerical certificate enters the saturation proof.
+For one inspection, Theorem 3 there gives $B_1<3.4$ and
+$B_1(n)<B_0(n)$ for $n\ge2$. The finite strict inequalities need
+not persist under a supremum. We leave the least threshold and
+the intermediate $B_k$ open. In particular no two-sided deficit
+law for all small $k$ is asserted. The example in
+Proposition~\ref{rare} gives just one direction for $1\le k\le n$.
 
-The numerical intervals for $G$ and $B_1$ overlap. The strict
-finite comparisons need not survive taking suprema over $n$.
-On explicit binary-encoded rational tables one can earn $R/3.4$
-in deterministic polynomial bit time with at most one reading.
-Inspect one member of a candidate set and choose between keeping
-its reward and taking the rest. The ability to salvage this payment
-constrains how much of the risk can lie in a few labels.
-Companion Theorems~\Supp{o:one} and~\Supp{o:strict} and
-Corollary~\Supp{o:algorithm} give the proofs.
+The original edition~\cite{stochastic-knapsack-component-PAPER-I-1.0.0}
+proved convergence. That conclusion would still allow
+$3+1/(k+2)$ at every large budget. The finite plateau, its
+inventory law and the schedule comparisons below first appeared
+in our revised preprint~\cite[Theorems~1, 4 and~23]{stochastic-knapsack-component-PAPER-I-1.1.0}.
+Here we bring their proofs together, retaining substantial parts of
+the paper and the essential arguments S1--S17 of its supplement.
+We trace a complete change of scale and isolate the points at which
+an actual observation is needed. The algorithmic and single-reading
+results remain in that edition. In particular its Theorem~24
+approximates $R_k$ to factor $1-\varepsilon$ in polynomial bit time
+for fixed $k$ and fixed rational $0<\varepsilon<1$ on explicit
+binary-encoded rational tables. See also Corollaries~26 and~27 there.
+For a bound when only a few strictly positive sizes fit see
+its Proposition~28. For parallel monitoring with several time
+budgets see Theorem~S28 of the same technical supplement.
+Theorem~1.1 and Proposition~2.1 of our optional companion
+\href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/SUPPLEMENT-I-A/supplement/supplement.pdf}{\emph{Parallel Monitoring in Risky Stochastic Knapsack}},
+version 2.0.0, derive this result from the present tests and
+explain the resulting itemwise price bound. No proof here requires that extension.
 
 \subsection{Which labels can be monitored?}
 
@@ -142,7 +147,7 @@ optimal expected payment. Put
 Scaling a distribution by the reciprocal of its minimum
 coverage, when positive, gives a fractional cover.
 Conversely normalize any fractional cover by its total weight.
-Thus $1/p_*$ is the fractional covering number.
+Thus for $p_*>0$, $1/p_*$ is the fractional covering number.
 
 \begin{theorem}[Chosen schedules]\label{mon:families}
 If $\mathcal F$ contains all sets of size at most $K$, then
@@ -164,22 +169,17 @@ aggregate at any position and otherwise singleton readings. Section~\ref{mon:sec
 permission needs a different analysis. Even identical reporting
 probabilities can give different orders of loss.
 
-\paragraph{Reading the proofs.}
-Section~\ref{fb:binary} gives both lower examples for limited feedback.
-Sections~\ref{gl:sec} and~\ref{gu:section} treat $G$, including
-the construction behind the lower bound. A third initial choice
-sharpens it to $G>3.030627306126$ (companion Theorem~\Supp{g:strong}).
-For the inventory theorem one can pass directly from the examples
-to Sections~\ref{fb:section}--\ref{sec:inventory}, taking
-Lemmas~\ref{gu:trade} and~\ref{gu:cap} along. Continue to Section~\ref{mon:section} for the matching schedule
-construction and the distinction between chosen and available
-readings. Companion Section~\Supp{cost:sec} treats resource costs.
-The numerical covers
-for zero and one inspection play no role there. Section~\ref{pol:sec}
-retains the fixed-budget approximation scheme and gives the new
-constant-budget consequence. Appendix~\ref{positive} treats stocks
-where few positive draws can fit. References prefixed S point to the
-\href{https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf}{technical companion, version 1.0.0}.
+
+\paragraph{A route through the proof.}
+Section~\ref{fb:binary} exhibits the three sources of value.
+Sections~\ref{fb:section} and~\ref{fb:analysis} build a comparison
+that almost pays for them. Its additive error would make an exact
+plateau invisible. Section~\ref{sec:inventory} explains how near
+equality can pay for its own rounding error. Read that outline first
+for the argument behind Sections~\ref{f:section} and~\ref{i:section}.
+Only after closing the induction will we build a long monitored
+path in Section~\ref{mon:test}. Section~\ref{mon:section} prices
+other observation rights by the same test.
 
 \subsection{Previous bounds and methods}
 
@@ -228,17 +228,13 @@ fractional ordering into a short collection of competing physical sets.
 For constrained stochastic probing, Gupta, Nagarajan and
 Singla~\cite[Theorem~1.1]{GNSprobe} obtain a factor of three
 for monotone nonnegative submodular objectives under prefix-closed constraints.
+Bradac, Singla and Zuzic~\cite[Theorem~1.1]{bsz} sharpen this to two
+even for multi-value probing.
 Here the monitored player and the fully informed benchmark have
 different observation rights. The reward can fall to zero when
 one more label is added. Our coverage law concerns this asymmetric
 comparison with forfeiture.
 
-Fu, Li and Xu~\cite[full version, Theorems~1.7--1.8]{fu2018}
-give an approximation scheme with extra capacity and a
-$(1/8-\varepsilon)$ guarantee at the original capacity for adaptive
-blackjack knapsack. Extra space can change the payment discontinuously.
-Our policy construction instead preserves the distribution of each
-block in one direction at every residual.
 
 \subsection{States and a uniform charge bound}
 

@@ -1,0 +1,215 @@
+\section{What can be constructed?}\label{sec:compute}
+
+Theorem~\ref{th:relative} constructs numerical offsets. To print a
+physical menu one must also fill the occupied classes. We give three
+ways to supply the missing information, specifying which guarantee
+each provides.
+
+\begin{lemma}[Fixed-choice evaluation]\label{lem:evaluate}
+At fixed dimension a given choice has lower probability estimates
+within $\xi$ simultaneously on all mixed cuts, in deterministic
+bit work polynomial in $N,1/\xi$ for rational $0<\xi<1$.
+\end{lemma}
+\begin{proof}
+We recall \cite[Lemmas~7--8]{stochastic-knapsack-component-PAPER-II-1.1.0}.
+For $n>0$ rows convolve one at a time. After each convolution partition
+each marginal greedily into maximal consecutive bins of mass at most
+$\xi/(dn)$, isolating oversized atoms and combining ties first.
+Adjacent bins together exceed the budget. Replace every joint atom
+by its vector of upper endpoints. At most one bin on each axis can
+cross a given boundary, and a singleton never crosses. This costs at
+most $\xi/n$ by a union bound. Convolution preserves preceding uniform
+one-sided bounds by conditioning on the next row. The empty sum is
+exact. At most $(2+2dn/\xi)^d$ joint atoms survive a step. Coordinate
+endpoints remain sums of input coordinates and masses have a common
+denominator dividing the product of the cleared row denominators.
+These have polynomial bit lengths.
+\end{proof}
+
+\subsection{Thinning a supplied list}
+
+Suppose we have an explicit list with all-cut error $\varepsilon/4$
+and the same relative profit tolerance if needed. Under the atom or
+quantile hypothesis we can produce the corresponding tuple or all-cut
+count of Section~\ref{sec:center} in work bounded by that count
+bound times a polynomial in $N$ and the supplied list length, allowing
+the same type of parameter factor.
+
+Use internal tolerance $\tau=\varepsilon/2$ and $t=\tau/(32d)$.
+Enumerate every candidate grid or tuple for every list member.
+Evaluate at its own center plus the recorded offsets, using
+Lemma~\ref{lem:evaluate} with accuracy one quarter of the bin width
+$v$. Use the bins of these lower estimates. Keep minimal centers in
+each class by pairwise comparisons. At any recorded test the true
+probability shortfall is at most $5v/4$, since the underestimate
+of the selected member needs no further charge. The target member
+has a working grid somewhere in this enumeration. Its substitute
+need not have small gaps there. Use only the target's lower bracket.
+The tuple loss is at most $dt/2+5\tau/16$ on retained tests and
+the all-cut loss at most $3dt+5t/4$. Both are below $\tau$.
+For $k>1/\tau$ use the all-cut method. Doubling $r$ changes the
+degree bounds by constant factors. Add the original list error and
+use $(1+\varepsilon/4)(1+\tau)\le1+\varepsilon$ and
+$(1-\varepsilon/4)(1-\tau)\ge1-\varepsilon$ for profits.
+
+\paragraph{Assignments across scenarios.}
+Fix $m\ge2$ machines and $s\ge1$ scenarios. Assign every job to
+one eligible machine. Its load in each scenario has a nonnegative
+rational table for that option, independent across jobs within the
+scenario. Machine completion times are sums. Suppose each table
+designates an integer in $[0,N^c]$ of mass at least fixed $\beta$,
+with $c$ fixed. For each option form an artificial product across
+scenarios, padding unused machines by zeros. Expansion is polynomial
+for fixed $s$. With $n$ jobs there are at most
+$(1+n\lfloor N^c\rfloor)^{ms}$ center totals. The atom result
+applies in dimension $ms$, and vacuous cuts project back to any
+scenario. In particular an all-cut list of degree $O_{m,s,c,\beta}(r)$
+suffices with the same substitute across scenarios.
+A supplied list giving one substitute per target across all scenarios
+at loss $\varepsilon/(4s)$ everywhere gives loss $\varepsilon/4$
+for the artificial product by telescoping, so can be thinned.
+This argument assumes no independence between the actual scenarios.
+Construction from scratch at mass at least half is given by
+\cite[Theorem~22]{stochastic-knapsack-component-PAPER-II-1.1.0}.
+Our weaker mass requirement here concerns size and thinning.
+
+\subsection{Supplied tests as an oracle}
+
+For $2\le k\le r$ put
+$C_k=2^{\mathrm{poly}(r)}N^{O(g(k,r))}$, denoting an upper bound
+with absolute polynomial and exponent constants. We count oracle
+calls and additional deterministic bit work separately from the cost
+of answering calls. In the following scalar reductions take $B$ as
+in Section~\ref{sec:scalar} on the original times and $H_1$ the sum
+of all arc maxima. All route times lie on the lattice $B^{-1}\mathbb Z$
+in $[0,H_1]$.
+
+\paragraph{Simultaneous feasibility.}
+At rational cuts and levels $(z_i,a_i)$ let an oracle return one
+route reaching all the levels, or report failure only if no route
+reaches every $a_i+\eta$, for $\eta=\varepsilon/6$. The two allowed
+answers can overlap. It suffices to make $C_k$ calls and use $C_k$
+additional work to construct a menu for \eqref{eq:tuple}.
+
+Use the records in \eqref{eq:reserve} and query at $z_i=t+d_i$.
+Start with $\lceil BH_1\rceil/B$, discarding a failed branch.
+Bisect down to consecutive lattice points with a failing lower
+endpoint initially $-1/B$ (the anchor has positive level).
+Keep the route at the successful upper endpoint. On a working
+branch the target reaches the higher levels at $t_0$, so every
+failure has $t<t_0$. The final upper endpoint is at most $t_0$
+even if replies in the overlap are inconsistent. The earlier loss
+bound follows. There are polynomially many bisections per record.
+
+\paragraph{A route from one record.}
+Let the two routes be parallel arcs. Route $P$ takes four or six
+hours with equal probability. Route $Q$ takes three or five hours
+with probabilities $11/24$ and $13/24$. Take $\varepsilon=1/4$,
+so $\eta=1/24$. Follow the record for $P$ at cuts four and six.
+The success levels $12/24,24/24$ give $a_1=10/24$, $a_2=22/24$
+in \eqref{eq:reserve}. The reserved intervals are the singletons
+four and six, so the catalogue must contain $(0,2)$. Here $B=1$
+and $H_1=11$. Starting with bounds $-1,11$, the upper endpoint
+succeeds. Rounding midpoints down, $t=5$ succeeds, $t=2$ fails
+and $t=3$ succeeds. At the last pair of cuts $(3,5)$ only $Q$
+qualifies, reaching even the higher levels $a_i+\eta$. The record
+therefore prints $Q$. At the original cuts it loses only $1/24$
+and zero respectively.
+
+\begin{theorem}[Weighted response]\label{th:oracle}
+For unrestricted rational deadline laws of support at most $k$,
+$2\le k\le r$, an optimizer returning one route within
+$\varepsilon/12$ of optimum suffices to construct a menu for
+\eqref{eq:response} with at most $C_k$ calls and $C_k$ additional
+work. Query lengths are polynomial in $N,r$. The reduction works
+also for uniform weights alone, and separately for nonnegative
+deadlines. Conversely a worst-case menu at error $\varepsilon/2$
+gives an additive $\varepsilon$ optimizer with polynomial work per
+entry in $N,r$ and the supplied request length.
+\end{theorem}
+\begin{proof}
+Set $\eta=\varepsilon/12$. Enumerate request lengths up to $k$,
+nonempty subsets of active indices, orders and shifts as before.
+Use $t+d_i$ on active indices and $-1$ elsewhere. For nonnegative
+requests use zero elsewhere and clip active cuts below at zero.
+For unknown weights enumerate probability vectors on the mesh
+$1/L$, $L=\lceil2k/\eta\rceil$. Flooring and assigning the missing
+mass to one coordinate changes the vector by at most $2k/L\le\eta$
+in $\ell^1$. Omit zero weights. Uniform laws use their exact weights.
+For a prescribed uniform support size enumerate that length alone.
+If distinct uniform cuts are required, floor each query cut to the
+support lattice, then separate coincident floors by distinct rational
+offsets in $[0,1/B)$, for example multiples of $1/((k+1)B)$.
+All route probabilities are unchanged. Compare using the unperturbed
+points throughout.
+
+For each positive multiple $\theta$ of $\eta$ at most one, bisect as
+above, now treating $-1/B$ as an untested sentinel. At each tested
+point optimize the weighted objective to $\eta$ and evaluate its
+route from below to $\eta$ by Lemma~\ref{lem:evaluate}. Accept if
+the estimate reaches $\theta$. Acceptance certifies that payoff.
+Rejection implies optimum below $\theta+2\eta$.
+
+Let $Y$ be the true optimum at an actual request. Include an arbitrary
+route unconditionally, which suffices for $Y<6\eta$. Otherwise apply
+\eqref{eq:reserve} with the new $\eta$ to an optimal route. At
+$t_0$ active cuts lose less than $2\eta$ and inactive ones less than
+$3\eta$ each. Weight rounding costs at most $\eta$. Thus the query
+optimum is at least $Y-4\eta$. Use the largest multiple $\theta$
+at most $Y-6\eta$. If zero, any route suffices. Otherwise every
+$t\ge t_0$ is accepted, so the final accepted point is at most $t_0$.
+On each active index the tested cut there is no larger than the actual
+one. Inactive cuts give zero success in the unrestricted version,
+or a lower comparison in the nonnegative version. Undoing weight
+rounding gives actual value at least $\theta-\eta>Y-8\eta$.
+
+The weight and level choices cost $(O(kr))^{O(k)}$. The joint
+catalogue, bisections and evaluations fit the asserted bound.
+Alternatively the elementary pair construction gives
+$N^{O(k\log(2r))}$ calls and extra work. For the converse maximize
+lower estimates accurate to $\varepsilon/2$ over the given menu.
+One evaluation charge plus menu loss suffices.
+\end{proof}
+
+Neither search promises to keep a special catalogue of requests, a
+public interval or its fitting width on the auxiliary queries.
+The average optimizer need not solve simultaneous feasibility.
+
+\paragraph{A construction without either oracle.}
+For layered paths, prefix families at a vertex are unions of products
+of a preceding prefix family and a singleton entering arc. Each product
+uses disjoint labels by layers. Apply the disjoint product circuit
+part of \cite[Theorem~18]{stochastic-knapsack-component-PAPER-II-1.1.0}
+at accuracy $\eta=\varepsilon/6$ to get a physical all-cut list of loss $\eta/2$
+in $2^{\mathrm{poly}(r)}N^{O(r)}$ bit work. Scanning this list with
+lower estimates accurate to $\eta/2$, accepting a route precisely
+when every estimate reaches its requested $a_i$, implements the
+simultaneous oracle. Indeed a route at all higher levels has a
+listed substitute passing this test even at equality. Thus the shorter relative menus for
+$k\le r$ can be obtained within the latter work bound. For larger
+$k$ the all-cut list itself suffices.
+
+For the explicit width counts start with list loss $\varepsilon/2$.
+Enumerate up to $a$ activated arcs and one mark on each per member,
+putting all others at their minima. Sum exact masses with a common
+product denominator and sort to obtain all attained incremental
+levels. Group as in Section~\ref{sec:scalar}. Flooring adds at most
+$\varepsilon/2$. The extra work per member before sorting the records
+is $(1+2r)^k N^{O(1+a)}$. Cap $a$ by path length and for
+$k>\lfloor2r\rfloor+1$ record every attained positive level once.
+This gives $2^{\mathrm{poly}(r)}N^{O(r+ak)}$ total work, or use the
+all-cut list directly when seeking only the order and $ak\ge r$.
+These bounds do not establish a construction time matching the
+smaller degree. For arbitrary families even access to a feasible
+member can require additional assumptions.
+
+\section{What remains open}
+
+The exact common-baseline degree for more than two unknown deadlines
+remains between the paired and the one-free-location bounds in the
+small-error range. It is also unclear how much of the saving from
+the shared catalogue is available in construction time. The codes
+of Section~\ref{sec:words} make the best route easy to find once
+the request is given. The next comparison reverses that lesson.
+Two scores can have a short representative list even when producing
+one good answer is conditionally hard.

@@ -1,152 +1,4 @@
-\section{From convergence to a finite plateau}\label{sec:inventory}
-
-The error in Theorem~\ref{fb:upper} pays for rounding a small
-item. Merely calling more items small makes this error worse.
-Calling fewer items small might require more inspections than we
-have. The way out is to ask what the inventory would have to look
-like if \emph{no} comparison with the given budget produced a
-noticeable gain.
-
-\subsection{What near equality forces}
-
-Take $B=1$ and write $Y_i=X_i$ for sizes, reserving $X$ below for
-a surplus. Keep zero rewards in $n$ but ignore them in play by
-private simulation. Put $A_0=2\cdot10^{12}$. For $k$ sufficiently
-large use any of the scales
-\[
- \tau_0=A_0/k,\qquad
- \tau\in[\tau_0,\delta_0]\ \cup\ \{2^{-j}\tau_0:j=1,2,\ldots\},
-\]
-where $\delta_0$ is an absolute small constant. For $v_i\le\tau$
-put $\ell_i=-\log(1-\mathbb E\min(Y_i,1))$, taking $+\infty$
-at mean one. Maximize the fractional nominal reward times the
-exponential of minus total cost, at total cost at most one, using costs $\ell_i$ and omitting
-infinite costs. Denote the optimizing nominal and cost by $\lambda,t$,
-write $P=1-t$, $h=e^{-t}$, and put $x_i=v_i/\lambda$ for all
-labels when $\lambda>0$. This is a local normalization.
-
-\begin{theorem}[Supply of efficient items]\label{stock}
-There are absolute $U,K,\delta_0>0$ such that, at every such scale
-for $k\ge K$, if $R\ge3R_k-\tau^2$, then
-\[
- \lambda\ge1/4,\qquad 0\le P\le U\tau^2,\qquad
- |R_k/\lambda-h|\le U\tau^2 .
-\]
-Some set of distinct labels has total $x$ at least $1.01$, each
-with $v_i\le U\tau/k$ and $\ell_i\le (1+U\tau^2)x_i$.
-\end{theorem}
-
-The full proof is in companion Theorem~\Supp{i:uniform}. We give
-the logic of the induction here because its order matters. There
-is no policy that pays for an inspection at every scale.
-
-\paragraph{The two accounts.}
-Follow a fully informed optimal history. Some attempts are projected,
-meaning that we compare against the action of inspecting that single
-item in a second Bellman problem. This problem has bank $a$ in
-$\lambda$ units and space $r$, and retains all unprojected labels.
-The actual space is $\theta\le r$. A projection is a legal candidate
-in the Bellman maximum at its current state. We need no rule by which
-a player seeing only that state could infer the full history.
-The final test below is different. It must be executable with
-only paid observations, permitted free readings and private coins.
-At unprojected successes credit a price, usually
-$\min(x_i,\ell_i)$, against the difference in the banks.
-
-The envelope of Section~\ref{fb:analysis} uses a floor
-$d_r(a)$ for the normalized comparison value. Deleting some small
-labels by projection changes the supporting list. Rounding a
-fractional prefix near its stationary value costs only second order,
-and an extra reserve proportional to $\tau(1-r)$ covers deterioration
-as space is used. A further $P$ suffices if small labels can be
-projected. This follows from
-$\sum_{v_i\le\tau}(x_i-\ell_i)_+=P$ and the fact that deleted
-rewards are already in the bank (companion Lemmas~\Supp{f:price}
-and~\Supp{f:floor}). Let $d$ include these reserves and put $X=d-rh$.
-In particular $X\ge ha$.
-
-\paragraph{Why slack is useful.}
-In the near-equality range $t>.99$ the root envelope has loss
-at least $.04P+.8(d-h)$ from $3d$ (companion Lemma~\Supp{f:envelope}).
-At a projected step an affine majorant pays for the expected
-successor. It leaves a gap on success and an intercept on failure.
-The latter still pays a constant times $\theta$ when the remaining
-space is large. The slope at the boundary and the derivative with
-respect to space control different losses. In particular a tangent
-must cover successors whose budget has fallen below the old boundary.
-Companion Proposition~\Supp{f:stability} converts a total error
-allowance $\mathcal H$ into
-\[
- \mathbb E[\theta\min(X^2,X)\mathrm 1_{\rm live}]=O(\mathcal H),
- \qquad L=O(\sqrt{\mathcal H}),
-\]
-at arbitrary stops for the first bound and for total expected
-successful projected load $L$ in the second. A small convex
-correction measures excursions from the boundary. In the region
-where its curvature cannot immediately be used, the proof stops
-and restarts the comparison. Dropping $\theta$ in the first bound
-would demand control just where the failure intercept vanishes.
-
-\paragraph{One induction step.}
-The base covers \emph{all} real $\tau\ge\tau_0$ up to $\delta_0$.
-Large items can be projected until their bank alone justifies
-the replay estimate. Separate tests projecting one price band at a
-time control the rounding error by $O(\tau\sqrt{\mathcal H})$.
-In particular, when $\tau>\tau_0$ the tests can still spend order
-$k$ observations, essential for the factor $1/k$ in the stock bound.
-
-At a finer scale, the preceding set of mass $1.01$ remains eligible
-if $k\ge2U$. A fall of the supporting price by more than the previous
-relative error would make all those items strictly profitable and
-force their purchase, contradicting the fall. In the other direction
-the optimized objective can only decrease. Multiplying the resulting
-ratios costs a geometric sum of squared scales, uniformly over depth.
-This gives only
-\[
- T=\max\{\tau^2,P,|R_k/\lambda-h|\}=O(U\tau^2).
-\]
-Iterating this estimate alone would lose a factor at each step.
-
-Use a fresh comparison at the current cutoff. Reserve half the
-budget, rounded up, for $v_i>\tau_0$. At actual space above half
-inspect a quota of order $k$ of the difficult intermediate items.
-Those with $x_i>M\sqrt T$ pay through a singleton test. When
-$\theta\le1/2\le r$, separate fit tests bound the number of
-dangerous attempts before $\theta\le\varepsilon\sqrt T$, where
-one inspected replay suffices. Below $r=1/2$ use a conditional
-charge. Spare quotas test the supply of items. The total is at
-most $k$ independently of depth (companion Section~\Supp{i:rules}).
-
-At exhaustion of the intermediate quota the stopped moment bounds
-its live probability with $\theta>1/2$ by $O(\mathcal H/(k\tau)^2)$.
-Missing premiums cost $O(UM^2T)$ there, hence only
-$O(U^2M^2/k^2)\mathcal H$ in expectation. The other dangerous term
-is price times load on nearly efficient unprojected successes.
-An inspected block followed by a fixed suffix controls low draws.
-For high draws before a small nominal $a_0$ has accumulated, test
-whether there is still a valuable continuation. If so, the singleton
-test pays. Otherwise full play loses a fixed amount against its
-envelope. Later, an initial block fitting the observed load lets a
-fresh inspection profit from a high draw. Its usable price depends
-on defects already seen, so rare costly histories must enter the
-averaging (companion Sections~\Supp{i:compatible} and~\Supp{i:high}).
-
-In all, writing $\mathcal H$ for the companion's $H$,
-\[
- \mathcal H\le \tau^2+C\tau\sqrt{\mathcal H}
-       +(C\varepsilon^2+C_M a_0+o(1))\mathcal H .
-\]
-Take $\varepsilon$ small, fix the singleton constant $M$, take $a_0$ small,
-then take $U$ large enough for the recovered bounds and finally
-$K$ large. The last error tends to zero uniformly in depth.
-Thus $\mathcal H=O(\tau^2)$ independently of the inductive $U$.
-To see the price cutoff, project the first quota of small attempts
-above $V\tau/k$. Exhausting it alive with substantial space forces
-$X$ of order at least $V\tau$. The moment bound makes this unlikely
-for large fixed $V$. On surviving histories of sufficient nominal,
-discard inefficient items using their summed defect. The remaining
-mass exceeds one and restarts the argument.
-
+\section{Why counting labels loses a logarithm}
 \subsection{A first consequence and the missing logarithm}
 
 Write $w=k/n$ for $K\le k\le n$. At any scale satisfying the
@@ -179,7 +31,7 @@ inspections, all but at most one of them singletons. The exceptional
 block counts toward $k$ and must be available at any position, since one comparison
 uses a late replay and another uses an initial purchase.
 Write $L_k$ for the optimum under just this restriction.
-The last paragraph of companion Section S2 checks that the
+The last paragraph of Section~\ref{i:section} checks that the
 supply and path estimates hold with $L_k$ in place of $R_k$.
 Thus $R<3L_k$ by counting as in \eqref{quad}, also when $n<k$.
 
@@ -217,8 +69,8 @@ history of small draws. Its likelihood cost is exponential in
 nominal. With expected errors of order $H$, we can therefore
 afford a nominal of order $\log(1/H)$.
 
-We specify the exact consequences used from the companion.
-Take the comparison of Corollary~\Supp{i:charges} with only
+We specify the exact consequences used from Section~\ref{i:section}.
+Take the comparison of Corollary~\ref{i:charges} with only
 mandatory projections at fine scales. At coarse scales activate
 from the start the first $\lfloor k/2\rfloor$ tiny attempts above
 $A_0/k$. Stop on leaving $\theta>.99$, including the crossing,
@@ -241,9 +93,11 @@ Projected bust, reaching the bank threshold live with $\theta>.99$,
 or earlier live termination there have probability $O(H)$ in total.
 \end{itemize}
 
-Use companion Lemma~\Supp{i:block} with a fixed multiple of $H$
-absorbing $P$ and $|L_k/\lambda-h|$. Increasing the threshold in
-its squared charge only helps. For any list of nominal $b\le .01$
+Use Lemma~\ref{i:block} with $H'=C H$ in place of $H$ for a
+fixed $C\ge1$ absorbing $P$ and $|L_k/\lambda-h|$. Choose its
+fixed $M\ge1$ so that $M\sqrt{H'}\ge C_0\tau$. Thus each
+squared charge in that lemma also appears here. Its error sum
+is at most our $E_0$, so its estimate applies with the latter. For any list of nominal $b\le .01$
 and small $E_0=\sum e_i$, the fresh total $Y$ has conditional mean
 $E=O(\sqrt{H+E_0})$ on $Y<1$. For fixed $\beta\in(0,1]$ and
 $E\le\beta/16$, the individual fresh means restricted to
@@ -303,7 +157,7 @@ prefix through $\alpha$. By averaging it has clipped sum at most
 $2\alpha/(16\alpha)=1/8$ and fits within $t'$ with probability at
 least $7/8$, a contradiction. Under the original law the chance
 of such arrival with $S\le t'$ is thus at most
-$\exp(2-(1-1/e)a'/(16\alpha))$ by companion Lemma~\Supp{i:clip}.
+$\exp(2-(1-1/e)a'/(16\alpha))$ by Lemma~\ref{i:clip}.
 This holds for adaptive choices since the means are predictable and
 realized clipped load through crossing is at most two. Let
 $t'\uparrow s$ if $s>0$ and multiply by two for the changed law.
@@ -362,12 +216,12 @@ With physical nominal $b$, load $u'$ and $r=1-u'$, use the score
  f_b(u')-C_2(H+\tau u'),\qquad
  f_b(u')=\max_{0\le z\le1}(b+r z)e^{-z}.
 \]
-The best fixed suffix covers this score by companion
-Lemma~\Supp{f:suffix}. Its proof is pointwise in the deleted
+The best fixed suffix covers this score by 
+Lemma~\ref{f:suffix}. Its proof is pointwise in the deleted
 set and state, and unused labels are fresh after adaptive tests.
 At the initial inspection the expected score on strict fit,
-counting zero elsewhere, is at least $1/e-O(H)$ by companion
-Lemma~\Supp{i:block}. Its tangent lies below $f_b$, and enlarging
+counting zero elsewhere, is at least $1/e-O(H)$ by 
+Lemma~\ref{i:block}. Its tangent lies below $f_b$, and enlarging
 $C_2$ costs $O(H)$ since the strict-fit mean is $O(\sqrt H)$.
 Including the short fallback and actual suffix payment on failed
 starts thus gives initial expectation at least $1/e-O(H)$.

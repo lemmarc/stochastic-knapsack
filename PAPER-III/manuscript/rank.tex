@@ -1,0 +1,252 @@
+\section{Why the exponent contains a logarithmic denominator}\label{sec:rank}
+
+Each input difference we name can cost a power of $N$. Coefficients
+chosen from a set depending only on accuracy can be far more
+numerous without changing that power. We will pay for one list of
+differences and describe many interval hits by coefficients on this
+list. The saving over independent descriptions comes from examining
+$b$ successful copies of one event. After forgetting the order in
+each row, a new linear direction costs a factor of order a power
+of $b$ in permutation probability. Its logarithmic cost is therefore
+of order $\log b$. We can take $b$ to be a small power of the
+number of intervals.
+
+\subsection{A finite space for the argument}
+
+We use the following elementary concentration estimate twice.
+\begin{lemma}\label{lem:pairs}
+Suppose a sum of independent variables hits a closed interval of
+length $w$ with probability at least $\delta>0$. For independent
+copies of each summand,
+\[
+         \mu=\sum_e\Pr(|X_e-X'_e|>w)<128/\delta^2 .
+\]
+\end{lemma}
+\begin{proof}
+If the claimed bound fails, the number of pairs differing by more
+than $w$ is below $\mu/2$ with probability at most $4/\mu$ by its
+variance. Fix unordered pairs and all orientations except those of
+the $j\ge\mu/2$ large differences on the complementary event.
+The high choices in the first copy form a uniform subset. Hitting
+subsets form an antichain since a strict inclusion increases the sum
+by more than $w$. A uniform maximal chain visits a set of size $s$
+with probability $1/\binom js$ and meets at most one hitting set.
+The hitting fraction is at most the central binomial mass, hence
+at most $\sqrt{2/j}$. Indeed at $j=2v$ this mass is
+$\prod_{h=1}^v(1-1/(2h))\le1/\sqrt{v+1}$ and the following odd
+case only decreases it. We obtain
+$\delta\le4/\mu+2/\sqrt\mu<\delta$.
+\end{proof}
+
+Fix the selected rows and intervals in Theorem~\ref{th:relative},
+with $l\ge16$. Write $w_i=|J_i|$, $\delta=\eta/2$,
+$L=\log(1/\delta)$ and $m=\lceil4l/\eta^2\rceil$.
+Take $m$ independent samples in each row, independently across rows.
+There is an array for which the product of empirical row laws hits
+every $J_i$ with probability at least $\delta$. To see this, permute
+the columns independently within rows and average a given interval's
+hit indicator over the column sums. Unconditionally the columns are
+independent with the correct law, giving variance at most $1/(4m)$.
+Conditional expectation given the samples is the empirical product
+probability and has no larger variance. Chebyshev's inequality and
+a union bound give failure probability at most $l/(m\eta^2)$.
+Fix a good array. This sampling is only an existence argument.
+
+An active row has empirical range greater than $w_1$. It contributes
+at least $2/m^2$ to Lemma~\ref{lem:pairs} for $J_1$. Hence at most
+$64m^2/\delta^2$ rows are active. With independent uniform indices
+in these rows, let $E_i$ consist of configurations admitting some
+completion by inactive entries into $J_i$. Its probability is at
+least $\delta$. The active sums there vary by at most
+$w_i+n w_1\le(n+1)w_i$.
+
+Use a separate formal unit vector $u_{ej}$ over $\mathbb Q$ for every
+active slot, including repetitions. A configuration $z$ has vector
+$U(z)=\sum_e u_{e,z_e}$. Put
+\[
+ R_i=\operatorname{span}\{U(z)-U(z'):z,z'\in E_i\},\qquad
+ M=\lceil64m^3/\delta^2\rceil .
+\]
+The dimension is at most $M$. Evaluation on the sampled values is
+small on the displayed generators of $R_i$. We never assume it is
+small on their span. We shall retain some within-row differences
+as \emph{anchors}, always lifted to the original unit vectors.
+
+\subsection{A common origin and the cost of crowded subspaces}
+
+For sequential indicators with total $X$ and sum $A$ of their
+conditional probabilities given the preceding observations, we use
+\begin{equation}\label{eq:exp}
+             \mathbb E\exp\{\theta X-(e^\theta-1)A\}\le1 .
+\end{equation}
+Indeed each successive factor has conditional expectation
+$(1+p(e^\theta-1))\exp(-p(e^\theta-1))\le1$ for conditional
+probability $p$. Both signs of $\theta$ are allowed.
+
+First quotient by $R_1$. Two independent configurations in $E_1$
+give identical totals in this quotient. Thus the independent row
+differences $Z_e$ of two unconditioned copies sum to zero with
+probability at least $\delta^2$. Given the unordered pairs, choose
+a basis from their differences before revealing any orientations.
+Changing a sign preserves independence of the basis vectors.
+Fix the signs off this basis. At most one sign pattern on the
+basis works. For $s=\lceil8L\rceil$ it follows that
+\[
+     \Pr(\operatorname{rank}\{Z_e\}\le s)
+                  \ge \delta^2-2^{-s}\ge\delta^2/2 .
+\]
+Some attainable span $W$ of dimension at most $s$ has
+$\sum_e\Pr(Z_e\notin W)\le32L$. Otherwise expose the rows in order
+and count departures from the previous span. Their number is the
+final rank. On any realization of rank at most $s$, the sum of
+conditional departure probabilities exceeds $32L$, since each
+previous span lies in the final span. The row probabilities in this
+comparison are functions of the subspace under the original row
+laws. We have not conditioned the rows on the final span. Applying
+\eqref{eq:exp} with $\theta=-1$ bounds the probability by
+$\exp(s-32(1-1/e)L)<\delta^2/2$, a contradiction.
+
+Retain a basis of $W$ as anchors and quotient also by $W$.
+In each row choose a baseline slot in a most frequent projected
+class. Write $V_e$ for a random projected slot minus this baseline.
+For class probabilities $p_j$, $1-\max p_j\le1-\sum p_j^2$.
+The right side is the disagreement probability of two copies. Thus
+\begin{equation}\label{eq:mass}
+                  \sum_e\Pr(V_e\ne0)\le32L .
+\end{equation}
+Keep these baseline slots through every later projection.
+
+Process $i=1,\ldots,l$ in order. Add $R_i$ to the kernel, retaining
+all previous relations. Write $\rho=l^{-1/2}$. If a subspace $S$
+of the current quotient violates
+\begin{equation}\label{eq:thin}
+           \sum_e\Pr(0\ne V_e\in S)\le\rho\dim S ,
+\end{equation}
+retain a basis from the nonzero supported vectors in $S$ for their
+span and quotient by it. This removes more than $\rho$ times the
+number of new anchors from the left of \eqref{eq:mass}. Projections
+never increase that mass. Repeating until \eqref{eq:thin} holds for
+all subspaces thus uses at most $32L/\rho$ such anchors over
+\emph{all} stages. At this point in stage $i$ the sum of $V_e$ has
+a fixed value $v_i$ on $E_i$.
+
+\subsection{The permutation estimate}
+
+\begin{lemma}\label{lem:sparse}
+At this point there is a configuration in $E_i$ with at most
+$1120L/\log b$ nonzero projected entries, where $b=\lfloor l^{1/4}\rfloor$.
+\end{lemma}
+\begin{proof}
+\emph{A lower bound on success at low rank.}
+Take $b$ independent columns of row choices. The event $C$ that all
+belong to $E_i$ has probability at least $\delta^b$. Condition only
+on the multiset of the $b$ sampled indices in each row. Row
+permutations are still independently uniform. In a fixed order of
+rows let $S_e$ span the differences between projected entries in
+these $b$ slots of the same row, over rows through $e$, with $S_0=0$.
+Write $d_e=\dim S_e-\dim S_{e-1}$ and $D=\sum_e d_e$.
+
+Reveal permutations in reverse row order. Given later permutations,
+the requirement that every column sum be $v_i$ prescribes the value
+at each slot of row $e$ modulo $S_{e-1}$, because every earlier row
+is constant there. There are at least $d_e+1$ distinct values in this
+projection. If their multiplicities are $m_j$, the probability of
+any required order is bounded by
+\[
+           \frac{\prod_j m_j!}{b!}
+                 \le \frac{(b-d_e)!}{b!}\le b^{-d_e/2}.
+\]
+The product increases on moving a unit from a smaller nonsingleton
+part to a largest part. The largest $d_e$ factors of $b!$ have
+geometric mean at least $\sqrt b$, by pairing opposite factors in
+the whole factorial. For instance, with three identical projected
+values and one distinct value the required placement has probability
+$1/4$. The bound is one when $d_e=0$. Each necessary test already
+made uses only later permutations. Multiplication
+therefore bounds the conditional probability of $C$ by $b^{-D/2}$.
+In particular
+\[
+             \Pr(C,\ D>8bL/\log b)\le\delta^{4b}.
+\]
+
+By \eqref{eq:mass} and \eqref{eq:exp} with $\theta=1$, one
+unconditioned column has more than $128L$ nonzeros with probability
+at most $\exp(((e-1)32-128)L)\le\delta^4$. All columns exceed
+this count with probability at most $\delta^{4b}$. The entries in
+one light column and all within-row differences span all entries.
+Consequently with probability at least $\delta^b-2\delta^{4b}
+\ge\delta^b/2$, $C$ holds and the rank of all entries is at most
+\[
+                     H_*=140bL/\log b .
+\]
+
+\emph{An upper bound on repeated directions at low rank.}
+Remove the conditioning on the row multisets. Return to the product
+law on the $b$ columns of independent slot choices, still using the
+fixed empirical array and current quotient. Success and low rank
+are events to test under this law.
+Expose the independent entries in any fixed order, counting nonzero
+entries already in the span of their predecessors.
+On any array of rank at most $H_*$ their conditional probabilities
+sum to at most $b\rho H_*\le H_*/b$. Indeed, on each such array
+enlarge every preceding span to the final span in the original row
+probability function. Apply \eqref{eq:thin} to this one subspace,
+counting each row $b$ times and using $b^2\rho\le1$. If the lemma
+failed, on $C$ there would be more than $8H_*$ nonzeros. At low rank more than
+$7H_*$ of them would be counted. By \eqref{eq:exp} with
+$\theta=\log b$ the probability is at most
+\[
+        \exp\{-7H_*\log b+(b-1)H_*/b\}<\delta^b/2 .
+\]
+This contradicts the lower bound for success at low rank under
+the same product law.
+\end{proof}
+
+\subsection{Returning to numerical intervals}
+
+Choose the configuration $z_i$ from Lemma~\ref{lem:sparse}, keep
+its nonzero differences from baseline as anchors and project them
+out before the next stage. Over the entire process we kept at most
+\[
+       \lceil8L\rceil+32\sqrt l\,L+1120lL/\log b
+                       =O(lL/\log(2l))
+\]
+anchors, since $\log b\ge(\log l)/8$. This is where sharing the
+initial and crowded directions matters. The remaining cost per
+interval is the sparsity proved by comparing the probability
+$\delta^b$ with powers of $b$.
+
+Let $U_0$ be the sum of the original baseline units. The difference
+$U(z_i)-U_0$ belongs to the kernel at the end of stage $i$.
+So does $U(z_1)-U_0$. Subtract to eliminate the potentially long
+baseline. Express $U(z_i)-U(z_1)$ using an independent subfamily
+of the \emph{original} anchor lifts and displayed relations from
+stages through $i$ only. Solving on a nonsingular minor gives
+coefficients with absolute numerators and positive denominators at
+most $F=M!$, since the matrix and right side have entries in
+$\{-1,0,1\}$. The zero-rank expression is empty. This one solution
+avoids multiplying heights through successive quotients.
+
+Discard the relation terms. The remaining evaluated sum $c_i$ of
+anchor terms differs from the active sum difference by at most
+$MF(n+1)w_i$. This is why relations were introduced in order of
+length. A later relation could spoil a point interval. Completing
+the two configurations costs at most $n w_1$ in omitted differences
+and moving the first sum to the prescribed $t$ costs at most $w_1$.
+Thus $c_i$ is within $(MF+1)(n+1)w_i$ of $J_i-t$. If $w_i=0$
+this is exact. Otherwise the dyadic adjustment in the pair proof
+works with multiplier of magnitude at most $2(MF+2)(n+1)$.
+
+Enumerate a single ordered list of signed within-row differences
+from the inventory, the coefficient arrays just bounded and the
+individual adjustments, including zero. Set $d_1=0$. For an integer
+budget replace $L$ by $\lceil\log_2(1/\delta)\rceil$, $\sqrt l$ by
+its ceiling and $\log b$ in the denominator by
+$\lfloor\log_2 b\rfloor/2$, rounding the budget up. All can be
+implemented by integer comparisons. There are $O(N^2)$ differences
+to choose from and $\log F$ is polynomial in $1/\eta$.
+All coefficient choices together cost $2^{\mathrm{poly}(1/\eta)}$.
+The scales and multipliers cost at most that factor times $N^{O(l)}$,
+and bit lengths remain polynomial in $N,1/\eta$. This proves
+Theorem~\ref{th:relative}. No enumeration of subspaces, subsets of
+rows or empirical arrays enters the algorithm.

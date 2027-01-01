@@ -1,0 +1,144 @@
+\section{The cost of exact finite recovery}\label{exact}
+
+Restore the extras. Now a branch can have arbitrarily small
+positive probability and still force a new reading. Use finite
+$n,d,p$, $b>0$, and assume
+\[
+ H_0=\lceil q/(bp)\rceil,\qquad n\ge H_0.
+\]
+Let $G_i$ be independent geometric waits on $\{1,2,\ldots\}$
+with success probability $p$. Put $Z_i=\min(G_i,n)$,
+$S=\sum_i Z_i$, and
+\[
+ g_p(s)=\sum_{j\ge s}q^{j-s}(q-bpj)_+,\qquad
+ N_+=\binom{H_0-1}{d}.
+\]
+A binomial coefficient with insufficient upper argument is zero.
+
+\begin{theorem}\label{minimum}
+With extras, $b>0$ and $n\ge H_0=\lceil q/(bp)\rceil$,
+we have $C=\mathbb E[S+g_p(S)]$. The least $k$ with $D_k=C$
+is $n-1$. Let $K_*$ be the least $K$ with $O_K=C$.
+Except when $d=1$, $\alpha=0$ and $n=q/p$ is integral,
+\begin{equation}\label{late}
+ N_++\max_{s\ge H_0}\#\{z\in\{1,\ldots,n\}^d:\textstyle\sum_i z_i=s\}
+ \le K_*\le N_++n^{d-1},
+\end{equation}
+where the maximum uses integer $s$. Thus outside the exception
+$K_*=N_++\Theta_d(n^{d-1})$, in particular $K_*=H_0$ for $d=1$.
+At the scalar tie $K_*=\max(1,n-1)$. Jointly, $k=n-1$ and
+$K=N_++n^d-(n-1)^d$ suffice in all these cases.
+\end{theorem}
+
+\begin{proof}
+Give each axis an independent stream of regular flags until its
+first mark or exhaustion. Regular attempts on an already marked
+axis and all extras use another fresh stream by attempt position.
+Grant guaranteed success on the first streams, and success precisely
+on low afterward. Give a comparator the complete first streams,
+keeping future risky flags hidden. Conditional on the first streams
+this supplies $S$ guaranteed attempts and we may allow unlimited
+risky ones. With coins fixed, its path along risky lows is determined.
+Move every guarantee to the front, inserting omitted ones. On the
+same risky stream payment cannot decrease, since the bank at any
+failure can only increase. Each subsequent marginal at bank $j$
+is $q-bpj$ before discount. Stop at the first nonpositive one,
+with a zero marginal optional. This gives the upper formula.
+Descending scans to first mark or exhaustion on each axis, then
+$(H_0-S)_+$ extras, attain it without foreknowledge.
+
+\paragraph{What equality forces.}
+Every positive-probability history along risky lows must use every
+available guarantee before it ends. Otherwise the rearranged plan
+can add a sure unit on survival. An earlier real failure avoided
+by a guaranteed or low-success step of the relaxation likewise
+leaves strict slack, since the relaxation can settle immediately
+after crediting that step. Thus the next regular attempt on an unmarked
+axis must be a new minimum, or a mark there could fail. By extending
+with all remaining lows, every regular index on each unfinished unmarked
+axis must be usable. This forces descending order without gaps.
+After a regular high, every remaining regular label on that axis
+fails even on low. Extras are different. On axis one a low extra
+still fits because it has zero size. This is precisely what makes
+the profitable tail possible.
+
+For $\alpha>0$, taking a risky step with a guarantee left loses
+strictly on its failure by moving that guarantee forward. At
+$\alpha=0$ the interchange alone need not be strict. At the first
+proposed early risk, however, all remaining lows on one unfinished
+axis have positive conditional probability. Those first streams
+give $S\ge n+d-1$. If this exceeds $q/p$, even a single risky
+attempt is strictly suboptimal after rearrangement. The sole
+exception is $d=1$, $\alpha=0$, $n=q/p$. A strict conditional
+gap on a positive-probability branch prevents equality in the
+averaged bound. These are restrictions deduced from the
+comparator, with no stream information given to the controller.
+
+\paragraph{Counting early and late vectors.}
+Outside the tie every $z\in\{1,\ldots,n\}^d$ occurs with positive
+probability as the regular count vector at completion. If its
+sum is less than $H_0$ the next extra is compulsory. Its first
+position and the preceding regular counts identify the vector.
+There are $N_+$ such vectors by counting positive compositions
+with sum at most $H_0-1$. None of their orders can also cover a
+later vector through regular completion. At each fixed later sum
+the prefix determines just one count vector per order. This proves
+the lower bound in \eqref{late}. For $d\ge2$, restrict all
+coordinates to at least $\lceil n/2\rceil$. The sum is at least
+$n$, so pigeonholing among at most $dn$ sums gives at least
+$n^{d-1}/(d\,2^d)$ vectors at some late sum. For $d=1$ the sum
+$n$ suffices. For the upper bound use sequential scans prescribing
+the first $d-1$ lengths and the full last scan, adding one order
+with extra tail per early vector. Each late stop is a prefix.
+
+\paragraph{The tie saves an order.}
+On one axis with $b=1$ and $n=q/p$, put one extra first.
+On survival take the descending scan and then $(n-1-Z_1)_+$
+extras. For each length the total risky count is optimal after
+rearrangement, with an optional zero marginal when $Z_1=n$.
+At zero retention the rearrangement preserves payments even on
+failure. Lengths $n-1$ and $n$ share an order when $n\ge2$.
+
+An optimal path cannot take two extras before finishing the scan.
+On the remaining all-low regular continuation this would include
+a strictly negative marginal after the tie. For $g<h\le n-1$,
+the shorter length needs at least $n-g\ge2$ extras in total and
+cannot attempt another regular after its mark. A common order
+would force the longer length to take a second extra before scan
+completion. Thus the first $n-1$ lengths require different orders.
+The trivial lower bound one covers $n=1$.
+
+\paragraph{Readings and joint feasibility.}
+On the all-low path use all $n$ regular labels per axis.
+Two regular labels on one axis in a committed block would permit a mark at the
+first and a preventable failure by the next, with intervening
+lows. The relaxation could earn a positive bank on that branch.
+Hence at least $n$ blocks and $n-1$ reads are necessary even at
+the tie. Conversely take rounds of all active axes, reading after
+each except the $n$th and retiring marked axes. Early completion
+allows an unread optimal tail. Reaching round $n$ forces $S\ge n$,
+so no last reading is needed.
+
+Each early vector gets one extension. For each late vector extend
+one latest-retiring coordinate to $n$. The original regular word
+is a prefix of this longer one since status cannot affect the
+actions within its final round. Thus $n^d-(n-1)^d$ orders for
+vectors with at least one coordinate $n$ suffice for late words.
+\end{proof}
+
+For instance, $n=3$, $d=1$ and $\alpha=0$ require two orders
+at $p=1/4$ but three at $p=2/7$. Both have $H_0=3$ and require
+two readings. The zero marginal permits a change at the very
+beginning of the order.
+
+\section{Scope of the transition laws}
+The volume in Theorem~\ref{volume} counts profitable waiting
+tuples. The finite reading minimum counts rounds even on the
+all-low event. These are different design objectives. Neither
+the separate resource minima nor \eqref{late} give the exact
+joint minimum in several dimensions. At an earlier critical
+density with paid observations, one would have to choose when
+to spend a reading while preserving the future ability of several
+histories to use one order. The last-level price does not solve
+that problem. Extending the laws beyond this family would also
+require a replacement for the unique minimum on each axis.

@@ -1,0 +1,276 @@
+\section{Approval, dispatch and travel}
+
+One route takes one hour. Another takes either zero or two hours with
+equal probabilities. If the deadline is zero or one hour with equal
+probabilities, either route succeeds half the time. A dispatcher who
+sees the realized deadline first can achieve three quarters. We give
+the dispatcher the \emph{law} of the deadline. How many routes should
+a carrier approve before even that information arrives?
+
+There are two reasons to expect a short list. At a single unknown
+deadline one can store the earliest route to reach each of a few
+probability levels. At two \emph{known} deadlines one can sort routes
+by the first probability, divide its range into short bins and retain
+a winner at the second deadline in each bin. Neither argument works
+for two unknown deadlines. The earliest routes for the two levels
+may differ, and even the order used for binning may change. We show
+that the degree in the size of the network data already grows
+logarithmically with inverse accuracy for two unknown deadlines.
+
+\subsection{The order of the quantifiers}
+
+A directed network has a source and sink in the first and last layers,
+with arcs joining consecutive layers. Parallel arcs have distinct
+identifiers. Assume there is a route, meaning a source--sink path.
+Use the empty route for coincident terminals. Travel times are
+independent, nonnegative and given by finite tables of rational
+values and probabilities. Merge ties and omit zero masses. With
+$X(S)$ the sum on route $S$, write $F_S(x)=\Pr\{X(S)\le x\}$.
+The sum $B(S)$ of its arc minima is its \emph{baseline}. A positive
+increment above a minimum is a mark, and drawing one is an activation.
+On a public interval $I=[L,H]$ with rational endpoints the \emph{fitting width} is at most $a$
+if every realization on any route fitting at $H$ has at most $a$
+activations. This can be checked by minimum travel time with an
+activation counter capped at $a+1$. Under this promise every requested cut and every cut in the
+tuple guarantee must belong to $I$. Without it allow all cuts.
+
+Fix rational $0<\varepsilon<1$ and put $r=1/\varepsilon$. A menu
+$\mathcal M$ of actual routes must be chosen before a request. The
+request gives at most $k$ rational deadlines $x_i$ and rational
+probabilities $w_i$. The deadline is independent of travel. Dispatch
+chooses one route, then all draws take place. The requirement is
+\begin{equation}\label{eq:response}
+ \max_S\sum_i w_i F_S(x_i) -
+ \max_{T\in\mathcal M}\sum_i w_i F_T(x_i)\le\varepsilon
+ \quad\text{for every request}.
+\end{equation}
+Our upper bounds give the following stronger guarantee, even at real
+cuts. For every $S$ and tuple $x$ there is one $T\in\mathcal M$ with
+\begin{equation}\label{eq:tuple}
+             F_T(x_i)\ge F_S(x_i)-\varepsilon
+                    \qquad\text{for every }i.
+\end{equation}
+Here $T$ may depend on $x$. In \emph{all-cut substitution}, $T$ is
+fixed for $S$ before any cuts are known.
+
+For a fixed instance known to both parties, the minimum menu size
+$M$ in \eqref{eq:response} has a communication interpretation.
+A deterministic encoder sees the request. A deterministic decoder
+sees only the instance and the message and must output a route
+within $\varepsilon$ of optimal expected success. The optimal fixed length is
+$\lceil\log_2 M\rceil$ bits. Indexing an optimal menu suffices,
+and the decoder's range is itself a menu. This counts only the
+message, with no bound on computation.
+
+\begin{example}[What a weighted score can forget]
+At times zero and one let three routes have respective probability
+pairs $(1/2,1/2),(0,1),(1/5,7/10)$. Put all remaining mass at two.
+The midpoint of the first two pairs exceeds the third by $1/20$ in
+each coordinate. One of the first two therefore wins every weighted
+comparison. Neither serves the third simultaneously to error below
+$1/5$. The midpoint argument needs no randomization of dispatch.
+\end{example}
+
+The input length $N\ge2$ counts binary numerators and denominators,
+the inventory, feasibility description, accuracy, and any public
+restrictions. It excludes a later request, which counts as input
+when solving a supplied problem. A \emph{degree} is the infimum of
+$D\ge0$ for which the worst minimum count is at most $C N^D$,
+fixing parameters such as $k,a,\varepsilon$ before $N$ grows and
+allowing $C$ to depend on them. Thus $b^h$ necessary entries with
+$N=O_h(b\log b)$ imply degree at least $h$. We use natural logarithms
+unless a base is indicated. Put
+\[
+              g(k,r)=\min\{r,\ k\log(2r)/\log(2k)\}.
+\]
+
+\begin{theorem}[Unknown deadlines]\label{th:scalar}
+At $k=1$ the degree is zero. Uniformly for sufficiently large $r$,
+integers $k\ge2$ and $a\ge1$, the degree for either
+\eqref{eq:response} or \eqref{eq:tuple} is
+\[
+                   \Theta\big(\min\{ak,g(k,r)\}\big)
+\]
+at fitting width at most $a$, and $\Theta(g(k,r))$ without that
+restriction. The constants are absolute. These orders persist with
+a common baseline, even on simple binary networks with unit minima,
+strictly decreasing marks along each route and a common activation
+probability. The upper counts fit $2^{\mathrm{poly}(r)}$ times
+$N$ to a constant times the indicated order for $k\ge2$.
+\end{theorem}
+
+\paragraph{What can be printed?}
+For $2\le k\le r$ without a width promise, write $g=g(k,r)$
+and suppress factors $2^{\mathrm{poly}(r)}$ in the upper bounds.
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Offset catalogue & Physical menu & With an oracle & From the graph\\
+Bit work & Route count & Calls and extra bit work & Total bit work\\
+\midrule
+$N^{O(g)}$ & $N^{O(g)}$ & $N^{O(g)}$ & $N^{O(r)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The catalogue lists numerical offsets. In Section~\ref{sec:compute},
+an oracle for simultaneous feasibility gives tuple substitution
+and a supplied-law optimizer gives weighted response. The last column constructs the
+short menu via a longer all-cut list. Thus at $k=2$ the count has
+degree $\Theta(\log r)$ while this construction uses degree $O(r)$.
+
+The lower bounds allow exactly $k$ distinct equiprobable deadlines
+and polynomial decoding of an optimal route once a request from
+the constructed family is supplied. Even given the uniform prior on
+these requests, they hold with policy randomness independent of the
+request and travel, a menu size cap on every random tape, and either
+mean loss at most $\varepsilon$ or probability at least $2/3$ of
+loss at most $\varepsilon$. Loss here compares expected success
+given the law and the chosen route, before travel. The decoding
+guarantee concerns these particular requests. On a separate class
+of ordered binary paths, Theorem~\ref{th:timing} gives exact polynomial optimization
+at one supplied deadline but a conditional deterministic time
+lower bound for a supplied pair.
+
+\paragraph{Three ways to count.}
+At most $a$ marks locate a successful realization above the baseline,
+giving $ak$ input choices for $k$ tests. Without a width promise,
+we reserve an interval of arrival times carrying mass of order
+$1/r$ or more at each significant test. Locating the intervals
+separately costs about $\log r$ choices per test. We save a factor of order $\log k$
+by showing that the \emph{same} short list of input differences describes
+all tests. Finally, about $r$ probability levels bracket the entire
+line. For instance, without a width bound, fixed $k\ge2$ costs order
+$\log r$, $k$ of order $\sqrt r$ costs order $\sqrt r$, and $k\ge r$
+costs order $r$. A common baseline can change the exact answer even
+when the orders agree (Theorem~\ref{th:exact}).
+
+\subsection{Why a reference location matters}
+
+Consider now independent rows with finite tables of nonnegative
+rational $d$-vectors and rational probabilities. Dependence within
+a row is arbitrary. A decision is a member of
+any nonempty family of subsets of the rows. A test is a lower
+orthant, with $<$ or $\le$ chosen separately on each axis. Write
+$F_S$ for the probability of passing. The same definitions apply
+to tuples of tests and to laws on them. For each marginal designate
+a support point. Write $m(S)$ for the sum of the resulting vectors.
+No joint occurrence is required. For rational $0<\beta\le1/2$ the two
+hypotheses on each designated point $c$ of a marginal $Y$ are
+\[
+ \begin{array}{ll}
+ \text{atom} & \Pr(Y=c)\ge\beta,\\
+ \text{quantile} & \Pr(Y\le c),\ \Pr(Y\ge c)\ge\beta .
+ \end{array}
+\]
+In particular a designated support median satisfies the second
+condition with $\beta=1/2$. Its own mass can be arbitrarily small.
+The encoding includes the designated points and $\beta$.
+
+\begin{theorem}[Location]\label{th:vector}
+For fixed $d\ge2$ and common $m(S)$ the following are worst minimum
+degrees, up to factors depending only on $d$, uniformly for large $r$,
+$k\ge1$ and the indicated $\beta$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Condition & At most $k$ tests & All-cut substitution\\
+\midrule
+Atom & $g(k,r)+\log(2r)/\beta$ & $r+\log(2r)/\beta$\\
+Quantile & $r^2/\beta$ & $r^2/\beta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle column holds for best response and tuple substitution.
+Even layered paths and weak tests suffice for necessity. The last
+column is also the degree for partitioning the laws of $X(S)-m(S)$
+into classes of two-sided uniform orthant probability diameter at
+most $\varepsilon$.
+\end{theorem}
+
+Why does a single test now cost anything? On a line we can retain
+the leftmost translation of each shape. In the plane moving left
+may mean moving up. If every row has the form $(Y,4-Y)$ then an
+orthant whose corner lies on the line of possible totals tests
+\emph{equality}. A rare median between two displaced lattice
+levels leaves the displacement visible on nearly every draw.
+At the modal lattice level, probability decays only as an inverse
+square root. This accounts for the square in the table. A frequent
+atom instead interrupts the displacement with a fixed probability
+at each row. We prove the matching upper bounds without assuming
+any lattice pattern beyond rational input.
+
+\paragraph{Guide to the proofs.}
+Section~\ref{sec:scalar} reduces approval to locating intervals.
+Section~\ref{sec:rank} proves the shared description by a permutation
+argument. Section~\ref{sec:words} constructs the matching networks.
+Sections~\ref{sec:center} and~\ref{sec:width} price absolute locations,
+including two different minimum assumptions. Section~\ref{sec:compute}
+separates enumeration, list reduction and optimization. The appendix
+gives the supplied-deadline comparison in full.
+
+\subsection{Relation to prior work}
+
+On-time routing, stochastic dominance and decreasing deadline
+utilities have a substantial literature
+\cite{NieWu,MurthySarkar}. The distinction between a pointwise
+envelope and nondominated routes is explicit in
+\cite[Proposition~3.2 and Figure~3.1]{NieReport}.
+Buchheim and Pruente~\cite[Sections~1 and 6]{BP} study stochastic
+$K$-adaptability for a finite prior on linear objectives, including
+shortest-path experiments. There $K$ counts decisions available
+after the scenario is revealed. Here $k$ counts possible deadlines
+\emph{within} a request. Success generally depends nonlinearly on
+arc incidences. For a finite prior on requests, minimizing expected
+loss fits the model of Donnini, De Santis and Kurtz~\cite[Theorem~1]{DSK}.
+Use each request as a scenario, the same feasible routes in every
+scenario and negative success as cost. The costs are $1$-Lipschitz
+on binary route indicators in the sup norm. Their bound depends
+on the scenario count. We measure the required number of decisions
+against the network description, which can be much shorter.
+
+For a finite request set, worst-case loss is the one-step policy
+regret problem of Lutz et al.~\cite[Problem~1]{Lutz}. Each route
+is an action, each law an environment and on-time probability the
+expected reward. Listing the actions can take exponential space.
+For robust objective uncertainty, Kurtz~\cite[Theorem~2]{Kurtz}
+gives a bound of the uncertainty dimension plus one on the number
+of policies under convex uncertainty and continuous costs concave
+in the uncertain parameters. At fixed deadlines the regret of route
+$T$ is the maximum of the linear functions
+$\sum_i w_i(F_S(x_i)-F_T(x_i))$ over $S$. This is convex in the
+weights. In the opening example either route has zero regret
+at equal weights but positive regret at one endpoint of the weight
+interval. Thus concavity can fail. Moving a deadline can produce
+jumps, and mixing two laws with at most $k$ atoms each may exceed
+the support limit.
+
+For two fixed cuts, Theorem~5 of Agarwal et al.~\cite{AKSS} with
+regret rank one gives $O(\sqrt r)$ routes for weighted response.
+Add one to both scores and take relative error $\varepsilon/2$,
+since the shifted optimum is at most two for normalized weights.
+This uses the point cloud of route scores, potentially exponential.
+Unknown cuts change the point cloud itself. Our proof also bears
+comparison with inverse concentration. Nguyen and Vu
+\cite[Theorem~2.9]{NV} obtain progression structure up to exceptional
+terms for concentrated sums under their normalization and small-ball
+hypotheses. Here the output of the concentration argument must be
+enumerable from the entire inventory before even the summand subset
+is specified. Several intervals of unequal widths must share its
+generators.
+
+\paragraph{Earlier editions.}
+This is a successor to \cite{stochastic-knapsack-component-PAPER-III-1.0.0}.
+We retain its ordered computation boundary and interval output example
+in the appendix, with portions of their original proofs. The earlier
+approval construction and simultaneous path lists in
+\cite[Theorems~4, 5 and 18]{stochastic-knapsack-component-PAPER-II-1.1.0}
+supply a large-request precedent and a constructive benchmark.
+That paper also gives the single-deadline envelope and, after
+its Theorem~5, a decodable common-rate binary construction with
+compulsory partners and a linear degree in $r$ for a growing number
+of deadlines. We adapt its opposing comparisons to the width promise
+and exactly $k$ equiprobable tests. The present questions concern the sharp
+dependence on the number of unknown tests, fitting width and location
+information. None of the menu lower bounds alone implies that one
+supplied request is hard to optimize.

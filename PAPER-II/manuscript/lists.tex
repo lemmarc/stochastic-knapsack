@@ -14,7 +14,7 @@ closed cut.
 \end{lemma}
 \begin{proof}
 Combine ties. Take maximal consecutive bins from the left, isolating
-atoms larger than $a$. Each adjacent pair has mass greater than $a$,
+atoms larger than $a$. Each pair of adjacent bins has combined mass greater than $a$,
 and only one bin can straddle a cut.
 \end{proof}
 
@@ -77,38 +77,43 @@ balance the losses over the positions.
 \begin{proof}[Proof of Theorem~\ref{s:lower}]
 Use $h\ge2$ groups of $b$ labels of unit profit. Set
 \[
- w_r=(hb+1)^{h-r}\quad(1\le r\le h),\qquad
+ w_i=(hb+1)^{h-i}\quad(1\le i\le h),\qquad
  w_{h+1}=0,\qquad C=bw_1+1,\qquad D=hC+1.
 \]
-Label $j\in\{1,\ldots,b\}$ in group $r$ has size
-$C-jw_r+D j w_r I_{r,j}$ where the indicators are independent.
-Write $m=h-r+1$, $Q_m=m+1+\sum_{\ell=1}^m1/\ell$ and take
-$p_r=\Pr(I_{r,j}=1)=1-Q_{m-1}/Q_m$. Both sizes are positive.
-For a target $S$ choosing one $j_r$ per group the probability of no
-jump before group $r$ is $Q_m/Q_h$. Its minimum load
-$a_S=hC-\sum_r j_rw_r$ has mass $1/Q_h$. Moreover
+Label $j\in\{1,\ldots,b\}$ in group $i$ has size
+$C-jw_i+D j w_i I_{i,j}$ where the indicators are independent.
+Write $m=h-i+1$, $Q_m=m+1+\sum_{\ell=1}^m1/\ell$ and take
+$p_i=\Pr(I_{i,j}=1)=1-Q_{m-1}/Q_m$. Here $Q_0=1$ and both sizes are positive.
+For a target taking one label per group, measure probability
+in units of the no-jump mass $1/Q_h$. The first jump at group $i$
+has weight $Q_m-Q_{m-1}=1+1/m$ in these units. The extra $1/m$
+pays for a competitor taking two labels in that group. Summing
+these increments explains the harmonic term.
+For a target $S$ choosing one $j_i$ per group the probability of no
+jump before group $i$ is $Q_m/Q_h$. Its minimum load
+$a_S=hC-\sum_i j_iw_i$ has mass $1/Q_h$. Moreover
 \[
- x_r=hC+D(j_rw_r+hbw_{r+1})
- \quad\text{satisfies}\quad F_S(x_r)=Q_m/Q_h.
+ x_i=hC+D(j_iw_i+hbw_{i+1})
+ \quad\text{satisfies}\quad F_S(x_i)=Q_m/Q_h.
 \]
-Indeed, all later digits together contribute at most $hbw_{r+1}<w_r$
+Indeed, all later digits together contribute at most $hbw_{i+1}<w_i$
 even with $h$ labels in the suffix. An earlier jump would exceed the
 displayed allowance by at least one integer unit before multiplication
 by $D>hC$.
 
 Take $\varepsilon<1/Q_h$. Lower profit alone requires at least $h$
 labels. Compare first with a different $h$-set $T$, at the first group
-$r$ where it differs.
+$i$ where it differs.
 \begin{itemize}
-\item If it skips $r$ or takes just one smaller index there, its
+\item If it skips $i$ or takes just one smaller index there, its
 minimum exceeds $a_S$ by the suffix bound.
-\item If it takes just one larger index, success at $x_r$ requires
-no jump through $r$. The loss is at least $Q_mp_r/Q_h\ge1/Q_h$.
-\item If it takes two or more there, $m\ge2$. Success at $x_{r+1}$
-requires no jump through $r$. Relative to $S$ the loss is at least
-$Q_mp_r(1-p_r)/Q_h\ge1/Q_h$, since
+\item If it takes just one larger index, success at $x_i$ requires
+no jump through $i$. The loss is at least $Q_mp_i/Q_h\ge1/Q_h$.
+\item If it takes two or more there, $m\ge2$. Success at $x_{i+1}$
+requires no jump through $i$. Relative to $S$ the loss is at least
+$Q_mp_i(1-p_i)/Q_h\ge1/Q_h$, since
 \[
- Q_m p_r(1-p_r)=1+1/m-(1+1/m)^2/Q_m\ge1
+ Q_m p_i(1-p_i)=1+1/m-(1+1/m)^2/Q_m\ge1
 \]
 by $\sum_{\ell=1}^m 1/\ell\ge1+1/m$.
 \end{itemize}
@@ -137,17 +142,31 @@ bounds are bounded by computable functions of the fixed dimensions
 and precision, independently of the input length.
 
 \paragraph{Two kinds of slack.}
-Write each coordinate as a clipped part and an excess. On axes with
-substantial clipped load, deleting a few labels by density buys room
-for deviations about the mean. The excesses can have large atoms
-exactly on unknown boundaries. We make room for rounding these by
-a different deletion, justified by resampling near a boundary. The
-first deletion will be executed on a recovered set. The second is
-only used to exhibit a smaller target. Keeping these operations
-separate allows the excess and the clipped part to be dependent.
+Write each load as a clipped part and an excess. Set aside the
+heavy profit contributors. For the remaining light labels the proof
+shrinks the unknown target $S_0$ to $R$. The algorithm recovers
+an actual set $U$ matching features of $R$, then shrinks $U$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Deletion & What it pays for & What the algorithm does\\
+\midrule
+$S_0\to R$ & Rounding excesses & Guess shift $u$ and retained exceptions\\
+$U\to U'$ & Clipped fluctuations & Sort $U$ by density and delete prefixes\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first deletion is existential. Even a retained light exception
+can disappear in the second. The clipped part and the excess on
+one label may be dependent. In units of the clipping scale, a mean
+of order $K$ gives variance at most of order $K$. We choose $K$
+so that the mean saving of order $sK/W$ dominates fluctuations
+of order $\sqrt{K\log(d/s)}$, where $s$ is the precision and $W$
+bounds the recovered weight.
 
 Let $m=m(d)$ be given by Lemma~\ref{s:shift} below. Choose the largest
-$s=2^{-5r}$ with $r$ a positive integer and
+$s=2^{-5\kappa}$ with $\kappa$ a positive integer and
 \[
  s\le \frac{\varepsilon}{10^{11}(d+1)(q+1)(m+1)}.
 \]
@@ -183,10 +202,22 @@ encoding. In either case
 \[
  \sum_{i\in S_0}\Pr(Y_i\ne0)\le 2dK.
 \]
+A positive scale thus limits the expected number of excesses
+while keeping enough clipped mean to pay for concentration.
+Indeed $Z_{ij}\in[0,1]$ gives $\operatorname{Var}(Z_{ij})\le
+\mathbb E Z_{ij}$. At zero scale there is no clipped fluctuation.
+
 The task is now to match the clipped means, the profits and the law of
 the excess sum. We address the last task first.
 
 \subsection{Translation at bounded cost}\label{s:translation}
+
+Removing a label with a large possible excess need not free a
+large \emph{realized} amount. Its draw could be zero. The useful
+comparison instead pairs a boundary layer where the proposed shift
+could lose probability with an adjacent layer where the deleted
+labels often prevent fit. The choice of deleted labels must make
+this accounting work even when other coordinates leave little room.
 
 \begin{lemma}[Translation]\label{s:shift}
 There are computable integers $m,C_d$ depending only on $d$ with the
@@ -213,8 +244,8 @@ on this axis with probabilities at least $\alpha$. Other independent
 labels may occur in the sum. We prove a shift of $u/2$ on this axis.
 
 \paragraph{Selecting the deletion.}
-Write $-j$ for the other axes, and average the following subprobability
-distribution functions over the $L$ designated labels:
+Write $-j$ for the other axes. For the $L$ designated labels
+define the individual subprobabilities and their average by
 \[
  p_i(z)=\Pr(Y_{ij}<u/2,\ Y_{i,-j}\le z),\qquad
  p(z)=L^{-1}\sum_i p_i(z)\le 1-\alpha.

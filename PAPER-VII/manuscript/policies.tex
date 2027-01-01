@@ -1,0 +1,211 @@
+\section{Two resources at a fork}
+
+Two machines each have one unit of capacity. Try one job on each.
+Both jobs fit, but a large job makes the next regular job on that machine
+impossible. A single reading now tells us which machines are free.
+If just one is free, we would like to send its job next.
+For this to work in either case, two different continuations
+of the same prefix must have been authorized.
+
+Here is an exact instance. On axes $A,B$ use two jobs each, with
+sizes $1/9$ or $8/9$ for job 2 and $1/3$ or $2/3$ for job 1.
+All choices are independent fair draws. Every job earns one,
+and failure retains half the earlier bank. Two further jobs on
+$A$ have size zero or two with equal probabilities. Approve
+\[
+ (A_2,B_2,A_1,B_1,\ldots),\qquad
+ (A_2,B_2,B_1,A_1,\ldots),
+\]
+with the two remaining jobs appended in a fixed order. Read once
+after $A_2,B_2$. Each coordinate identifies its own first draw.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Large draws & Unread continuation & Payment\\\midrule
+Neither & $A_1,B_1$ & 4\\
+On $A$ only & $B_1$ & 3\\
+On $B$ only & $A_1$ & 3\\
+Both & Stop & 2\\\bottomrule
+\end{tabular}
+\end{center}
+The expected payment is three. Consider the reading $(8/9,1/9)$.
+The two approved orders share the prefix up to the reading,
+then allow different actions,
+\[
+ (A_2,B_2)\longrightarrow
+ \begin{cases}
+ A_1 & \text{fails even on low, paying }1,\\
+ B_1 & \text{fits on either draw, paying }3\text{ on stopping}.
+ \end{cases}
+\]
+With only the first order, even free observation cannot authorize
+$B_1$ next. We give exact competing values below.
+
+\subsection{What a policy can observe and do}
+There are $d\ge1$ axes of capacity one. Each has $n\ge1$ regular
+labels with indices $i=1,\ldots,n$, of size $3^{-i}$ on low and
+$1-3^{-i}$ on a mark, zero off that axis. Another $n$ labels
+called extras have size zero on low and two on a mark on axis one,
+zero elsewhere. All labels are distinct and pay one. The flags
+are independent with common mark probability $p\in(0,1)$.
+Write $q=1-p$ and $N=(d+1)n$. The bank and load start at zero.
+
+\begin{enumerate}
+\item Before any outcome, approve at most $K\ge1$ complete
+permutations of the labels using only the known experiment and
+independent coins.
+\item At a decision, settle or choose an unused label. With
+restricted observation commit instead to a nonempty ordered
+block of distinct unused labels, specifying a reading at its end or that it is final.
+Every attempted word must be a prefix of an approved permutation.
+One may change completions only while they share the entire past.
+\item Attempt in order. Each outcome is sampled after its label
+is selected. Equality fits and adds the reward. Any strict overflow
+ends execution at once, paying fraction $\alpha\in[0,1]$ of the
+bank immediately before failure. The failed label pays nothing
+and belongs to the attempted word. Put $b=1-\alpha$.
+\item Full feedback reveals each successful size before the next
+decision. With paid feedback only a surviving block-end reading
+reveals cumulative load in every coordinate and allows a new
+decision. A reading consumes one of $k\ge0$ opportunities on
+that path. No money is deducted. Survival permits no revision
+inside the block. One unread final block is allowed.
+\item Voluntary settlement or successful exhaustion pays the
+whole bank. There is no decision after the unread block.
+\end{enumerate}
+
+All counts are integers. Write $C$ for optimal expected payment
+with free observation and no menu restriction, $O_K$ with free
+observation and the menu cap, $D_k$ with paid readings alone and
+$J_{k,K}$ with both constraints. Thus $O_K$ is a payment, distinct
+from the residual ratios in~\cite{stochastic-knapsack-component-PAPER-I-1.1.0}.
+Fixing every private coin gives a deterministic feasible plan, so
+randomization cannot improve the finite maxima. A decision sees
+only its permitted history. In particular a prescribed root cannot
+depend on which extra would succeed.
+
+A deterministic policy tree is coverable by $K$ permutations exactly
+when it has at most $K$ distinct prefix-maximal attempted words.
+Incomparable words require different orders, and every maximal
+word extends arbitrarily. A binary choice at each of several stages
+can therefore require exponentially many words. The cap counts
+permitted action sequences, including failed attempts. It places
+no restriction on the precision of a reading. Directly
+\[
+ J_{0,K}=D_0,\quad J_{k,N!}=D_k,\quad
+ J_{N-1,K}=O_K,\quad D_{N-1}=C .
+\]
+The last two identities use singleton readings and differencing.
+$D_0$ is a fixed ordered sublist. One observed order allows
+conditional stopping. At full protection extending a list is
+harmless and $O_1=D_0$. At other settlements the difference can
+persist in the limit.
+
+\subsection{Finite and limiting losses}
+
+\begin{example}\label{small}
+On the opening stock $D_0=2$, $J_{1,1}=O_1=11/4$ and
+$J_{1,2}=C=3$. On a single axis with $n=3$, $p=2/7$ and full
+forfeiture, the values in units of $1/343$ are
+\[
+\begin{array}{c|rrrrrr}
+ &D_0&J_{1,1}&D_1&O_1&O_2&C\\ \hline
+ &525&665&675&790&815&825 .
+\end{array}
+\]
+In particular the joint optimum can be strictly below the smaller
+of the two individual optima.
+\end{example}
+These are exact finite enumerations, reproducible with
+\texttt{verification/code/finite.py}. Here is the recursion.
+At a state with $r$ unused labels, the stop value is $N-r$.
+For each permitted block sum over the binary outcomes until failure,
+paying $\alpha(N-r+j-1)$ at its first failure in position $j$.
+Group all survivors by their common new load vector. On each group
+use the stop payment or, if a read was reserved, recurse with
+one less read and only those order suffixes compatible with the
+chosen block. Keep the largest score. This exhausts causal decisions
+by induction on $r$, including free observation by singleton
+refinement when at least $r-1$ readings remain. In integer units
+multiply by the denominator of $\alpha$ times the denominator
+of $p$ to power $r$. Both examples have six labels. Enumerate all
+$720$ permutations and $6\binom{120}{2}=42{,}840$ common-root
+pairs. Different roots reduce to one order before any signal.
+
+In all asymptotic results fix $d$, let $p\to0$ and $np\to\infty$
+along arbitrary sequences, and multiply payments by $p$.
+Initially fix $\alpha$. Put $x_0=1/b$ with $x_0=\infty$ at
+$b=0$. Define waiting coordinates $u_i>0$ and
+\[
+ r_i=d-i+1,\quad s_i=\sum_{j=1}^i u_j,\quad
+ a_i=\sum_{j=1}^i u_j/r_j,\qquad \Omega_i=\{u\in(0,\infty)^i:a_i\le\lambda\}.
+\]
+Use $s_0=a_0=0$ and one empty tuple of mass one.
+A position in an inspected block is eligible if a sole new mark
+there would fit through the end of that block. Each unmarked
+axis supplies at most one such position. Think of $u_i$ as $p$
+times the number of eligible positions up to and including mark
+$i$, counted anew after the preceding marked block. Then $s_i$
+is the earliest scaled time and $a_i$ the least scaled reading
+cost in the limit, since one round can test all $r_i$ remaining
+axes. Section~\ref{reads} accounts for rounding and for marks
+that fit on arrival but fail later in the block.
+
+\begin{theorem}[Volume of the orders that matter]\label{volume}
+If $kp\to\lambda<\infty$, $Kp^d\to c\in[0,\infty]$ and
+$Kp^{d-1}\to\infty$ when $d>1$, then
+\[
+ \lim p(D_k-J_{k,K})=0
+ \quad\Longleftrightarrow\quad
+ c\ge\operatorname{vol}\{u\in\Omega_d:s_d<x_0\}.
+\]
+Below the threshold the limiting loss is strictly positive.
+At $d=1$, $\alpha=0$, $kp\to1$, $Kp\to0$,
+\[
+ \lim pJ_{k,K}=e^{-1/e}<2/e=\lim pD_k<1=\lim pO_K .
+\]
+\end{theorem}
+
+One can spend a reading to detect the last usable mark and stop
+on it. Continuing instead is worth an additional order only
+while a risky tail is profitable. This distinction cuts the
+reading simplex by a second plane.
+
+For instance take $d=2$, $\alpha=0$, $\lambda=3/4$. A pair of
+scaled waits $x,y>0$ counts toward the order threshold when
+$x/2+y\le3/4$ and $x+y<1$. The two
+upper boundaries meet at $x=1/2$, so the required density is
+\[
+ \int_0^{1/2}(3/4-x/2)\,dx+\int_{1/2}^1(1-x)\,dx
+       =5/16+1/8=7/16 .
+\]
+Each pair of waiting counts occupies area $p^2$. This volume
+counts orders. Exponential probability weights enter only when
+pricing the payments. The difficulty is to prove
+that sharing a permutation between nearly synchronized histories
+cannot reduce the number of profitable last continuations.
+Sections~\ref{orders} and~\ref{local} determine order prices with
+free feedback and prove this localization. Sections~\ref{reads}
+and~\ref{joint} count eligible readings and prove the joint laws.
+The final sections compare regular supply and exact finite recovery.
+
+\paragraph{Relation to prior work.}
+The cumulative observation model comes from Barak and
+Talgam-Cohen~\cite{BT}. The scalar ordered feasibility test and
+record policies appear in~\cite[Theorem~2]{stochastic-knapsack-component-PAPER-IV-1.0.0}.
+The dimensional lower bound for unrestricted protected
+stocks is due to Argmina~\cite[Section~6]{Argmina}. The family
+here is equivalent to that finite construction even with paid
+readings under the same rules, as shown in Section~\ref{orders}.
+The same stock gives the lower bound in the supplement cited
+after Corollary~\ref{fixed}. Scans on Bernoulli axes appear
+in \cite[Lemma~2.1]{DGV}. Our question is how many continuations
+one order can authorize when the next decision also needs a
+reading. Vayanos, Georghiou and Yu
+\cite[Sections~4.1 and~6.3]{VGY} study finite recourse with endogenous
+information. A limit on choices per decision differs from a bound
+on the number of entire execution words. Approving routes and
+then selecting one for a known request before any outcomes is also
+different. Here the decisions adapt within a common prefix. The
+formulas below rely on the stated geometry and supply. We seek
+no transition law for arbitrary instances.

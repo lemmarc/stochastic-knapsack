@@ -1,0 +1,521 @@
+\section{When the rare-event bound is sharp}\label{sec:regimes}
+
+In the diagonal construction a large draw anywhere destroys a
+prefix of length at least two. Suppose that, in estimating the payment
+at position $j$, we could exempt one position from this hazard.
+We would replace the power $q^j$ by $q^{j-1}$. This small change
+removes the advantage of making the hazard appreciable. We first
+compute its effect and then give two ways of obtaining the exemption.
+
+For $0<u<1$, write $q=1-u$ and set
+\[
+ S_\ell(u)=\alpha\sum_{j=1}^\ell q^{j-1}+b\ell q^{\ell-1}.
+\]
+This is the fixed-list payment in the ordered binary example with
+unit prices and probability $u$ of the larger size,
+as in \cite[Sections~3--4]{stochastic-knapsack-component-PAPER-IV-1.0.0}, where the rare-draw limit $L$ also appears.
+We will recover this payment, after scaling and error deductions,
+under either of two hypotheses on the stock.
+
+\begin{lemma}\label{r:integer}
+For every $0<u<1$, one has $\sup_{\ell\ge1}u S_\ell(u)\ge L(\alpha)$.
+\end{lemma}
+\begin{proof}
+At $b=0$ use $1-q^\ell\to1$. Otherwise the increment of $S_\ell$
+is $q^{\ell-1}(q-bu\ell)$. Put $a=u/q$ and take
+$\ell=\lceil 1/(ba)\rceil$, the first maximizer. With
+$r=\ell-1/(ba)\in[0,1)$, summation gives
+\[
+ uS_\ell(u)
+ =\alpha+b\,\frac{1+ra}{(1+a)^r}(1+a)^{-1/(ba)}
+ \ \ge\ \alpha+b e^{-1/b}.
+\]
+Indeed $(1+a)^r\le1+ra$ and $\log(1+a)\le a$. Rounding the length
+to an integer preserves the required direction of the estimate.
+\end{proof}
+
+\subsection{Small expected support}
+
+Here the position being paid supplies its own exemption. Two labels
+can share a positive coordinate with certainty even when that
+coordinate carries very little load. We measure their interaction by
+the \emph{size} of one entry and only the \emph{presence} of the
+other. The LP controls the former and the expected support bound
+controls the latter.
+
+\begin{proposition}\label{r:sparse}
+Suppose $\sum_{c=1}^d\Pr(X_{ic}>0)\le s$ for each label $i$, with
+$s\ge1$. For each $R>1/L(\alpha)$ there is a constant $A$
+depending only on $\alpha,R$ such that a list earns in expectation
+at least
+\[
+ \frac{\LP}{R(d+1)+A(1+s)}.
+\]
+For fixed rational $\alpha,R$ such a list can be constructed in
+deterministic polynomial bit time on explicit rational tables.
+\end{proposition}
+
+\begin{proof}
+Use a target payment of one and the constants $\eta,T$ of
+Lemma~\ref{lem:low} for $R$, with $0<\eta<1$. We can assume $w_i\le1$
+since otherwise a singleton suffices. For each $w\in[\eta,1]$,
+Lemma~\ref{r:integer} gives
+$w\sup_\ell S_\ell(w/R)\ge R L(\alpha)>1$.
+Some finite $\ell\ge2$ witnesses the strict inequality.
+By continuity and compactness, subdivide $[\eta,1]$ into finitely
+many intervals with endpoints $t,h$ such that
+\[
+ t S_\ell(h/R)>1+\rho
+\]
+for an assigned length $\ell$ in each interval and one common
+$\rho>0$. Each point has a neighborhood where the test works even
+with its two arguments chosen separately, by continuity of
+$tS_\ell(h/R)$ in both $t$ and $h$. A sufficiently fine
+subdivision then works, assigning boundary labels just once.
+
+Fix one interval. Consider its labels with $w_i>R c_i$, and let
+$N$ be the sum of their $y_i$ for an LP feasible point $y$.
+Sample $\ell$ labels independently with probabilities $y_i/N$ if
+$N>0$. Discard tuples with repeats, giving them score zero.
+For a distinct tuple use position subscripts for its labels. Put
+\[
+ Q=\sum_{a\ne k}\sum_{c=1}^d
+       \E\min(1,X_{ac})\,\Pr(X_{kc}>0),
+\]
+where the sum runs over ordered pairs of positions of the whole tuple.
+For the first $j$ positions the fit probability satisfies
+\[
+ F_j\ge \prod_{a\le j}P_a-Q.
+\]
+Indeed, if the draws fit separately and their sum violates a coordinate,
+every positive entry there has a positive partner. The sum of
+$\min(1,X_{ac})\mathbf{1}_{\{X_{kc}>0\}}$ over distinct pairs there
+is at least the load, hence exceeds one. Taking expectations uses
+independence only across labels.
+
+In \eqref{eq:pay} first credit position $j$ at $t/P_j\le v_j$,
+using $P_j\ge1-c_j\ge1-h/R>0$. Then substitute the preceding
+lower bounds on $F_j$ and $F_\ell$ to obtain the score. In the
+prefix product the factor $P_j$ cancels. In the terminal product
+each of the $\ell$ credits cancels its own factor. Thus the score
+is at least
+\[
+ t S_\ell(h/R)-\frac{\ell Q}{1-1/R}.
+\]
+Here $R>1$, and the two settlement weights add to one.
+
+The probability of repeats is at most $\binom{\ell}{2}/N$ since
+$y_i\le1$. On repeats we lose at most $\ell$ from the common
+baseline $t S_\ell(h/R)$. Bound the mean of the nonnegative
+deduction by extending the formula for $Q$ to all sampled tuples.
+In each ordered pair the first sampled label has mean clipped
+load at most $2/N$ per coordinate by the coordinate LP constraints.
+The second, chosen independently, has expected support at most $s$.
+Consequently the mean score is at least
+\[
+ t S_\ell(h/R)
+ -\frac{\ell\binom{\ell}{2}}{N}
+ -\frac{2\ell^2(\ell-1)s}{N(1-1/R)}.
+\]
+Each interval therefore has a threshold $A_\ell(1+s)$ for $N$
+above which some distinct tuple has score greater than one.
+
+Use an optimum $y$. With $\LP>0$ multiply prices by
+$[R(d+1)+A(1+s)]/\LP$, choosing $A>T+\sum A_\ell$, with one
+summand per interval. If the singleton test fails, the scaled
+positive excess $\sum_i y_i\max\{w_i-Rc_i,0\}$ is at least
+$A(1+s)$. Below $\eta$ the absence of a successful test from
+Lemma~\ref{lem:low} would bound this excess by $T$. In each
+remaining interval it is at most $N$. Hence some test succeeds.
+Undoing the scaling proves the claim. If $\LP=0$, use the empty list.
+The entire argument used the original LP, with no failure constraint.
+
+For rational input use the larger of one and the maximum expected
+support computed from the tables. The interval certificates have
+rational choices by strictness and are found as in
+Section~\ref{sec:round}, using $S_\ell$ in the tests. To target a
+given rational $\varepsilon>0$, choose rational $R$ strictly between
+$1/L$ and $1/L+\varepsilon$ using converging enclosures of $L$.
+Enumeration over at most $n^\ell$ tuples per interval suffices.
+The probability factors and $Q$ are computed by rational sums over
+individual tables, followed by products and sums of polynomial
+bit length. The constants and lengths depend only on the fixed
+parameters. The other tests and the scaling have the bit bounds
+of Section~\ref{sec:round}.
+\end{proof}
+
+\subsection{Few labels on the logarithmic scale}
+
+We now obtain the same exemption from the order of a successful
+history. Suppose a label fits with high probability at its actual
+residual capacity. Choose it as the last label of a short prefix.
+If we sample its predecessors sparsely from the earlier history and
+redraw their sizes, can they leave it enough room? For a coordinate
+where the last label nearly fills the knapsack, even a very small
+load may spoil the comparison. We test the earlier draws at thresholds
+adapted to the \emph{law} of each possible last label. The number of
+labels enters only through a union bound over these tests.
+
+\begin{proposition}\label{r:inventory}
+For fixed $\alpha$ and $\varepsilon>0$,
+\[
+ \frac{C}{D_0}\le (1/L(\alpha)+\varepsilon)d
+       +O_{\alpha,\varepsilon}\bigl(1+\log(d(n+1))\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Normalize $D_0=1$, so $w_i\le1$. Fix any adaptive policy and
+use its attempt probabilities $y$. Choose
+\[
+ 1/L<R'<R<1/L+\varepsilon/2.
+\]
+Charge $R\sum_i y_i c_i\le R(d+1)$ against the singleton objective
+and bound the remaining positive excess. Take $0<\eta<\min(1/4,20/R)$ and $T$
+from Lemma~\ref{lem:low} for $R$. Labels with $w_i<\eta$ contribute
+at most $T$ to the excess. There are fewer than $k=\lceil2/\eta\rceil$
+labels with $w_i\ge\eta$ and $c_i\le\eta/20$. Otherwise any $k$ of
+them would fit with probability at least $1-k\eta/20$ by Markov's
+inequality, since overflow requires clipped total load at least one.
+Full survival alone would pay at least $k\eta(1-k\eta/20)>1$
+in expectation.
+
+The remaining labels with positive excess have
+$c_i\in[\eta/20,1/R]$. Subdivide this interval into finitely many
+bins $[u_0,u]$ with $Ru_0>R'u$, again assigning endpoints once.
+In each bin $v_i\ge w_i>R'u$. By Lemma~\ref{r:integer} choose
+a length $\ell$ for each bin and then a common $\rho>0$ such that
+\[
+ R'u S_\ell(u)>1+2\rho.
+\]
+Write $K$ for the maximum length. As $R'u<1$, an error less than
+$\rho/K$ in each prefix survival bound $(1-u)^{j-1}$ still leaves
+a payment greater than one at the common price $R'u$.
+
+\paragraph{Eligible attempts.}
+Fix $0<\theta<\min\{1/2,\rho/(3K)\}$ and $T_*>2/\varepsilon$.
+For a contemplated attempt of $i$, let $G$ denote fit at its
+actual residual capacity. Call an attempt in the bins eligible if
+\[
+ \Pr(G^c\mid\text{past})\le\theta,\qquad
+ \E\bigl[\norm{X_i}_1\mathbf{1}_G\mid\text{past}\bigr]\le T_*.
+\]
+The past includes the choice of label, before its size is exposed.
+The expected number excluded across all bins is at most
+$1/\theta+d/T_*$, by the one possible failure and the total successful
+load. Each contributes at most one in singleton credit. We will bound
+the expected number of eligible attempts in each bin.
+
+\paragraph{Predetermined tests.}
+Fix a bin and $0<a<\min\{1,\rho/(3K)\}$. For every label $i$ and
+coordinate $c$, consider the subprobability measure
+\[
+ \mu_{ic}(A)=\Pr(1-X_{ic}\in A,\ 1/2<X_{ic}\le1).
+\]
+Use a grid containing $0,1$ and the first points where its cumulative
+mass meets or exceeds each positive multiple of $a/d$ up to the total
+mass. If $S\in[0,1]$ and $t$ is the least grid point at least $S$,
+then
+\begin{equation}\label{r:grid}
+ \mu_{ic}([S,t))\le a/d.
+\end{equation}
+Indeed a larger mass would put a multiple strictly between the masses
+below $S$ and below $t$. Its first crossing would belong to $[S,t)$,
+a contradiction. The half-open interval keeps this argument valid at
+atoms, including a possible atom at zero.
+
+Use the functions $\min(1,X_c)$ and
+$\mathbf{1}_{\{X_c>t/K\}}$ for every coordinate and every corresponding
+grid point of \emph{any} label. There are at most
+$J=d[1+n(2+d/a)]$ tests. On the eligible attempts of this bin
+apply each test to the label actually drawn, using zero at all other
+steps. For test values $Y_r$ and their conditional means $\bar Y_r$
+given the past just before each draw, put
+\[
+ H=2\bigl(K+\log(J(d+2)^2)\bigr).
+\]
+With probability at least $1-(d+2)^{-2}$, simultaneously for all tests
+and every prefix,
+\begin{equation}\label{r:uniform}
+ \sum_r Y_r\le K\quad\Longrightarrow\quad\sum_r\bar Y_r\le H
+\end{equation}
+with both sums over that prefix. In fact
+$\exp\bigl(\sum_r(\bar Y_r/2-Y_r)\bigr)$ is a nonnegative
+supermartingale starting at one, by
+$e^{-y}\le1-(1-e^{-1})y$ for $0\le y\le1$.
+Stopping at the first violation up to the finite horizon bounds
+its probability by $e^{K-H/2}$ for one test. Take the union bound.
+The conditional means on eligible steps are the original label
+expectations by freshness. It matters here that the thresholds were
+fixed before any history was observed.
+
+\paragraph{Using a good prefix.}
+Suppose a surviving prefix on which \eqref{r:uniform} holds
+throughout contains $\ell m$ eligible successes in the bin,
+where $m$ will be a sufficiently large multiple of $H$ rounded up.
+Fix that prefix. Split its first $\ell m$ such labels in chronological
+order into $\ell$ blocks of $m$. Independently choose one label
+uniformly in each block. The blocks are disjoint, so this defines
+a lottery of legal lists. Play with fresh independent sizes.
+
+For the first $j$ positions of this lottery let the last label be
+$i$, and require its fresh draw to satisfy $G$ at the residual
+capacity recorded just before $i$ in the fixed history. For each
+earlier position with fresh vector $X$ require an independent coin
+to pass with probability $h(X)=\max\{1-\norm{X}_1,0\}$ given $X$.
+These coins are only used to estimate survival. They never remove
+a position from the list. Even conditional on the chosen labels,
+the probability of all these requirements is at least
+$(1-\theta)(1-u)^{j-1}$. We next charge events where they hold
+but the replayed prefix overflows.
+
+\paragraph{Large coordinates of the last draw.}
+Fix the last label $i$. In coordinate $c$ let $S$ be the load just
+before $i$ in the recorded history. Choose $t$ from the grid for
+$i,c$ as in \eqref{r:grid}. On $G$ with $X_{ic}>1/2$ the fresh slack
+is at least $S$, hence at least $t$ except at cost $a/d$ in probability.
+The total previously observed eligible load in this coordinate was
+at most $S\le t$. Thus at most $K$ observations exceeded $t/K$,
+including when $t=0$. By \eqref{r:uniform} every earlier block has
+average probability at most $H/m$ to exceed this threshold on a fresh
+draw. If no predecessor exceeds it, their sum is at most $t$.
+Taking the union over predecessors and averaging over the last draw,
+the cost over all large coordinates is at most
+\[
+ a+\frac{KH}{m}\,\E\bigl[\mathbf{1}_G
+                    \#\{c:X_{ic}>1/2\}\bigr]
+ \ \le\ a+\frac{2T_* KH}{m}.
+\]
+Here the expectation uses the fresh law for $i$ at the recorded
+residual. The indicator of $G$ stays inside it. Conditioning instead
+on $G$ would require an additional normalization.
+
+\paragraph{Other coordinates.}
+Write $V_r$ for the fresh draw at earlier position $r$.
+If the last entry is at most $1/2$ on a violated coordinate,
+the earlier entries $x_r$ there sum to more than $1/2$.
+For total load $A>1$ there and positive earlier coin probabilities
+$h_r=h(V_r)$ we have
+\[
+ \sum_{r<j} x_r(A-x_r)/h_r\ \ge\ \sum_{r<j}x_r>1/2.
+\]
+Multiply by twice the product of the earlier $h_r$ and drop
+the remaining factors in the upper bound as in \eqref{eq:pair}.
+Writing $Z_r=V_r\mathbf{1}_{\{\norm{V_r}_1<1\}}$, the probability
+of passing all the requirements and violating any such coordinate,
+given the fresh vectors, is at most
+\[
+ 2\sum_{\substack{r,k<j\\r\ne k}}\langle Z_r,Z_k\rangle
+ +2\sum_{r<j}\langle Z_r,X_i\mathbf{1}_G\rangle ,
+\]
+where $r,k$ index positions and $i$ denotes the last label. A zero
+coin probability makes the estimate automatic. Each earlier block
+has mean $Z_r$ of one-norm at most one and maximum coordinate at most
+$H/m$, by the clipped-coordinate tests in \eqref{r:uniform} since
+the recorded loads fit. The mean last vector with its fit indicator
+has one-norm at most $T_*$. By independence across blocks the expected
+cost is bounded by $2(K^2+K T_*)H/m$.
+
+\paragraph{Counting attempts.}
+Take $m=\lceil c_* H\rceil$ with $c_*$ so large that
+$(4KT_*+2K^2)/c_*<\rho/(3K)$. The two deductions together with
+$\theta$ give a loss less than $\rho/K$ at each $j$. They apply to
+the same lottery for all $j$. By \eqref{eq:pay} with prices reduced
+to $R'u$ it would earn more than one, which is impossible.
+
+Consequently the probability of reaching $\ell m$ such successes is
+at most $(d+2)^{-2}$. At the first time this happens the conditional
+expected number of subsequent eligible attempts is at most
+$20(d+1)/\eta$, by the remaining clipped budget and $c_i\ge\eta/20$.
+This estimate uses the stopped history alone. It does not condition on
+a later violation of a test. Counting also a possible failed attempt,
+the expected count in the bin is at most
+\[
+ \ell m+1+\frac{20(d+1)}{\eta(d+2)^2}
+ =O_{\alpha,\varepsilon}\bigl(1+\log(d(n+1))\bigr).
+\]
+The number of bins depends only on the parameters. Combining the
+bounds with $R(d+1)$ and $d/T_*<\varepsilon d/2$ proves the proposition.
+\end{proof}
+
+The dependence on physical histories here is essential. The diagonal
+stocks already have $n=O(d)$ at any fixed interior hazard, and at
+a minimizing hazard they attain the larger LP coefficient $1/M$.
+
+\subsection{A necessary obstruction to joint fit}
+
+A third route to $1/L$ bypasses the improved prefix estimate.
+If enough labels have appreciable singleton credit, it suffices to
+find a short group that fits all at once with moderate probability.
+The conclusion measures how badly this simple test must fail for
+the LP to exceed the rare-event bound.
+
+For an integer $\ell\ge2$ let $a_\ell$ be the maximum cardinality
+of a set $A$ of labels satisfying
+\[
+   \Pr\left(\sum_{i\in U} X_i\le\mathbf{1}\right)<\tfrac12
+    \qquad\text{for all }U\subseteq A,\ |U|=\ell.
+\]
+The comparison inside the probability is coordinatewise. Sets of
+size less than $\ell$ qualify vacuously.
+
+\begin{theorem}[Joint fit]\label{thm:joint}
+For each $\alpha$ and $R>1/L(\alpha)$ there are an integer $\ell\ge2$
+and a finite $T>0$, depending only on $\alpha,R$, such that
+\[
+ \frac{\LP}{D_0}\le R(d+1)+T+a_\ell .
+\]
+At fixed rational $\alpha,R$ a deterministic polynomial bit algorithm
+on explicit rational tables attains this factor against $\LP$
+without computing $a_\ell$.
+
+For every $\varepsilon>0$ there are $\ell\ge2$, $\eta_*>0$ and
+$d_*$ depending only on $\varepsilon$ with the following property.
+If $d\ge d_*$ and $\LP/(dD_0)\ge1/L(\alpha)+\varepsilon$,
+some set qualifying for $a_\ell$ has at least $\varepsilon d/4$
+labels, each with $w_i\ge\eta_*D_0$.
+\end{theorem}
+
+\begin{proof}
+Take $\eta,T$ from Lemma~\ref{lem:low}, with $0<\eta<1$, and any
+integer $\ell>2/\eta$. Normalize $D_0=1$. If $\ell$ members of
+$A=\{i:w_i\ge\eta\}$ fit jointly with probability at least $1/2$,
+playing just those labels in any order would give at least
+$\ell\eta/2>1$ in expectation from complete survival. Thus
+$|A|\le a_\ell$. For any feasible $y$ we have
+\[
+ \sum_i y_i w_i-R(d+1)
+ \le \sum_i y_i\max\{w_i-Rc_i,0\}
+ \le |A|+\sum_{\substack{w_i<\eta\\w_i>Rc_i}}y_iw_i
+ <|A|+T
+\]
+by $w_i\le1$ and Lemma~\ref{lem:low}. Maximizing over $y$ proves
+the first bound.
+
+For the algorithm choose rational test parameters as in
+Section~\ref{sec:round}. For positive $\LP$ keep an optimum $y$
+and try every integer $j=0,\dots,n$, multiplying prices by
+$[R(d+1)+T+j]/\LP$. Test singletons, all $\ell$-sets credited only
+on joint fit, and the low-credit test of Lemma~\ref{lem:low}
+whenever its mass threshold is met. At $j=a_\ell$, if neither of
+the first two tests beats one then all scaled $w_i\le1$ and the
+scaled high-credit set has size at most $j$. The displayed excess
+bound would contradict the scaled LP value unless the low-credit
+test succeeds. This argument never requires the scaled $D_0$ to be
+one. Return the best certified payment after undoing each scaling,
+or the empty list for zero LP value. The joint tests use products
+of $\ell$ explicit tables and rational sums of polynomial bit length
+for fixed $\ell$. The $n+1$ guesses preserve polynomial bit time.
+
+Finally, at each $\alpha$ choose $1/L<R<1/L+\varepsilon/2$.
+The strict inequalities in the proof of Lemma~\ref{lem:low} persist
+in a neighborhood with the same $R,\eta,T,\ell$, as does this choice
+of slope. Cover $[0,1]$ by finitely many such neighborhoods. The
+preceding argument gives a local set $A$ of size greater than
+$\varepsilon d/2-R-T$. Take the smallest cutoff $\eta$ as $\eta_*$,
+choose $d_*$ large enough for all the finitely many constants,
+and use the largest length. Each local set still qualifies since
+fitting a larger set implies fitting its subsets.
+\end{proof}
+
+The implication is one-way. For $n$ deterministic all-ones vectors
+at unit prices one has $a_\ell=n$ for all $\ell\ge2$, whereas
+$C=D_0=1$ and $\LP\le2$.
+
+Suppose the realized unmarked labels fit jointly almost surely and
+the largest mark probability is $p_*$. Every prescribed $\ell$-set
+fits with probability at least $1-\ell p_*$ by the union bound.
+Thus $a_\ell\le\ell-1$ once $p_*\le1/(2\ell)$. The uniform
+obstruction in Theorem~\ref{thm:joint} then gives the claimed
+leading upper bound along every sequence with $p_*\to0$.
+The dimension at which the mark condition takes effect can depend
+on the sequence. The proof needs neither observation of the marks
+nor a bound on the number of marks that fit together.
+
+\subsection{A common sharp example}
+
+\begin{example}[Successive scans of the axes]\label{r:scan}
+Use the regular classes of Argmina \cite[Sec.~6]{argmina},
+retaining just the designated axis of each label and omitting the
+terminal class. The underlying geometric order also appears in
+\cite[Sec.~2]{stochastic-knapsack-component-PAPER-I-1.1.0}.
+Earlier ordered-size examples occur in the execution-cost setting of Barak et al.~\cite[Theorem~4.4]{pandora} and in risky knapsack \cite[Section~7.1]{bt}. Scanning one axis until the first large draw already appears for Bernoulli loads in \cite[Lemma~2.1]{dgv}. With zero lows any one high per axis can fit. Here only a particular position can carry the high.
+For $d\ge2$ put $p=d^{-2}$, $q=1-p$ and $m=d^3$.
+On each axis take $m$ unit-price labels indexed by $i=1,\dots,m$,
+with independent sizes on that axis
+\[
+ 3^{-i}\ \text{with probability }q,\qquad
+ 1-3^{-i}\ \text{with probability }p.
+\]
+Call the larger draw a mark. Within any subset on one axis,
+only its smallest index may be marked if it is to fit. A smaller
+index would consume more than the slack of a marked draw even
+at its low size. Conversely, the sum of all larger-index lows is
+less than half that slack, so the condition suffices.
+
+This is also the exact test on the regular classes in
+\cite[Section~6]{argmina}. Match indices within each class in
+increasing order and couple the marks. On coordinate $j$ the
+foreign loads come from higher classes, hence from larger global
+indices than any in class $j$. The geometric tail including them
+still fits in the slack of a marked minimum. Without such a mark
+the small loads total less than $1/2$. Thus every prefix has the
+same fit event. On survival a load above $1/2$ identifies a
+marked axis in either construction. Its minimum used index is
+then the mark, so the attempted prefix and either cumulative
+vector determine the other. Under the same observation and
+settlement rules we can therefore copy decisions both ways,
+preserving payments and attempted prefixes through first failure.
+
+Scan each axis in decreasing index order, moving to the next axis
+on a mark or exhaustion. The rule guarantees success on every attempt,
+and the expected number of attempts per axis is
+$\sum_{j=1}^m q^{j-1}$. Hence
+\[
+ pC\ge d(1-q^m).
+\]
+In a fixed prefix of $j$ labels touching $r$ axes the $r$ minima
+are unrestricted and all other draws must be low. Consequently
+$F_j=q^{j-r}$ lies between $q^j$ and $q^{-d}q^j$. By \eqref{eq:pay},
+\[
+ W\le pD_0\le q^{-d} W,\qquad
+ W=\max_{1\le j\le dm}\{\alpha q(1-q^j)+b p j q^j\}.
+\]
+For the lower bound we can use any list of the maximizing length.
+Write $\lambda=-\log q$ and $x=j\lambda$. Since $p/\lambda\to1$
+and $xe^{-x}\le1$, the maximand differs uniformly by $o(1)$ from
+$\alpha(1-e^{-x})+bxe^{-x}$. The mesh tends to zero and the
+horizon to infinity. The derivative $e^{-x}(1-bx)$ is bounded
+in absolute value by one, and beyond $x=A$ the difference from
+$\alpha$ is at most $(1+A)e^{-A}$. Thus the finite maxima converge
+to $L(\alpha)$ uniformly, even when the optimal horizon diverges.
+As $q^{-d}\to1$ and $q^m\to0$, we obtain
+\[
+ \frac{C}{dD_0}\ge\frac1{L(\alpha)}-o(1).
+\]
+\end{example}
+
+This stock has polynomial inventory, support one and jointly fitting
+unmarked labels. The last condition can apply even when the other
+two fail. Set $m=d^3+2^d$ instead and add the deterministic amount
+$3^{-m}/(4dm)$ to every foreign coordinate of every label, still
+at unit prices. Before the addition, a fitting subset has slack at
+least $3^{-m}/2$ on each axis by the geometric sum estimate.
+The addition costs at most $3^{-m}/4$ per axis. Thus every subset
+retains its fit event, and the designated coordinate still reveals
+the mark. The proof of Example~\ref{r:scan} applies unchanged,
+now with all $d$ coordinates positive and $\log n$ of order $d$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:regimes}]
+In Proposition~\ref{r:sparse} take $R<1/L+\varepsilon$ to obtain
+the stated support bound. It applies to both relaxations and hence
+to $C$. Proposition~\ref{r:inventory} controls $C$ under the inventory
+condition. In either case the remainder divided by $d$ vanishes
+along the indicated sequences at fixed $\alpha$, after which
+$\varepsilon$ can tend to zero. For varying settlements, pass to a
+subsequence converging to a fixed settlement and use
+Lemma~\ref{lem:move} and continuity of $L$ there. This rules out
+any positive limiting excess. The mark argument already holds
+uniformly. Example~\ref{r:scan} and $C\le\LP^+\le\LP$ give all
+the matching lower bounds.
+\end{proof}

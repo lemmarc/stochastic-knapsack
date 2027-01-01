@@ -10,6 +10,10 @@ Consequently $3\le B_k\le3+6M/k$ for $k\ge M$ and
 $\lim_{k\to\infty}B_k=3$.
 \end{theorem}
 
+The large constant $M$ is a sufficient bank size for the replay
+estimate \eqref{fb:small}. It gives neither the first plateau budget
+nor a bound asserted here on the $K$ of Theorem~\ref{sat}.
+
 The policy used for comparison can inspect every large reward it
 attempts and finish with one fixed set. The main difficulty is that
 full information allows arbitrary interleaving. After a sequence of
@@ -129,6 +133,14 @@ Indeed, on reaching $k$ live inspections the new bank exceeds
 $k\delta\ge M$, an event of probability at most $12/M$. Stopping
 there loses conditional expected gain at most 12.
 We will use \eqref{fb:loose} only when there is slack in the factor three.
+
+Why optimize an exponential? In the equal binary example a fixed
+list of length $j$ pays its nominal times $q^{j-1}$. For rare highs
+this suggests discounting nominal by an exponential in total risk.
+For general sizes the next objective is a comparison, not an exact
+survival formula. Here we price clipped means. In
+Section~\ref{sec:inventory} their logarithmic costs retain the
+second-order terms needed near equality.
 
 Let $\Phi(x)$ here denote the maximum fractional nominal reward from the small
 labels at budget $x$ in costs $\mu_i=\mathbb E\min(X_i,1)$, with each
@@ -304,7 +316,7 @@ $\kappa=(1+y)G_0$. Define
  \qquad Jf(c)=\int_0^\infty f(c+x)e^{-x}\,dx .
 \]
 The two pieces already appear in
-\cite[Section~9.1]{LAIF}. This is the same $g$ as in the fixed-set comparison. Among increasing
+\cite[Section~9.1]{LAIF}. Among increasing
 locally absolutely continuous majorants of the bank equal to it above
 one and satisfying $g'\le g$, it is the smallest, by integrating the
 logarithmic derivative backwards. Here $J$ denotes an averaging

@@ -2,15 +2,22 @@
 
 Cite the papers you use by their own editions.
 
-- Lemmarc. *The Value of Adaptivity and Feedback in Risky Stochastic Knapsack*. Preprint, version 1.1.0, December 30, 2026. [BibTeX](PAPER-I/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-I/manuscript/manuscript.pdf)
-- Lemmarc. *Simultaneous Approximation at Exact Capacities for Stochastic Packing and Paths*. Preprint, version 1.1.0, December 30, 2026. [BibTeX](PAPER-II/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-II/manuscript/manuscript.pdf)
-- Lemmarc. *One Deadline or Two? Choosing a Stochastic Path Before the Deadline Is Revealed*. Preprint, version 1.0.0, December 30, 2026. [BibTeX](PAPER-III/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-III/manuscript/manuscript.pdf)
-- Lemmarc. *Feedback and Partial Forfeiture in Binary Stochastic Knapsack*. Preprint, version 1.0.0, December 30, 2026. [BibTeX](PAPER-IV/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-IV/manuscript/manuscript.pdf)
+- Lemmarc. *Finite Saturation and Inventory Laws for Risky Stochastic Knapsack*. Preprint, version 2.0.0, January 1, 2027. [BibTeX](PAPER-I/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-I/manuscript/manuscript.pdf)
+- Lemmarc. *Recovering Feasible Decisions at Exact Stochastic Capacities*. Preprint, version 2.0.0, January 1, 2027. [BibTeX](PAPER-II/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-II/manuscript/manuscript.pdf)
+- Lemmarc. *How Many Routes Must Be Approved Before the Deadline Law Is Known?*. Preprint, version 2.0.0, January 1, 2027. [BibTeX](PAPER-III/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-III/manuscript/manuscript.pdf)
+- Lemmarc. *Partial Protection and the Limits of Ordered Stochastic Knapsack*. Preprint, version 2.0.0, January 1, 2027. [BibTeX](PAPER-IV/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-IV/manuscript/manuscript.pdf)
+- Lemmarc. *When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack*. Preprint, version 1.0.0, January 1, 2027. [BibTeX](PAPER-V/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-V/manuscript/manuscript.pdf)
+- Lemmarc. *One Order for All Residual Capacities in Stochastic Knapsack*. Preprint, version 1.0.0, January 1, 2027. [BibTeX](PAPER-VI/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-VI/manuscript/manuscript.pdf)
+- Lemmarc. *Preapproved Orders and Paid Observations in Stochastic Knapsack*. Preprint, version 1.0.0, January 1, 2027. [BibTeX](PAPER-VII/CITATION.bib) · [Manuscript](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-VII/manuscript/manuscript.pdf)
 
 ## Supplementary material
 
 Cite the principal paper above and give the supplement title, edition and relevant result locator.
 
-### The Value of Adaptivity and Feedback in Risky Stochastic Knapsack · version 1.1.0
+### Finite Saturation and Inventory Laws for Risky Stochastic Knapsack · version 2.0.0
 
-- Lemmarc. [Technical companion to The Value of Adaptivity and Feedback in Risky Stochastic Knapsack](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf) · version 1.0.0 · December 30, 2026
+- Lemmarc. [Parallel Monitoring in Risky Stochastic Knapsack](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/SUPPLEMENT-I-A/supplement/supplement.pdf) · version 2.0.0 · January 1, 2027
+
+### When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack · version 1.0.0
+
+- Lemmarc. [Rank Bounds and Fixed Orders Under Permanent Payment](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/SUPPLEMENT-V-A/supplement/supplement.pdf) · version 1.0.0 · January 1, 2027

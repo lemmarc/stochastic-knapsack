@@ -1,7 +1,5 @@
 # Prior work and attribution
 
-[Paper I version 1.0.0](https://github.com/lemmarc/stochastic-knapsack/blob/v1.0.0/PAPER-I/manuscript/manuscript.pdf) established the unrestricted limiting factor. For every sufficiently large fixed inspection budget, the supremum of the ratio over finite stocks is three. No such stock with positive fixed-set value attains it. We quantify the finite-stock improvement, analyze monitoring permissions and sharpen the fixed-set lower bound. The technical companion contains the inventory induction and one-inspection proofs.
+The [1.1.0 paper](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/PAPER-I/manuscript/manuscript.pdf) and [original companion](https://github.com/lemmarc/stochastic-knapsack/blob/v1.1.0/SUPPLEMENT-I-A/supplement/supplement.pdf) established the saturation, inventory and monitoring laws. Earlier S1–9 are now 7.1–7.9 and S10–17 are 8.1–8.8. In §3 of version 1.1.0 the exclusion concerns exceptional highs only. Ordinary highs still need the separate bound. Consult that edition for the one-reading comparison, fixed-set estimates, policy algorithms and special stocks.
 
-One local clarification concerns the original lower construction. Only the exceptional high outcomes need the terminal restriction. An ordinary high can fit with a long at position one and a short at position two. The separate ordinary bound still applies. See [the revised argument](manuscript/lower.tex).
-
-The opening example is due to Levin and Vainer, Example 4. The introduction compares the bounds of Senge’s LAIF project and ProgramComputer. See also the conditional estimate of Han and Nie and the use of Li and Yuan’s methods in the policy construction.
+The strict-fit estimate uses [Han and Nie, Theorem 1.2](https://arxiv.org/pdf/2608.22816v2). See the introduction for earlier risky and feedback models and the separate numerical bounds.

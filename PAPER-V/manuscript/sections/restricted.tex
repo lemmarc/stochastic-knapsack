@@ -1,0 +1,249 @@
+\section{The sharp bound for subexponential inventories}\label{sec:restricted}
+
+Suppose a large draw leaves too little room for the next job on
+its axis. A policy can switch axes just then. A list must choose
+all its switching times in advance. We first see how this difference
+can cost a factor close to $d/L$. We then prove the inventory bound
+of \cite[Theorem~2.5]{stochastic-knapsack-component-PAPER-V-1.0.0} that makes this example sharp when
+$\log n=o(d)$. We develop Example~7.5, Lemma~7.1,
+Proposition~7.3 and Lemma~6.2 of \cite{stochastic-knapsack-component-PAPER-V-1.0.0} in this order.
+
+\subsection{Successive scans}
+
+The switch after a large draw appears for Bernoulli loads in
+\cite[Lemma~2.1]{dgv}. With zero low loads, a large draw anywhere
+on an axis can fit alongside all the lows. The geometric sizes in
+Argmina's regular classes \cite[Section~6]{argmina} single out just
+one possible position for it. We use the one-axis realization and
+rare probabilities of \cite[Section~7]{stochastic-knapsack-component-PAPER-V-1.0.0}. For related ordered sizes
+see \cite[Section~2]{stochastic-knapsack-component-PAPER-I-1.1.0},
+\cite[Theorem~4.4]{pandora} and \cite[Section~7.1]{bt}.
+
+\begin{example}[Switch at the first high draw]\label{ex:scan}
+For $d\ge2$ put $u=d^{-2}$, $q=1-u$ and $k=d^3$. On each axis put
+$k$ unit-price jobs, indexed locally by $i=1,\ldots,k$. The load
+is zero off this axis and on it is
+\[
+   3^{-i}\ \text{with probability }q,\qquad
+   1-3^{-i}\ \text{with probability }u .
+\]
+With these $d^4$ independent jobs,
+$C/(dD_0)-1/L(\alpha)\to0$ uniformly in $\alpha$.
+\end{example}
+\begin{proof}
+On any one axis only the smallest index in a fitting set can draw
+high. A high at $i$ leaves slack $3^{-i}$, too little for even a low
+at a smaller index. Conversely the larger-index lows together use
+$\sum_{s=i+1}^k 3^{-s}<3^{-i}/2$, so even all of them fit beside
+the high draw. Without a high the entire axis uses less than $1/2$.
+
+Scan in decreasing index order, leaving the axis at its first high
+or at exhaustion. Each new index is the smallest yet tried there,
+so every attempt succeeds. The policy collects $\sum_{j=1}^k q^{j-1}$
+in expectation per axis. In any policy each attempt draws high with
+conditional probability $u$, and at most $d$ highs succeed and one
+fails. Since payment cannot exceed the number of attempts,
+\[
+                 d(1-q^k)\le u C\le d+1 .
+\]
+For a fixed prefix of length $j$ touching $r_j$ axes, precisely the
+$r_j$ minima are free to draw high. Thus
+$q^j\le F_j=q^{j-r_j}\le q^{-d}q^j$, even for interleaved axes.
+Applying \eqref{eq:pay} and allowing every possible length gives
+\[
+ W_d\le u D_0\le q^{-d}W_d,\qquad
+ W_d=\max_{1\le j\le dk}
+      \{\alpha q(1-q^j)+bujq^j\}.
+\]
+For $\lambda=-\log q$ and $x=j\lambda$, the maximand differs
+from $G_\alpha(x)$ in \eqref{eq:hazard} by $o(1)$ uniformly, since $u/\lambda\to1$
+and $xe^{-x}\le1$. The mesh $\lambda$ vanishes and $dk\lambda$
+diverges. The derivative of $G_\alpha$ is bounded in absolute value
+by one and $|G_\alpha(x)-\alpha|\le(1+x)e^{-x}$. Approximation
+on a fixed interval followed by this tail bound gives
+$W_d-L(\alpha)\to0$ uniformly, including when the best horizon
+diverges. Now $q^{-d}\to1$, $q^k\to0$ and
+$L(\alpha)\ge G_\alpha(1)\ge1/e$.
+\end{proof}
+
+\subsection{Leaving room for the last job}
+
+In a decreasing list on one axis, survival through $j$ requires
+only the first $j-1$ draws to be low. Can a list made from an
+arbitrary adaptive history recover that one exemption? Its value
+is visible in the ordered binary
+calculation of \cite[Sections~3--4]{stochastic-knapsack-component-PAPER-IV-1.0.0}.
+For $0<u<1$ define
+\[
+ S_\ell(u)=\alpha\sum_{j=1}^\ell q^{j-1}+b\ell q^{\ell-1},
+ \qquad q=1-u .
+\]
+
+\begin{lemma}\label{lem:integer}
+For each $0<u<1$, $\sup_{\ell\ge1}u S_\ell(u)\ge L(\alpha)$.
+\end{lemma}
+\begin{proof}
+At $b=0$ take the limit of $1-q^\ell$. Otherwise
+$S_{\ell+1}-S_\ell=q^{\ell-1}(q-bu\ell)$. With $a=u/q$ the
+first maximum is at $\ell=\lceil1/(ba)\rceil$. Writing
+$r=\ell-1/(ba)\in[0,1)$ gives
+\[
+ u S_\ell(u)
+ =\alpha+b\,\frac{1+ra}{(1+a)^r}(1+a)^{-1/(ba)}
+ \ge\alpha+b e^{-1/b},
+\]
+since $(1+a)^r\le1+ra$ and $\log(1+a)\le a$.
+\end{proof}
+
+The product in Lemma~\ref{lem:pair} charges every position, including
+the last. A physical history tells us more. The expected sum of
+failure probabilities at the observed residual capacities is at
+most one, since only one attempt can fail. So a policy making many
+attempts in expectation must often choose jobs likely to fit there.
+For a short list drawn from one history we will protect the last
+job of \emph{each} prefix by keeping the fresh loads of its
+predecessors within its slack. Testing this slack for every
+possible last label is where $n$ enters. In Appendix~\ref{app:stock}
+we prepare only polynomially many tests in $n,d$. A simultaneous
+exponential estimate costs the logarithm of their number. It is this
+economy, rather than any bound on the number of histories, that gives
+the next result.
+
+\begin{proposition}[Finite inventory]\label{prop:inventory}
+For fixed $\alpha\in[0,1]$ and every $\varepsilon>0$,
+\[
+ \frac{C}{D_0}\le
+ \bigl(1/L(\alpha)+\varepsilon\bigr)d+
+ O_{\alpha,\varepsilon}\bigl(1+\log(d(n+1))\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Scale to $D_0=1$, so $w_i\le1$. Take an optimal policy with
+attempt probabilities $y$ and fix
+$1/L<R'<R<1/L+\varepsilon/2$. By Lemma~\ref{lem:attempt},
+\[
+ C\le R(d+1)+\sum_i y_i\pos{w_i-Rc_i}.
+\]
+Use Lemma~\ref{lem:low} with $\eta<\min(1/4,20/R)$. Labels of
+credit below $\eta$ contribute at most $T'$ to the excess, since
+otherwise the greedy prefix on those with $w_i>Rc_i$ beats one.
+Also fewer than $k=\lceil2/\eta\rceil$ labels have $w_i\ge\eta$
+and $c_i\le\eta/20$. A failure requires at least one unit of
+clipped total load. For any $k$ of these labels Markov's inequality
+would bound its probability by $k\eta/20$, giving expected payment
+at least $k\eta(1-k\eta/20)>1$ from complete survival alone.
+
+Partition the remaining costs with positive excess into finitely
+many bins $[u_0,u]$ covering $[\eta/20,1/R]$, with $Ru_0>R'u$
+and boundaries assigned once. Each label in a bin has
+$v_i\ge w_i>Rc_i\ge Ru_0>R'u$. By Lemma~\ref{lem:integer},
+$R'u\sup_\ell S_\ell(u)\ge R'L>1$. Choose a finite length
+$\ell$ for each bin and a common $\rho>0$ such that
+\[
+                   R'u S_\ell(u)>1+2\rho .
+\]
+Let $K$ be the largest length. Even a loss of $\rho/K$ in every
+prefix probability $q^{j-1}$, $q=1-u$, leaves payment above one
+at price $R'u<1$, by \eqref{eq:pay}.
+
+Fix $0<\theta<\min(1/2,\rho/(3K))$ and $T_*>2/\varepsilon$.
+All these choices depend only on $\alpha,\varepsilon$.
+An attempt in a bin is \emph{eligible} if, just before drawing
+the chosen label $i$, its fit event $G$ at the current residual
+satisfies
+\[
+ \Pr(G^c\mid\text{past})\le\theta,\qquad
+ \E[\norm{X_i}_1\ind_G\mid\text{past}]\le T_* .
+\]
+In expectation at most $1/\theta+d/T_*$ attempts across all bins
+are excluded, by the one failure and at most $d$ units of successful
+load. Appendix~\ref{app:stock} proves that in each bin the expected
+eligible count is $O_{\alpha,\varepsilon}(1+\log(d(n+1)))$.
+There we split a sufficiently long successful history into $\ell$
+blocks and try one job from each. Except on histories of small
+probability this gives the indicated survival estimates, which
+would contradict $D_0=1$.
+Each attempt contributes at most one in credit, the number of bins
+is fixed and $d/T_*<\varepsilon d/2$. This proves the bound.
+\end{proof}
+
+\subsection{Varying retention}
+
+To allow a different retention in every dimension we compare two
+settlements on the same stock, following \cite[Section~6]{stochastic-knapsack-component-PAPER-V-1.0.0}.
+
+\begin{lemma}\label{lem:move}
+For either optimum $U=C,D_0$ on a fixed stock, $U(1)\le4U(0)$.
+Changing retention from $\alpha$ to $\beta$ changes each of the
+three ratios to $D_0$, and each stock supremum, by a factor at
+most $1+4|\alpha-\beta|$ in either direction.
+\end{lemma}
+\begin{proof}
+Assume $U(0)>0$, since otherwise all values vanish. Run a permanent
+optimizer until the bank first reaches $2U(0)$ or play ends.
+Let $s$ be the probability of crossing this threshold. At zero
+retention, stopping at crossing earns the crossing bank on that
+event. For a list this is legal since the first nominal prefix
+reaching the threshold is known in advance. Thus the expected
+crossing bank, counted as zero off the event, is at most $U(0)$
+and $s\le1/2$.
+
+From a crossing history the conditional expected additional permanent
+payment is at most $U(1)$. From empty one can simulate the continuation
+using the recorded load and fresh unused draws, stopping on simulated
+failure if still alive. A fixed suffix just runs from empty. Either
+way every simulated success earns its price. Hence
+\[
+ U(1)\le2U(0)(1-s)+U(0)+sU(1)\quad
+ \Longrightarrow\quad U(1)\le4U(0).
+\]
+Holding the rule fixed, expected payment is affine in retention
+with slope between zero and its permanent value. Thus for
+$\alpha\le\beta$,
+\[
+ U(\alpha)\le U(\beta)\le U(\alpha)+4(\beta-\alpha)U(0)
+               \le (1+4(\beta-\alpha))U(\alpha).
+\]
+Use numerator growth to bound the forward ratio and denominator
+growth for the reverse.
+Both LP numerators are constant. Taking suprema preserves the bounds.
+\end{proof}
+
+For $\log n=o(d)$, divide Proposition~\ref{prop:inventory} by $d$,
+let $d$ grow and then let $\varepsilon$ decrease to zero at fixed
+retention. Any positive limiting excess along varying $\alpha_d$
+would persist along a subsequence with $\alpha_d\to\alpha_*$ and,
+by Lemma~\ref{lem:move} and continuity of $L$, at $\alpha_*$ itself.
+Together with Example~\ref{ex:scan} this proves the restricted
+comparison of Theorem~\ref{thm:structure}.
+
+\paragraph{Why changing the scan parameters is insufficient.}
+Two further sufficient conditions for the same upper comparison
+are proved in \cite[Theorem~2.5]{stochastic-knapsack-component-PAPER-V-1.0.0}. One is that the maximum
+expected number of positive coordinates per job is $o(d)$. The
+other permits deleting jobs on a joint realization so the survivors
+fit almost surely, with maximum individual deletion probability
+$o(1)$. We cite them here only to locate the obstruction.
+
+Argmina's example \cite[Section~6]{argmina} includes an extra class
+of jobs whose high draws cause immediate failure. As explained in
+\cite[Section~4]{oldVA}, it has the same physical values as scans
+on separate axes with the extra jobs replaced by zero-or-oversize
+draws on just one axis. To see why, couple the high indicators.
+In the original example, small contributions on an axis from later
+classes have larger global indices than all jobs of its own class.
+They fit in the geometric tail beside any high class minimum. For the coupling including settlement and
+the translation of observations see also \cite[Section~2]{stochastic-knapsack-component-PAPER-VII-1.0.0}.
+On survival the loads above $1/2$ identify the high axes and the
+minima identify the high jobs. Thus decisions can be copied both
+ways through the same failure, with identical settlement at any
+retention. The first condition applies to the one-axis realization.
+
+Argmina also allows a unit high on the first axis in the extra
+class. If the common high probability $u$ tends to zero, deleting
+all highs suffices. If $u$ stays bounded below, one representative
+per regular class always fits jointly by the same tail estimate,
+so $D_0\ge d$ and $u C\le d+1$ by counting highs. Then
+$C/(dD_0)\to0$. These cases cover subsequences of any tuning.
+The next construction changes which continuations are available
+after a success.

@@ -1,0 +1,196 @@
+\section{What attempt probabilities can buy}\label{sec:lp}
+
+The proof for small inventories protected the last job of a prefix
+by consulting a history in which it had room to fit. A feasible
+point of \eqref{eq:lp} supplies no such history. How costly can
+this omission be, even after we budget for jobs that fail alone?
+We prove the sharp comparison of \cite[Theorem~2.3]{stochastic-knapsack-component-PAPER-V-1.0.0}, using
+Lemma~\ref{lem:low} for the small credits. The same comparison will
+tell us which lists need improving to obtain a better guarantee
+against $C$.
+
+\subsection{A stock where the first job is special}
+
+In the random diagonal of Dean, Goemans and Vondr\'ak
+\cite[Section~6]{dgv}, a unit draw on one coordinate is incompatible
+with even a tiny load there. We use the adjustment in
+\cite[Section~3]{stochastic-knapsack-component-PAPER-V-1.0.0} that lets the number of jobs grow as the
+probability of that draw decreases.
+
+Fix $0<u<1$. Distribute $m=\lfloor d/u\rfloor$ unit-price jobs
+as evenly as possible among the $d$ axes. Start each job with
+background $\tau=1/(10d^3)$ in \emph{every} coordinate.
+Independently with probability $u$ each job replaces its load on
+its assigned axis by one. The positive low entry on that axis
+matters when two jobs have the same assignment.
+
+For all sufficiently large $d$ at this $u$, the all-ones attempt
+vector is feasible even in $\LP^+$. Every job fits alone. The
+aggregate cost is at most $mu+md\tau\le d+O_u(1/d)$, and each
+coordinate costs at most $u\lceil1/u\rceil+m\tau$, eventually below
+two since $u\lceil1/u\rceil<1+u$. Thus $\LP=\LP^+=m$.
+All background draws together fit. With at least two jobs in a
+prefix, even one replacement prevents fit. Consequently $F_1=1$
+but $F_j=q^j$ for $j\ge2$, where $q=1-u$.
+
+This gives $T_\ell$ of \eqref{eq:T}. At position $j\ge2$ the
+diagonal stock requires one more low draw than the one-axis list
+of Section~\ref{sec:restricted}. For example, at $j=2$ the second
+job must avoid filling its assigned axis even if the first job
+used only background there. This extra factor of $q$ persists at
+every longer prefix. The list chooses an integer length, comparing
+the certain singleton with the income from longer lists. Thus
+\[
+   D_0=\max_{1\le\ell\le m}T_\ell(u),\qquad
+   \lim_{d\to\infty}\frac{\LP^+}{dD_0}
+       =\frac{1}{f(\alpha,u)} .
+\]
+Indeed $m/d\to1/u$ and these finite maxima increase to the supremum
+over lengths. Here is the needed information about the second
+optimization, over the hazard $u$.
+
+\begin{lemma}[The stopping curve]\label{lem:curve}
+The extension of $f$ in \eqref{eq:curve} is continuous on the
+closed square and convex in $\alpha$ at each fixed $u$.
+The functions $M,L$ are continuous, with
+\[
+       0<M(\alpha)<L(\alpha),\qquad
+       M(0)=1-3^{-1/3},\qquad M(1)=3/4 .
+\]
+Every minimizing $u_*$ lies in $(0,1)$ and satisfies
+$\sup_{\ell\ge2}u_*T_\ell(u_*)=M(\alpha)$.
+For $0<u<1$ the best longer test at $b>0$ first occurs at
+$\max(2,\lceil q/(bu)\rceil)$. At $b=0$ its scaled supremum
+is $u+q^2$.
+\end{lemma}
+
+Appendix~\ref{app:curve} proves the lemma. The longer tests can
+tie the singleton at a minimum. This will matter when we improve
+survival only from position two onward.
+Taking $u=u_*$ in the stock gives
+$\liminf_d\Lambda_d^+(\alpha)/d\ge1/M(\alpha)$.
+Since $m=O_\alpha(d)$, even a linear number of jobs realizes the
+larger relaxation coefficient. This obstruction persists for explicit
+rational tables. For each fixed rational retention and any target
+strictly below $1/M$, continuity lets us take a fixed rational $u$
+near $u_*$ with $1/f(\alpha,u)$ above the target. All entries of the
+construction are then rational, and the strict gap eventually absorbs
+any fixed additive constant in a proposed factor.
+
+\paragraph{The value of one exemption.}
+Take $\alpha=u=1/2$. On one axis use the geometric sizes of the scan
+with this new hazard, and put the smaller ordinary size first.
+The pair fits whenever the first job is low. In the diagonal stock
+both jobs must be low. The effect on the two-position decision can
+be read directly from \eqref{eq:pay} at unit prices,
+\[
+\begin{array}{lccc}
+ & F_1 & F_2 & \alpha(F_1+F_2)+2bF_2\\
+ \text{scan on one axis} & 1 & 1/2 & 5/4\\
+ \text{diagonal} & 1 & 1/4 & 7/8 .
+\end{array}
+\]
+The scan benefits from adding the job. On the diagonal the best
+longer tests are lengths two and three, tied by Lemma~\ref{lem:curve}.
+Stopping at one beats both. The distinction between the two stopping
+tests is thus visible before any limit is taken.
+
+\paragraph{A large gap without any feedback advantage.}
+For example, take $u=1/2$ and full retention. The budget checks
+hold for every $d\ge1$ since now $m=2d$ and $md\tau=1/(5d)$.
+Through position $j\ge2$, even an adaptive policy must have drawn
+$j$ backgrounds to survive. Conditional freshness gives probability
+at most $2^{-j}$, attained by every permutation. Hence
+\[
+ C=D_0=1+\sum_{j=2}^{2d}2^{-j}=\tfrac32-2^{-2d},
+ \qquad \LP^+=\LP=2d .
+\]
+Here $\LP^+/D_0$ is asymptotic to $4d/3$ on a stock where
+feedback earns nothing extra. With forfeiture a policy can stop
+on a first replacement, so the permanent calculation alone cannot
+value that option.
+
+\subsection{Recovering the integer test from marginal budgets}
+
+Fix $\alpha$ and $R>1/M(\alpha)$. Again normalize $D_0=1$ and
+take any feasible $y$ of \eqref{eq:lp}. By the aggregate budget,
+\[
+           \sum_i y_iw_i\le R(d+1)+
+                   \sum_i y_i\pos{w_i-Rc_i}.
+\]
+By Lemma~\ref{lem:curve}, $R>1/L$. Apply Lemma~\ref{lem:low} to
+the labels with $w_i<\eta$ and $w_i>Rc_i$. Their contribution to
+the excess is at most $T'$, since no prefix can earn more than
+one. Each remaining positive excess has $w_i\in[\eta,1]$ by the
+singleton test. A large mass at comparable credits
+would let us draw a short list whose jobs interfere very little,
+by the coordinate budgets. The question is how short a list to use.
+
+For any $w\in[\eta,1]$,
+\[
+        w\sup_{\ell\ge1} T_\ell(w/R)=R f(\alpha,w/R)>1 .
+\]
+As $w\le1$, a finite $\ell\ge2$ witnesses strict inequality,
+even when the supremum is only a limit. By continuity this length
+works throughout a neighborhood, even if we use two different
+points there for the price and the cost. A finite subcover and a
+sufficiently fine subdivision of $[\eta,1]$ thus give bins $[t,h]$
+with a length $\ell$ per bin and a common $\rho>0$ such that
+\[
+                        t T_\ell(h/R)>1+\rho .
+\]
+Assign each boundary credit just once.
+
+In one bin take the labels with $w_i>Rc_i$ and let $N$ be the sum
+of their $y_i$. For $N>0$ draw $\ell$ indices independently with
+probabilities $y_i/N$. On any repeat use the empty list. Otherwise
+execute the tuple in its drawn order. Denote its indices by $i_r$.
+For a distinct tuple, the first retained term in \eqref{eq:pay}
+is $\alpha w_{i_1}\ge\alpha t$. In the terms involving $F_j$
+for $j\ge2$, first decrease prices to $t$, including the first
+price in the terminal sum. Now use Lemma~\ref{lem:pair} with
+truncation at one. Since $c_{i_r}\le h/R$,
+\[
+         F_j\ge (1-h/R)^j
+                   -2\sum_{r<s\le j}z_{i_r}\cdot z_{i_s}
+                   \qquad(2\le j\le\ell).
+\]
+Together the terms give expected payment at least
+\[
+       t T_\ell(h/R)-
+       2\ell\sum_{r<s}z_{i_r}\cdot z_{i_s} .
+\]
+The full pair sum covers each prefix, and the reduced prices in
+both parts of the payment have total weight at most $\ell$.
+Charging a factor $1-h/R$ at position one in the first term
+would miss the singleton advantage in the diagonal stock.
+
+Two positions coincide with probability $\sum_i(y_i/N)^2\le1/N$
+since $y_i\le1$. The probability of any repeat is therefore at
+most $\binom{\ell}{2}/N$, and a repeat costs at most $\ell$ from
+the common baseline $tT_\ell(h/R)$. For the nonnegative deduction
+we may average over all tuples before rejecting repeats. The mean
+$\bar z=\sum_i y_i z_i/N$ over these labels has one-norm at most
+one and maximum coordinate at most $2/N$ by the row budgets. Hence
+two independent positions have expected dot product
+$\norm{\bar z}_2^2\le2/N$. The lottery therefore earns at least
+\[
+                   tT_\ell(h/R)-5\ell\binom{\ell}{2}/N .
+\]
+Since no lottery beats one, $N\le5\ell\binom{\ell}{2}/\rho$.
+This also bounds the bin's excess.
+
+Summing the finitely many bounds and undoing the normalization gives
+$\LP/D_0\le R(d+1)+O_{\alpha,R}(1)$. Let $d$ tend to infinity
+and then $R$ decrease to $1/M(\alpha)$. The diagonal lower bound
+and $\LP^+\le\LP$ give the two limits in Theorem~\ref{thm:structure}.
+They are uniform. Otherwise on a sequence witnessing a fixed error,
+pass to $\alpha_d\to\alpha_*$ and apply Lemma~\ref{lem:move} in
+both directions to compare with the limits at $\alpha_*$. Continuity
+of $M$ rules out the error.
+
+Even the best fixed list therefore faces the coefficient $1/M$
+against either relaxation. To improve it against a policy we will
+use what its successful jobs can leave for one another. The next
+section gives the search that can exploit this information without
+observing the policy.

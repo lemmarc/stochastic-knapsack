@@ -20,7 +20,7 @@ tectonic --only-cached --untrusted --keep-logs --keep-intermediates summary.tex
 
 ## Expected results and limits
 
-Expect 25 manuscript pages and a one-page summary. Check for resolved references, complete glyphs and correct page breaks. Different resource bundles or additional PDF search mappings can change the bytes. Compare rendered pages as well as extracted text.
+Expect 28 manuscript pages and a one-page summary. Check for resolved references, complete glyphs and correct page breaks. Different resource bundles or additional PDF search mappings can change the bytes. Compare rendered pages as well as extracted text.
 
 See [Verification and evidence](VERIFICATION.md) for the scope of these checks.
 

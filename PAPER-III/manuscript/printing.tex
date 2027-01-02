@@ -1,0 +1,147 @@
+\section{When one approval suffices but printing is hard}\label{sec:printing}
+
+Consider the easiest possible inventory to store. All attainable
+arrival times are integers of the same parity and the public interval
+runs between two consecutive integers, starting at that parity.
+Every route then has constant success throughout the interval. One
+route maximizing success at the left endpoint serves \emph{every}
+law exactly. Finding a list that includes even a near winner can
+nevertheless cost the full order of the construction exponent.
+
+Use the Strongish Planted Clique Hypothesis
+(SPCH)~\cite[Hypothesis~1]{MRS}. For some fixed $0<\delta<1/2$,
+no uniform $n^{o(\log n)}$-time algorithm accepts an independent
+fair-edge graph on $n$ vertices with probability at most $1/3$
+and accepts with probability at least $2/3$ when a uniformly chosen
+set of $\lceil n^\delta\rceil$ vertices is made a clique, for all
+sufficiently large $n$. Use the deterministic prohibition for
+deterministic algorithms. Randomized SPCH counts algorithm coins as
+well as the graph~\cite[Definition~D.6]{KLLW}.
+
+\begin{theorem}[Printing before the request]\label{th:printer}
+Under deterministic SPCH no uniform deterministic algorithm prints
+an explicit menu for \eqref{eq:response} at $k=2$ in worst-case bit
+time $f(r)N^{o(r)}$ for any computable $f$, even with unlimited
+dispatch time. Under randomized SPCH the same exclusion holds for
+worst-case time over all tapes if, for each fixed request, the menu
+contains an additive answer with probability at least $2/3$.
+
+This holds both without a width restriction and with a public
+interval of fitting width at most two. It suffices to require the
+guarantee for point masses alone, or just for equal weights at two
+distinct positive integer deadlines. In the interval version even
+the parity condition above suffices. The graphs can be simple and
+layered, with $R$ arcs per route, unit minima and one positive
+integer increment per arc, activated independently with probability
+$1/R$. At the test cuts all singles fit and no triples fit.
+\end{theorem}
+
+\begin{proof}
+We give a self-contained derivation of the search obstruction
+shared with the companion revision of Paper~II. We use the repeated
+positions of \cite[Theorem~10]{stochastic-knapsack-component-PAPER-III-1.0.0}
+with a density gap in the spirit of \cite[Theorem~8]{MRS}. One
+mismatch alone would give a much smaller loss.
+
+Write $b=\lceil\log_2 n\rceil$. For each $4\le h\le b$ divide the
+vertices in order into $h$ nearly equal classes. Labels are cliques
+of size $L=\lceil64b/h\rceil$ within a class. A join requires all
+cross edges between two labels of different classes. Write $d=h-1$,
+$M=hd/2$. With planting, simultaneously for all $h$, a choice of one
+label per class realizing all $M$ joins exists with probability
+$1-o(1)$. Indeed the planted count per class has mean
+$\mu\ge n^\delta/(2b)\ge2L$ eventually and variance at most $\mu$
+by sampling without replacement. Sum the Chebyshev bound $4/\mu$
+over $O(b^2)$ classes. Under the null even half the joins occur
+for some labeling with probability at most
+\[
+ \sum_{h=4}^b n^{hL}2^M 2^{-L^2 M/2}
+ \le b\,2^{(65+1/2-768)b^2}.
+\]
+We ignored internal edges, chose the pairs to join and charged
+$L^2$ distinct independent edges per pair.
+
+Reject a simulation with an empty join relation. Apply the private
+chains of Appendix~\ref{s:links} with every row one and offset zero.
+Each left group selects a class label. Each right group selects a
+join for its class pair and reports its two endpoints to the
+respective left groups. There are $hd$ links and $R=4hd$ arcs per
+route. Make one change to the appendix. Share the two opposite tag
+intervals among all links of a class, keeping different classes
+disjoint. Each left choice thus repeats both tags $d$ times. Each
+right endpoint now compares with all $d$ repetitions in each order.
+For unequal labels exactly one order fails, losing $d$ distinct
+activation pairs against the ceiling attained by a complete labeling.
+All comparisons between different intervals are fixed.
+
+At $x_0=R+2A$ each lost pair has mass
+$R^{-2}(1-1/R)^{R-2}\ge1/(4R^2)$. Each missing join of the left
+choices forces a mismatch in its own right group. Fewer than half
+the joins would lose more than
+\[
+       \frac{Md}{8R^2}=\frac1{256h}>\varepsilon,
+       \qquad \varepsilon=\frac1{1024h}.
+\]
+Double only the increments. At $R+4A$ and $R+4A+1$ both tests now
+agree with the original one, by integrality. Use their closed span
+as the public interval when required.
+
+Fix the uniform request at those endpoints, or the point mass at
+the first. Run the printer without giving it the request. Scan each
+printed arc sequence, checking path validity and counting joins of
+its left choices. Accept the simulation on any valid witness with
+at least half the joins. On a complete instance an additive answer
+necessarily supplies one. On the good null event no such witness
+exists, even in a faulty output. This test works just as well if
+one route is returned for the supplied request.
+
+Enumeration, encoding and checks per route cost $n^{O(L)}$ bits
+and operations, by enumerating subsets and pairs with
+$O(L\log n+\log h)$-bit indices and tags. Reading and checking the
+output multiplies one plus printing time by at most $n^{O(L)}$.
+Run the simulations round-robin from the start of enumeration and
+take the first completed decision. For randomized printing take the
+union of witnesses from $h$ independent runs within each simulation.
+On a graph complete at every size the probability that any simulation
+fails is at most $\sum_{h\ge4}3^{-h}=1/54$. This controls even
+selection by running time.
+
+If the exponent were $q(r)=o(r)$, taken nonnegative, then for every
+fixed $h$ the upper limit of log running time divided by $\log^2 n$
+would be at most $C(1+q(1024h))/h$ with absolute $C$. Indeed the
+race costs at most polynomial overhead over that simulation and $n$,
+and $f(1024h)$ is fixed in this limit. Let $h$ grow to contradict
+the corresponding SPCH. The same race works for every fixed $h$
+in this analysis. It computes neither a prefactor nor a growth schedule.
+\end{proof}
+
+\paragraph{Two different obstructions.}
+On the networks of Section~\ref{sec:words} the generating requests
+identify their winners cheaply but collectively require many routes.
+Here the restricted interval can have an exact singleton menu but
+even printing a longer acceptable list faces the search barrier.
+Over the full width-two class, Theorem~\ref{th:exact} gives degree
+four, or two with a common baseline, for $k=2$ and
+$\varepsilon<1/32$. Without a width promise the degree is
+$\Theta(\log r)$. The construction of Section~\ref{sec:compute}
+achieves the corresponding orders of count in degree $O(r)$ time.
+Parameter factors may grow with $r$. The lower bound concerns uniform
+explicit construction, with no sharp coefficient and no conclusion
+about implicit storage without an access guarantee.
+
+Even before the linear bound, the deterministic Clique assumption in
+Appendix~\ref{s:grid} ruled out logarithmic printing degree. Scan a
+response menu on the supplied ordered pair of
+Theorem~\ref{th:timing}(2), evaluating each route exactly by counting
+fitting pairs as in Appendix~\ref{s:print}. This gives that theorem's
+$o(r^{1/4})$ exclusion for printers. The stronger exponent here uses
+a different hypothesis and drops the order restriction. For unrestricted order the single-cut comparisons of
+\cite[Theorems~10--11]{stochastic-knapsack-component-PAPER-III-1.0.0}
+already transfer to printers. On those instances with unit minima,
+doubling increments turns a cut $x$ into the equivalent pair
+$2x-R,2x-R+1$. Scan by exact fitting-pair counts. This gives the
+deterministic Clique exclusion with exponent $o(r^{1/3})$, and
+under their separate 3-SAT hypothesis the exclusion of
+$2^{O(r^a)}N^{O(r^{1-b})}$ for fixed $a>0$, $0<b<1$.
+The same transfer applies to the companion single-cut proof.
+The two integer deadlines are distinct but do not test different events.

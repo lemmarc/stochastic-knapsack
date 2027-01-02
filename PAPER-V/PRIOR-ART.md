@@ -1,3 +1,5 @@
 # Prior work and attribution
 
 Dean, Goemans and Vondrák give attempt-variable bounds and the random diagonal construction. Argmina gives the permanent-payment dimensional lower example. See [the opening section](manuscript/sections/opening.tex) for the comparison with Vondrák’s thesis, Erich124’s reported factors and subset approach, and Lu and Squillante’s short paper. The manuscript mentioned by Erich124 and the longer IBM report were unavailable. The comparison makes no claim about their full results.
+
+The [original article](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-V/manuscript/manuscript.pdf) develops the physical comparison. Sections 7–8 reuse that analysis and the rank and low-price arguments of [V-A §§2–3](../SUPPLEMENT-V-A/supplement/supplement.pdf). A finite prefix search and a tail bound make the rank comparison constructive. Appendix D replaces the rectangle calculation. The earlier explicit guarantee and the exact predetermined-axis proof remain in V-A.

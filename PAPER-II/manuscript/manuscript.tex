@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Recovering Feasible Decisions at Exact Stochastic Capacities},pdfauthor={Lemmarc},
-  pdfsubject={Preprint, version 2.0.0}}
+  pdfsubject={Preprint, version 2.1.0}}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -21,14 +21,14 @@
 \clubpenalty=6000
 \title{Recovering Feasible Decisions at Exact Stochastic Capacities}
 \author{Lemmarc}
-\date{Version 2.0.0 --- January 1, 2027}
+\date{Version 2.1.0 --- January 2, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
 A list of decisions must serve capacity tests that have yet to be
 specified. Every feasible target must have one listed substitute
-working at all thresholds. This revision of Lemmarc's Paper~II
-(version 1.1.0) focuses on its recovery theorems and proofs. For subsets and independent sets of one
+working at all thresholds. A small rounding error can move
+an entire atom across a threshold. For subsets and independent sets of one
 matroid with independent finite nonnegative rational load tables,
 we construct such lists in $2^{\mathrm{poly}(r)}N^{O(r)}$ deterministic
 bit operations and at most as many independence queries, where
@@ -43,6 +43,11 @@ for a short list of anchors. Hereditary feasibility permits deletion
 to absorb rounding errors. For compulsory scalar decisions we instead
 minimize an exact translation. This yields the same order of work for
 static paths and for matroid bases with a fixed number of class counts.
+For paths even one supplied deadline already forces the linear order
+of the exponent under the Strongish Planted Clique Hypothesis.
+Paired travel times turn inconsistent choices into a probability
+loss, ruling out uniform deterministic $f(r)N^{o(r)}$ time for any
+computable $f$.
 \end{abstract}
 \input{introduction}
 \input{lists}
@@ -51,6 +56,7 @@ static paths and for matroid bases with a fixed number of class counts.
 \input{finish}
 \input{paths}
 \input{discussion}
+\input{deadline}
 \section*{Contributions and AI use}
 Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The maintainer selected the research questions and supplied literature leads. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational checks concern finite examples. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
 

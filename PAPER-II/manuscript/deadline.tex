@@ -1,0 +1,184 @@
+\section{The cost of finding one path}\label{sec:one}
+
+An envelope can be short. For each positive multiple of $\varepsilon$
+up to one, keep a route reaching that success level earliest, if
+attainable. Add any route. At every deadline this loses at most
+$\varepsilon$ against the best route, by rounding its success down.
+Even if we are told which deadline matters, how fast can we find
+one route to keep?
+
+We use the Strongish Planted Clique Hypothesis (SPCH) of
+Manurangsi, Rubinstein and Schramm~\cite[Hypothesis~1]{MRS}.
+For some fixed $0<\delta<1/2$ there is no uniform
+$n^{o(\log n)}$-time test with both of the following guarantees for
+all sufficiently large $n$. On $n$ vertices with independent fair
+edges it accepts with probability at most $1/3$. After completing a
+uniformly chosen independent sample of $\lceil n^\delta\rceil$
+distinct vertices to a clique it accepts with probability at least
+$2/3$. We use the deterministic prohibition for deterministic
+algorithms. Randomized SPCH prohibits randomized tests, including
+their coins in both probabilities~\cite[Definition~D.6]{KLLW}.
+Time throughout is worst-case bit time, including every random tape.
+
+\begin{theorem}[One exact deadline]\label{th:one}
+Under deterministic SPCH no uniform deterministic algorithm returns
+a path of success at least $\max_S F_S(x)-\varepsilon$ at a supplied
+positive integer deadline $x$ in time $f(r)N^{g(r)}$, with any
+computable $f$ and $g(r)=o(r)$. Under randomized SPCH the same holds
+for randomized algorithms succeeding with probability at least $2/3$
+on each input.
+
+It suffices to consider $r=1024h$ for integers $h\ge4$, simple directed
+layered graphs with $R$ arcs on every path, and independent binary
+integer times with minimum one and probability $1/R$ of exceeding
+it. Every single increase fits and no three fit.
+\end{theorem}
+
+This matches the order of the exponent in Theorem~\ref{p:main} for
+uniform search. It gives no leading constant or bound on the best
+prefactor. The randomness that defines a path's value is separate
+from any coins used to find it.
+
+\subsection{Why use a density gap?}
+
+If just one of many consistency checks fails, a deadline may detect
+it too rarely. We require a positive fraction of failed checks.
+Under SPCH, Manurangsi, Rubinstein and Schramm~\cite[Theorem~8]{MRS}
+exclude constant-factor approximation of Densest $h$-Subgraph in
+$f(h)n^{o(h)}$ time even on graphs containing an $h$-clique.
+We give the short colored version we need directly. This avoids
+a randomized graph product and lets one test handle all accuracy
+factors.
+
+Put $b=\lceil\log_2 n\rceil$. For each $4\le h\le b$ partition the
+vertices in their given order into $h$ classes as equal as possible.
+A label of a class is a clique of size $L=\lceil64b/h\rceil$ in it.
+Two labels of different classes are joined if all cross edges are
+present. Write $d=h-1$ and $M=hd/2$. A labeling chooses one label
+per class and can realize at most $M$ joins.
+
+With planting, with probability $1-o(1)$ every one of these problems
+has a labeling realizing all joins. Indeed, each class contains a
+number of planted vertices of mean $\mu\ge n^\delta/(2b)$ and
+variance at most $\mu$ by nonpositive covariance of distinct
+membership indicators. Eventually $\mu\ge2L$. Chebyshev's inequality
+bounds the probability of fewer than $L$ by $4/\mu$, and there are
+$O(b^2)$ classes in total.
+
+Without planting, with probability $1-o(1)$ no labeling at any of
+these sizes realizes even $M/2$ joins. Count subsets before testing
+internal edges. Specifying the class pairs to be joined requires
+disjoint sets of $L^2$ independent edges per pair. For fixed $h$
+the union bound is at most
+\[
+ n^{hL}2^M 2^{-L^2 M/2}
+ \le 2^{65b^2+b^2/2-768b^2},
+\]
+since $hL\le65b$ and $L^2M/2\ge1024b^2(1-1/h)$. Sum over at most
+$b$ choices of $h$.
+
+\subsection{A deadline that rewards agreement}
+
+Reject this value of $h$ if any class pair has no join. Otherwise,
+in series place one group per class pair. Between consecutive group
+boundaries put a directed chain of four arcs per available join,
+with its own three internal vertices in consecutive layers. The
+resulting graph is simple. A path chooses one join per group and
+reports each class $d$ times. Its $R=4M$ arcs come in pairs, one
+pair per endpoint report. There is no separate guess of the labels
+the reports are supposed to match.
+
+Give all labels distinct positive consecutive integer tags, including
+class identity. Take $B$ one more than three times the largest tag.
+A report of $t$ supplies increments $B-t,B+t$ on its two arcs.
+Each arc independently takes time one plus its increment with
+probability $1/R$, and one otherwise. Set $x=R+2B$. Any single
+activation fits, and three increments exceed $2B$. Both activations
+of one report fit exactly. Between reports of $t,u$ the four tests
+are
+\[
+\begin{array}{c|cc}
+ & B-u & B+u\\ \hline
+ B-t & \text{always} & u\le t\\
+ B+t & t\le u & \text{never}
+\end{array}
+\qquad
+\#\text{ fitting pairs}=2+\mathbf 1_{\{t=u\}} .
+\]
+For example, at $B=10$ the tags 2 and 3 give sums $15,21,19,25$.
+Replacing 3 by 2 makes both mixed sums exactly 20. Counting equality
+is what gives agreement its extra success.
+
+Let $H$ be the formal success probability obtained by awarding this
+extra pair to every two reports of the same class. It is an upper
+bound and is attained whenever all joins can be realized together.
+For a path $Q$ let $n_{ia}$ count reports of label $a$ in class $i$.
+Events specifying exactly two active arcs are disjoint. Zero and
+one activation contribute equally for all paths. Thus
+\[
+ H-F_Q(x)=R^{-2}(1-1/R)^{R-2}D,\qquad
+ D=\frac12\sum_i\Big(d^2-\sum_a n_{ia}^2\Big).
+\]
+Indeed $D$ counts unequal unordered pairs within classes. Each costs
+at least $1/(4R^2)$ since $(1-1/R)^{R-1}\ge e^{-1}$.
+
+Decode any most frequent label in each class, of multiplicity $m_i$.
+Since $\sum_a n_{ia}^2\le dm_i$, we have
+$2D\ge d\sum_i(d-m_i)$. Every missing join between decoded labels
+needs a report differing from its decoded label in that very group.
+Different groups use different reports. Fewer than $M/2$ realized
+joins would therefore cost
+\[
+ H-F_Q(x)>\frac{dM}{16R^2}=\frac1{128h}>\frac1{1024h}.
+\]
+The repeated comparisons turn a constant fraction of missing joins
+into a loss of order at least $1/h$. On a complete instance every
+valid additive answer decodes to at least half the joins. On any
+instance we can check path validity and the decoded joins directly.
+We never need to know how close the true optimum is to $H$ there.
+
+\subsection{One program for arbitrary accuracy factors}
+
+Enumerate at most $h n^L$ labels and $M n^{2L}$ chains by testing
+subsets and cross edges. Each index and numerical datum uses
+$O(L\log n+\log h)$ bits. Construction, input length $N$ including
+the supplied deadline and accuracy, and verification of one path
+are bounded by $n^{O(L)}$ with absolute constants.
+
+For each $h$ run the proposed algorithm once, or independently $h$
+times in the randomized case, at $r=1024h$. Accept this simulation
+if any valid output decodes to at least half the joins. Reject
+malformed outputs. Interleave all simulations one step at a time
+\emph{starting with construction}. Return the decision of the first
+to finish. The winner can depend on the coins. On a graph complete
+at all sizes the probability that \emph{any} simulation fails is at
+most $\sum_{h\ge4}3^{-h}=1/54$ in the randomized case. On a graph
+with no half-dense labeling no simulation can accept. The preceding
+graph estimates now give the two required probabilities.
+
+For every fixed $h\ge4$, eventually that simulation is present.
+Separate tapes and round-robin scheduling take at most a fixed
+polynomial in $n,b$ and the time of that simulation alone. Replacing
+$g$ by its positive part if necessary, the total time $T$ satisfies
+\[
+ \log_2 T\le O(\log n)+O_h(1)
+       +C(1+g(1024h))\lceil64b/h\rceil\log_2 n
+\]
+for an absolute $C$. The fixed term absorbs $f(1024h)$. Divide by
+$(\log_2 n)^2$ and take the upper limit in $n$. The result is at
+most $64C(1+g(1024h))/h$ for every fixed $h$. Letting $h$ grow gives
+zero for the same program, contradicting SPCH. No exponent bound
+needs to be evaluated. This proves Theorem~\ref{th:one}.
+
+\paragraph{What changed from the earlier comparison?}
+The three versus two successful sign pairs already appear in
+\cite[proof of Theorem~5]{stochastic-knapsack-component-PAPER-II-1.1.0},
+where the other sign comes from an onward request.
+Repeated binary comparisons already occur in
+\cite[Theorem~10]{stochastic-knapsack-component-PAPER-III-1.0.0}.
+Its proof can also use a density gap by adding the disjoint losses
+over all missing joins. The new scale comes from this combination.
+The construction here dispenses with the position groups by decoding
+the endpoint reports themselves. The companion revision of Paper~III
+uses the earlier position groups for the same obstruction in approval
+menus. Neither argument requires the other revision.

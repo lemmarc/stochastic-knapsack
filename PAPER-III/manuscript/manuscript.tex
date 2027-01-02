@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={How Many Routes Must Be Approved Before the Deadline Law Is Known?},pdfauthor={Lemmarc},
-  pdfsubject={Preprint, version 2.0.0}}
+  pdfsubject={Preprint, version 2.1.0}}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -21,7 +21,7 @@
 \clubpenalty=6000
 \title{How Many Routes Must Be Approved\\Before the Deadline Law Is Known?}
 \author{Lemmarc}
-\date{Version 2.0.0 --- January 1, 2027}
+\date{Version 2.1.0 --- January 2, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -30,7 +30,7 @@ deadlines, then chooses one route before observing any draws.
 For independent nonnegative rational arc tables on layered graphs,
 how many approvals suffice for additive error $\varepsilon$ in
 expected on-time probability? Put $r=1/\varepsilon$. At $k\ge2$
-and large $r$ the worst minimum degree in the input bit length is
+and large $r$ the worst minimum degree in the input bit length $N$ is
 $\Theta(\min\{ak,r,k\log(2r)/\log(2k)\})$ when every fitting
 realization has at most $a$ activations above arc minima. Omit $ak$
 without this promise. One unknown deadline has degree zero.
@@ -40,7 +40,13 @@ joint threshold distinguishes location assumptions. At common
 designated totals the degree is $\Theta_d(\log(2r)/\beta)$ for
 marginal atoms of mass at least $\beta$, but $\Theta_d(r^2/\beta)$
 when only both closed sides have that mass, $0<\beta\le1/2$.
-We separate these representation bounds from construction time.
+Yet under the Strongish Planted Clique Hypothesis even printing
+a menu for two deadlines rules out uniform deterministic
+$f(r)N^{o(r)}$ time for any computable $f$. For $k=2$ at width two the count
+degree stays bounded. On the hard intervals all deadlines test the
+same event, so one route suffices exactly.
+Scanning a successful list distinguishes complete instances
+of a labeling problem from those with few compatible pairs.
 \end{abstract}
 \input{introduction}
 \input{selection}

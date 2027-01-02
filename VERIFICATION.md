@@ -9,7 +9,7 @@ The reviews used OpenAI Codex. There has been no independent human mathematical 
 - [Recovering Feasible Decisions at Exact Stochastic Capacities](PAPER-II/VERIFICATION.md)
 - [How Many Routes Must Be Approved Before the Deadline Law Is Known?](PAPER-III/VERIFICATION.md)
 - [Partial Protection and the Limits of Ordered Stochastic Knapsack](PAPER-IV/VERIFICATION.md)
-- [When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack](PAPER-V/VERIFICATION.md)
+- [The Value of Feedback in Stochastic Knapsack with Many Resources](PAPER-V/VERIFICATION.md)
 - [Rank Bounds and Fixed Orders Under Permanent Payment](SUPPLEMENT-V-A/VERIFICATION.md)
 - [One Order for All Residual Capacities in Stochastic Knapsack](PAPER-VI/VERIFICATION.md)
 - [Preapproved Orders and Paid Observations in Stochastic Knapsack](PAPER-VII/VERIFICATION.md)

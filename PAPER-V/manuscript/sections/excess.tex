@@ -1,0 +1,413 @@
+\section{Exponential inventories and the interior separation}\label{sec:excess}
+
+In Example~\ref{ex:scan}, give each job price $u$ so that each axis
+yields nearly one unit in expectation under feedback. Can we earn
+more before the scans begin? Suppose an early job pays $a$ and, with probability
+$p$, makes one axis unavailable. If we can still scan every remaining
+axis, the gain is about $a-p$. The difficulty is to make $a>p$ while
+keeping the best fixed payment close to $L$. The same early jobs are
+available to the list, which can even put a scan first.
+
+Figure~\ref{fig:profiles} illustrates the decision on four axes.
+In this illustration alone, two independent jobs each fill a uniformly
+chosen axis of their own pair, leaving all other loads zero. For each
+possible pair $E$ of filled axes, offer a scan job $T_E$ that leaves
+$E$ untouched. On the other two axes it puts $s$ in the first group
+and $t$ in the second, where $t=1/4$ and $s$ is equally likely to be
+$t+1/3$ or $t+2/3$, independently across jobs. All prices are one.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}cccclc@{}}
+\toprule
+ & \multicolumn{2}{c}{Axes filled} & & \multicolumn{2}{c}{Choice after observation}\\
+\cmidrule(lr){2-3}\cmidrule(l){5-6}
+History & Group 1 & Group 2 && Exempt axes $E$ & Loads of $T_E$\\
+\midrule
+$A$ & $1^+$ & $2^-$ & $\longrightarrow$ & $E_A=\{1^+,2^-\}$ & $(0,s\mid t,0)$\\
+$B$ & $1^-$ & $2^+$ & $\longrightarrow$ & $E_B=\{1^-,2^+\}$ & $(s,0\mid 0,t)$\\
+\bottomrule
+\end{tabular}
+\caption{Two of four histories, with coordinates ordered $+,-$ in each
+group. Feedback postpones the choice of $T_E$ until both outcomes are
+known. Fix $T_{E_A}$ first and then try groups 1 and 2. On the draws
+in row $B$ the unit load on $1^-$ already causes overflow. Putting
+the same scan last leaves the same obstruction to joint fit.}
+\label{fig:profiles}
+\end{figure}
+
+The construction below repeats this decision across many groups.
+A single prescribed scan job must anticipate every early peak.
+There is a second problem. A list might omit the scans altogether,
+so that it never has to make this prediction. We give each early job
+a fresh symbol that determines how much room future peaks will need.
+This makes even the last peak in a list of early jobs vulnerable to
+a wrong prediction. Thus the profile tests a list that includes even
+one scan, while the letter tests a list that avoids all scans.
+The distinction matters because a fixed list chooses its own length.
+
+\subsection{An independent label for each possible choice}
+
+Fix an even integer $g\ge2$, a probability $0<p<1$ and a price $a>p$.
+We choose them later. For an integer $m\ge1$ let $d=gm$. Split the axes into
+groups $G_1,\ldots,G_m$ of size $g$, each with equal sides $+$ and $-$.
+A \emph{profile} $E$ on a collection of groups exempts at most one
+axis in each. Identify $E$ with the set of exempt axes. Allowing
+no exemption in a group lets us use all its axes after a low draw.
+Put
+\[
+ k=d^3,\qquad u=d^{-2},\qquad r=1-u,\qquad
+ \xi=\frac{3^{-k}}{10(m+dk)} .
+\]
+We need a background $\xi$ small enough to coexist with the most
+delicate scan, yet larger than the room left by any early peak.
+
+Order the $N_g=\sum_{j=0}^m g^j$ words of length at most $m$ on
+$\{1,\ldots,g\}$ lexicographically, always putting a proper prefix
+first. For side $\sigma=+$ use the increasing alphabet, and for
+$\sigma=-$ the decreasing alphabet. With ranks starting at one, put
+\[
+ x_\sigma(\omega)=\frac{\xi}{100}\,
+       4^{\operatorname{rank}_\sigma(\omega)-N_g}.
+\]
+Both scales grow by at least a factor of four on any proper extension.
+For words neither of which extends the other, the first different
+letter orders them oppositely on the two sides. Thus a continuation
+can allow for all its prefixes on both sides, whereas an unrelated
+word costs too much on one side.
+
+For instance, consider a proposed peak in group two. A job in group
+one writes the scales for its random letter. If the letter is 1 and
+the next job was chosen for 2, the increasing order makes the old
+load small on the plus side. On the minus side, however,
+$x_-(1)\ge4x_-(2)$, while the proposed peak there leaves just
+$2x_-(2)$ free. Interchanging 1 and 2 interchanges the endangered
+sides. A matching choice leaves enough room on both. We now specify
+the loads that implement these tests, including what they do on groups
+other than these two.
+
+\paragraph{Early jobs.}
+For each $s=1,\ldots,m$, each word $\omega$ of length $s-1$ and
+each profile on $G_1,\ldots,G_{s-1}$, supply one label of price $a$.
+Draw independently a uniform letter $t$, a Bernoulli indicator of
+mean $p$ and a uniform axis in $G_s$.
+\begin{itemize}
+\item Earlier groups receive $\xi$ off the exemptions and zero on them.
+\item In $G_s$ put $\xi$ everywhere. On indicator one, replace the
+entry on the drawn axis, say on side $\sigma$, by $1-2x_\sigma(\omega)$.
+We call this a peak.
+\item In every later group put $x_\sigma(\omega t)$ throughout
+side $\sigma$, for both sides. Here $\omega t$ appends the new letter.
+\end{itemize}
+
+\paragraph{Scan jobs.}
+For each full profile $E$, target axis $c\notin E$ and index
+$1\le i\le k$, supply one late label of price $u$. Put zero on $E$
+and $\xi$ everywhere else, \emph{including} $c$. At $c$ add $3^{-i}$
+with probability $r$ or $1-3^{-i}$ with probability $u$.
+Call the latter outcome a late peak. For either type, a draw without
+a peak is low.
+
+Take the product of all label laws before play. Even labels with
+the same target and index under different profiles have separate
+coins. Dependence within a vector lets one letter affect many future
+groups. Every singleton fits since $0<x_\sigma\le\xi/100$ and
+$\xi<3^{-k}$. All entries and probabilities are rational for rational
+$p$, and we will also take $a$ rational.
+
+\subsection{Protecting every realized peak}
+
+Try one early label per stage in increasing order, using the observed
+word and exempting exactly the previous peaks. A peak is recognizable
+by an entry above $1/2$. After stage $s<m$ the load just drawn on
+any known side of $G_{s+1}$ determines $\omega t$ by injectivity.
+The final letter is unnecessary. Thus each choice uses only past
+vectors.
+
+At a peak on side $\sigma$ the previous loads on its axis come from
+successive nonempty prefixes ending at $\omega$. They sum to at most
+$(4/3)x_\sigma(\omega)<2x_\sigma(\omega)$. All later jobs leave that
+axis untouched. Away from peaks, each early entry is at most $\xi$.
+
+Use the resulting full profile to scan every remaining axis in turn,
+in order $k,k-1,\ldots,1$, moving on at its first peak or exhaustion.
+Before a peak at $i$, the earlier low additions on its axis sum to
+less than $3^{-i}/2$. Over the entire path all other contributions
+on this axis, including the backgrounds of the scan itself and all
+later scans, sum to at most
+$(m+dk)\xi=3^{-k}/10$. Together they leave room for the peak.
+On an axis with only lows the additions sum to less than $1/2$.
+Thus every path fits and we stop with the whole bank.
+
+Conditional on the early history, the chosen scans still have fresh
+trials. Each earns $u\sum_{i=0}^{k-1}r^i=1-r^k$ in expectation.
+The expected number of early peaks is $mp$. We claim
+\begin{equation}\label{eq:stock-adaptive}
+ ma+(d-mp)(1-r^k)\ \le\ C\ \le\ d+1+(a-p)(m+1/p).
+\end{equation}
+The left side is the exact payment in expectation of the rule just
+given. To bound the optimum, count early and late attempts $J,J'$
+of any policy, including a possible failure. Each successful peak
+uses more than half an axis, so at most $d+1$ peaks are attempted.
+Moreover, once a stage has been tried, every axis of its group carries
+at least $\xi$. A peak on any repeat of that stage must fail.
+If $R$ counts these repeat attempts, repeat status is known before
+the draw. By freshness,
+\[
+ p\E J+u\E J'\le d+1,\qquad p\E R\le1,\qquad J\le m+R .
+\]
+The expected payment is at most $a\E J+u\E J'$, proving the upper
+bound since $a>p$. As $r^k\le e^{-d}$, \eqref{eq:stock-adaptive}
+gives $C/d\to1+(a-p)/g$ uniformly over all retentions.
+
+\subsection{Tests for an arbitrary fixed prefix}
+
+Early and late describe label types. A list may reverse the stages,
+repeat a stage with different labels, or interleave partial scans
+with either type. We may sort a prefix to test joint fit since loads
+are nonnegative. We must still use its original order for payment.
+Write
+\[
+ w=p(1-1/g),\qquad Q=1-w,\qquad H=1-w/2 .
+\]
+Here $w$ is the probability of a peak outside one prescribed axis of
+its group.
+
+\begin{lemma}\label{lem:profile-test}
+For a fixed prefix with $j$ early and $h$ late jobs,
+\[
+\begin{aligned}
+ F_j&\le H Q^{j-1} &&(h=0,\ j\ge2),\\
+ F_{j+h}&\le Q^j r^{\pos{h-d}}\le r^{-d}Q^j r^h
+       &&(h\ge1,\ j\ge0).
+\end{aligned}
+\]
+An early singleton has $F_1=1$.
+\end{lemma}
+\begin{proof}
+All tests are on the original independent draws of the prescribed
+labels, without conditioning on reaching any position.
+First suppose $h\ge1$. Designate any one late label by position.
+Its load of at least $\xi$ on every nonexempt axis exceeds every
+early peak's slack. Each early label must be low or peak at the
+designated exemption in its group, if there is one. Each of these
+independent events has probability at most $Q$, giving $Q^j$
+wherever the designated label occurs.
+
+Among scan labels targeting one axis, only a unique least index
+can carry a peak. A peak at $i$ and a companion at $i'\le i$ use
+at least
+\[
+ (1-3^{-i}+\xi)+(3^{-i'}+\xi)\ge1+2\xi>1 .
+\]
+At a tie, omitting the background could give equality and hence fit.
+At most $d$ positions escape the forced low outcomes. Their locations
+are determined by the list, and the required low trials are independent
+of one another and of the early tests. This proves the second bound.
+
+Now suppose $h=0$ and $j\ge2$. Sort by stage, breaking ties by
+position. Each job before the last must be low or peak at the
+exemption prescribed by its successor. For equal stages even that
+peak is impossible. These tests use only the respective indicators
+and axes and contribute at most $Q^{j-1}$.
+
+The last job in stage order has no successor. If its stage repeats
+it must be low anyway. Otherwise compare its prescribed word with the
+\emph{first} job's word in stage order extended by its fresh letter. This extension
+is no longer than the last word. At most one value of the letter
+makes it a prefix, counting equality. On a mismatch the words are
+incomparable, so on one entire side the first job contributes at
+least four times the last scale. A last peak there cannot fit.
+Given a last peak, its uniform axis therefore passes this test with
+probability at most $1/g+(1-1/g)/2$. Including a low gives the bound
+$1-p+p(1+1/g)/2=H$. The test uses only the first job's fresh letter
+and the last indicator and axis, independent of all preceding tests.
+Multiplication gives the first bound.
+\end{proof}
+
+\subsection{Two strict losses in the payment}
+
+Suppose $b>0$. Put $\lambda=-\log Q$, $\kappa=\lambda-w>0$ and
+$c_*=a/w>1$. We seek enough slack below $L$ to absorb the price
+multiplier $c_*$. A list using both types must pay for at least one
+early prediction in its \emph{terminal} survival probability.
+To keep this loss while accounting for the retained shares, track
+$z=Q^j r^h$ on successive prefixes, starting at one.
+
+For any step $\ell$ with preceding product $z_{\rm prev}$,
+Lemma~\ref{lem:profile-test} gives $F_\ell\le r^{-d}z_{\rm prev}$.
+Indeed before the first scan we use $F_j\le Q^{j-1}$, including
+the singleton. Once a scan is present we even have $F_\ell\le r^{-d}z$.
+The product drops by $wz_{\rm prev}$ or $uz_{\rm prev}$ according
+to the type. Hence
+\[
+ v_\ell F_\ell\le r^{-d}c_*(z_{\rm prev}-z).
+\]
+This telescopes in execution order. At the end write $y=-\log z$.
+Since $j\ge1$ and $-\log r\ge u$, the total price satisfies
+\[
+ ja+hu\le c_*(jw+hu)\le c_*(y-j\kappa)\le c_*(y-\kappa).
+\]
+Using the stronger terminal bound in \eqref{eq:pay}, the payment
+is at most
+\begin{equation}\label{eq:mixed-gap}
+ r^{-d}c_*\big[\alpha(1-e^{-y})+b(y-\kappa)e^{-y}\big]
+ \ \le\ r^{-d}c_*\big[\alpha+b e^{-1/b-\kappa}\big].
+\end{equation}
+The bracket on the left peaks at $y=1/b+\kappa$. The bracket on
+the right falls strictly below $L$ even for a single early job.
+For a list of scans alone the same proof uses multiplier one and
+deduction zero, giving $r^{-d}L$.
+
+For early jobs alone the last peak test reduces \emph{every} prefix
+bound after the singleton. In units of $c_*$ the retained sum before
+multiplication by $\alpha$ is at most
+\[
+ w+wH\sum_{i=2}^j Q^{i-1}=w+HQ-HQ^j=1-wQ/2-HQ^j
+ \qquad(j\ge2).
+\]
+The terminal contribution before multiplication by $b$ is at most
+$wjH Q^{j-1}$. Set $x=\lambda j$ and
+$K=wH/(Q\lambda)=\sinh(\lambda)/\lambda$. The payment divided by
+$c_*$ is bounded by
+\[
+ \alpha(1-wQ/2)+(bKx-\alpha H)e^{-x}.
+\]
+Maximizing over real $x\ge0$ at $1+\alpha H/(bK)$ gives
+\[
+ P(w)=\alpha(1-wQ/2)+bK\exp\bigl(-1-\alpha H/(bK)\bigr).
+\]
+Since $K=1+O(w^2)$ and $H=1-w/2$, the continuous extension satisfies
+\[
+ P(0)=L,\qquad P'(0+)=-\frac{\alpha}{2}(1-e^{-1/b}).
+\]
+This loss needs $\alpha>0$, whereas the strict loss
+in \eqref{eq:mixed-gap} needs $b>0$. The remaining choices are a
+singleton early job paying $c_*w$ and the empty list paying zero.
+
+\subsection{One inventory for an interval of retentions}
+
+Fix a nonempty compact interval $I\subset(0,1)$. The derivative
+above is uniformly negative at zero and jointly continuous nearby
+in $w,\alpha$. Choose a small rational $w>0$ such that $w<L$ and
+$P(w)<L$ on $I$. For this $w$ all three bounds in the next maximum
+are continuous and strictly below $L$. Compactness lets us take a
+rational $c_*>1$ with
+\[
+ c_*\max\{w,P(w),\alpha+b e^{-1/b-\kappa}\}<L
+ \qquad(\alpha\in I).
+\]
+Now choose $g$ even and large enough that $g/(g-1)<c_*$, and put
+$p=wg/(g-1)$ and $a=c_*w$. Then $0<p<a<1$. These parameters stay
+fixed as $m$ grows. All lists obey the common bound $D_0\le r^{-d}L$.
+
+Conversely, with no exemptions take $\ell=\lfloor1/(bu)\rfloor$
+descending scan jobs on one axis. Eventually $1\le\ell\le k$
+throughout $I$. Crediting just the all-low event on each prefix gives
+\[
+ D_0\ge\alpha u\sum_{i=1}^{\ell}r^i+bu\ell r^\ell
+      =\alpha r(1-r^\ell)+bu\ell r^\ell .
+\]
+Uniformly on $I$, $u\ell=1/b+O(u)$ and
+$r^\ell=e^{-1/b}+O_I(u)$ by expanding $\log(1-u)$.
+Thus $D_0\to L$ uniformly since $r^{-d}\to1$.
+Combining this with \eqref{eq:stock-adaptive} gives
+\[
+ \sup_{\alpha\in I}
+ \left|\frac{L(\alpha)C}{dD_0}-(1+\epsilon_I)\right|\longrightarrow0,
+ \qquad \epsilon_I=\frac{a-p}{g}>0.
+\]
+In any sufficiently large dimension $D$, use $d=g\lfloor D/g\rfloor$
+and append $D-d<g$ zero coordinates. These add no information
+or load, so both values are unchanged and $d/D\to1$.
+This proves the strict lower comparison in Theorem~\ref{thm:structure}.
+The limit here concerns the exhibited stocks. For the unrestricted
+suprema it gives a lower bound on the liminf.
+
+\subsection{How many labels does the gain require?}
+
+Write $A_0=g(g+1)$. The early and late counts are
+\[
+ n_E=\sum_{s=1}^m A_0^{s-1},\qquad
+ n_L=k\sum_E(d-|E|)=kdg(g+1)^{m-1}.
+\]
+Indeed each earlier stage allows $g$ letters and $g+1$ exemption
+choices. Each axis is exempt in exactly $(g+1)^{m-1}$ full profiles.
+Thus $\log n/d\to\log(A_0)/g$, also after padding.
+
+Fix interior $\alpha$ and choose $I$ containing it. For each fixed
+$0<\delta<\epsilon_I$ this supplies an exponential upper bound on
+the minimum label count $n_{\min}$ for $LC/(dD_0)\ge1+\delta$ in
+every sufficiently large dimension. Conversely, Proposition~\ref{prop:inventory}
+with tolerance $\delta/(2L)$ forces
+\[
+ \frac{\delta d}{2L}\le
+ A_{\alpha,\delta}\bigl(1+\log(d(n+1))\bigr)
+\]
+for a finite positive constant $A_{\alpha,\delta}$. Hence
+$\log(n+1)\ge c_{\alpha,\delta}d-O(\log d)$ with $c_{\alpha,\delta}>0$,
+proving $\log n_{\min}=\Theta_{\alpha,\delta}(d)$.
+This gives no critical exponential rate. Adding worthless zero-load
+jobs can increase the count without changing either value.
+
+The construction also escapes the other restrictions
+of \cite[Theorem~2.5]{stochastic-knapsack-component-PAPER-V-1.0.0}. The first early job has positive load
+on every original axis. For $m\ge2$ two distinct stage-two labels
+cannot fit together if either peaks. Any deletion rule making all
+survivors fit almost surely must therefore delete at least one of
+these two labels with individual probability at least
+$(1-(1-p)^2)/2$, by a union bound.
+
+\paragraph{Precision and histories.}
+The explicit input is large even per label. With $g,p,a$ fixed,
+listing every coordinate as a reduced binary ratio without padding or sharing
+takes $\Theta(n_E N_g)$ bits. Each early label has at most $g(g+1)$
+outcomes. A background needs $O(k+\log d)$ bits and a scale needs
+$O(k+N_g)$, so a stage-$s$ label costs
+$O(dk+(m-s+1)N_g)$ bits. Summing the geometric counts gives
+$O(dk(n_E+n_L)+n_E N_g)=O(n_E N_g)$, including the late labels.
+For a last-stage word $\omega$ the two rank deficits satisfy
+\[
+ \sum_{\sigma\in\{+,-\}}(N_g-\operatorname{rank}_\sigma(\omega))
+ =N_g-m+g .
+\]
+Indeed $m-1$ proper prefixes precede it twice, $g$ children follow it
+twice and each incomparable word follows it once. On one side the
+peak denominator thus needs $\Omega(N_g)$ bits even after cancellation
+of a factor two. A fixed fraction of early labels are at this stage.
+Denominators can have doubly exponential magnitude in $d$.
+
+The policy observes $m-1$ letters and one of $g+1$ peak patterns
+per group. All $g^{m-1}(g+1)^m$ such early histories have positive
+probability and succeed. The final letter is invisible. After the
+early jobs only the profile is needed to choose scans. After each
+scan different stopping indices can lead to the same next decision.
+The short rule describing these choices, a tree listing every
+history and the physical inventory measure different resources.
+The label bound implies no general memory or policy description
+lower bound.
+
+\paragraph{Endpoint tests on this family.}
+At $\alpha=1$, take one early job and a full descending scan on one
+axis with no exemptions. On an early low the scan fits through its
+first peak, so $D_0\ge a+(1-p)(1-r^k)\to1+a-p>1+(a-p)/g$.
+
+At $\alpha=0$, use stages $2,\ldots,j+1$ for fixed $j\ge2$ and
+$m\ge j+1$, with no exemptions. Prescribe words starting with $1$
+except for the last, starting with $g$. If the first $j-1$ jobs
+are low and the last is low or peaks on the plus side, all fit.
+Indeed the earlier extended words are distinct by length and precede
+the final word on that side. Their scales sum to at most a third of
+the last scale. Thus $D_0\ge aj(1-p)^{j-1}(1-p/2)$.
+For $p\ge1/2$ a singleton already beats $a/(ep)$. Otherwise take
+$1/(j+1)\le p\le1/j$. The logarithm of
+$pj(1-p)^{j-1}(1-p/2)$ is concave in $p$. At either endpoint
+$x=1/h$ the product equals $(1-x/2)(1-x)^{h-1}$ with logarithm
+\[
+ -1+\sum_{s\ge1}\frac{x^s}{s}\left(\frac1{s+1}-2^{-s}\right)>-1,
+\]
+by the logarithm series since $2^s>s+1$ for $s\ge2$.
+Hence $D_0$ exceeds $a/(ep)$ by a fixed margin and
+$a/p>1+(a-p)/g$. With \eqref{eq:stock-adaptive} these lists rule out
+the strict excess at either endpoint for this family with fixed
+parameters. Both unrestricted endpoint questions remain open.

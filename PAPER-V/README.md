@@ -1,24 +1,28 @@
-# When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack
+# The Value of Feedback in Stochastic Knapsack with Many Resources
 
-Lemmarc · Version 1.0.0 · January 1, 2027
+Lemmarc · Version 2.0.0 · January 2, 2027
 
-**Can the policy reach the next item?** A relaxation can credit an attempt even when earlier loads would prevent the policy from reaching it. The linear program LP budgets expected clipped loads in total and on each axis. LP+ also limits the expected number of attempts that would fail even on an empty knapsack. Neither constraint system records which successful loads must coexist.
+**Which job should come next?** Suppose a job fills one of two resources at random. With feedback you can choose the job that uses the free resource. A fixed list must commit in advance. With many resources, the gain from observing the outcome depends on whether the inventory offers a suitable continuation for each pattern of remaining space.
 
-Let $\alpha$ be the fraction of earlier rewards kept on overflow. For each dimension $d$ and $0\le\alpha\le1$, [Theorem 2.3](manuscript/manuscript.pdf#page=6) takes separate suprema for LP, LP+ and the optimal adaptive policy over finite stocks. The common relaxation curve is $1/M(\alpha)$. For all sufficiently large $d$, a single positive gap separates the normalized physical supremum from that curve for every $\alpha$. Matching examples for both relaxations rule out closing this gap by improving the analysis of their objective values alone. The exact unrestricted physical coefficient remains open.
+Write $C$ and $D_0>0$ for the optimal adaptive and fixed expected payments in dimension $d$. On overflow a fraction $\alpha$ of earlier earnings survives. For independent vector loads and subexponentially many jobs, the sharp asymptotic worst case of $C/(dD_0)$ is $1/L$, where $L=\alpha+(1-\alpha)e^{-1/(1-\alpha)}$ for $\alpha<1$ and $L=1$ at full retention.
 
-See Theorem 2.5 on page 7 for restricted regimes and page 8 for the proof guide. The constructive guarantee uses LP on explicit rational joint tables at fixed rational retention and error. All three parts of [Theorem 2.6](manuscript/manuscript.pdf#page=7) require [V-A](../SUPPLEMENT-V-A/README.md). See [build and reproduction](REPRODUCE.md).
+[Theorem 2.3](manuscript/manuscript.pdf#page=7) shows that at each fixed $0<\alpha<1$ the unrestricted worst case strictly exceeds this benchmark even in the limit inferior. For every sufficiently small fixed $\delta>0$, the minimum inventory attaining $LC/(dD_0)\ge 1+\delta$ grows exponentially in $d$. The construction also uses exponentially many bits for some loads. Convergence and the exact unrestricted coefficient remain open.
 
 ## Main Results
 
-Attempt probabilities forget which earlier successes must fit together. For independent vector loads, take separate worst-case ratios to the best fixed list (with positive value) and divide by dimension. As dimension grows, the ratios for both attempt LPs, with and without the failure budget, converge uniformly to the same sharp curve over all reward retention levels. The normalized supremum for physical adaptive policies stays below it by a uniform positive gap. At full retention the curve equals $4/3$ and the physical ratio has limit superior below $9/8$. This bound is existential. Theorem 2.6 requires Supplement V-A.
+If one success nearly fills a resource, every other success on that run must share the space left over. Relaxations that credit attempts at their isolated values miss this constraint, even with a budget for failures in isolation. The proof uses compatibility to select a fixed list.
+
+On explicit rational tables with rational retention as input, [Theorem 2.4](manuscript/manuscript.pdf#page=8) gives a deterministic polynomial bit-time construction. Against physical adaptive policies its approximation factor saves an absolute positive multiple of $d$ over the sharp leading loss against either relaxation, up to an additive constant, uniformly in retention.
+
+At permanent payment, the relaxation coefficient is $4/3$. [Theorem 2.5](manuscript/manuscript.pdf#page=8) gives a leading factor below $9/8$ against the physical optimum for sufficiently small fixed rational tolerance. A lower-degree algorithm gives $1.32d+O(1)$ by enumerating only singleton and pair outcomes exactly. Appendix D calibrates the rank bound analytically. Unknown additive constants and large searches limit practical conclusions.
 
 ## Manuscript
 
 [Preprint](manuscript/manuscript.pdf) · [One-page summary](manuscript/summary.pdf) · [LaTeX source](manuscript/manuscript.tex) · [References](manuscript/references.bib) · [BibTeX](CITATION.bib)
 
-## Supplementary Material
+## Historical Supplement
 
-- [Rank Bounds and Fixed Orders Under Permanent Payment](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/SUPPLEMENT-V-A/README.md) · version 1.0.0 · essential proofs
+[Supplement V-A](../SUPPLEMENT-V-A/README.md) accompanies [Paper V 1.0.0](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-V/manuscript/manuscript.pdf). The current article is self-contained. The supplement retains the earlier rank proof and rectangle enclosure, the explicit $4d/3+774$ guarantee and the fixed-axis theorem used in [Paper VII](../PAPER-VII/README.md).
 
 ## Verification and Reproducibility
 
@@ -30,15 +34,9 @@ Not formalized.
 
 From this component directory, run `shasum -a 256 -c SHA256SUMS.txt` before reproduction. Verify every listed file.
 
-### Required companion editions
-
-Paths are relative to the cited work.
-
-- Lemmarc. *Rank Bounds and Fixed Orders Under Permanent Payment*, version 1.0.0, January 1, 2027. All three parts of Theorem 2.6 require the supplement. Its first part uses the preceding reduction in Paper V, Section 5. File `supplement/supplement.pdf`, SHA-256 `7d6b504d8c6ec7132d81cd8feca3bd69f95e2b4b6ff65b718919e305117f7a0e`.
-
 ## Citation
 
-Cite the manuscript as version 1.0.0 using the BibTeX entry above.
+Cite the manuscript as version 2.0.0 using the BibTeX entry above.
 
 ## Licensing
 

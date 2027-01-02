@@ -485,8 +485,21 @@ forcing the same $H_p$ child by \eqref{s:short}.
 
 For a numerical stage $h,\ldots,p$ before or at this earliest stage,
 suppose we have reached a common parent. Write $q_z$ for a translation
-of $z$ relative to zero at $\ell$. Pairwise differences of the numbers
-$X(w_y-q_z)$ are bounded in absolute value by
+of $z$ relative to zero at $\ell$. To compare two candidates
+$(y,z,\xi)$ and $(y',z',\xi')$, use the following coordinates for
+each, using primes for the second.
+\[
+ \begin{aligned}
+ R_y&=X(y-z), & B_y&=X(w_y-q_z), & e_z&=X(z-q_z),\\
+ U_y&=R_y-B_y+e_z, &
+ U_y+\theta_y&=v-B_y+e_z+\xi, & 0&\le\theta_y\le\Delta_y .
+ \end{aligned}
+\]
+Here $U_y$ is the adjusted start and $U_y+\theta_y$ the adjusted
+test point. The short vector used above was $(y-z)-(y'-z')$.
+Now $B_y-B_{y'}$ uses four translations, even when the witnesses
+differ. Subtracting the two start identities and using
+$|e_z|,|e_{z'}|\le\sqrt A\,b_{\ell+1}$ bounds its magnitude by
 \[
  A b_h+3A^2 b_i+2\sqrt A\,b_{\ell+1}\le 5A^2 b_h ,
 \]
@@ -511,9 +524,12 @@ test points $v+Xz+\xi-Xw_y$ have spread at most
 \]
 One is in an earliest departure interval, separated by at least
 $a_j/3$ from the bounding protected children. Even allowing a later
-movement of size $A^2 b_{j+1}$, the spread is too small to reach a
-test point from such a child or beyond it. Thus no candidate departs
-later and all are in the same gap. In both cases they belong to a
+movement of size $A^2 b_{j+1}$, reaching a test point from such
+a child or beyond it would require
+$a_j/3\le 5A^2 b_{j+1}$, contrary to the cluster gap.
+Thus no candidate departs later and all are in the same gap.
+The children in that gap are consecutive and contain no protected
+leaf. Their entire mass is therefore at most $m_k$. In both cases they belong to a
 single unprotected run of leaves, proving the claim even for closed
 endpoints and zero tails.
 \end{proof}
@@ -590,7 +606,9 @@ gives the bound
 \]
 The sum ranges over this band's moving occurrences. It is bounded
 pointwise by the insertion bound of Section~\ref{s:insert}, so no independence of $T$ and $J$
-is needed. This also explains why restricting the flags before
+is needed. In the two-witness comparison above both candidates use
+$v=x-T$, even if different entries supply their insertions.
+This also explains why restricting the flags before
 selecting a fresh crossing would be unsafe.
 
 \paragraph{Total charge.}

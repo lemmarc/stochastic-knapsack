@@ -1,6 +1,6 @@
 # Licensing and Attribution
 
-Lemmarc. *Recovering Feasible Decisions at Exact Stochastic Capacities*, version 2.0.0, January 1, 2027.
+Lemmarc. *Recovering Feasible Decisions at Exact Stochastic Capacities*, version 2.1.0, January 2, 2027.
 
 The original manuscript, scientific summary and their editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials.
 
@@ -14,6 +14,7 @@ The original manuscript, scientific summary and their editable sources are publi
 - [README.md](README.md)
 - [REPRODUCE.md](REPRODUCE.md)
 - [VERIFICATION.md](VERIFICATION.md)
+- [manuscript/deadline.tex](manuscript/deadline.tex)
 - [manuscript/discussion.tex](manuscript/discussion.tex)
 - [manuscript/finish.tex](manuscript/finish.tex)
 - [manuscript/introduction.tex](manuscript/introduction.tex)

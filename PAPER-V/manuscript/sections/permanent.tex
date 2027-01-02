@@ -1,0 +1,267 @@
+\section{What changes when payment is permanent?}\label{sec:permanent}
+
+At $\alpha=1$ every successful prefix pays in full, even if a later
+job fails. We can add lower bounds on prefix earnings without choosing
+a time at which to protect the balance. This section exploits that
+freedom twice. Summing many rank gains gives a strong leading coefficient.
+Keeping the gain only at the second position makes a much cheaper
+search possible. Both algorithms append all unused labels in index
+order to the winning list and return the resulting permutation.
+As before the empty candidate is available and the first maximizer wins.
+
+\subsection{A common test for low prices}
+
+We adapt the excess argument of \cite[Section~3]{oldVA}. For given
+$0<\eta<1/4$ and $\lambda-\eta\ge1$, use as one score the supremum
+of the scales $t>0$ at which
+\begin{equation}\label{eq:sweep}
+          \sum_{v_i<\eta t}(w_i-\lambda t c_i)_+>t.
+\end{equation}
+Use zero and the empty list if there are none. Here we can charge the
+risk on failure directly because it cannot reduce earlier earnings.
+
+Visit the intervals of Section~\ref{sec:search} with $\lambda$ in
+place of $R$. On an interval $(l,r)$ with active set $I$, strict
+feasibility means
+\[
+ t< t_I=\frac{\sum_{i\in I}w_i}{1+\lambda\sum_{i\in I}c_i}.
+\]
+If $l<\min(r,t_I)$, consider $\min(r,t_I)$ and the list of $I$ in
+index order. Keep the largest such score. This computes the stated
+supremum. It is bounded by $\sum_i w_i$ and every strictly feasible
+point has a neighborhood of feasible points, even at a breakpoint,
+because its finitely many strictly contributing labels persist.
+
+Why does a positive upper endpoint approached from the left give a
+score for that list? In units of this endpoint, the active labels from the left satisfy $v_i\le\eta$,
+$w_i\ge\lambda c_i$ and $\sum_I(w_i-\lambda c_i)\ge1$.
+Write $F$ for the list's failure probability and $a_i$ for the
+probability of reaching $i$. Crediting attempted singleton fits
+overpays by at most $\eta F$, since only the failed attempt can be
+wrong. On failure the sum of clipped costs of the realized attempts
+is at least one. Either a norm reaches one or clipping did nothing
+and a coordinate exceeds one. Thus $\sum_I a_i c_i\ge F$ by freshness,
+and $a_i\ge1-F$. Expected earnings are at least
+\[
+ \sum_I a_i w_i-\eta F
+ \ge (1-F)\sum_I(w_i-\lambda c_i)+(\lambda-\eta)F\ge1.
+\]
+For example, at $\eta=1/10$ with $n$ unit-price jobs of zero
+load, strict feasibility means $10<t<n$. For $n=11$ the supremum
+is 11 and the list of all jobs earns 11, although the inequality fails
+at 11. For $n=10$ this particular test returns zero.
+
+Include all singletons among the other tests. In either algorithm below
+the scores scale with prices, including \eqref{eq:sweep} by rescaling
+$t$. As before, handle $Z=0$ by returning the input order and otherwise
+normalize $Z=1$. Strict feasibility at one would persist to its right.
+Hence the sum in \eqref{eq:sweep} at one is at most one, proving
+\eqref{eq:lowcharge} with $U=1$ for any $0\le y_i\le1$.
+
+\subsection{Many exact prefixes}
+
+Let $\Delta=P_*-1$. For the first part of Theorem~\ref{thm:permanent}
+choose $\eta=1/l$ with the least integer $l\ge11$ satisfying
+$\eta(3+\Delta)<\varepsilon$. Put $\lambda=1+3\eta$ and
+$\kappa=\zeta=\eta$ in the analysis. Take $h=\lceil2/\eta\rceil$,
+$\sigma=1/(4h)$ and the first integer $K\ge h$ satisfying
+\[
+  \tau=(K+3)(1-\sigma)^K<1/12,\qquad
+  \eta(3+\Delta)+2(1+\eta)\tau<\varepsilon .
+\]
+The search terminates by geometric decay. Run the exact short tests
+through $K$ followed by the low price test. We now explain why that
+finite horizon suffices to recover the integral argument of
+\cite[Section~2]{oldVA}.
+
+Consider a retained bin on cells from Lemma~\ref{lem:cell}.
+By \eqref{eq:floor} we have $p=m/r>\sigma$ eventually. In one
+length-$K$ lottery, sum \eqref{eq:survive} over the prefixes, including
+length one with the convention $0^0=1$. Since the search tested every
+realized nonempty list and prices in the bin are at least $v$,
+\[
+   1+o(1)\ge v\sum_{j=1}^K
+      \big(q^j+j p q^{j-1}\E_*U_J^{j-1}\big).
+\]
+Multiply by $p$. The infinite sum inside, after this multiplication,
+would be $\E_*D_p(U_J)$, where
+\begin{equation}\label{eq:D}
+  D_p(t)=1-p+\frac{p^2}{(1-t+pt)^2}
+  \ \ge\ 1-p+p^2\ge3/4,\qquad 0<p\le1,\quad 0\le t\le1 .
+\end{equation}
+Indeed $\sum_{j\ge1}j(qt)^{j-1}=1/(1-qt)^2$. The omitted scaled sum
+before multiplying by $v$ is bounded by
+\[
+ p\sum_{j>K}(q^j+j p q^{j-1})=[2q+(K+1)p]q^K\le\tau .
+\]
+Thus $v(\E_*D_p-\tau)\le p(1+o(1))$. For $x\ge3/4$,
+$1/(x-\tau)-1/x\le2\tau$. Convexity of the reciprocal now yields
+\begin{equation}\label{eq:recip}
+ vr\le m\biggl(\E_*\frac1{D_p(U_J)}+2\tau+o(1)\biggr).
+\end{equation}
+
+The accounting is particularly simple. A ticket with two or more peaks
+costs at most $4/3$ in the reciprocal term and can pay for itself from
+one unit per occupied axis. A ticket with a single peak on axis $c$
+can exceed one by at most
+\[
+  \phi(U_c),\qquad
+  \phi(t)=\sup_{0<p\le1}\big(1/D_p(t)-1\big).
+\]
+This function is nonnegative by $p=1$ and measurable by restriction to
+rational $p$. Since $m$ is fixed on each cell, $m\E_*$ sums over tickets
+with peaks in conditional expectation. All the single-peak ranks on
+axis $c$ together have measure dominated by length on $[0,p_c]$ by
+Lemma~\ref{lem:survive}, even if the price bins differ. Sum
+\eqref{eq:recip} using $\sum m\le d$ and include the discarded $o(d)$
+in price to obtain
+\[
+ \E[H/(1+\eta)-A\mid\mathcal E]
+ \le d\int_0^1\phi(t)\,\dd t+2\tau d+o(d).
+\]
+Appendix~\ref{app:integral} bounds the integral by $\Delta$.
+If the unconditional expectation divided by $d$ exceeded
+$\Delta+2\tau$ by a fixed amount along a sequence, Lemma~\ref{lem:cell}
+applied to $(H/(1+\eta)-A)/d$ would contradict this inequality.
+Since $\lambda(1-\eta)\ge1+\eta$, \eqref{eq:budget} gives
+\[
+ \limsup \frac C{dZ}\le\lambda+(1+\eta)(\Delta+2\tau)
+                       < P_*+\varepsilon .
+\]
+The strict margin works over all sufficiently large dimensions, since
+a failure of uniformity would give a violating sequence of stocks.
+Use \eqref{eq:finite} on smaller dimensions for $c_\varepsilon$.
+For general laws use the same mathematical tests and $Z\le D_0$.
+Take the limsup first at fixed tolerance and only then let rational
+$\varepsilon$ decrease to zero. This gives the indicated bound on
+$\Gamma_d(1)/d$ without asserting an algorithm with zero tolerance.
+\subsection{Two exact positions and a greedy continuation}
+
+The previous search expands all the outcomes of long tuples. How much
+of the rank improvement could we keep if we paid that cost only for
+pairs? A pair with a peak can succeed for reasons invisible to the
+small-load estimate. We will use its exact fit probability. For later
+positions it suffices to count some prefixes that contain no peaks.
+The challenge is to preserve a supply of suitable jobs after arbitrary
+earlier choices.
+
+\paragraph{The search.}
+Take $\eta=1/10$, $\lambda=6/5$, $\zeta=\kappa=1/1000$ and
+$J_d=\lfloor d^{1/8}\rfloor$. Call a draw light here if its maximum
+entry is at most $1-\zeta$ and its one-norm at most $J_d$. Compute
+\[
+ q_i=\Pr(X_i\text{ light}),\qquad
+ a_i=\E[X_i\ind_{\{X_i\text{ light}\}}],\qquad
+ P_{ij}=\Pr(X_i+X_j\le\mathbf1)\quad(i\ne j).
+\]
+Call distinct labels compatible for this search if
+$a_i\cdot a_j\le1/J_d$. This is an average overlap test. It does
+not guarantee that the realized pair will fit.
+
+Try all singletons in order and the low price test. Then for each
+distinct input price $t$ in increasing order let $E=\{i:v_i\ge t\}$.
+\begin{enumerate}
+\item If possible take the first 20 labels of $E$ in increasing
+$(c_i,i)$ order. Test that list $U$ with score
+$20t(1-\sum_{i\in U}c_i)_+$.
+\item Visit each ordered compatible pair $i,j$ in $E$ lexicographically.
+Starting with the pair, choose an unused label $k$ in $E$ compatible with
+\emph{every} predecessor. Maximize $q_k$ among such labels and append
+the smallest index attaining this maximum. Stop at length 200 or when none is available. For the resulting
+list $i_1=i,i_2=j,\ldots,i_l$ use the score
+\begin{equation}\label{eq:greedy}
+ t\Biggl[P_i+P_{ij}+
+       \sum_{s=3}^l\biggl(\prod_{k=1}^s q_{i_k}-
+                   \frac{s(s-1)}{\zeta J_d}\biggr)_+\Biggr].
+\end{equation}
+\end{enumerate}
+Use the winning permutation extension as before. Prices and thresholds
+scale together, and this order is chosen entirely before execution.
+
+\paragraph{Why the scores are safe.}
+Failure requires a realized total clipped cost of at least one even on
+a list drawn in full beforehand. This gives the first score by Markov's
+inequality. In the second, the first two probabilities are exact.
+If $s$ light vectors violate a row with entries $x_i$ of sum $S>1$,
+then $2\sum_{i<j}x_ix_j=\sum_i x_i(S-x_i)>\zeta$. Mask each vector
+by its own light indicator. Independence and compatibility bound the
+expected sum of pair dots after masking by $\binom{s}{2}/J_d$.
+Thus the chance of all-light violation is at most the deduction in
+\eqref{eq:greedy}. This uses no conditioning on all the vectors being
+light. Each price is at least $t$. The score is deliberately conservative.
+For $J_d\le6000$ every term after the pair vanishes, however good the
+true continuation might be.
+
+\paragraph{Why the search can continue.}
+Again normalize $Z=1$. If 20 middle labels had $c_i\le\eta/20$,
+the threshold at their least price would make the first test score
+at least $20\eta(1-\eta)=9/5$. Thus the middle count estimate, cell
+selection and mixture comparison apply with $h=20$. This test
+controls the count. We will obtain the peak probability bound
+from the score through position 200 below. In a retained
+bin take the least input price present in that bin, at least $v$.
+This threshold is tested and the ticket marginal $\mu$ is supported on
+its eligible labels. We use $\mu$ only in the analysis.
+
+Every history has at most $d/J_d$ tickets with norm above $J_d$.
+Apply \eqref{eq:fresh} to the light indicator and then to each
+masked coordinate, using the total available capacity on that coordinate.
+This gives
+\[
+ q-\frac d{rJ_d}-\xi\le \E_\mu q_i\le q+\xi,\qquad
+ \norm{\E_\mu a_i}_\infty\le 1/r+\xi .
+\]
+The total variation bound is simultaneous for all these tests. For
+\emph{any} predecessor $k$, even one chosen outside the bin,
+$\norm{a_k}_1\le J_d$ implies
+\[
+ \Pr_{i\sim\mu}(a_i\cdot a_k>1/J_d)
+       \le J_d^2(1/r+\xi)=o(1),
+\]
+since $r=\Omega(d)$ and $\xi=O(\sqrt{(\log d)/d})$. Repeating $k$
+costs at most another $1/r$. After any fewer than 200 choices the
+excluded mass is still $o(1)$ uniformly. The remaining weighted
+average of $q_i$ is at least $q-o(1)$, so a greedy choice exists and
+achieves at least that much. This proves extension to 200 along the
+sequence for all sufficiently large dimensions.
+
+\paragraph{Paying for the first two positions.}
+Average \eqref{eq:greedy} over two independent opener labels from
+$\mu$, giving zero to repeated or incompatible pairs. Their combined
+mass is $o(1)$ by the same exclusion bound. Lemma~\ref{lem:survive}
+at length two gives averages at least $1-o(1)$ and
+$q^2+2pqz_d-o(1)$ for the first two terms, losing at most another
+$o(1)$ by excluding incompatible pairs. Before rejection the opener
+product has mean $(\E_\mu q_i)^2=q^2+o(1)$. After rejection the
+uniform guarantee for subsequent greedy choices gives an average
+product at least $q^s-o(1)$ through every fixed $s\le200$. This holds
+also for $q$ tending to zero, by truncating the lower bounds at zero
+and telescoping products of numbers in $[0,1]$. All 198 deductions
+tend to zero. No accepted score exceeds one. Hence
+\begin{equation}\label{eq:pairtest}
+       1\ge v\biggl(1+\sum_{s=2}^{200} q^s+2pqz_d\biggr)-o(1).
+\end{equation}
+
+If $p\le1/20$, the bracket even without the rank term is at least
+$1+(19/20)^2(1-(19/20)^{199})/(1/20)>10$, impossible eventually
+since $v\ge1/10$. For $p>1/20$ multiply the bracket by $p$ to obtain
+\[
+   \tfrac34+(p-\tfrac12)^2-q^{201}+2p^2qz_d,\qquad
+   q^{201}<(19/20)^{201}<1/25000 .
+\]
+Take $B_0=667/500$, $B_1=13/10$. The first term less $1/25000$
+exceeds $1/B_0$ by $5583/16675000$. When $z_d\to z>1/8$, eventually
+$z_d\ge1/8$. Outside $[7/20,13/20]$ the square adds at least $.0225$,
+leaving margin $2099/650000$ over $1/B_1$. Inside, $p^2(1-p)$
+increases up to $2/3$, so the rank term adds at least
+$(7/20)^2(13/20)/4$, leaving margin $6609/10400000$.
+Consequently \eqref{eq:pairtest} implies \eqref{eq:bincharge} after
+passing to limits of $z_d$ in the finitely many bins. Proposition~\ref{prop:charge}
+gives
+\[
+  \limsup\frac C{dZ}\le1.001\,\frac{B_0+B_1}2+1.2(0.001)
+                              =1.319517<1.32 .
+\]
+As above, the strict margin and \eqref{eq:finite} supply a finite
+intercept. This completes the payment bounds of Theorem~\ref{thm:permanent}.
+Appendix~\ref{app:bits} accounts for computation.

@@ -1,0 +1,78 @@
+\section{Slack ranks and the cost of adding companions}\label{app:rank}
+
+The allowances in Section~\ref{sec:physical} use the total companion
+load on a source history. Two points need care. An atom at zero slack
+can carry substantial rank, and dividing by the number of available
+companions can give a large error precisely when that number is small.
+
+\begin{proof}[Proof of Lemma~\ref{lem:survive}]
+All source histories here have the law conditional on $\mathcal E$.
+Fix an axis with $p_c>0$ and $0<t<p_c$. Take the first $y$ with
+$F_c^*(y)\ge t$, which exists by right continuity and bounded slack.
+On occupation, slacks below $y$ give $U_c<t$, while those above $y$
+give $U_c\ge t$. At $y$ the uniform in \eqref{eq:rank} contributes
+mass $t-F_c^*(y-)$ to the strict event, including zero mass at a
+continuous crossing. Adding $F_c^*(y-)$ gives exactly $t$. With total
+mass $p_c$ this proves the claimed distribution, also immediate for
+$p_c=0$. No independence between the ranks of different axes is needed.
+
+For the fit calculation first take $j\ge2$ independent tickets under
+$\nu$, each from a separate history. The mean of each coordinate
+of a ticket is at most $1/r$ because the $r$ tickets on any one history
+fit together. Hence two tickets have expected dot product at most
+$d/r^2$ by independence across histories, with no assumption on
+dependence within a ticket. If one coordinate has
+entries $x_k\le1-\zeta$ and sum $s>1$, then
+\begin{equation}\label{eq:rowerror}
+ 2\sum_{k<t}x_kx_t=s^2-\sum_k x_k^2\ge s(s-1+\zeta)>\zeta .
+\end{equation}
+In this case twice the sum of all pairwise dot products exceeds $\zeta$.
+By Markov's inequality the probability of a violation on \emph{any}
+coordinate without a peak there is at most $2\binom j2 d/(\zeta r^2)$.
+We charge this once under the product law, before asking which
+positions have peaks.
+
+With probability $q^j$ there are no peak tickets. Otherwise we use
+only patterns with exactly one, of total probability $jpq^{j-1}$.
+For such a pattern $0<m<r$. Fix the position of its peak ticket.
+The ticket has the law used by $\E_*$, and the other positions are
+independent, each sampled uniformly among the $r-m$ tickets without
+peaks on a separate history. Neither choice reweights histories since
+both counts are fixed on the cell.
+
+Given the distinguished ticket and its ranks, consider one companion
+and an axis $c\in J$ where that ticket leaves slack $y$. With probability
+$F_c^*(y)\ge U_c$ the companion's source history has a peak on $c$
+leaving slack at most $y$. That peak may be in any middle bin. It is
+outside the $r-m$ possible companions, so their combined load there is
+at most $y$. At most $j-2$ can exceed $y/(j-1)$ strictly. If $y=0$,
+none do. The chance of exceeding the allowance on $c$ is therefore
+at most $1-U_c+(j-2)/(r-m)$. By a union bound over $J$, this companion respects all
+the allowances with probability at least
+\[
+          \biggl(U_J-\frac{(j-2)|J|}{r-m}\biggr)_+ .
+\]
+If all $j-1$ companions respect them, the prefix fits on $J$.
+Their independence gives the $(j-1)$st power of this bound. The
+function $t^{j-1}$ on $[0,1]$ is $(j-1)$-Lipschitz, and
+$m\E_*|J|\le d$ since peak sets on a history are disjoint.
+Thus the loss from $\E_* U_J^{j-1}$ is at most
+$(j-1)(j-2)d/[m(r-m)]$. Weighting by the probability of the patterns
+in question cancels both potentially small counts,
+\[
+ jpq^{j-1}(j-1)(j-2)\frac{d}{m(r-m)}
+       = j(j-1)(j-2)q^{j-2}\frac{d}{r^2}.
+\]
+At $m=0$ or $m=r$ there is no such pattern and its loss is zero.
+
+Subtract the error from \eqref{eq:rowerror} and apply \eqref{eq:borrow}.
+For $2\le j\le\ell$ a bound on the total error in \eqref{eq:survive} is
+\[
+ \ell\xi+\binom{\ell}{2}\frac1r
+ +\biggl(\frac{2}{\zeta}\binom j2+j(j-1)(j-2)q^{j-2}\biggr)\frac{d}{r^2},
+\]
+with zeroth powers equal to one. At $j=1$ observed success is certain,
+so only the first two terms are needed. These errors vanish for fixed
+$\ell$ since $r=\Theta(d)$ and \eqref{eq:fresh} holds. No estimate
+requires a growing list length.
+\end{proof}

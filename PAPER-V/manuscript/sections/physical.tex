@@ -1,0 +1,493 @@
+\section{What a successful history tells us about a fixed list}\label{sec:physical}
+
+Suppose the search earns little compared with an adaptive policy. Where
+could the policy have earned so much? We will find many successes at
+comparable prices. Even if a different set of jobs succeeds on every run,
+a nearly full coordinate on any one run limits what \emph{all} the other
+successes there can use. This gives us a way to combine jobs from
+different runs. We will keep just their labels and test them on fresh draws.
+
+Two separate questions arise. First, if we choose a success, how
+different is the observed load from a new draw of the chosen job?
+Second, why might successes from \emph{different} runs fit together
+even with their observed loads? A concentration estimate will answer
+the first question for a mixture. A comparison of the spaces left by
+large loads will answer the second. All the histories, tickets and
+ranks below are for the proof alone.
+
+We develop the history and rank argument of \cite[Sections~5--6]{stochastic-knapsack-component-PAPER-V-1.0.0}
+with the payment tests of Section~\ref{sec:search}. The distinction matters
+twice. We have to control prices using just the candidates searched, and
+we have to exhibit a useful test within a length bound fixed before seeing
+the stock. A lottery supported on tested lists will suffice. If its
+average payment beats the winning score, some tested list beats that
+score. We work with arbitrary Borel laws and real retention. With finite
+stock every test makes sense as a mathematical comparison of real numbers.
+Only the bit complexity assertion needs the encoded input of
+Theorem~\ref{thm:uniform}.
+
+\subsection{Which successes need an explanation?}
+
+Use units in which $Z=1$, the zero case having been settled in
+Section~\ref{sec:search}. Fix $0<\eta<1/4$ and $0<\zeta<1/2$. Low prices
+satisfy $v_i<\eta$ and middle prices satisfy $\eta\le v_i\le2$.
+We use $w_i\le1$ and assume that for fixed $\lambda>0$ and $U\ge0$
+the attempt probabilities of any policy satisfy
+\begin{equation}\label{eq:lowcharge}
+ \sum_{i:\,v_i<\eta}y_i w_i
+       \le U+\lambda\sum_{i:\,v_i<\eta}y_i c_i .
+\end{equation}
+For our search $(\lambda,U)=(R,T')$ by \eqref{eq:small}.
+Section~\ref{sec:permanent} will use a different test for low prices with $U=1$.
+
+Write $N_m$ for the number of middle attempts and $H$ for the sum of
+the prices of the middle successes. Call an entry strictly above $1-\zeta$
+in a successful middle draw a \emph{peak}. Let $A$ count the coordinates
+occupied by peaks. A job with three peaks contributes three, and the same
+coordinate cannot host two peaks on one run. Thus $A\le d$.
+The expected payment $C_\pi$ of any policy $\pi$ satisfies
+\begin{equation}\label{eq:budget}
+ C_\pi\le 2+U+\lambda(d+1)+\E[H-\lambda(1-\zeta)A].
+\end{equation}
+Indeed a price above two has $P_i<1/2$. By the failure budget of
+Lemma~\ref{lem:attempt} such labels have at most two attempts in
+expectation, with expected gross earnings at most two since $w_i\le1$.
+On each path the low attempts spend at most $d+1-(1-\zeta)A$ in clipped
+load. The peaks have already used at least $(1-\zeta)A$, and the one
+possible failure adds at most one after clipping. Before conditioning
+on any special histories, freshness identifies the expected low expenditure
+with the cost sum in \eqref{eq:lowcharge}. Bounding payment by gross
+earnings now gives \eqref{eq:budget}.
+
+Put $h=\lceil2/\eta\rceil$. We also require that fewer than $h$ middle
+labels have $c_i\le\eta/20$. The exact tests through length $h$ ensure
+this. Otherwise take $h$ such labels in index order. Failure implies
+that the sum of the realized clipped loads is at least one, so full
+survival alone pays at least $h\eta(1-h\eta/20)>1$ in expectation,
+since $2\le h\eta<9/4$. The last algorithm in
+Section~\ref{sec:permanent} will check this condition separately.
+
+From any live history the conditional expected number of remaining middle
+attempts is at most $L_d=h+20(d+1)/\eta$. Apart from these exceptions,
+each middle attempt costs more than $\eta/20$ in conditional expectation
+and at most $d+1$ clipped load is available in total. This also holds after
+a prescribed number of middle attempts, by splitting over the possible
+slots. In particular $H\le2N_m$ and \eqref{eq:budget} give
+\begin{equation}\label{eq:finite}
+             C\le 2+U+\lambda(d+1)+2L_d
+             \qquad (Z=1).
+\end{equation}
+This bound handles any bounded set of dimensions, independently of the
+number of labels.
+
+\subsection{Selecting histories by counts}
+
+We allow the stock, policy and retention to vary with dimension, keeping
+the preceding parameters fixed. Partition the middle prices into bins
+with successive endpoints in
+ratio $1+\kappa$, truncating the last bin at two, for fixed
+$0<\kappa<1/2$. Include left endpoints and only the last right endpoint.
+Call the label and observed vector of a middle success a \emph{ticket}.
+In each bin count tickets and count tickets with at least one peak.
+Once both counts are fixed, asking that a random ticket have a peak
+cannot favor one history over another. The same holds for a ticket
+without peaks.
+
+\begin{lemma}[Selection]\label{lem:cell}
+Along a sequence with $d\to\infty$, suppose $Y\le2N_m/d$ and
+$\E Y\ge a+2\delta$ for fixed $a\ge0$, $\delta>0$. There are constants
+$D,B<\infty$ and, for each sufficiently large dimension in the sequence,
+an event $\mathcal E$ with probability at least $d^{-D}$ on which
+$Y>a+\delta$, $N_m\le Bd$ and both counts in every bin are fixed.
+\end{lemma}
+\begin{proof}
+Set $b_d=\lceil2L_d\rceil$. Conditional Markov bounds after each block
+of $b_d$ middle attempts give $\Pr(N_m\ge j b_d)\le 2^{-j}$, with zero
+continuation after termination. Put $\beta=\sup_d b_d/d<\infty$.
+Grouping counts between successive block boundaries gives
+\[
+ \E[(2N_m/d)\ind_{\{N_m>j\beta d\}}]
+       \le 2\beta\sum_{k\ge j}(k+1)2^{-k}.
+\]
+Choose $B=j\beta$ so this is below $\delta/2$. On $N_m\le Bd$,
+$Y\le2B$, so $\{N_m\le Bd,\ Y>a+\delta\}$ has probability at least
+$\delta/(4B)$. For $s$ bins there are at most $(1+\lfloor Bd\rfloor)^{2s}$
+count vectors on this event. Intersect it with the most probable one.
+\end{proof}
+
+Call such an event a cell. Pass to a subsequence on which all counts
+divided by $d$ converge. Bins with $o(d)$ tickets contribute $o(d)$ to
+$H$ in total. We keep their peaks in $A$ and in all occupation laws.
+In a remaining bin write $v$ for its lower endpoint, $r=\Theta(d)$ for
+its ticket count and $m$ for its count of tickets with peaks.
+
+\subsection{How much does a fresh draw change?}
+
+A single successful job can give a badly biased picture of its law.
+For a fair draw of zero or two on an empty axis, success tells us the
+draw was zero. Yet on a cell of the probability just obtained, a
+uniform ticket among $r$ successes can have only a small bias in the
+following precise sense. Write $\nu$ for the joint law of the label and its observed vector,
+obtained by taking a history conditional on the cell and then a
+uniform success in the bin. Since $r$ and $m$ are fixed on the cell,
+asking for a ticket with a peak (when $m>0$) gives every history the
+same weight as before. Table~\ref{tab:laws} distinguishes the experiments.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}p{.21\linewidth}p{.36\linewidth}p{.36\linewidth}@{}}
+\toprule
+Experiment & How the job is chosen & What its load tells us \\
+\midrule
+\raggedright Actual attempts &
+\raggedright The policy chooses before each draw, on the original run. &
+\raggedright The job has its original law. We can use expected costs
+in \eqref{eq:budget}. \tabularnewline
+\addlinespace
+\raggedright Selected success $\nu$ &
+\raggedright Condition on $\mathcal E$ and choose a uniform ticket in the bin. &
+\raggedright Its observed load fits with its own companions. Selection can
+bias this load. \tabularnewline
+\addlinespace
+\raggedright Fresh mixture $\hat\nu$ &
+\raggedright Keep the ticket's label and draw independently from that job's law. &
+\raggedright Even singleton fit can fail. Distinct labels can be played
+together on fresh stock. \tabularnewline
+\bottomrule
+\end{tabular}
+\caption{The last two laws agree on labels. For a list, sample a
+separate conditional history for each label and reject
+the entire tuple on a repeat.}\label{tab:laws}
+\end{table}
+
+Let $\mu$ be the label marginal of $\nu$. Under $\hat\nu$ the label
+has law $\mu$ and, given $i$, the vector has the original law of $X_i$.
+With total variation defined by the supremum over events, we claim
+\begin{equation}\label{eq:fresh}
+ \norm{\nu-\hat\nu}_{\TV}\le
+ \xi:=\sqrt{\frac{\log(1/\Pr(\mathcal E))}{2r}}
+           =O\big(\sqrt{(\log d)/d}\big).
+\end{equation}
+Fix any Borel test $0\le g(i,x)\le1$. On the original process count
+the first $r$ \emph{attempts} in this bin, or all of them if fewer.
+Whether to count and which label to use are known before each draw.
+Let $S$ accumulate $g(i,X_i)-\E g(i,X_i)$ on those slots, where the
+subtracted mean is for fixed $i$ under its original law. Let $J'$ count
+the slots used so far. Pad to $n$ slots with zero increments after stopping.
+
+For real $t$, $\exp(tS-t^2J'/8)$ is a supermartingale. On a counted
+slot the conditional log moment generating function of the increment
+starts at zero with zero derivative. The second derivative equals the variance under exponential tilting.
+It is at most $1/4$, since the squared distance to the midpoint of the
+supporting unit interval is at most $1/4$ under any tilt. Thus $\E e^{tS}\le e^{rt^2/8}$ at the end. Restrict to $\mathcal E$
+and use Jensen's inequality to obtain
+\[
+     t\,\E[S\mid\mathcal E]\le rt^2/8+\log(1/\Pr(\mathcal E)).
+\]
+On the cell the first $r$ attempts in this bin are exactly its $r$
+successes, since no job follows a failure. Hence
+$\E[S\mid\mathcal E]/r=\E_\nu g-\E_{\hat\nu}g$. Optimizing in both
+signs of $t$ gives \eqref{eq:fresh}, taking a limit at zero if the
+logarithm vanishes. The estimate holds for the mixture even if
+conditioning changes the law of some individual jobs drastically.
+
+For a fixed length $\ell$ draw $\ell$ labels independently from $\mu$.
+Commit to them in order, using the empty list on any repeat. Play on
+independent stock. Write $\overline F_j$ for the probability of having
+and surviving $j$ positions in this lottery. Replacing one independent
+factor at a time in a prefix fit test costs at most $j\xi$ in total by
+\eqref{eq:fresh}. Also $\mu(\{i\})\le1/r$ by single use, so two positions
+coincide with probability $\sum_i\mu(\{i\})^2\le1/r$. Thus, for all
+$1\le j\le\ell$ in the \emph{same} lottery,
+\begin{equation}\label{eq:borrow}
+ \overline F_j\ge
+   \Pr_{\nu^{\otimes j}}\Big(\sum_{k=1}^j x_k\le\mathbf1\Big)
+       -\ell\xi-\binom{\ell}{2}/r .
+\end{equation}
+Here $x_k$ is the observed vector at position $k$ in the product
+experiment. The collision bound covers repeats even beyond position $j$.
+On a distinct tuple the fresh product law agrees exactly with physical
+play. The lottery is a proof of existence among deterministic lists.
+The search never needs $\mu$ or a sample history.
+
+\subsection{A peak and its companions}
+
+What can we say about fit under $\nu^{\otimes j}$? A peak might seem
+fatal to a long prefix, as it was on the diagonal stock. But consider
+a ticket using $.96$ on one axis, with $\zeta=.05$. To add two companions
+we can allow each $.02$ there. In a history with a $.97$ peak on that
+axis, \emph{all} tickets without peaks together use at most $.03$ there.
+At most one can exceed its allowance. Thus a history with even less
+slack than our ticket left can be a good source of companions.
+
+How often do we find such a history? On an occupied axis $c$, let $Y_c$
+be one minus the entry of its unique middle peak. Put
+\[
+ F_c^*(y)=\Pr(c\text{ occupied},\,Y_c\le y\mid\mathcal E),
+ \qquad p_c=\Pr(c\text{ occupied}\mid\mathcal E).
+\]
+This uses all middle bins. Keeping the mass $p_c$ matters because an
+unoccupied axis gives no such guarantee. Split ties using independent
+uniforms $V_c$ on $[0,1]$ added after selecting the cell. Rank each
+occupied axis and each ticket with nonempty set $J$ of peak axes by
+\begin{equation}\label{eq:rank}
+ \begin{aligned}
+ U_c&=F_c^*(Y_c-)+V_c\big(F_c^*(Y_c)-F_c^*(Y_c-)\big),\\
+ U_J&=\Big(1-\sum_{c\in J}(1-U_c)\Big)_+ .
+ \end{aligned}
+\end{equation}
+The first rank is at most the probability of a history with a peak
+leaving at most this much slack. The second uses a union bound over
+the required axes.
+
+To see why occupation is included, suppose that on one axis half
+the selected histories have a peak leaving zero slack, one quarter
+have a peak leaving $.04$, and one quarter have no peak there.
+The zero-slack histories supply ranks in $[0,1/2]$. Their companions
+use exactly zero on this axis, so they are useful even for a new
+zero-slack peak. The other occupied histories supply ranks in
+$[1/2,3/4]$. A history with slack $.04$ can certify at most the
+occupied mass $3/4$ by the comparison just described. Ranking
+conditionally on occupation would instead use an interval reaching
+one and could count histories from which no certificate is available.
+This is also why we spread a tie over its whole interval. Assigning
+the lower endpoint to every tie could put half the mass at rank zero.
+
+Here $p=m/r$ denotes the observed fraction of successes with peaks
+in a bin. It need not equal any job's chance of a peak. Put $q=1-p$. Write $\E_*$ for expectation over a conditional
+history, the tie variables and a uniform one of its $m$ tickets with
+peaks in this bin. Set $z_d=\E_* U_J$. For $m=0$ take $z_d=0$ and omit
+all terms requiring a peak ticket.
+
+\begin{lemma}[Surviving prefixes]\label{lem:survive}
+For every Borel set $E$, $\Pr(c\text{ occupied}, U_c\in E\mid\mathcal E)$
+equals the length of $E\cap[0,p_c]$.
+For any fixed $\ell$ the lottery of \eqref{eq:borrow} satisfies
+$\overline F_1\ge1-o(1)$ and
+\begin{equation}\label{eq:survive}
+ \overline F_j\ge q^j+j p q^{j-1}\E_* U_J^{j-1}-o(1)
+                        \qquad (2\le j\le\ell).
+\end{equation}
+\end{lemma}
+
+The two terms count prefixes with no peak ticket and with exactly one,
+respectively. Appendix~\ref{app:rank} proves the lemma, including the
+error when few companions are available. For a pair the gain is
+$2pqz_d$. For longer lists the companion loads have to fit
+\emph{together}, giving a power of the rank.
+
+When all orders through length $h$ are tested exactly, in every retained
+bin we have, eventually,
+\begin{equation}\label{eq:floor}
+             p>\sigma,\qquad \sigma=1/(4h).
+\end{equation}
+Otherwise the length $h$ lottery would earn at least
+$h\eta(q^h-o(1))\ge h\eta(1-h\sigma)-o(1)\ge3/2-o(1)$
+along a subsequence, from full survival alone. Some tested list would
+then beat one, at any retention.
+
+\subsection{Charging a price bin to its peaks}
+
+A bin with high mean rank offers better lists. To use this observation
+we need to know how much can be earned in the other bins. Multiple peaks
+are easy to charge because they use multiple resources. For single peaks
+we use the fact that the lowest ranks occupy only a small part of each
+axis's rank distribution.
+
+\begin{proposition}\label{prop:charge}
+Consider a sequence as above with fixed parameters, $d\to\infty$, and
+$B_0>B_1\ge\max\{\lambda,B_0/2\}$. Suppose that for any subsequence,
+policies and cells as in Lemma~\ref{lem:cell}, we can pass to a further
+subsequence on which in every retained bin $z_d\to z$ and
+\begin{equation}\label{eq:bincharge}
+ vr\le B_0m+o(d),\qquad
+ vr\le B_1m+o(d)\quad\text{if }z>1/8.
+\end{equation}
+Then, restoring price units,
+\[
+ \limsup\frac C{dZ}\le A_0,\qquad
+ A_0=(1+\kappa)(B_0+B_1)/2+\lambda\zeta .
+\]
+\end{proposition}
+\begin{proof}
+Take $Y=(H-\lambda(1-\zeta)A)/d\le2N_m/d$ and $a=A_0-\lambda\ge0$.
+By \eqref{eq:budget} a violation gives normalized stocks and policies
+with $\E Y\ge a+2\delta$ on a subsequence for some fixed $\delta>0$,
+since $(2+U+\lambda)/d\to0$. Apply Lemma~\ref{lem:cell} and use
+\eqref{eq:bincharge} on the resulting cells.
+
+In retained bins with $z\le1/8$ let $S$ be the conditional expected
+number of tickets with exactly one peak. Their expected total rank is
+at most $\sum_{z\le1/8}m z_d\le d/8+o(d)$, since the other ranks are
+nonnegative and $\sum m\le d$. On axis $c$ let $s_c$ be the conditional
+probability of such a single peak. Its rank measure is dominated by
+Lebesgue measure by Lemma~\ref{lem:survive}, hence has first moment
+at least $\int_0^{s_c}(s_c-t)\,\dd t=s_c^2/2$. Indeed at most mass $t$
+can lie below $t$. Summing and using Cauchy's inequality gives
+\[
+      \frac{S^2}{2d}\le \frac12\sum_c s_c^2\le d/8+o(d),
+      \qquad S\le d/2+o(d).
+\]
+This explains the cutoff $1/8$.
+
+Charge the whole lower price sum $vr$ as in \eqref{eq:bincharge}. A
+ticket with several peaks can divide even $B_0$ among its axes at cost
+at most $B_1$ each. Only the single peaks counted in $S$ need the extra
+$B_0-B_1$. This accounting gives no price bound for a particular ticket
+from its own rank. Including the bin widths and the discarded prices,
+\[
+ \E[H\mid\mathcal E]\le
+ (1+\kappa)\big[B_1\E[A\mid\mathcal E]+(B_0-B_1)S\big]+o(d).
+\]
+Since $(1+\kappa)B_1\ge\lambda(1-\zeta)$ and $A\le d$, we obtain
+$\E[Y\mid\mathcal E]\le A_0-\lambda+o(1)$, contradicting the fixed
+excess throughout the cell.
+\end{proof}
+
+\subsection{Choosing a finite set of tests}
+
+We need two rates in \eqref{eq:bincharge} whose average beats $1/M$.
+Zero rank gives the diagonal tests of \eqref{eq:T}. To gain at positive
+rank, a longer test must improve where the diagonal is worst. Otherwise
+a better probability of surviving two jobs might be irrelevant to the
+best stopping decision.
+
+For $0<u\le1$, $q=1-u$ and $0\le z\le1$ put
+\begin{equation}\label{eq:ranktest}
+ s_1=1,\qquad s_j=q^j+j u q^{j-1}z^{j-1}\quad(j\ge2),\qquad
+ W_\ell(u,z)=\alpha\sum_{j=1}^\ell s_j+b\ell s_\ell .
+\end{equation}
+Here $z$ stands for the mean rank. Since $W_\ell(u,z)\ge W_\ell(u,0)
+=T_\ell(u)$, the scaled supremum is at least $M$. We claim that for
+each fixed retention there is a $\delta_0>0$ with
+\[
+         \inf_{0<u\le1}\sup_{\ell\ge1}uW_\ell(u,1/8)
+                    \ge M+\delta_0 .
+\]
+Indeed, a sequence approaching $M$ would have $f(\alpha,u)\to M$,
+so a subsequence would tend to an interior minimizer $u_*$
+by Lemma~\ref{lem:curve}. There the longer diagonal tests already
+have scaled supremum $M$. If $\alpha>0$, their second prefix alone
+gains $2\alpha u_*^2(1-u_*)/8$ after scaling, so some finite length
+beats $M$, even at full retention. At $\alpha=0$ the longer diagonal
+values $\ell u_*(1-u_*)^\ell$ tend to zero. A maximizing longer length
+exists and its terminal term improves strictly. In either case the
+finite test still beats $M$ by a fixed margin near $u_*$, a contradiction.
+
+\begin{lemma}[Finite cover]\label{lem:cover}
+One can compute a finite cover of $[0,1]$ by closed rational intervals
+with a common rational $\gamma>0$. Each interval has rational parameters
+\[
+ \begin{gathered}
+ R>1,\quad x>0,\quad 0<\eta<1/4,\quad T\ge Rx,\quad
+ 0<\kappa,\zeta<1/2,\\
+ B_0>B_1\ge\max\{R,B_0/2\},\quad 0<u_0<1
+ \end{gathered}
+\]
+and an integer $K\ge h$. Use $a=\eta/R$, $h=\lceil2/\eta\rceil$,
+$\sigma=1/(4h)$, $\theta_0=0$, $\theta_1=1/8$ and $A_0$ from
+Proposition~\ref{prop:charge} with $\lambda=R$. Throughout the interval
+we have
+\begin{equation}\label{eq:cover}
+ \begin{gathered}
+ (1-a)R\big[\alpha(1-e^{-x})+b x e^{-x/(1-a)}\big]
+                  -(Rx+2\eta)\frac{2Rx^2}{T} >1,\\
+ \max_{1\le\ell\le K}B_j u W_\ell(u,\theta_j)>1
+       \qquad(\sigma\le u\le1,\ j=0,1),\\
+ (A_0+2\gamma) f(\alpha,u_0)<1 .
+ \end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+First fix a real $\alpha$. By Lemma~\ref{lem:curve} take rational
+$1/L<R<1/M$. Take rational $x$ with $R G_\alpha(x)>1$, then small
+$\eta$ and large $T$ to get the first test, which is \eqref{eq:low}.
+All choices can be rational by strictness. Choose rational $B_1$ between
+$\max\{R,1/(2M),1/(M+\delta_0)\}$ and $1/M$, then $B_0$ just above
+$1/M$ so $B_0<2B_1$ and $(B_0+B_1)/2<1/M$. Small positive rational
+$\kappa,\zeta,\gamma$ and rational $u_0$ near a minimizer give the last
+test. For each $u\in[\sigma,1]$ and each $j$ the strict middle test
+holds at some finite length by the rank gain and the definition of $M$.
+Continuity and compactness give a common finite $K\ge h$.
+
+Each finite maximum has minimum strictly above one on $[\sigma,1]$.
+Thus all tests persist in a relative neighborhood of this $\alpha$.
+Take closed intervals with rational endpoints inside these neighborhoods
+whose relative interiors still cover $[0,1]$, then a finite subcover.
+Reduce $\gamma$ to the least of the chosen values.
+
+To find a cover without knowing any of these margins, at stage $s=1,2,\ldots$
+try all binary strings of length at most $s$ in length and lexicographic
+order. Encode the interval count and common saving, then each interval's
+endpoints and parameters in the order above. For rationals use numerator
+and positive denominator. Prefix each $k$-bit integer by $1^k0$.
+Skip malformed data, failed domain checks and gaps in the union.
+Accept the first candidate certified on every interval as follows.
+
+The first expression in \eqref{eq:cover} is affine in retention. At both
+endpoints enclose each $e^{-t}$ by inverting bounds on $e^t$. Use its
+series through degree $s$ and bound the remaining sum by twice its first
+term once subsequent ratios are at most $1/2$. Require a lower bound
+above one, using the upper endpoint for $e^{-x}$ in $1-e^{-x}$.
+For the middle test
+divide each of the retention and hazard intervals into $2^s$ equal parts.
+On each closed rectangle and for each $j$, require some length at most
+$K$ with lower bound above one by rational interval arithmetic on
+\eqref{eq:ranktest}. The last expression is convex in retention since
+$f$ is a supremum of affine functions there. Test both endpoints exactly.
+With $q=1-u_0$, compare the singleton $u_0$ with the scaled test at
+$\max(2,\lceil q/(bu_0)\rceil)$ if $b>0$, or with $u_0+q^2$ if $b=0$,
+by Lemma~\ref{lem:curve}.
+
+If any check is inconclusive, move on. Each candidate recurs at all
+higher stages. On shrinking rectangles the interval widths for a fixed
+finite set of polynomials tend uniformly to zero, by boundedness of the
+factors and induction on sums and products. The positive margins therefore
+certify a good candidate eventually. The computation may be enormous.
+In particular the integer test near full retention is used only at
+preprocessing endpoints, independently of the input retention.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Take the first covering interval containing the input retention. Suppose
+there were violations of $C/(dZ)\le 1/M(\alpha)-\gamma$ in arbitrarily
+large dimensions. Extract a sequence with $d\to\infty$ using one interval
+and with $\alpha$ tending to $\alpha_*$ in that closed interval.
+The first expression in \eqref{eq:cover} is at most
+$R G_\alpha(x)\le R L(\alpha)$, so $R>1/L(\alpha)$ throughout the interval.
+This supplies all hypotheses of Lemma~\ref{lem:low} for \eqref{eq:small}.
+We verify Proposition~\ref{prop:charge} on this sequence.
+
+For any selected cells pass to simultaneous limits $p\to u$, $z_d\to z$
+in each retained bin. By \eqref{eq:floor}, $u\ge\sigma$. Fix any
+$\ell\le K$. Every nonempty outcome of the length $\ell$ lottery is
+tested exactly. Its prices are at least $v$. Hence \eqref{eq:pay} gives
+\[
+  1\ge v\biggl(\alpha\sum_{j=1}^\ell\overline F_j+
+                  b\ell\overline F_\ell\biggr).
+\]
+Use \eqref{eq:survive} and Jensen's inequality
+$\E_*U_J^{j-1}\ge z_d^{j-1}$ for $j\ge2$. In the limit we get
+$1\ge v W_\ell(u,z)$ at $\alpha_*$. Only the finite expressions
+\eqref{eq:ranktest} need to be continuous. Each tested length has
+its own lottery, with one distribution for all its prefixes.
+By monotonicity in $z$ and the middle test of
+\eqref{eq:cover}, $v<B_0u$, and $v<B_1u$ if $z>1/8$. Since
+$ur=m+o(d)$, these give \eqref{eq:bincharge}.
+
+Proposition~\ref{prop:charge} and the last test now give
+\[
+       \limsup\frac C{dZ}\le A_0<1/M(\alpha_*)-2\gamma ,
+\]
+using $M(\alpha_*)\le f(\alpha_*,u_0)$. Continuity of $M$ contradicts
+the violations. Thus the desired slope holds beyond one dimension
+cutoff for all stocks and retentions. Below it, maximize the bound
+\eqref{eq:finite} over the finitely many dimensions and intervals to get
+a finite intercept $c$. This argument does not compute $c$.
+
+Restoring prices and using $Z\le V\le D_0$ proves the payment comparison.
+Appendix~\ref{app:bits} gives the bit cost for rational inputs.
+For general laws the same comparison with $D_0$ gives the uniform
+physical upper bound in Theorem~\ref{thm:structure} by absorbing
+$c/d$ into half the saving, taking $g_0=\gamma/2$.
+\end{proof}

@@ -28,9 +28,9 @@ tectonic --only-cached --untrusted --keep-logs --keep-intermediates summary.tex
 
 ### Required companion editions
 
-Paths are relative to the cited work.
+Use [the original Paper V](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-V/manuscript/manuscript.pdf) and [Supplement V-A](../SUPPLEMENT-V-A/supplement/supplement.pdf) for Corollary 2.2. Paths are relative to the cited work.
 
-- Lemmarc. *When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack*, version 1.0.0, January 1, 2027. Theorem 2.6, fixed-axis clause only, Corollary 2.2 upper bound. File `manuscript/manuscript.pdf`, SHA-256 `70585195197310f776ee57365ebbd59af2fd499435a8c3c284d22a8b0eb82f56`.
+- Lemmarc. *When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack*, version 1.0.0, January 1, 2027. Theorem 2.6(iii), fixed-axis clause only, Corollary 2.2 upper bound. File `manuscript/manuscript.pdf`, SHA-256 `70585195197310f776ee57365ebbd59af2fd499435a8c3c284d22a8b0eb82f56`.
 - Lemmarc. *Rank Bounds and Fixed Orders Under Permanent Payment*, version 1.0.0, January 1, 2027. Theorem 4.1, upper bound only for full retention and predetermined axes in dimension at least three. File `supplement/supplement.pdf`, SHA-256 `7d6b504d8c6ec7132d81cd8feca3bd69f95e2b4b6ff65b718919e305117f7a0e`.
 
 ## Expected results and limits

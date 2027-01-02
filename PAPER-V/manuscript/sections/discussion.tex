@@ -1,16 +1,30 @@
-\section{What changes at permanent payment?}\label{sec:discussion}
+\section{How much of the advantage remains unexplained?}\label{sec:discussion}
 
-The curve $M$ has a particularly simple endpoint, but the three claims of Theorem~\ref{thm:permanent} use different features of permanence.
+In the two-resource example the choice of the free side is worth
+something even when earlier earnings are permanent. What grows
+exponentially in our lower bound is the supply of jobs that let the
+scheduler make many such choices at once. On the other hand, every
+extra success is evidence about which loads can coexist. The upper
+bound takes advantage of that evidence even when the policy that
+generated it is inaccessible. This is why both sides can be true.
+The ability to postpone a decision can be more valuable than rare
+axis scans suggest, and less valuable than the attempt budgets allow.
 
-First, every surviving prefix contributes its full price. The term lost by using just the mean rank in \eqref{eq:replay} can now be kept. Write $p$ for the fraction of peak tickets in a price bin and $q=1-p$. Sum the empirical bounds through a fixed length, and take longer lengths only after controlling the refresh errors. The resulting series for the number of successes is bounded below, up to vanishing errors, by
-\[
-       \frac q p +p\,\E_*(1-qU_J)^{-2}.
-\]
-This replaces the single worst price per peak by a charge depending on rank. The supplement integrates its excess over one and encloses that integral by rational arithmetic. The value below $9/8$ is an upper bound on the physical leading coefficient. The closest lower coefficient established here is one.
+What is the sharp unrestricted answer? We do not know whether
+$\Gamma_d(\alpha)/d$ converges in general. The proof of strict excess
+uses both retained and forfeitable income. It leaves open the exact
+risky and permanent coefficients as well as the interior curve.
+The minimum inventory result leaves the exponential rate undetermined.
+It would be useful to know what excess survives a bound on the bit
+length of each load or a different description of the stock. Such
+restrictions are distinct from bounds on the memory of a policy.
 
-Second, an algorithm can keep the entire price of a successful opener and sum lower scores for all following positions. To avoid paying for the same pair error at every later position without discount, the calculation retains the other factors in the product from Lemma~\ref{lem:pair}. Four intervals of clipped means suffice. Their thresholds explain the additive $774$, while the quadratic $u+(1-u)^2$ explains the leading $4/3$. Only the latter is sharp against the relaxation.
-
-Third, when the partition into axes is fixed, the first overflow is still shared. A policy can move to another axis after a large success. A list can concatenate orders on disjoint axes, but the value of the second is discounted by survival of the first. Bounding that discount for local lists and comparing the policy's capacity usage to a fractional fill on each axis yields the exact supremum in Theorem~\ref{thm:permanent}. The distinction between a predetermined axis and one positive coordinate in each realized draw matters for this decomposition.
-
-\paragraph{Open questions.}
-Does $\Gamma_d(\alpha)/d$ have a limit for each retention, and does the restricted coefficient $1/L(\alpha)$ persist without restrictions? A counterexample with a fixed leading excess would need both exponentially many labels along a subsequence and expected support of order $d$ somewhere in each such stock. It would also have to pass the obstruction test of Theorem~\ref{thm:joint}. Those conditions alone do not produce a policy. A separate question is whether one can construct, in polynomial bit time, orders with a strictly better leading factor against $C$ than against $\LP$. The proof of \eqref{eq:strict} obtains its sampling distribution from successful runs of a competing policy. Recovering useful compatibility information from the input laws alone is the unresolved algorithmic step.
+The algorithms pose a related problem. Can the information in a
+successful run be turned into a low-degree search with an explicit
+finite-dimensional guarantee approaching the rank bound? The pair
+test shows how to keep a gain from a single decision, but its later
+score may vanish over an enormous range of dimensions. Finally, the
+arguments use a common first failure and the right to choose any
+remaining job. With skipping, multiple failures or new arrival
+constraints, even the interpretation of a fixed list may change.
+No general transfer to those models is established here.

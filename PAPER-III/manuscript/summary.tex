@@ -3,14 +3,14 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={How Many Routes Must Be Approved Before the Deadline Law Is Known?},pdfauthor={Lemmarc},
-  pdfsubject={Scientific summary, version 2.0.0}}
+  pdfsubject={Scientific summary, version 2.1.0}}
 \pagestyle{empty}
 \raggedbottom
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{7pt}
 \begin{document}
 {\LARGE How Many Routes Must Be Approved\\Before the Deadline Law Is Known?\par}
-Lemmarc · Scientific summary · Version 2.0.0 · January 1, 2027\par
+Lemmarc · Scientific summary · Version 2.1.0 · January 2, 2027\par
 \smallskip\hrule\medskip
 
 \textbf{A decision in three steps.}
@@ -36,10 +36,11 @@ The lower bound holds even for equal weights and examples where the
 announced request identifies the optimal path.
 
 \textbf{Why the logarithm?}
-Several intervals carrying appreciable mass in a sum of independent
-times share a short list of differences of input values. Permuting
+For one route, several high-mass intervals can share a short list
+of input differences. We enumerate a catalogue of possible lists
+before choosing a route. Permuting
 independent copies within each row bounds the chance that all
-copies succeed at high rank. Before saturation, sharing saves a
+copies succeed while requiring many independent differences. Before saturation, sharing saves a
 factor of order $\log k$ over treating each interval separately.
 About $r$ probability levels suffice for the whole line.
 
@@ -51,12 +52,14 @@ for $0<\beta\le1/2$. Merely requiring mass $\beta$ on each closed
 side costs order $r^2/\beta$. A rare median can leave a digit visible
 in almost every draw. Opposing coordinates can test its sum exactly.
 
-\textbf{Scope.}
-For two unknown deadlines without a width promise the count has
-degree $\Theta(\log r)$. Our construction uses degree $O(r)$.
-Even a supplied pair can be hard under a deterministic Clique
-hypothesis.
+\textbf{How hard is it to print the list?}
+For two deadlines the count degree is logarithmic in $r$ without
+a width promise and bounded at width two. Construction uses degree $O(r)$. Under the
+Strongish Planted Clique Hypothesis no uniform deterministic printer
+takes worst-case time $f(r)N^{o(r)}$ for any computable $f$. On the hard intervals all cuts test the same event, so one route serves every law exactly. A scan
+of the printed routes can test for a dense labeling, whatever the
+time allowed for dispatch.
 
 \medskip
-See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-III/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
+See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v3.0.0/PAPER-III/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
 \end{document}

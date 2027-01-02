@@ -1,0 +1,77 @@
+\section{An analytic bound for the permanent charge}\label{app:integral}
+
+The reciprocal in \eqref{eq:recip} lets us charge the price of a job
+to the coordinates where it has peaks. We need the average excess over
+one unit for a single such coordinate. The original proof
+\cite[Section~2]{oldVA} enclosed this average using rectangles. We give
+an elementary majorant that admits exact integration.
+
+\begin{lemma}\label{lem:integral}
+For $D_p(t)$ in \eqref{eq:D},
+\[
+    \int_0^1\sup_{0<p\le1}(D_p(t)^{-1}-1)\,\dd t
+       < \frac{636017514}{5120000000}=\Delta .
+\]
+\end{lemma}
+\begin{proof}
+It is easier to optimize the deficit $e=1-D_p(t)$ before inverting.
+We have $e\le1/4$. At $t=0$ the deficit is $p-p^2$ and at $t=1$
+it is $p-1$. For $0<t<1$, write
+\[
+  h=t(1-t),\qquad y=\frac{tp}{1-t},\qquad
+  t^2e=hy-\frac{y^2}{(1+y)^2}.
+\]
+If $y\ge1$, then $1\le y\le t/(1-t)$ and the decreasing function
+$y/(1+y)^2$ on this range is at least $h$. Thus $e\le0$ there.
+On $[0,1]$ the derivative of the last expression for $t^2e$ is
+$h-2y/(1+y)^3$. The subtracted term increases from zero to $8/27$
+at $1/2$, then decreases to $1/4$. Since $h\le1/4$, the maximum
+on the enlarged interval is at the first root $x$ of
+$2x/(1+x)^3=h$. In particular $0\le x\le\sqrt5-2$, by substitution
+at $h=1/4$. At that root, $t^2e$ is bounded by
+$x^2(1-x)/(1+x)^3$. Using the root equation again gives
+\[
+             e\le (1-t)^2 H(h),\qquad H(h)=\frac{(1-x)(1+x)^3}{4}.
+\]
+
+The point of the substitution is that we only need $H$ on the short
+interval $[0,1/4]$, where one endpoint controls the Taylor remainder.
+Differentiation gives
+\[
+ H'(h)=\frac{(1+x)^6}{4},\qquad
+ \frac{\dd}{\dd h}=\frac{(1+x)^4}{2(1-2x)}\frac{\dd}{\dd x}.
+\]
+Starting from $H'$, this operation preserves convergent series in $x$
+with nonnegative coefficients for $|x|<1/2$. In particular $H^{(4)}$
+is nondecreasing in $h$. Applying the displayed operator at zero gives
+the cubic $P(h)=1/4+h/4+3h^2/8+11h^3/16$. The remaining coefficient
+\[
+ \frac{H(h)-P(h)}{h^4}=\frac16\int_0^1(1-s)^3 H^{(4)}(sh)\,\dd s
+\]
+is largest at $h=1/4$. There
+$P(1/4)+(15/4)(1/4)^4=185/512>10\sqrt5-22=H(1/4)$,
+since $11449^2-500\cdot512^2=7601$. Thus on the entire domain,
+including the checked endpoints,
+\[
+ e\le E(t)=\frac{(1-t)^2}{16}A(t(1-t)),\qquad
+ A(h)=4+4h+6h^2+11h^3+60h^4 .
+\]
+For $e\ge0$ expand $e/(1-e)$ through the cubic and bound the tail
+by $4e^4/3$. Negative $e$ gives no positive excess. Hence the
+supremum in the integral is at most $E+E^2+E^3+4E^4/3$.
+
+For a short exact computation put $a_{0,0}=1$ and use zero outside
+$0\le r\le4j$. For $j=1,\ldots,4$ use
+$a_{j,r}=\sum_{k=0}^4 [h^k]A(h)\,a_{j-1,r-k}$.
+These are the coefficients of $A^j$. Integration by parts gives
+$\int_0^1 t^r(1-t)^s\,\dd t=r!s!/(r+s+1)!$ for nonnegative integers.
+Consequently, for $(b_1,b_2,b_3,b_4)=(1,1,1,4/3)$, the integral is at most
+\[
+ \sum_{j=1}^4\frac{b_j}{16^j}\sum_{r=0}^{4j}
+       a_{j,r}\frac{r!(2j+r)!}{(2j+2r+1)!}
+   =\frac{9536497987532955701}{76908903186288476160}
+   <\frac{636017514}{5120000000}.
+\]
+This proves the required ceiling. It does not identify the optimal
+charge or the best physical coefficient.
+\end{proof}

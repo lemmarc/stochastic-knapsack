@@ -2,9 +2,9 @@
 
 Lemmarc · Version 1.0.0 · January 1, 2027
 
-All three permanent-payment claims in [Paper V](../PAPER-V/README.md) need [these proofs](supplement/supplement.pdf). Read V §5 before V-A §2. Check the two corners used for the denominator bound, then reproduce the [512 strips](REPRODUCE.md). The grid gives a strict upper bound below $9/8$ for the physical ratio’s dimension-normalized limit superior. Section 3 gives the separate $4d/3+774$ algorithm. Section 4 proves the fixed-axis upper bound for $d\ge3$. Neither uses the enclosure.
+All three permanent-payment claims in Theorem 2.6 of [Paper V 1.0.0](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-V/manuscript/manuscript.pdf) need [these proofs](supplement/supplement.pdf). Read V §5 before V-A §2. Check the two corners used for the denominator bound, then reproduce the [512 strips](REPRODUCE.md). The grid gives a strict upper bound below $9/8$ for the physical ratio’s dimension-normalized limit superior. Section 3 gives the separate $4d/3+774$ algorithm. Section 4 proves the fixed-axis upper bound for $d\ge3$. Neither uses the enclosure.
 
-Essential proofs for [When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-V/README.md), version 1.0.0.
+[Paper V 2.0.0](../PAPER-V/README.md) is self-contained. This supplement provides essential proofs for [When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-V/README.md), version 1.0.0.
 
 ## Main Results
 

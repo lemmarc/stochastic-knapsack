@@ -1,0 +1,172 @@
+\section{Testing the slack of every possible last job}\label{app:stock}
+
+We bound the expected number of eligible attempts in Proposition~\ref{prop:inventory},
+using the history argument of \cite[Section~7]{stochastic-knapsack-component-PAPER-V-1.0.0}. Fix one cost
+bin $[u_0,u]$ with assigned length $\ell\le K$. If a history contains
+many eligible successes, we can choose one job from each of $\ell$
+successive blocks and try those jobs afresh. For a given prefix of
+this list, the last draw might leave almost no slack on some axis.
+An additive estimate of the earlier load then says too little.
+We will test how often an earlier job uses more than its share of
+that particular slack.
+
+\subsection{Tests fixed before the history}
+
+Fix $0<a<\min(1,\rho/(3K))$. For each label $i$ and coordinate $h$
+form the subprobability measure
+\[
+      \nu_{ih}(A)=\Pr(1-X_{ih}\in A,\ 1/2<X_{ih}\le1).
+\]
+Use the grid consisting of $0,1$ and the first points where the
+cumulative mass reaches or exceeds each positive multiple of $a/d$
+up to the total mass. For any $S\in[0,1]$, rounding up to the
+least grid point $t\ge S$ costs
+\[
+                     \nu_{ih}([S,t))\le a/d .
+\]
+Otherwise a multiple would lie strictly between the masses below
+$S$ and below $t$, with first crossing in $[S,t)$. The half-open
+interval matters because slack equal to $t$ suffices, even at zero.
+
+For each coordinate test $\min(1,X_h)$ and all indicators
+$\ind_{\{X_h>t/K\}}$ from the grids of \emph{all} labels on that
+coordinate. The number of tests is at most
+\[
+       J=d[1+n(2+d/a)] .
+\]
+For any one test let $Y_r$ be its value on the draw at step $r$
+if this is an eligible attempt in the bin, and zero otherwise,
+including after termination. Let $\bar Y_r$ be its conditional
+mean just before exposure. The label and eligibility are already
+known, so on a tested step this is the original label mean.
+
+Set $H=2(K+\log(J(d+2)^2))$. With probability at least
+$1-(d+2)^{-2}$, for every test and every prefix of the history,
+\begin{equation}\label{eq:stock-test}
+          \sum_r Y_r\le K\quad\Longrightarrow\quad
+          \sum_r\bar Y_r\le H ,
+\end{equation}
+where both sums stop at that prefix. Since
+$e^{-y}\le1-(1-e^{-1})y$ on $[0,1]$,
+\[
+       \E[e^{-Y_r}\mid\text{past}]
+       \le1-(1-e^{-1})\bar Y_r\le e^{-\bar Y_r/2}.
+\]
+Thus $\exp(\sum_r(\bar Y_r/2-Y_r))$ is a nonnegative
+supermartingale starting at one. Stop at the first violation or
+the finite horizon $n$. The stopped expectation is at most one,
+and on violation the stopped value exceeds $e^{H/2-K}$. The
+probability for this test is at most $e^{K-H/2}$. Sum over tests.
+This is the only cost of preparing for a last job whose identity
+may depend on earlier observations.
+
+\subsection{One lottery for all prefixes}
+
+Take $m=\lceil A H\rceil$ with $A$ a constant to be fixed. Suppose
+a surviving history with \eqref{eq:stock-test} valid throughout
+contains $\ell m$ eligible successes in the bin. Freeze this history.
+Split the first $\ell m$ such labels chronologically into $\ell$
+blocks of $m$. Choose one label uniformly and independently from
+each block, in block order. Disjointness ensures a legal list.
+All its draws will be fresh.
+
+Fix any prefix of length $j$. Given the choices, require its last
+draw, say $X_i$, to fit at the residual recorded just before $i$
+in the history. Denote that event by $G$. For each predecessor
+$r<j$ with fresh draw $V_r$ require an independent coin to pass
+with probability
+$p_r=\pos{1-\norm{V_r}_1}$ given the draw.
+The coins only estimate survival. They have no effect on execution.
+For a predecessor of label $s$ the coin passes with probability
+$1-c_s\ge1-u$ after averaging over its draw. Since the last
+attempt was eligible and the labels are distinct, the probability
+of all requirements is at least
+\[
+                   (1-\theta)(1-u)^{j-1}.
+\]
+We bound the probability that all hold and the fresh prefix fails.
+Fix the last label $i$ while averaging over both choices and draws
+from earlier blocks.
+
+\paragraph{Coordinates where $X_{ih}>1/2$.}
+Let $S$ be the recorded load on $h$ just before $i$, and $t$ its
+rounding on the grid for $i,h$. On $G$ the slack $1-X_{ih}$ is at
+least $S$. Except for probability at most $a/d$ it is at least $t$
+on this event with $X_{ih}>1/2$. At most $K$ earlier eligible draws
+exceeded $t/K$ on $h$, since their observed sum was at most
+$S\le t$. For $t=0$ none did. Applying \eqref{eq:stock-test} just
+before $i$ gives a bound on the sum of the corresponding original
+probabilities. Each earlier block $B$ is contained in that prefix,
+so
+\[
+          \frac1m\sum_{s\in B}\Pr(X_{sh}>t/K)\le H/m .
+\]
+This is a bound for the fresh draw from the block even though
+the block itself was selected using the observed draws. If no
+predecessor exceeds the threshold, their sum is at most $t$.
+
+Given the last draw, take a union bound over predecessors on each
+such coordinate. Averaging and adding the rounding errors gives
+a probability cost at most
+\[
+ a+\frac{K H}{m}\,
+     \E\bigl[\ind_G\,\#\{h:X_{ih}>1/2\}\bigr]
+ \le a+\frac{2T_* K H}{m}.
+\]
+Keeping the fit indicator inside the expectation lets us use
+eligibility even for laws without finite means.
+
+\paragraph{Coordinates where $X_{ih}\le1/2$.}
+Write $Z_r=V_r\ind_{\{\norm{V_r}_1<1\}}$. On a violated coordinate
+with total load $s>1$ and earlier entries $x_r$, one has
+$\sum_{r<j}x_r>1/2$. When every $p_r>0$,
+\[
+       \sum_{r<j}\frac{x_r(s-x_r)}{p_r}
+       \ge\sum_{r<j}x_r>1/2
+\]
+because $p_r\le1-x_r$. Multiply by $2\ind_G\prod_{r<j}p_r$ and
+bound the remaining coin factors by one. Summing over coordinates,
+the conditional probability given all draws of passing the requirements
+and violating any such coordinate is at most
+\[
+ 2\sum_{\substack{r,k<j\\r\ne k}} Z_r\cdot Z_k
+ +2\sum_{r<j} Z_r\cdot(X_i\ind_G) .
+\]
+A zero coin probability makes the bound automatic.
+Each $\E Z_r$ has one-norm at most one and maximum coordinate at
+most $H/m$, by \eqref{eq:stock-test} for clipped coordinates since
+the recorded draws fit. Also $\norm{\E[X_i\ind_G]}_1\le T_*$.
+Independence between blocks therefore bounds the mean deduction by
+$2(K^2+KT_*)H/m$.
+
+\subsection{Stopping the count}
+
+Choose $A$ so large that $(4KT_*+2K^2)/A<\rho/(3K)$. Combining
+the two deductions gives the following lower bound on survival,
+averaged over the same lottery at every position $j$,
+\[
+   (1-\theta)(1-u)^{j-1}
+       -a-(4KT_*+2K^2)H/m
+       >(1-u)^{j-1}-\rho/K .
+\]
+By the choice of $\ell$ in Proposition~\ref{prop:inventory},
+\eqref{eq:pay} at the
+reduced price $R'u$ would exceed one on average. This contradicts
+$D_0=1$.
+
+Reaching $\ell m$ eligible successes therefore has probability at
+most $(d+2)^{-2}$. Multiplying this by $n$ to bound the remaining
+attempts would erase the gain from using only $\log J$ in $H$.
+At the first time this count is reached, conditional only on
+the stopped history, the expected remaining number of eligible
+attempts in the bin is at most $20(d+1)/\eta$. Indeed each has
+conditional expected clipped cost at least $\eta/20$ and the
+remaining total clipped cost is at most $d+1$ on every path.
+Conditioning on a future test violation could invalidate the first
+of these facts. Including a possible failed attempt, the expected
+eligible count is at most
+\[
+       \ell m+1+\frac{20(d+1)}{\eta(d+2)^2}
+       =O_{\alpha,\varepsilon}\bigl(1+\log(d(n+1))\bigr),
+\]
+as required.

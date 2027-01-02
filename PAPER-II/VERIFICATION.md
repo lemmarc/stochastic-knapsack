@@ -4,4 +4,6 @@ A distributional sketch cannot be dispatched down a road. [Theorems 1.1–1.2](m
 
 Inspect the signed rounding and recovery steps separately. Restoring physical loads must preserve one witness across all mixed strict and weak tests. Check the printed-list obstruction separately from the guarantees at a single supplied deadline.
 
+**How hard is one answer?** Printing every representative can be costly simply because the list is long. [Theorem 11.1](manuscript/manuscript.pdf#page=38) asks for just one path at one supplied positive integer deadline. Even on layered directed graphs with two times per arc, the Strongish Planted Clique Hypothesis (SPCH) rules out a uniform deterministic algorithm achieving additive error $\varepsilon$ in worst-case bit time $f(r)N^{o(r)}$ for any computable $f$. Here $r=1/\varepsilon$ and $N$ is the binary input length. The constructive input exponent $O(r)$ therefore matches in order for paths.
+
 The proofs have not been formally verified in a proof assistant.

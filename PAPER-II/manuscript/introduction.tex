@@ -126,8 +126,21 @@ on fixed parameters. Input size for lists excludes future tests.
 Supplied test data count toward the input for filtering or optimization.
 Theorems~\ref{s:upper} and~\ref{p:main} match the order of the
 explicit output degree. Even one supplied test can require degree
-linear in $r$ in matroid queries. Explicit paths have a separate
-conditional time bound (Section~\ref{p:boundary}).
+linear in $r$ in matroid queries. For explicit paths, $1+\lfloor r\rfloor$
+routes suffice to approximate the best success at each deadline
+to additive error $\varepsilon$. Could we save time
+by asking for just one of these decisions? Under the Strongish
+Planted Clique Hypothesis finding a path within $\varepsilon$
+of optimal success at one
+supplied deadline rules out uniform deterministic $f(r)N^{o(r)}$
+time for arbitrary computable $f$ (Theorem~\ref{th:one}). A route
+can declare a local choice for each pair of classes. Two independent
+delays can expose conflicting declarations. The resulting obstruction
+survives when the output is short. The same search barrier gives
+the printing lower bound in the companion Paper~III, \emph{How Many
+Routes Must Be Approved Before the Deadline Law Is Known?}
+(version 2.1.0, Theorem~8.1). There the two distinct deadlines
+can test exactly the same event.
 
 For the shortest proof of polynomial time at fixed accuracy, use
 the ordered bins in Section~\ref{p:bins} with the estimates of
@@ -217,13 +230,16 @@ Signed rounding and enumeration & Section~\ref{s:grid}, especially \ref{s:insert
 Feasible witnesses & Section~\ref{s:realization}\\
 Hereditary construction & Sections~\ref{s:reduction} and~\ref{s:finish}\\
 Scalar construction & Section~\ref{p:scalar}, then Section~\ref{p:walks}\\
+Single-deadline search lower bound & Section~\ref{sec:one}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{What is inherited and what is compared}
 
-The principal theorems here are those of Paper~II
+This revision of Paper~II \cite{stochastic-knapsack-component-PAPER-II-2.0.0}
+adds Theorem~\ref{th:one} and retains the recovery theory and proofs
+of that edition. The constructive results go back to Paper~II
 \cite[Theorems~1--4, 17--18 and 23]{stochastic-knapsack-component-PAPER-II-1.1.0}.
 The first edition \cite[Theorems~1--4]{stochastic-knapsack-component-PAPER-II-1.0.0}
 already established the order of the list degree for subsets,

@@ -7,6 +7,12 @@ sees the realized deadline first can achieve three quarters. We give
 the dispatcher the \emph{law} of the deadline. How many routes should
 a carrier approve before even that information arrives?
 
+Now add a route taking zero, one or two hours with probabilities
+$2/5,2/5,1/5$. The original two routes still attain the best success
+at every individual deadline. Yet the new route scores
+$(2/5+4/5)/2=3/5$ under the same law. Even a perfect pointwise
+envelope can miss the best compromise.
+
 There are two reasons to expect a short list. At a single unknown
 deadline one can store the earliest route to reach each of a few
 probability levels. At two \emph{known} deadlines one can sort routes
@@ -16,6 +22,22 @@ for two unknown deadlines. The earliest routes for the two levels
 may differ, and even the order used for binning may change. We show
 that the degree in the size of the network data already grows
 logarithmically with inverse accuracy for two unknown deadlines.
+
+There is another cost. Imagine all arrivals occur at even minutes
+and the admissible interval is $[x,x+1]$ for an even minute $x$
+given as part of the input. A single best route at $x$ serves
+every law on the interval exactly. Yet on
+networks of this kind, even a long list containing one near winner
+can be hard to produce. We separate the cost of storing decisions
+from the cost of finding them.
+
+The ingredient behind the short menus applies to any subset of
+independent scalar rows. Before the subset is known we can list
+possible relative locations of several intervals of substantial
+probability. Once the subset and intervals are fixed, one entry
+places them all. In one dimension an earlier common origin helps
+every test. In opposing coordinates the same shift can help one
+test and hurt another.
 
 \subsection{The order of the quantifiers}
 
@@ -118,8 +140,18 @@ an oracle for simultaneous feasibility gives tuple substitution
 and a supplied-law optimizer gives weighted response. The last column constructs the
 short menu via a longer all-cut list. Thus at $k=2$ the count has
 degree $\Theta(\log r)$ while this construction uses degree $O(r)$.
+Under the Strongish Planted Clique Hypothesis no uniform deterministic
+printer has time $f(r)N^{o(r)}$ for computable $f$, even with unlimited
+dispatch time (Theorem~\ref{th:printer}). This remains true under
+a width-two promise, where the count degree stays bounded as $r$
+grows. The factor multiplying the power of $N$ may still depend on $r$.
+This is the same search obstruction as in the companion Paper~II,
+\emph{Recovering Feasible Decisions at Exact Stochastic Capacities}
+(version 2.1.0, Theorem~11.1). That paper decodes endpoint reports
+directly. Here we use the earlier position groups. The hard pair
+tests one event, so uncertainty about the law need cost nothing.
 
-The lower bounds allow exactly $k$ distinct equiprobable deadlines
+The count lower bounds allow exactly $k$ distinct equiprobable deadlines
 and polynomial decoding of an optimal route once a request from
 the constructed family is supplied. Even given the uniform prior on
 these requests, they hold with policy randomness independent of the
@@ -206,7 +238,8 @@ Section~\ref{sec:rank} proves the shared description by a permutation
 argument. Section~\ref{sec:words} constructs the matching networks.
 Sections~\ref{sec:center} and~\ref{sec:width} price absolute locations,
 including two different minimum assumptions. Section~\ref{sec:compute}
-separates enumeration, list reduction and optimization. The appendix
+separates enumeration, list reduction and optimization.
+Section~\ref{sec:printing} proves the printing barrier. The appendix
 gives the supplied-deadline comparison in full.
 
 \subsection{Relation to prior work}
@@ -239,11 +272,19 @@ of policies under convex uncertainty and continuous costs concave
 in the uncertain parameters. At fixed deadlines the regret of route
 $T$ is the maximum of the linear functions
 $\sum_i w_i(F_S(x_i)-F_T(x_i))$ over $S$. This is convex in the
-weights. In the opening example either route has zero regret
+weights. With only the first two routes, either has zero regret
 at equal weights but positive regret at one endpoint of the weight
 interval. Thus concavity can fail. Moving a deadline can produce
 jumps, and mixing two laws with at most $k$ atoms each may exceed
 the support limit.
+
+There are also hardness results about the number of decisions.
+Kurtz~\cite[Theorem~29]{Kurtz} studies whether a given count suffices
+for exact equivalence with finite uncertainty. Diakonikolas and
+Yannakakis~\cite{DY} study how closely one can approximate the
+smallest $\varepsilon$-Pareto set, including for biobjective paths.
+Our printing bound allows any number of routes the algorithm has
+time to write, even when the minimum is known to be one.
 
 For two fixed cuts, Theorem~5 of Agarwal et al.~\cite{AKSS} with
 regret rank one gives $O(\sqrt r)$ routes for weighted response.
@@ -260,7 +301,9 @@ is specified. Several intervals of unequal widths must share its
 generators.
 
 \paragraph{Earlier editions.}
-This is a successor to \cite{stochastic-knapsack-component-PAPER-III-1.0.0}.
+We retain the representation theorems and proofs of
+\cite{stochastic-knapsack-component-PAPER-III-2.0.0} and add
+Theorem~\ref{th:printer}. The ordered comparison goes back to \cite{stochastic-knapsack-component-PAPER-III-1.0.0}.
 We retain its ordered computation boundary and interval output example
 in the appendix, with portions of their original proofs. The earlier
 approval construction and simultaneous path lists in
@@ -272,5 +315,5 @@ compulsory partners and a linear degree in $r$ for a growing number
 of deadlines. We adapt its opposing comparisons to the width promise
 and exactly $k$ equiprobable tests. The present questions concern the sharp
 dependence on the number of unknown tests, fitting width and location
-information. None of the menu lower bounds alone implies that one
+information. None of the menu-size lower bounds alone implies that one
 supplied request is hard to optimize.

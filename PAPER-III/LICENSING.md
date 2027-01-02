@@ -1,6 +1,6 @@
 # Licensing and Attribution
 
-Lemmarc. *How Many Routes Must Be Approved Before the Deadline Law Is Known?*, version 2.0.0, January 1, 2027.
+Lemmarc. *How Many Routes Must Be Approved Before the Deadline Law Is Known?*, version 2.1.0, January 2, 2027.
 
 The original manuscript, scientific summary and their editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials.
 
@@ -19,6 +19,7 @@ The original manuscript, scientific summary and their editable sources are publi
 - [manuscript/location.tex](manuscript/location.tex)
 - [manuscript/manuscript.pdf](manuscript/manuscript.pdf)
 - [manuscript/manuscript.tex](manuscript/manuscript.tex)
+- [manuscript/printing.tex](manuscript/printing.tex)
 - [manuscript/rank.tex](manuscript/rank.tex)
 - [manuscript/references.bib](manuscript/references.bib)
 - [manuscript/selection.tex](manuscript/selection.tex)

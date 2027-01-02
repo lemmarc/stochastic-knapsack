@@ -1,6 +1,6 @@
 # Reproduction
 
-This guide concerns *Rank Bounds and Fixed Orders Under Permanent Payment*, version 1.0.0, accompanying [the article](../PAPER-V/manuscript/manuscript.pdf), version 1.0.0. Run commands from the directory containing this guide.
+This guide concerns *Rank Bounds and Fixed Orders Under Permanent Payment*, version 1.0.0, accompanying [the article](https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-V/manuscript/manuscript.pdf), version 1.0.0. Run commands from the directory containing this guide.
 
 ## Prerequisites
 

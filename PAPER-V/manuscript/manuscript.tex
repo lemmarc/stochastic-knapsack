@@ -2,8 +2,8 @@
 \usepackage[letterpaper,margin=1.12in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack},pdfauthor={Lemmarc},
-  pdfsubject={Preprint, version 1.0.0}}
+\hypersetup{pdftitle={The Value of Feedback in Stochastic Knapsack with Many Resources},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 2.0.0}}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -29,44 +29,42 @@
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
-\title{When Attempt Probabilities Overstate\\Adaptivity in Stochastic Knapsack}
+\title{The Value of Feedback in Stochastic Knapsack\\with Many Resources}
 \author{Lemmarc}
-\date{Version 1.0.0 --- January 1, 2027}
+\date{Version 2.0.0 --- January 2, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-Can the worst gap between a relaxation and a fixed order be realized by an adaptive policy?
-We consider stochastic knapsack with $d$ unit capacities, independent item vectors and arbitrary dependence within each vector. Overflow ends play and leaves a fraction $\alpha$ of past rewards.
-We study an attempt-probability linear program with clipped load budgets.
-Its worst ratio to the best fixed sublist is asymptotic to $d/M(\alpha)$, uniformly in $\alpha$, where $M$ comes from an integer stopping problem.
-The worst adaptive ratio is at most $d/M(\alpha)-g d$ for an absolute $g>0$ in all sufficiently large dimensions.
-The distinction comes from compatibility.
-A nearly full coordinate on a successful history limits the total load of its companions.
-Ranking residual capacities across histories turns these limits into extra surviving prefixes of a fixed list.
-For fixed rational retention and accuracy, a deterministic polynomial-time algorithm on explicit rational tables attains the relaxation coefficient to the prescribed accuracy.
-The stronger physical comparison is existential.
-We identify the sharp physical coefficient for subexponential inventories and for sublinear expected support.
-With permanent rewards the relaxation coefficient is $4/3$, whereas the physical upper coefficient is below $9/8$.
+How much is the freedom to choose the next job after seeing the remaining resources worth? Jobs have known rewards and independent random load vectors. The first overflow ends play and preserves a specified fraction of earlier rewards. We compare an adaptive policy with a list fixed before play. For every fixed retention strictly between zero and one, the worst ratio per resource strictly exceeds the sharp asymptotic value for subexponential inventories. The minimum number of available jobs needed for any sufficiently small fixed relative excess grows exponentially in the number of resources. A policy can protect whichever resources are nearly full. A single predetermined continuation may need to anticipate the entire pattern. Conversely, on each run all successful loads must fit together. We exploit this constraint to construct a fixed list with a uniformly smaller leading loss against the adaptive optimum than is possible against either of two sharp attempt relaxations. The algorithm runs in deterministic polynomial bit time on explicit rational tables with rational retention supplied as input. At full retention one algorithm achieves a leading coefficient below nine eighths for sufficiently small fixed tolerance. Another gives 1.32 with a lower polynomial degree bound. The exact unrestricted asymptotics remain open.
 \end{abstract}
 
 \input{sections/opening.tex}
 \input{sections/model.tex}
-\input{sections/envelope.tex}
-\input{sections/rounding.tex}
-\input{sections/histories.tex}
-\input{sections/separation.tex}
-\input{sections/regimes.tex}
+\input{sections/restricted.tex}
+\input{sections/excess.tex}
+\input{sections/lp.tex}
+\input{sections/search.tex}
+\input{sections/physical.tex}
+\input{sections/permanent.tex}
 \input{sections/discussion.tex}
+\clearpage
+\appendix
+\input{sections/stock.tex}
+\input{sections/curve.tex}
+\input{sections/rank.tex}
+\input{sections/integral.tex}
+\input{sections/bits.tex}
 
+\clearpage
 \section*{Contributions and AI use}
-Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. This work included the design and analysis of the algorithms. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational checks cover the integral enclosure and selected finite calculations. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. This work included the design and analysis of the algorithms. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The computational checks include exact arithmetic for the integral bound and finite examples. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
 
+\medskip
 \begin{samepage}
 {\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
 Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
 \end{samepage}
 
-\clearpage
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

@@ -2,44 +2,66 @@
 \usepackage[letterpaper,margin=1.12in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack},pdfauthor={Lemmarc},
-  pdfsubject={Scientific summary, version 1.0.0}}
+\hypersetup{pdftitle={The Value of Feedback in Stochastic Knapsack with Many Resources},pdfauthor={Lemmarc},
+  pdfsubject={Scientific summary, version 2.0.0}}
 \pagestyle{empty}
 \raggedbottom
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{7pt}
 \begin{document}
-{\LARGE When Attempt Probabilities Overstate\\Adaptivity in Stochastic Knapsack\par}
-Lemmarc · Scientific summary · Version 1.0.0 · January 1, 2027\par
+{\LARGE The Value of Feedback in Stochastic Knapsack\\with Many Resources\par}
+Lemmarc · Scientific summary · Version 2.0.0 · January 2, 2027\par
 \smallskip\hrule\medskip
 
-\textbf{How much is feedback worth?}
-An item has a known reward and a random nonnegative load in each of $d$ unit capacities. Items are independent. A policy sees the loads of the items it tries. It can stop with its bank of rewards, but the first overflow ends play and leaves just a fraction $\alpha$ of the preceding bank. Compare its best expected payment with that of a fixed ordered sublist.
+\textbf{Which job should come next?}
+A job pays 2 and fills one of two resources, each equally likely.
+Each resource also has a job that fills it for 1. Seeing which resource
+is free lets you collect 3 for sure. A fixed list must commit to
+its order and stopping point before seeing any loads. A wrong guess
+ends play.
 
-\textbf{Where a linear program loses information.}
-An attempt-probability relaxation credits each attempt as if the knapsack were empty. It budgets expected clipped loads, both in total and by coordinate. It can even limit the expected number of attempts that would fail on their own. Yet it forgets which loads had to fit together to make another attempt possible.
+Each job can be tried once. The first overflow ends play, pays nothing for that job and leaves
+a fraction $\alpha$ of previous earnings. Stopping normally keeps them all.
+In this example the best fixed list earns $\max\{2,3/2+\alpha\}$ in
+expectation. In general, jobs have known nonnegative rewards and
+independent random load vectors on $d$ resources. How large can the
+ratio of adaptive to fixed optimal expected payments $C/D_0$ be
+when $D_0>0$?
 
-\textbf{Two different worst cases.}
-Divide each benchmark by the best fixed-list value when positive, take the supremum over finite stocks and divide by $d$. As $d$ grows, both relaxation ratios converge uniformly to $1/M(\alpha)$. The adaptive ratio stays at least an absolute constant below that curve for all sufficiently large $d$. The exact unrestricted adaptive coefficient is open.
+\textbf{How many choices are needed?}
+Over sequences with a subexponential number of available jobs,
+the sharp asymptotic worst-case value of $C/(dD_0)$ is $1/L$, where
+$L=\alpha+(1-\alpha)e^{-1/(1-\alpha)}$ for $\alpha<1$ and $L=1$
+at full retention. For each fixed $0<\alpha<1$ the unrestricted worst
+case strictly exceeds this benchmark in the limit inferior. For every
+sufficiently small fixed $\delta>0$, the minimum number of jobs needed
+for $LC/(dD_0)\ge1+\delta$ grows exponentially in $d$. A large catalogue
+can offer a different continuation for each pattern of nearly full
+resources. Size alone does not ensure a gain. Some loads in this
+construction also require exponentially many bits in $d$.
 
-\begin{center}
-\begin{tabular}{lcc}
-\toprule
-On overflow & Relaxation limit & Bound on adaptive limsup\\
-\midrule
-Lose the bank & $1/(1-3^{-1/3})$ & strictly smaller\\
-Keep the bank & $4/3$ & below $9/8$\\
-\bottomrule
-\end{tabular}
-\end{center}
+\textbf{What a fixed list can recover.}
+Two relaxations credit attempts at what each job would earn alone,
+subject to expected load budgets. The stronger one also budgets for
+jobs that fail even in isolation. Both can overstate payment even
+for attainable attempt frequencies. If one success nearly fills a
+resource, all the other successes on that run must share what little
+space remains.
 
-Give every unit-price item a tiny positive load everywhere. Independently with probability $u$ it replaces one designated load by one. This makes it incompatible with every companion. In the limit, a singleton always fits and $j\ge2$ items fit with probability $(1-u)^j$. For each $0<u<1$ take $u$ times the supremum of expected list payments over integer lengths. Its minimum over $u$ is $M(\alpha)$.
+Using this constraint, a deterministic polynomial bit-time algorithm
+on explicit rational tables with rational $\alpha$ supplied as input
+returns a list. Its approximation factor against $C$ saves an absolute
+positive multiple of $d$, up to a fixed additive constant, compared with
+the sharp leading loss against either relaxation. The saving is uniform
+over $[0,1]$.
 
-\textbf{Why actual policies fall short.} In a successful adaptive run, a nearly full coordinate leaves little room for \emph{all} its companions combined. Comparing this room across runs and drawing the selected labels afresh gives fixed lists more chances to survive.
-
-\textbf{What can be achieved.}
-With $b=1-\alpha$, the sharp worst-sequence adaptive coefficient is $1/(\alpha+b e^{-1/b})$ if $\log n=o(d)$ for $n$ items, or if the maximum expected number of positive coordinates per item is $o(d)$. At $b=0$ this means one. On explicit rational tables a deterministic polynomial-time algorithm returns a list whose expected payment is at least the relaxation optimum divided by $(1/M(\alpha)+\varepsilon)d+O(1)$ for fixed rational parameters $\alpha\in[0,1]$ and $\varepsilon>0$. The strict adaptive saving is existential.
+\textbf{When earlier rewards are permanent,} the sharp relaxation
+coefficient is $4/3$. Against $C$ one algorithm achieves a coefficient
+below $9/8$ for sufficiently small fixed rational tolerance. Another
+achieves $1.32$ with only singleton and pair outcomes enumerated.
+The additive constants are unknown and the searches can be very
+expensive. Convergence and the exact unrestricted coefficients remain open.
 
 \medskip
-See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v2.0.0/PAPER-V/manuscript/manuscript.pdf}{full manuscript} and its scientific supplements for proofs, references and Contributions and AI use.
+See the \href{https://github.com/lemmarc/stochastic-knapsack/blob/v3.0.0/PAPER-V/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
 \end{document}

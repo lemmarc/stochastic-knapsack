@@ -1,0 +1,87 @@
+\section{Bit costs and the limits of the searches}\label{app:bits}
+
+Here we account for the claims of Theorems~\ref{thm:uniform}
+and~\ref{thm:permanent}. No sampling oracle is assumed. An empty
+inventory can be handled immediately even if the dimension is given
+only by a short binary field. Otherwise let $m$ be the total row
+count across the input tables. We have $n\le m$ and $md=O(N)$,
+since every coordinate is listed. Integer comparisons after clearing
+positive denominators preserve strict overflow, exact equality at
+capacity and all ties.
+
+\subsection{Short orders and changing scales}
+
+Let $Q$ be the product of all input denominators, including repeated
+occurrences. It has $O(N)$ bits. Convert scalars to integers over $Q$.
+A joint row probability times a coordinate, a clipped mean, a singleton
+credit and any sum of these have numerators with $O(N)$ bits over a
+fixed power of $Q$. An input price or load of magnitude $2^{O(N)}$ is
+allowed. When computing one length-$l$ payment with $l\le K$, use a
+common denominator $Q^{K+2}$ for products of up to $K$ probabilities,
+one price and the retention factor. A bank is a sum of at most $K$
+prices. Summing at most $m^K$ trajectory terms adds at most
+$O(K\log(m+1))$ bits to the maximum numerator length. For fixed $K$
+all these integers have $O_K(N)$ bits. This implementation never
+multiplies the current denominator by a new one at every step of a
+long summation.
+
+There are $O_K(N^K)$ candidate orders and at most $m^K$ row choices
+per order. Explicit coordinate additions, comparisons and payment
+updates use polynomial bit work of absolute degree per trajectory.
+One can stream the choices and keep just the best list so far.
+This gives $O_K(N^{2K+O(1)})$ bit work. In Theorem~\ref{thm:uniform}
+use the maximum $K$ of the one finite cover. Its terminating search
+costs a fixed amount independent of the input, even if $\alpha$ has
+many digits or is very near one. In the first algorithm of
+Theorem~\ref{thm:permanent} the constants depend on the fixed
+$\varepsilon$. There is no joint polynomial assertion as
+$\varepsilon$ decreases.
+
+In both sweeps there are at most $2n$ positive breakpoints. Sorting
+by cross multiplication, taking a sample point, recomputing active
+sets and forming the permanent quotient require polynomial bit work.
+Fixed rational constants add only fixed factors to denominators.
+For Section~\ref{sec:search}, precompute dot products and update
+the sum of earlier dots at each unused label upon every selection.
+The $O(n)$ greedy orders take $O(n^3)$ ratio comparisons and updates
+after this preprocessing. Products $G_i$ in \eqref{eq:score} can use
+powers of $Q$ with exponent $O(n)$, and each sum can use the largest
+such denominator times a fixed power of $Q$. Thus even all the
+prefix scores of long orders have polynomial bit cost.
+
+\subsection{When only the first pair is expanded}
+
+For the second permanent algorithm the root $J_d$ is computed by
+binary search comparing eighth powers. All the statistics, dot products
+and comparisons with $1/J_d$ can be tabulated with
+$O(m^2d+n^2d)$ arithmetic operations by scanning the rows and all row
+pairs from distinct labels. Keep the exact probabilities and the
+Boolean compatibility table. The common denominator argument now
+uses fixed powers of $Q$, the fixed rational constants and $J_d$.
+The sweep quotient needs just one extra division. All arithmetic
+operands have $O(N)$ bits, including products of up to 200 probabilities.
+
+Sort the prices, costs and breakpoints even by quadratic comparison
+sort. Recomputing every active sum and scanning a sorted cost order
+for 20 eligible jobs per price needs $O(n^2)$ further operations.
+At most $n$ thresholds and $n(n-1)$ ordered starts per threshold
+remain. For each start there are at most $K=200$ extensions, each
+scanning at most $n$ labels against at most $K$ predecessors.
+Maintain the running product and sum in \eqref{eq:greedy}. Thus the
+total operation count after conversion is
+\[
+             O(m^2d+n^2d+n^2+K^2 n^4).
+\]
+The table stores entries of $O(N)$ bits at $O(N^2)$ locations.
+Only the current and winning lists need be retained. Schoolbook
+arithmetic costs at most $O(N^2)$ bit work per operation under indexed
+access, including logarithmic index manipulation. This gives $O(N^6)$
+including input conversion. Even scanning $O(N^3)$ bits of storage
+for every table access, copying individual operands to work tapes and
+using sequential arithmetic gives a conservative $O(N^8)$ multitape
+bound. There is no loop over 200-tuples of labels or of outcomes.
+
+These bounds describe implementability. They supply neither a measured
+running time nor a dimension at which one guarantee is preferable.
+The history cells, ranks, limiting policy values and finite intercepts
+are absent from every execution.

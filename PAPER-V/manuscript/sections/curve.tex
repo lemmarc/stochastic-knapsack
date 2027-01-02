@@ -1,0 +1,84 @@
+\section{The two time scales of the stopping curve}\label{app:curve}
+
+We prove Lemma~\ref{lem:curve}, combining the stopping calculation
+and the observation about minimizers in \cite[Sections~3 and~6]{stochastic-knapsack-component-PAPER-V-1.0.0}.
+When replacements are rare the relevant length is of order $1/u$
+at fixed $b>0$. For an appreciable hazard we need the exact integer
+length, since an integer test can tie the singleton at the minimum.
+
+\begin{proof}[Proof of Lemma~\ref{lem:curve}]
+Summing the geometric progression in \eqref{eq:T} gives, for
+$0<u\le1$ and $\ell\ge2$,
+\begin{align*}
+ u T_\ell &=\alpha(u+q^2)+(bu\ell-\alpha q)q^\ell ,\\
+ T_{\ell+1}-T_\ell &=q^\ell(q-bu\ell).
+\end{align*}
+The sign of the increment compares the chance of another success
+with the risk to the exposed share of the current bank.
+For $0<u<1$ and $b>0$ this gives the first maximizing longer
+length in the statement, with a tie at the next integer when
+$q/(bu)$ is an integer at least two. For $b=0$ take the limit
+as $\ell\to\infty$. Compare separately with the scaled singleton
+$u$. At $u=1$ that singleton wins or ties. In particular the
+value of $f$ at rational $\alpha$ and rational $u>0$ uses only
+rational operations and integer rounding.
+
+\paragraph{Continuity at both scales.}
+Away from $u=0$ the remainder in the first identity is bounded
+in absolute value by $(1+\ell)q^\ell$, vanishing uniformly there.
+Including the continuous limit $\alpha(u+q^2)$ makes the longer
+envelope a uniform limit of finite maxima on each region
+$u\ge u_0>0$. This proves joint continuity there, also after
+comparison with the singleton.
+
+Let $u\downarrow0$ as $\alpha\to\alpha_*$. Taking lengths with
+$u\ell\to x>0$ gives $q^\ell\to e^{-x}$ and hence
+$uT_\ell\to G_{\alpha_*}(x)$. The liminf of $f$ is at least
+$\sup_{x\ge0}G_{\alpha_*}(x)=L(\alpha_*)$. Conversely choose
+lengths within a vanishing error of the supremum. Along any
+subsequence we can pass further so that $u\ell$ has a limit in
+$[0,\infty]$. A limit of zero gives payment tending to zero after
+scaling, since $T_\ell\le\ell$. At infinity the bound
+$(1+u\ell)e^{-u\ell}\to0$ on the remainder leaves $\alpha_*$.
+Thus no larger limiting value is possible. This proves continuity
+on the square. Convexity in retention follows by taking the supremum
+of affine functions, using $G_\alpha(x)$ at $u=0$. Minimizing
+over the compact interval gives continuous $M$ by uniform continuity
+of $f$. Positivity follows from $f\ge u$ and $L>0$.
+
+\paragraph{Why the minimizing hazard is positive.}
+For $b>0$ we need to show that some positive hazard pushes \emph{all}
+lengths below the rare limit. For this direction we can enlarge the
+choice of longer lengths to all real values in the first identity.
+Writing $h=-\log q$ for $0<u<1$, the variable term
+$(bu\ell-\alpha q)e^{-h\ell}$ has its maximum at
+$1/h+\alpha q/(bu)$. Thus the longer tests are bounded above by
+\[
+      \alpha(u+q^2)+\frac{bu}{h}
+                  \exp\left(-1-\frac{\alpha qh}{bu}\right).
+\]
+Both $u/h$ and $qh/u$ are $1-u/2+O(u^2)$ as $u\downarrow0$.
+The bound has limit $L(\alpha)$ and right derivative
+\[
+             -\alpha+\tfrac12(\alpha-b)e^{-1/b}<0 .
+\]
+The singleton tends to zero, proving $M<L$. At $b=0$ the
+longer supremum $u+(1-u)^2$ dominates the singleton and has
+minimum $3/4$ at $u=1/2$. Since $f(\alpha,1)=1\ge L(\alpha)$,
+all minimizers are interior. At any minimizer the longer supremum
+must equal $M$. Otherwise continuity would give $f(\alpha,u)=u$
+in a neighborhood, incompatible with an interior minimum.
+
+\paragraph{The integer tie at zero retention.}
+At $\alpha=0$ the alternatives are $u$ and $\ell u(1-u)^\ell$
+for $\ell\ge2$. Put $u_*=1-3^{-1/3}\in(1/4,1/3)$. There the
+triple ties the singleton and the increment rule makes it optimal
+among longer tests. Above $u_*$ the singleton gives at least $u_*$.
+On $[1/4,u_*]$ the triple decreases to $u_*$. On each interval
+$[1/(\ell+1),1/\ell]$ for $\ell\ge4$, the $\ell$-test decreases
+to $(1-1/\ell)^\ell$. These endpoint values increase with $\ell$,
+since the derivative of their logarithm is
+$1/(\ell-1)-\log(1+1/(\ell-1))>0$. Already $(3/4)^4>u_*$
+because $(1-(3/4)^4)^3<1/3$. This covers every smaller positive
+hazard and completes the proof.
+\end{proof}

@@ -1,6 +1,6 @@
 # Licensing and Attribution
 
-Lemmarc. *When Attempt Probabilities Overstate Adaptivity in Stochastic Knapsack*, version 1.0.0, January 1, 2027.
+Lemmarc. *The Value of Feedback in Stochastic Knapsack with Many Resources*, version 2.0.0, January 2, 2027.
 
 The original manuscript, scientific summary and their editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials.
 
@@ -14,17 +14,24 @@ The original manuscript, scientific summary and their editable sources are publi
 - [README.md](README.md)
 - [REPRODUCE.md](REPRODUCE.md)
 - [VERIFICATION.md](VERIFICATION.md)
+- [manuscript/figures/coin.tex](manuscript/figures/coin.tex)
 - [manuscript/manuscript.pdf](manuscript/manuscript.pdf)
 - [manuscript/manuscript.tex](manuscript/manuscript.tex)
 - [manuscript/references.bib](manuscript/references.bib)
+- [manuscript/sections/bits.tex](manuscript/sections/bits.tex)
+- [manuscript/sections/curve.tex](manuscript/sections/curve.tex)
 - [manuscript/sections/discussion.tex](manuscript/sections/discussion.tex)
-- [manuscript/sections/envelope.tex](manuscript/sections/envelope.tex)
-- [manuscript/sections/histories.tex](manuscript/sections/histories.tex)
+- [manuscript/sections/excess.tex](manuscript/sections/excess.tex)
+- [manuscript/sections/integral.tex](manuscript/sections/integral.tex)
+- [manuscript/sections/lp.tex](manuscript/sections/lp.tex)
 - [manuscript/sections/model.tex](manuscript/sections/model.tex)
 - [manuscript/sections/opening.tex](manuscript/sections/opening.tex)
-- [manuscript/sections/regimes.tex](manuscript/sections/regimes.tex)
-- [manuscript/sections/rounding.tex](manuscript/sections/rounding.tex)
-- [manuscript/sections/separation.tex](manuscript/sections/separation.tex)
+- [manuscript/sections/permanent.tex](manuscript/sections/permanent.tex)
+- [manuscript/sections/physical.tex](manuscript/sections/physical.tex)
+- [manuscript/sections/rank.tex](manuscript/sections/rank.tex)
+- [manuscript/sections/restricted.tex](manuscript/sections/restricted.tex)
+- [manuscript/sections/search.tex](manuscript/sections/search.tex)
+- [manuscript/sections/stock.tex](manuscript/sections/stock.tex)
 - [manuscript/summary.pdf](manuscript/summary.pdf)
 - [manuscript/summary.tex](manuscript/summary.tex)
 

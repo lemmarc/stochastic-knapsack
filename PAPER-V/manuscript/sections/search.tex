@@ -1,0 +1,102 @@
+\section{Constructing a list without the policy}\label{sec:search}
+
+The ratio against the relaxation has now been determined. What could an
+algorithm exploit beyond its budgets? A policy that earns a lot has to
+complete many jobs together. Their individual names might be hard to
+predict. Fortunately, a short list of some of those names will be useful
+unless much of the value comes from jobs worth very little each. In the
+latter case we have already learned how to build a long list.
+
+This suggests testing short lists exactly and adding some inexpensive
+tests of long lists. Neither part works as an argument in isolation.
+With $n$ zero-load jobs of price one the best length-$K$ payment is at
+most $K$, however large $n$ is. Conversely, even one sure unit load has
+$1-c_i=0$ and receives no positive score in \eqref{eq:score}.
+
+\subsection{What the machine does}
+
+For Theorem~\ref{thm:uniform} use the finite ordered cover computed in
+Lemma~\ref{lem:cover}. This is fixed preprocessing for the entire
+problem. Choose the first closed interval containing the input $\alpha$.
+The search needs just its constants $R,\eta,K$. They set a minimum rate
+of return per unit of clipped cost, a cutoff for small prices and a
+length up to which the outcome tables can be expanded. The remaining
+parameters certify these choices.
+
+\paragraph{Exact short tests.}
+Start with the empty list scoring zero. For increasing lengths through
+$\min(K,n)$ visit all ordered tuples of distinct labels lexicographically.
+For each tuple take every combination of one joint row per label.
+Simulate the prefix additions, stopping at the first strict violation
+with payment $\alpha$ times the previous bank. Pay the whole bank if
+there is no violation. Sum payments weighted by products of the chosen
+row probabilities, including the rows beyond any failure. This gives
+the exact expected payment. Update the winner only for a strict
+improvement, here and in the rest of the search.
+
+\paragraph{Greedy prefix tests.}
+A cutoff expressed in currency units would be useless before we know
+the size of the winning payment. Use a variable scale $t>0$ and set
+\[
+ I(t)=\{i:v_i<\eta t,\ w_i>Rt c_i\}.
+\]
+Insert the price breakpoint $v_i/\eta$ for \emph{every} label.
+Also insert $w_i/(R c_i)$ whenever $c_i>0$.
+Visit the resulting open intervals on the positive axis in increasing order.
+Keep only distinct positive breakpoints, use zero and infinity as outer
+endpoints and take a midpoint, or the left endpoint plus one for an
+unbounded interval. This sample determines the constant active set.
+A job of zero cost
+still has its price breakpoint. A zero credit is never active.
+For each interval carry out the following steps, starting anew.
+\begin{enumerate}
+\item Initialize an empty prefix, $S=0$ (a vector), $W=D=A=0$, $G=1$.
+\item While unused active labels remain, take the one minimizing
+$z_i\cdot S/w_i$, breaking ties by index. Append it to the prefix.
+Increase $D$ by $z_i\cdot S$ before adding $z_i$ to $S$. Add $w_i$
+to $W$, multiply $G$ by $1-c_i$, then add $w_iG$ to $A$.
+\item After each append, compare $\alpha A+bWG-2WD$ with the current
+best score and save a copy of the prefix if it wins.
+\end{enumerate}
+Return the winning list, with its end fixed. The interval sample selected
+the available jobs. All scores are in the original currency.
+
+\paragraph{A check on the sweep.}
+Return to $n$ zero-load jobs of price one. Below $1/\eta$ the active
+set is empty. Above $1/\eta$ all jobs are active. All overlap ratios
+vanish, so index order wins each tie. After $j$ choices we have
+$A=W=j$, $G=1$ and $D=0$ and the score is $j$ for every retention.
+This last interval recovers all $n$ units of payment. A search based
+only on ratios involving positive costs could miss the whole stock.
+
+\subsection{What a low winning score rules out}
+
+Let $Z$ be the winning score. We have $Z\le V\le D_0$. These inequalities
+alone go the wrong way for using an upper bound on $C/D_0$.
+Instead, every test actually tried scored at most $Z$. We will show
+that excessive adaptive earnings would contradict one of those tests.
+If $Z=0$, the singletons settle the claim. Otherwise divide prices by
+$Z$ for the analysis. All breakpoints scale together, every active set
+recurs, each ratio in one greedy comparison changes by the same factor,
+and scores scale exactly. Thus we work in units with $Z=1$.
+Call $v_i<\eta$ low, $\eta\le v_i\le2$ middle and $v_i>2$ high.
+Here is the first exclusion, for every feasible point of \eqref{eq:lp},
+\begin{equation}\label{eq:small}
+  \sum_{v_i<\eta}y_i w_i\le T'+ R\sum_{v_i<\eta}y_i c_i ,
+\end{equation}
+with $T'$ from Lemma~\ref{lem:low} at the chosen cover parameters.
+Use the interval containing one, or the interval just to its left
+if one is a breakpoint. Its active set contains every label in $I(1)$,
+since both inequalities for such a label are strict. Every label in
+that interval's set has $v_i\le\eta$ and $w_i\ge Rc_i$ by taking limits,
+and $w_i>0$. If the credit of $I(1)$ reached $T'$, the entire set
+would have that much credit. Lemma~\ref{lem:low} would give a score
+above one in the order we tested on this very set. Every other low
+label satisfies $w_i\le Rc_i$. This proves \eqref{eq:small} without
+requiring the algorithm to know the point $y$.
+
+Two more exclusions matter. Singletons give $w_i\le1$ even when $v_i$
+is enormous. And any lottery supported on lists of length at most $K$
+earns at most one on independent physical draws. The next section
+designs such a lottery from evidence a policy would have to leave.
+Its role is to prove that one of the lists already tested would win.
